@@ -78,12 +78,6 @@
     "Rarity": "Normal"
   },
   {
-    "PartNumber": "74x399",
-    "Description": "Dual 4-bit binary counter",
-    "Description_JP": "2回路4ビットバイナリカウンタ",
-    "Rarity": "Rare"
-  },
-  {
     "PartNumber": "74x417",
     "Description": "Modulo-2 and modulo-5 counters, shared preload and clear",
     "Description_JP": "モジュロ2/5カウンタ（プリロード・クリア共用）",

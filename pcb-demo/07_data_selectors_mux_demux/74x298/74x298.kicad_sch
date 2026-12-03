@@ -5,17 +5,17 @@
   (paper "A4")
   (title_block
     (title "74x298 Demo Circuit")
-    (date "2026-06-15")
+    (date "2026-12-03")
     (rev "0.1")
     (company "7400 Series Collection")
-    (comment 1 "Quad 2-input multiplexer/quad 2-bit bidirectional universal shift register")
-    (comment 2 "4回路2入力マルチプレクサ/4回路2ビット双方向ユニバーサルシフトレジスタ")
+    (comment 1 "Quad 2-input multiplexer with storage, negative-edge-triggered")
+    (comment 2 "4回路2入力マルチプレクサ（立ち下がりエッジで保持）")
     (comment 3 "Category: 07_data_selectors_mux_demux")
     (comment 4 "IC: SN74LS298N, SN74298N")
   )
   (lib_symbols
   )
-  (text "【回路概要】74x298 データセレクタ/MUX 基本動作デモ\n電源: +5V（ロジックファミリにより範囲が異なるため一次資料で確認）\nIC: SN74LS298N, SN74298N"
+  (text "【回路概要】74x298 クロック付き 2 入力セレクタ 基本動作デモ\n電源: +5V（SN74LS298 / SN74298 の推奨動作条件は一次資料で確認）\nIC: SN74LS298N, SN74298N"
     (at 10 15 0)
     (effects (font (size 1.5 1.5)))
   )
@@ -23,7 +23,7 @@
     (at 10 38 0)
     (effects (font (size 1.27 1.27)))
   )
-  (text "【配線要点】\n・電源（VCC/GND）: ピン表で確認した電源ピンに接続。0.1µFのデカップリングコンデンサをIC VCC〜GND間の直近（できれば5mm以内）に配置。\n・入力のフローティング禁止: 未使用入力は必ずVCCまたはGNDに接続。CMOS系（74HC等）は特に重要（誤動作・貫通電流の原因）。\n・出力電流: LED駆動電流（目安8〜10mA）が出力定格以内であることを一次資料で確認。"
+  (text "【配線要点】\n・電源（VCC/GND）: ピン表で確認した電源ピンに接続。0.1µF のデカップリングコンデンサを各 IC の VCC〜GND 間の直近（できれば 5mm 以内）に配置。\n・入力のフローティング禁止: 未使用入力は VCC か GND に固定する。TTL の入力はプルダウン抵抗だけでは L にならないので、プルアップ抵抗 + スイッチで GND へ落とす。\n・クロックは整形する: エッジで取り込むため、チャタリングで 1 押しに複数のエッジが出ると結果が読めない。シュミットトリガで整形する。\n・出力電流: LED 電流が出力定格以内であることを一次資料で確認。"
     (at 10 68 0)
     (effects (font (size 1.27 1.27)))
   )

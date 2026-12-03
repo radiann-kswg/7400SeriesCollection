@@ -16,8 +16,8 @@
 | [04_xor_xnor_gates](04_xor_xnor_gates/index.md) | 5 |
 | [05_flipflops_latches](05_flipflops_latches/index.md) | 28 |
 | [06_encoders_decoders](06_encoders_decoders/index.md) | 16 |
-| [07_data_selectors_mux_demux](07_data_selectors_mux_demux/index.md) | 12 |
-| [08_counters](08_counters/index.md) | 6 |
+| [07_data_selectors_mux_demux](07_data_selectors_mux_demux/index.md) | 13 |
+| [08_counters](08_counters/index.md) | 5 |
 | [09_registers](09_registers/index.md) | 20 |
 | [10_arithmetic](10_arithmetic/index.md) | 4 |
 | [11_error_detection_correction](11_error_detection_correction/index.md) | 1 |
@@ -156,7 +156,7 @@
 | [74x42](06_encoders_decoders/74x42/README.md) | BCD to decimal decoder |
 | [74x47](06_encoders_decoders/74x47/README.md) | BCD to 7-segment decoder/driver (open-collector outputs) |
 
-## [07_data_selectors_mux_demux](07_data_selectors_mux_demux/index.md)  (12 件)
+## [07_data_selectors_mux_demux](07_data_selectors_mux_demux/index.md)  (13 件)
 
 | 汎用型番 | 機能 (EN) |
 |---------|----------|
@@ -168,19 +168,19 @@
 | [74x253](07_data_selectors_mux_demux/74x253/README.md) | Dual 4-to-1 multiplexer with 3-state outputs |
 | [74x257](07_data_selectors_mux_demux/74x257/README.md) | Quad 2-to-1 multiplexer with 3-state outputs |
 | [74x258](07_data_selectors_mux_demux/74x258/README.md) | Quad 2-to-1 multiplexer, inverting, tri-state |
-| [74x298](07_data_selectors_mux_demux/74x298/README.md) | Quad 2-input multiplexer/quad 2-bit bidirectional universal shift register |
+| [74x298](07_data_selectors_mux_demux/74x298/README.md) | Quad 2-input multiplexer with storage, negative-edge-triggered |
 | [74x354](07_data_selectors_mux_demux/74x354/README.md) | 8-to-1 data selector/multiplexer, transparent registers |
 | [74x356](07_data_selectors_mux_demux/74x356/README.md) | 8-to-1 data selector/multiplexer, edge-triggered registers |
+| [74x399](07_data_selectors_mux_demux/74x399/README.md) | Quad 2-input multiplexer with storage, positive-edge-triggered, true outputs |
 | [74x648](07_data_selectors_mux_demux/74x648/README.md) | Octal bus transceiver/latch/multiplexer, inverting, three-state |
 
-## [08_counters](08_counters/index.md)  (6 件)
+## [08_counters](08_counters/index.md)  (5 件)
 
 | 汎用型番 | 機能 (EN) |
 |---------|----------|
 | [74x293](08_counters/74x293/README.md) | 4-bit binary counter, up/down, separate clocks |
 | [74x390](08_counters/74x390/README.md) | Dual 4-bit decade counter |
 | [74x393](08_counters/74x393/README.md) | Dual 4-bit binary counter |
-| [74x399](08_counters/74x399/README.md) | Dual 4-bit binary counter |
 | [74x90](08_counters/74x90/README.md) | Decade counter (4-bit, divide-by-10 and divide-by-2 sections) |
 | [74x93](08_counters/74x93/README.md) | 4-bit binary counter (separate divide-by-2 and divide-by-8 sections); different pinout for 74L93 |
 

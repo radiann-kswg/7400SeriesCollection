@@ -8,7 +8,6 @@
 - [74x321](./74x321/74x321.md) — crystal-controlled oscillators with F/2 and F/4 count-down outputs
 - [74x390](./74x390/74x390.md) — Dual 4-bit decade counter
 - [74x393](./74x393/74x393.md) — Dual 4-bit binary counter
-- [74x399](./74x399/74x399.md) — Dual 4-bit binary counter
 - [74x417](./74x417/74x417.md) — Modulo-2 and modulo-5 counters, shared preload and clear
 - [74x461](./74x461/74x461.md) — 8-bit presettable binary counter
 - [74x490](./74x490/74x490.md) — Dual decade counter
@@ -31,4 +30,4 @@
 
 ---
 
-生成日時: 2026-02-14
+生成日時: 2026-12-03

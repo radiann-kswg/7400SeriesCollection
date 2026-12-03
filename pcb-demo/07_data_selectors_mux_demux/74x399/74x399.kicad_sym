@@ -33,14 +33,14 @@
         (hide yes)
       )
     )
-    (property "Description" "Dual 4-bit binary counter"
+    (property "Description" "Quad 2-input multiplexer with storage, positive-edge-triggered, true outputs"
       (at 0 0 0)
       (effects
         (font (size 1.27 1.27))
         (hide yes)
       )
     )
-    (property "ki_description" "Dual 4-bit binary counter"
+    (property "ki_description" "Quad 2-input multiplexer with storage, positive-edge-triggered, true outputs"
       (at 0 0 0)
       (effects
         (font (size 1.27 1.27))
@@ -54,7 +54,7 @@
         (stroke (width 0) (type default))
         (fill (type background))
       )
-      (text "STUB\n74x399\n2回路4ビットバイナリカウンタ"
+      (text "STUB\n74x399\n4回路2入力マルチプレクサ（立ち上がりエッジで保持、正出力）"
         (at 0 0 0)
         (effects
           (font (size 1.0 1.0))

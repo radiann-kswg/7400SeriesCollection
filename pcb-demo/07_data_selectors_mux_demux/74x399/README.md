@@ -8,9 +8,9 @@
 | 項目                 | 内容               |
 | -------------------- | ------------------ |
 | **汎用型番**         | `74x399`  |
-| **機能 (EN)**        | Dual 4-bit binary counter    |
-| **機能 (JP)**        | 2回路4ビットバイナリカウンタ |
-| **カテゴリ**         | `08_counters`     |
+| **機能 (EN)**        | Quad 2-input multiplexer with storage, positive-edge-triggered, true outputs    |
+| **機能 (JP)**        | 4回路2入力マルチプレクサ（立ち上がりエッジで保持、正出力） |
+| **カテゴリ**         | `07_data_selectors_mux_demux`     |
 | **入手済み (CMOS)**  | (なし)     |
 | **入手済み (TTL)**   | SN74LS399N      |
 | **入手済み (Other)** | (なし)    |
@@ -34,7 +34,7 @@ KiCAD 10 には 74xx シリーズのシンボル・フットプリントが標�
 
 ## 関連ドキュメント
 
-- 回路設計情報（usage）: [`usage/08_counters/74x399/`](../../../usage/08_counters/74x399/)
+- 回路設計情報（usage）: [`usage/07_data_selectors_mux_demux/74x399/`](../../../usage/07_data_selectors_mux_demux/74x399/)
 - データシート収集状況: [`datasheets/7400_series_ic_datasheet_collection_status.json`](../../../datasheets/7400_series_ic_datasheet_collection_status.json)
 - 入手履歴: [`getstarting/7400_series_ic_collection_acquisition_history.json`](../../../getstarting/7400_series_ic_collection_acquisition_history.json)
 
@@ -44,7 +44,7 @@ KiCAD 10 には 74xx シリーズのシンボル・フットプリントが標�
 
 - [ ] 使用 IC の実型番・パッケージを決定（DIP-14 / DIP-16 / SOP-14 等）
 - [ ] 対応データシートの一次資料でピン配置・真理値表を確認
-- [ ] `usage/08_counters/74x399/` のファクトチェックが完了している
+- [ ] `usage/07_data_selectors_mux_demux/74x399/` のファクトチェックが完了している
 
 ### PCB 設計
 

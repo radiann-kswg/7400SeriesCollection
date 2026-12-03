@@ -61,8 +61,8 @@
   },
   {
     "PartNumber": "74x298",
-    "Description": "Quad 2-input multiplexer/quad 2-bit bidirectional universal shift register",
-    "Description_JP": "4回路2入力マルチプレクサ/4回路2ビット双方向ユニバーサルシフトレジスタ",
+    "Description": "Quad 2-input multiplexer with storage, negative-edge-triggered",
+    "Description_JP": "4回路2入力マルチプレクサ（立ち下がりエッジで保持）",
     "Rarity": "Rare"
   },
   {
@@ -111,6 +111,12 @@
     "PartNumber": "74x398",
     "Description": "quad 2-input multiplexers, storage and complementary outputs",
     "Description_JP": "4回路2入力マルチプレクサ（ストレージ/補完出力）",
+    "Rarity": "Rare"
+  },
+  {
+    "PartNumber": "74x399",
+    "Description": "Quad 2-input multiplexer with storage, positive-edge-triggered, true outputs",
+    "Description_JP": "4回路2入力マルチプレクサ（立ち上がりエッジで保持、正出力）",
     "Rarity": "Rare"
   },
   {
