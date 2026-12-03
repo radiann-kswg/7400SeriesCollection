@@ -11,7 +11,7 @@
 - [74x253](./74x253/74x253.md) — Dual 4-to-1 multiplexer with 3-state outputs
 - [74x257](./74x257/74x257.md) — Quad 2-to-1 multiplexer with 3-state outputs
 - [74x258](./74x258/74x258.md) — Quad 2-to-1 multiplexer, inverting, tri-state
-- [74x298](./74x298/74x298.md) — Quad 2-input multiplexer/quad 2-bit bidirectional universal shift register
+- [74x298](./74x298/74x298.md) — Quad 2-input multiplexer with storage, negative-edge-triggered
 - [74x351](./74x351/74x351.md) — dual 8-line to 1-line data selectors/multiplexers, 4 common data inputs, three-state
 - [74x352](./74x352/74x352.md) — dual 4-line to 1-line data selectors/multiplexers, inverting outputs
 - [74x353](./74x353/74x353.md) — dual 4-line to 1-line data selectors/multiplexers, inverting outputs, three-state
@@ -20,6 +20,7 @@
 - [74x356](./74x356/74x356.md) — 8-to-1 data selector/multiplexer, edge-triggered registers
 - [74x357](./74x357/74x357.md) — 8-line to 1-line data selector/multiplexer, edge-triggered registers, open-collector
 - [74x398](./74x398/74x398.md) — quad 2-input multiplexers, storage and complementary outputs
+- [74x399](./74x399/74x399.md) — Quad 2-input multiplexer with storage, positive-edge-triggered, true outputs
 - [74x604](./74x604/74x604.md) — Octal 2-input multiplexer with latch, high-speed, three-state
 - [74x605](./74x605/74x605.md) — Octal 2-input multiplexer with latch, high-speed, open-collector
 - [74x606](./74x606/74x606.md) — Octal 2-input multiplexer with latch, glitch-free, three-state
@@ -56,4 +57,4 @@
 
 ---
 
-生成日時: 2026-02-14
+生成日時: 2026-12-03

@@ -9,12 +9,12 @@
   (paper "A4")
   (title_block
     (title "74x399 Demo PCB")
-    (date "2026-06-15")
+    (date "2026-12-03")
     (rev "0.1")
     (company "7400 Series Collection")
-    (comment 1 "Dual 4-bit binary counter")
-    (comment 2 "2回路4ビットバイナリカウンタ")
-    (comment 3 "Category: 08_counters")
+    (comment 1 "Quad 2-input multiplexer with storage, positive-edge-triggered, true outputs")
+    (comment 2 "4回路2入力マルチプレクサ（立ち上がりエッジで保持、正出力）")
+    (comment 3 "Category: 07_data_selectors_mux_demux")
     (comment 4 "IC: SN74LS399N")
   )
   (layers
@@ -110,7 +110,7 @@
       (justify)
     )
   )
-  (gr_text "Dual 4-bit binary counter"
+  (gr_text "Quad 2-input multiplexer with storage, positive-edge-triggered, true outputs"
     (at 25 28)
     (layer "F.SilkS")
     (effects
@@ -118,7 +118,7 @@
       (justify)
     )
   )
-  (gr_text "2回路4ビットバイナリカウンタ"
+  (gr_text "4回路2入力マルチプレクサ（立ち上がりエッジで保持、正出力）"
     (at 25 32)
     (layer "F.SilkS")
     (effects

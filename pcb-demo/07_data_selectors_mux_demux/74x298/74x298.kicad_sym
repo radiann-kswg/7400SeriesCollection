@@ -33,14 +33,14 @@
         (hide yes)
       )
     )
-    (property "Description" "Quad 2-input multiplexer/quad 2-bit bidirectional universal shift register"
+    (property "Description" "Quad 2-input multiplexer with storage, negative-edge-triggered"
       (at 0 0 0)
       (effects
         (font (size 1.27 1.27))
         (hide yes)
       )
     )
-    (property "ki_description" "Quad 2-input multiplexer/quad 2-bit bidirectional universal shift register"
+    (property "ki_description" "Quad 2-input multiplexer with storage, negative-edge-triggered"
       (at 0 0 0)
       (effects
         (font (size 1.27 1.27))
@@ -54,7 +54,7 @@
         (stroke (width 0) (type default))
         (fill (type background))
       )
-      (text "STUB\n74x298\n4回路2入力マルチプレクサ/4回路2ビット双方向ユニバーサルシフトレジスタ"
+      (text "STUB\n74x298\n4回路2入力マルチプレクサ（立ち下がりエッジで保持）"
         (at 0 0 0)
         (effects
           (font (size 1.0 1.0))

@@ -1801,8 +1801,8 @@
   {
     "PartNumber": "74x298",
     "Category": "07_data_selectors_mux_demux",
-    "Description": "Quad 2-input multiplexer/quad 2-bit bidirectional universal shift register",
-    "Description_JP": "4回路2入力マルチプレクサ/4回路2ビット双方向ユニバーサルシフトレジスタ",
+    "Description": "Quad 2-input multiplexer with storage, negative-edge-triggered",
+    "Description_JP": "4回路2入力マルチプレクサ（立ち下がりエッジで保持）",
     "Rarity": "Rare"
   },
   {
@@ -2353,9 +2353,9 @@
   },
   {
     "PartNumber": "74x399",
-    "Category": "08_counters",
-    "Description": "Dual 4-bit binary counter",
-    "Description_JP": "2回路4ビットバイナリカウンタ",
+    "Category": "07_data_selectors_mux_demux",
+    "Description": "Quad 2-input multiplexer with storage, positive-edge-triggered, true outputs",
+    "Description_JP": "4回路2入力マルチプレクサ（立ち上がりエッジで保持、正出力）",
     "Rarity": "Rare"
   },
   {

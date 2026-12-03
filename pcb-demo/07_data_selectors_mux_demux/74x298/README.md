@@ -8,8 +8,8 @@
 | 項目                 | 内容               |
 | -------------------- | ------------------ |
 | **汎用型番**         | `74x298`  |
-| **機能 (EN)**        | Quad 2-input multiplexer/quad 2-bit bidirectional universal shift register    |
-| **機能 (JP)**        | 4回路2入力マルチプレクサ/4回路2ビット双方向ユニバーサルシフトレジスタ |
+| **機能 (EN)**        | Quad 2-input multiplexer with storage, negative-edge-triggered    |
+| **機能 (JP)**        | 4回路2入力マルチプレクサ（立ち下がりエッジで保持） |
 | **カテゴリ**         | `07_data_selectors_mux_demux`     |
 | **入手済み (CMOS)**  | (なし)     |
 | **入手済み (TTL)**   | SN74LS298N, SN74298N      |
