@@ -9,3 +9,4 @@
 | [74x521](74x521/README.md) | 8-bit comparator, inverting output | 8ビットコンパレータ（反転出力） |
 | [74x682](74x682/README.md) | 8-bit magnitude comparator | 8ビットマグニチュードコンパレータ |
 | [74x688](74x688/README.md) | 8-bit magnitude comparator, equality | 8ビットマグニチュードコンパレータ（等価判定） |
+| [74x85](74x85/README.md) | 4-bit magnitude comparator | 4ビットマグニチュードコンパレータ |

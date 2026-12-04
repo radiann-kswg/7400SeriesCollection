@@ -11,6 +11,7 @@ usage/{category}/{74xNN}/{74xNN}.md のファクトチェック項目を一括�
 - 信頼度 85% 以上の項目のみ [x] に更新（未満はスキップ）
 - 既に [x] になっている項目はスキップ
 - 一次資料が見つからないパーツはスキップ
+- 真理値表・イネーブル極性は目視確認する。PDF の文字層では列の対応や反転を示すバーを失う場合がある。
 
 信頼度判定の考え方:
   - 各チェック項目で「期待するキーワード群」が揃っているか数える
@@ -265,63 +266,6 @@ def extract_pin_summary(page_texts: list[str], exact_pn: str) -> list[str]:
     return clean
 
 
-# ── Function Table ────────────────────────────────────────────────────────────
-
-_FT_KWS = [
-    "function table", "truth table", "logic diagram",
-    "h", "l", "x",  # H/L/X in truth tables
-]
-
-def score_function_table(full_text: str) -> tuple[int, str]:
-    has_ft = bool(re.search(r"function\s+table|truth\s+table", full_text, re.IGNORECASE))
-    has_hl = bool(re.search(r"\bH\b.*\bL\b|\bL\b.*\bH\b", full_text))
-    has_inputs = bool(re.search(r"\b[AB12]\b.*\bY\b|\bY\b.*\b[AB12]\b", full_text))
-
-    score = (0.50 if has_ft else 0.0) + (0.25 if has_hl else 0.0) + (0.25 if has_inputs else 0.0)
-    confidence = int(score * 100)
-    desc = "Function Table / Truth Table 検出" if has_ft else "真理値表キーワード未検出"
-    return confidence, desc
-
-
-def extract_function_table_summary(full_text: str, description: str) -> list[str]:
-    """Extract a minimal function table summary from text."""
-    # Look for the function table section
-    ft_match = re.search(
-        r"(function\s+table|truth\s+table)(.*?)(?:\n\n|\Z)",
-        full_text, re.IGNORECASE | re.DOTALL
-    )
-    lines: list[str] = []
-    if ft_match:
-        section = ft_match.group(2)
-        # Grab lines with H/L/X patterns
-        for ln in section.split("\n")[:12]:
-            ln = ln.strip()
-            if re.search(r"\b[HLXhlx]\b", ln) and len(ln) > 2:
-                lines.append(f"    {ln}")
-            if len(lines) >= 5:
-                break
-
-    # Fallback: detect NAND/NOR/etc from description
-    desc_lower = description.lower()
-    if not lines:
-        if "nand" in desc_lower:
-            lines = ["    A=H, B=H → Y=L / その他 → Y=H（NANDゲート）"]
-        elif "nor" in desc_lower:
-            lines = ["    A=L, B=L → Y=H / その他 → Y=L（NORゲート）"]
-        elif "and" in desc_lower and "nand" not in desc_lower:
-            lines = ["    A=H, B=H → Y=H / その他 → Y=L（ANDゲート）"]
-        elif "or" in desc_lower and "nor" not in desc_lower:
-            lines = ["    A=H or B=H → Y=H / A=L, B=L → Y=L（ORゲート）"]
-        elif "invert" in desc_lower or "not" in desc_lower:
-            lines = ["    A=H → Y=L / A=L → Y=H（インバータ）"]
-        elif "xor" in desc_lower:
-            lines = ["    A≠B → Y=H / A=B → Y=L（XORゲート）"]
-        elif "xnor" in desc_lower or "xor" in desc_lower:
-            lines = ["    A=B → Y=H / A≠B → Y=L（XNORゲート）"]
-
-    return lines
-
-
 # ── Absolute Maximum Ratings ──────────────────────────────────────────────────
 
 _AMR_KWS = [
@@ -498,7 +442,6 @@ def iter_cheatsheet_files(only_part: str | None = None) -> Iterator[tuple[Path, 
 
 _RE_UNCHECKED = {
     "pin":    re.compile(r"^(\s*)-\s*\[\s*\]\s*\*\*ピン配置\*\*"),
-    "func":   re.compile(r"^(\s*)-\s*\[\s*\]\s*\*\*真理値表"),
     "amr":    re.compile(r"^(\s*)-\s*\[\s*\]\s*\*\*絶対最大定格"),
     "ec":     re.compile(r"^(\s*)-\s*\[\s*\]\s*\*\*電気特性"),
     "unused": re.compile(r"^(\s*)-\s*\[\s*\]\s*\*\*未使用入力"),
@@ -520,7 +463,6 @@ _RE_SUB_ITEM = re.compile(r"^\s{2,}-\s+")
 @dataclass
 class CheckItems:
     pin:    ItemResult | None = None
-    func:   ItemResult | None = None
     amr:    ItemResult | None = None
     ec:     ItemResult | None = None
     unused: ItemResult | None = None
@@ -537,7 +479,6 @@ def _build_checked_line(key: str, item: ItemResult, original_line: str, pdf_path
 
     labels = {
         "pin":    f"**ピン配置**（DIP/SOIC/TSSOP など）",
-        "func":   f"**真理値表/機能表**（イネーブル極性含む）",
         "amr":    f"**絶対最大定格/推奨動作条件**（Vcc 範囲、入力電圧、I/O 電流 等）",
         "ec":     f"**電気特性**（VIH/VIL, VOH/VOL, IOL/IOH, tpd など）",
         "unused": f"**未使用入力/未使用出力の扱い**（データシート推奨）",
@@ -565,7 +506,6 @@ def patch_cheatsheet(
 
     item_map: dict[str, ItemResult | None] = {
         "pin": items.pin,
-        "func": items.func,
         "amr": items.amr,
         "ec": items.ec,
         "unused": items.unused,
@@ -647,7 +587,6 @@ def process_part(
     md_path: Path,
     all_parts: list[str],
     pdf_index: dict[str, Path],
-    description: str = "",
     dry_run: bool = False,
     verbose: bool = False,
 ) -> PartResult:
@@ -676,7 +615,6 @@ def process_part(
 
     # Score each item
     pin_conf, _ = score_pin_config(page_texts, generic_pn)
-    func_conf, _ = score_function_table(full_text)
     amr_conf, _ = score_abs_max_ratings(full_text)
     ec_conf, _ = score_electrical_chars(full_text)
     ui_conf, _ = score_unused_input(full_text)
@@ -688,11 +626,6 @@ def process_part(
     if pin_conf >= T:
         summary = extract_pin_summary(page_texts, generic_pn)
         pin_item = ItemResult(True, pin_conf, summary, _rel_pdf(pdf_path))
-
-    func_item = None
-    if func_conf >= T:
-        summary = extract_function_table_summary(full_text, description)
-        func_item = ItemResult(True, func_conf, summary, _rel_pdf(pdf_path))
 
     amr_item = None
     if amr_conf >= T:
@@ -716,8 +649,6 @@ def process_part(
     if pin_item is None:
         pin_item = _skip_item(pin_conf)  # type: ignore[assignment]
         pin_item = ItemResult(False, pin_conf, [], _rel_pdf(pdf_path))
-    if func_item is None:
-        func_item = ItemResult(False, func_conf, [], _rel_pdf(pdf_path))
     if amr_item is None:
         amr_item = ItemResult(False, amr_conf, [], _rel_pdf(pdf_path))
     if ec_item is None:
@@ -727,7 +658,6 @@ def process_part(
 
     items = CheckItems(
         pin=pin_item if pin_conf >= T else ItemResult(False, pin_conf, [], _rel_pdf(pdf_path)),
-        func=func_item if func_conf >= T else ItemResult(False, func_conf, [], _rel_pdf(pdf_path)),
         amr=amr_item if amr_conf >= T else ItemResult(False, amr_conf, [], _rel_pdf(pdf_path)),
         ec=ec_item if ec_conf >= T else ItemResult(False, ec_conf, [], _rel_pdf(pdf_path)),
         unused=ui_item if ui_conf >= T else ItemResult(False, ui_conf, [], _rel_pdf(pdf_path)),
@@ -772,13 +702,6 @@ def main() -> None:
     print(f"  PDFインデックス: {len(pdf_index)} トークン")
     print()
 
-    # Load descriptions for function table fallback
-    overview_path = REPO_ROOT / "overview" / "7400_series_ic_overview.json"
-    descriptions: dict[str, str] = {}
-    if overview_path.exists():
-        for entry in json.loads(overview_path.read_text(encoding="utf-8")):
-            descriptions[entry["PartNumber"]] = entry.get("Description", "")
-
     total = 0
     updated = 0
     skipped_no_pdf = 0
@@ -788,15 +711,16 @@ def main() -> None:
         if generic_pn not in history:
             continue
 
-        # Skip if all items already checked
+        # Skip if no automatically checkable items remain.
         content = md_path.read_text(encoding="utf-8")
-        has_unchecked = bool(re.search(
-            r"- \[ \] \*\*(ピン配置|真理値表|絶対最大定格|電気特性|未使用入力)",
-            content
-        ))
+        has_unchecked = any(
+            pattern.match(line)
+            for line in content.splitlines()
+            for pattern in _RE_UNCHECKED.values()
+        )
         if not has_unchecked:
             if args.verbose:
-                print(f"  DONE (already checked): {generic_pn}")
+                print(f"  SKIP (no automatic checks pending): {generic_pn}")
             continue
 
         total += 1
@@ -805,7 +729,6 @@ def main() -> None:
             md_path,
             history[generic_pn],
             pdf_index,
-            description=descriptions.get(generic_pn, ""),
             dry_run=args.dry_run,
             verbose=args.verbose,
         )

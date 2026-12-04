@@ -6,6 +6,7 @@
 | [74x109](74x109/README.md) | Dual JK flip-flop, positive-edge-triggered, set and reset | 2回路JKフリップフロップ（正論理エッジトリガ、セット・リセット付き） |
 | [74x112](74x112/README.md) | Dual JK flip-flop, negative-edge-triggered, preset and clear | 2回路JKフリップフロップ（負論理エッジトリガ、プリセット・クリア付き） |
 | [74x113](74x113/README.md) | Dual JK flip-flop, negative-edge-triggered, set and reset | 2回路JKフリップフロップ（負論理エッジトリガ、セット・リセット付き） |
+| [74x114](74x114/README.md) | Dual JK negative-edge-triggered flip-flop, preset, shared clock and clear | 2回路JK負エッジトリガFF（プリセット、共有クロック・クリア） |
 | [74x174](74x174/README.md) | Hex D-type flip-flop | 6回路D型フリップフロップ |
 | [74x175](74x175/README.md) | Quad D-type flip-flop | 4回路D型フリップフロップ |
 | [74x259](74x259/README.md) | 8-bit addressable latch | 8ビットアドレサブルラッチ |
@@ -27,6 +28,7 @@
 | [74x73](74x73/README.md) | Dual JK flip-flop, negative-edge-triggered, clear | 2回路JKフリップフロップ（負論理エッジトリガ、クリア付き） |
 | [74x74](74x74/README.md) | Dual D flip-flop, positive-edge-triggered, set and reset | 2回路D型フリップフロップ（正論理エッジトリガ、セット・リセット付き） |
 | [74x75](74x75/README.md) | 4-bit bistable latch | 4ビットバイスタブルラッチ |
+| [74x76](74x76/README.md) | Dual J-K flip-flop, asynchronous preset and clear | 2回路JKフリップフロップ（非同期プリセット・クリア） |
 | [74x825](74x825/README.md) | 8-bit D-type flip-flops with clear and clock enable | 8ビット D型フリップフロップ（クリア・クロックイネーブル付） |
 | [74x841](74x841/README.md) | 10-bit D-type flip-flop | 10ビットD型フリップフロップ |
 | [74x845](74x845/README.md) | 8-bit D flip-flops, clear and set inputs | 8ビットD型フリップフロップ（CLR/SET入力付） |

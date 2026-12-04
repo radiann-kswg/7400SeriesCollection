@@ -27,6 +27,7 @@
 - [74x582](./74x582/74x582.md) — 4-bit BCD arithmetic logic unit (ALU)
 - [74x583](./74x583/74x583.md) — 4-bit BCD adder
 - [74x681](./74x681/74x681.md) — 4-bit parallel binary accumulator, three-state
+- [74x705](./74x705/74x705.md) — Arithmetic logic unit for DSP applications
 - [74x784](./74x784/74x784.md) — 8-bit serial/parallel multiplier with adder/subtractor
 - [74x80](./74x80/74x80.md) — Gated full adder
 - [74x82](./74x82/74x82.md) — 4-bit parallel adder

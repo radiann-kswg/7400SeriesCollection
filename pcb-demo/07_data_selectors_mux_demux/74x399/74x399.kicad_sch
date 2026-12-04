@@ -19,7 +19,7 @@
     (at 10 15 0)
     (effects (font (size 1.5 1.5)))
   )
-  (text "【ピン配置】\n(ピン情報なし — usage/07_data_selectors_mux_demux/74x399/ を参照)"
+  (text "【ピン配置】\n1=WS  2=QA  3=A1  4=A2  5=B2  6=B1  7=QB\n8=GND  9=CLK  10=QC  11=C1  12=C2  13=D2  14=D1\n15=QD  16=VCC"
     (at 10 38 0)
     (effects (font (size 1.27 1.27)))
   )

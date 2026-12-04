@@ -29,7 +29,6 @@
 - [74x55](./74x55/74x55.md) — 4-4-input AND-OR-Invert gate, 74H55 is expandable
 - [74x58](./74x58/74x58.md) — 3-3-input AND-OR gate and 2-2-input AND-OR gate
 - [74x59](./74x59/74x59.md) — Dual 3-2-input AND-OR-Invert gate
-- [74x62](./74x62/74x62.md) — 3-3-2-2-input AND-OR expander for 74x50/74x53/74x55
 - [74x64](./74x64/74x64.md) — 4-3-2-2-input AND-OR-Invert gate
 - [74x65](./74x65/74x65.md) — 4-3-2-2-input AND-OR-Invert gate, open-collector outputs
 
