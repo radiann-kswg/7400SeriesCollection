@@ -14,4 +14,5 @@
 | [74x354](74x354/README.md) | 8-to-1 data selector/multiplexer, transparent registers | 8入力1出力マルチプレクサ（透過レジスタ） |
 | [74x356](74x356/README.md) | 8-to-1 data selector/multiplexer, edge-triggered registers | 8入力1出力マルチプレクサ（エッジトリガ型レジスタ） |
 | [74x399](74x399/README.md) | Quad 2-input multiplexer with storage, positive-edge-triggered, true outputs | 4回路2入力マルチプレクサ（立ち上がりエッジで保持、正出力） |
+| [74x646](74x646/README.md) | Octal bus transceiver/latch/multiplexer, non-inverting, three-state | 8ビット・バス・トランシーバ/ラッチ/MUX（非反転、3状態） |
 | [74x648](74x648/README.md) | Octal bus transceiver/latch/multiplexer, inverting, three-state | 8ビット・バス・トランシーバ/ラッチ/MUX（反転、3状態） |

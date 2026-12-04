@@ -8,7 +8,9 @@
 | [74x09](74x09/README.md) | Quad 2-input AND gate, open-collector outputs | 4回路2入力ANDゲート（オープンコレクタ出力） |
 | [74x10](74x10/README.md) | Triple 3-input NAND gate | 3回路3入力NANDゲート |
 | [74x11](74x11/README.md) | Triple 3-input AND gate | 3回路3入力ANDゲート |
+| [74x12](74x12/README.md) | Triple 3-input NAND gate, open-collector outputs | 3回路3入力NANDゲート（オープンコレクタ出力） |
 | [74x132](74x132/README.md) | Quad 2-input NAND gate with Schmitt-trigger inputs | 4回路2入力NANDゲート（シュミットトリガ入力） |
+| [74x133](74x133/README.md) | 13-input NAND gate | 13入力NANDゲート |
 | [74x15](74x15/README.md) | Triple 3-input AND gate, open-collector outputs | 3回路3入力ANDゲート（オープンコレクタ出力） |
 | [74x1804](74x1804/README.md) | hex 2-input NAND | 6回路2入力NANDゲート |
 | [74x20](74x20/README.md) | Dual 4-input NAND gate | 2回路4入力NANDゲート |

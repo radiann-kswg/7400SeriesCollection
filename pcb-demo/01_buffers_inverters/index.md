@@ -8,6 +8,7 @@
 | [74x07](74x07/README.md) | Hex buffer/drivers with open-collector outputs | 6回路バッファ/ドライバ（オープンコレクタ出力） |
 | [74x1000](74x1000/README.md) | quad 2-input NAND gate (driver series) | 2入力NAND×4（ドライバ・シリーズ） |
 | [74x1002](74x1002/README.md) | quad 2-input NOR gate (driver series) | 2入力NOR×4（ドライバ・シリーズ） |
+| [74x1004](74x1004/README.md) | hex inverting buffer (driver series) | 反転バッファ×6（ドライバ・シリーズ） |
 | [74x1032](74x1032/README.md) | quad 2-input OR gate (driver series) | 2入力OR×4（ドライバ・シリーズ） |
 | [74x1244](74x1244/README.md) | octal buffer / driver, non-inverting (lower-power version of 74x244) | 8回路バッファ/ドライバ（非反転、74x244の低消費電力版） |
 | [74x125](74x125/README.md) | Quad bus buffer, tri-state outputs | 4回路バスバッファ（3状態出力） |
