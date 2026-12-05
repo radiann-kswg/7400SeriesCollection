@@ -32,9 +32,9 @@
 - [x] 回路図と基板の等価性 0（`kicad-cli pcb drc --schematic-parity`） （4 タイルとも footprint errors 0）
 - [x] DRC エラー 0（`kicad-cli pcb drc --severity-all`。JLCPCB の設計ルールを適用した状態で。silk 系 warning の許容は REQUIREMENTS §9 R9 に従う） （4 タイルとも violations 0 / unconnected 0（warning 含む）。パネルも violations 0）
 - [x] Edge.Cuts が閉じている （DRC で確認）
-- [ ] （パネル発注時のみ）V-cut 線がパネルを端から端まで直線で貫いている
-- [ ] 銅箔が基板端から 0.5mm 以上離れている
-- [ ] 最小パターン幅が 0.25mm 以上
+- [x] （パネル発注時のみ）V-cut 線がパネルを端から端まで直線で貫いている（2026-12-05。発注 ZIP の `User_Comments.gbr` と `Edge_Cuts.gm1` を照合。中心の縦横 2 本が各端を 3 mm 越える）
+- [x] 銅箔が基板端から 0.5mm 以上離れている（2026-12-05。KiCad 10.0.3 の DRC 違反・未配線ともに 0。配線・ビア・パッド・塗りつぶしゾーンの外形から、外周 4 辺と V-cut 中心線 2 本までの最小距離は 0.50 mm）
+- [x] 最小パターン幅が 0.25mm 以上（2026-12-05。基板の全 1,196 配線区間を確認し、最小 0.25 mm）
 
 ## C. 部品
 
@@ -51,7 +51,7 @@
 - [x] CPL を出力した（`kicad-cli pcb export pos`）。列が `Designator` / `Mid X` / `Mid Y` / `Layer` / `Rotation` （kicad-cli pcb export pos → data_selectors_cpl.csv に整形）
 - [x] **CPL に BOM へ無い designator が含まれていない**（ソケット `U1`・ピンヘッダ `J1`・基準マーク・取付穴を除外したか） （BOM 116 = CPL 116、完全一致）
 - [ ] CPL の回転を目視確認した（特に LED の極性とスイッチの向き。SOT-23-5 は JLCPCB 側で +180° 補正が必要になりやすい）
-- [ ] Gerber ビューアで全レイヤーを目視確認した
+- [x] Gerber の全レイヤーを目視確認した（2026-12-05。発注 ZIP と展開済みデータの全 13 ファイルが一致。Gerbonara で表裏の銅箔・マスク・ペースト・シルク、外形、V-cut 指示、ドリルとドリルマップを描画し、4 区画の配置と 324 穴を確認）
 
 ## E. 発注
 
@@ -68,7 +68,8 @@
 ## 未チェック項目の補足
 
 - R8（スイッチ寸法）はパイロット方針どおり実発注を最終確認とするため意図的に未チェック。
-- V-cut・銅箔と基板端の距離・最小パターン幅・CPL 回転・Gerber ビューア目視は未実施。
+- CPL の 116 点は BOM の部品指定子および基板の位置・回転・面と一致した（2026-12-05）。LED の極性とスイッチの向きは部品資料と実装プレビューで照合する。
+- JLCPCB 側での V-cut 認識確認が残っている。表面ペーストデータには DNP 部品のパッドも含まれる。SMT 同時発注のステンシルには実装対象のパッドが使われるため、プレビューで 116 点の実装対象を照合する。[JLCPCB の SMT ステンシル準備手順](https://jlcpcb.com/help/article/smt-stencil-data-prepared-for-smt-orders)
 - 在庫は発注直前に LCSC と JLCPCB 組立在庫の両方で再確認する。
 - REQUIREMENTS R12（2026-11-28 レビュー）: TTL 品を挿すと出力 H の白 LED が暗いか消えて見え、負論理出力の赤 LED は非選択でも薄く点くことがある。発注前にテスト発注その 1 のタイルで見え方を確かめることを推奨（対策の要否はユーザー判断）。
 - REQUIREMENTS R13（2026-11-28 レビュー）: 74x157 に 74S157 を挿すと ~{A}/B・~{G} の L が 0.88V になり VIL(max) 0.8V を超える（IIL 最大 −4mA × Rd 220Ω）。HC / F 品では問題なし。
