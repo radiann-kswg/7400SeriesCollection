@@ -15,7 +15,7 @@
 | Claude Code・Claude（Cowork） | `CLAUDE.md`（先頭の `@AGENTS.md` でこのファイルを読み込む） | `CLAUDE.md`（対話型ファクトチェックの Claude での実行方法など） |
 | GitHub Copilot（コーディングエージェント・コードレビュー・VS Code） | ルートの `AGENTS.md`。`AGENTS.md` を読まない機能向けに `.github/copilot-instructions.md` を入口として置く | `.github/copilot-instructions.md`（`AGENTS.md` への案内と Copilot のプロンプトだけ）、`.github/prompts/` |
 
-- 共通の指示を変えるときは、このファイルだけを直す。`CLAUDE.md`・`.github/copilot-instructions.md` に同じ内容を足さない。
+- 自動読み込みが途中で切れていたら、このファイルを開く。資料確認は「対話型ファクトチェック手順」、基板は「KiCAD PCB デモ制作ガイド」、レビューは「Code Review Rules」を読む。
 - 複数のエージェントが交互に作業する。判断・決定・未了の事項は会話にだけ残さず、`work-in-progress/` の作業ログ（または該当する要件定義・README）に書く。作業ログの終わりには「残課題」を置く。
 
 ---
@@ -61,82 +61,16 @@ single-context（リポジトリ直下の `CONTEXT.md` + `docs/adr/`、いずれ
 - **大規模改修時は作業ログを残す。** `work-in-progress/` に日付付き Markdown を残す（詳細は「作業ログ」節）。
 - **パスはリポジトリルートからの相対パスで指定する**（絶対パス・ホーム起点・環境依存パスは禁止）。
 - **JSON は UTF-8 / `ensure_ascii=False` / `indent=2`** を厳守し、既存の配列順序（PartNumber 昇順など）を維持する。
-- **購入予定 JSON への要素追加はしない**（ユーザー管理。候補提示は可）。
+- **購入予定 JSON への要素追加はしない**（ユーザー管理。候補提示は可）。変更したデータは既存スキーマと日英の説明を照合する。
 
 ---
 
 ## プロジェクト概要
 
-7400 シリーズ汎用 IC の **収集状況・購入履歴・データシート収集状況** を管理する JSON データベースです。加えて、回路設計ナレッジベース（`usage/`）と KiCAD デモ PCB プロジェクト（`pcb-demo/`）を持ちます。
+7400 シリーズ IC の収集・資料・使用例を管理する。構成と基本操作は [README.md](README.md) を参照。`usage/` と `pcb-demo/` のカテゴリは `overview/categories/` の分類に揃える。
 
-目的:
-
-- コレクション管理（入手済み IC の記録）
-- 在庫追跡（所持型番の一覧化）
-- 購入計画支援（レア度別リスト）
-- データシート管理（メーカー別収集状況）
-- 回路設計ナレッジベース（実使用例・チートシート）
-
-パーツ情報の主な引用元は [List of 7400-series integrated circuits — Wikipedia (EN)](https://en.wikipedia.org/wiki/List_of_7400-series_integrated_circuits)。
-
----
-
-## ディレクトリ構造
-
-```
-7400SeriesCollection/
-├── AGENTS.md                              # このファイル：全エージェント共通指示の単一の正本
-├── CLAUDE.md                              # Claude 向けの入口（@AGENTS.md と Claude 固有の手順のみ）
-├── README.md                              # プロジェクト概要
-├── .github/
-│   ├── copilot-instructions.md            # GitHub Copilot 向けの入口（AGENTS.md への案内のみ）
-│   └── prompts/
-│       └── factcheck-interactive.prompt.md  # 対話型ファクトチェック（Copilot Agent 用）
-├── .gitignore
-├── .vscode/tasks.json                     # VS Code タスク定義
-├── .venv/                                 # Python 仮想環境（PyMuPDF 等。Git 管理外）
-├── .temp/                                 # 一時作業・検証用（Git 管理外）
-├── .archive/                              # 過去ログ・廃止スクリプトの保管
-├── overview/
-│   ├── 7400_series_ic_overview.json       # マスターデータ：全 IC 情報
-│   └── categories/                        # マスタを論理分類で分割した JSON 群
-├── datasheets/
-│   ├── 7400_series_ic_datasheet_collection_status.json  # データシート収集状況
-│   ├── datasheet_sources.json             # 一次資料 URL / DocID / Rev / 参照日
-│   ├── datasheet_sources.example.json     # 上記の雛形テンプレート
-│   ├── .cache/pdf_render/                 # PDF→PNG レンダリング一時出力（Git 管理外）
-│   └── _download/                         # ダウンロード済みデータシート（メーカー別）
-│       ├── FAIRCHILD(FairchildSemiconductor)/
-│       ├── NSC(NationalSemiconductor)/
-│       ├── PHILIPS(NXPSemiconductors)/
-│       ├── RENESAS/
-│       ├── TI(TexasInstruments)/{CD74HC,SN74,SN74HC,SN74LS,SN74ALS,…}/  # 型番プレフィックス別（直下に PDF を置かない。無印 TTL は SN74/）
-│       ├── TOSHIBA/
-│       ├── UTC(UnisonicTechnologies)/
-│       └── {メーカー}/_databooks/         # データブック（メーカー刊行の原典スキャン。二次資料）+ README.md（ページ索引）
-├── getstarting/                           # 【Git 管理外】私物情報（購入先・コメント含む）
-│   ├── 7400_series_ic_collection_acquisition_history.json  # 入手済み履歴
-│   ├── 7400_series_ic_purchase_plan_normal_or_lower.json
-│   ├── 7400_series_ic_purchase_plan_rare.json
-│   ├── 7400_series_ic_purchase_plan_maniac.json
-│   └── 7400_series_ic_purchase_wishlist_very_nerd.json
-├── docs/agents/                           # エージェントスキルの設定（issue-tracker / triage-labels / domain）
-├── scripts/                               # 自動化スクリプト（Python3）
-├── usage/{カテゴリ}/{74xNN}/**.md         # チートシート + 回路設計例
-├── pcb-demo/{カテゴリ}/{74xNN}/           # KiCAD デモプロジェクト群
-│   ├── REQUIREMENTS.md                    # PCBA 化の要件定義（作業前に必読）
-│   ├── ORDER_CHECKLIST.md                 # JLCPCB 発注ゲート
-│   ├── _carrier/README.md                 # 共通キャリア設計仕様
-│   ├── _carrier/tiles/{74xNN}/             # タイル生成物（generate_specimen_tile.py）
-│   ├── _templates/                        # KiCAD テンプレート
-│   └── index.md                           # 自動生成インデックス
-├── structures/                            # 【サブモジュール】回路構造資料（7400SeriesStructures）
-└── work-in-progress/                      # 大規模改修の作業ログ（YYYY-MM-DD_*.md）
-```
-
-`usage/` と `pcb-demo/` のカテゴリは共通で、現状以下が存在します:
-
-`01_buffers_inverters`, `02_nand_and_gates`, `03_nor_or_gates`, `04_xor_xnor_gates`, `05_flipflops_latches`, `06_encoders_decoders`, `07_data_selectors_mux_demux`, `08_counters`, `09_registers`, `10_arithmetic`, `11_error_detection_correction`, `12_memory_storage`, `13_programmable_logic`, `14_system_controllers_timing`, `15_interfaces_links`, `16_analog_mixed_signal`, `17_expanders`, `18_carry_generators`, `99_other`、および複数 IC 連携用の `usage/A_combinated_samples/`。
+- 型番別の目次は [usage/index.md](usage/index.md) と [pcb-demo/index.md](pcb-demo/index.md) を参照。
+- 検証の一時出力には Git 管理外の `.temp/` を使う。
 
 ---
 
@@ -144,16 +78,7 @@ single-context（リポジトリ直下の `CONTEXT.md` + `docs/adr/`、いずれ
 
 ### `overview/7400_series_ic_overview.json`（マスターデータ）
 
-全 7400 シリーズ IC の基準となるファイル。
-
-```json
-{
-  "PartNumber": "74x00",
-  "Description": "Quad 2-input NAND gate",
-  "Description_JP": "4回路2入力NANDゲート",
-  "Rarity": "Commons"
-}
-```
+全 7400 シリーズ IC のマスター。JSON の例は [README.md](README.md#マスターデータ) を参照。
 
 - `PartNumber`: 汎用型番（`74x` 形式、`x` は任意のロジックファミリ）
 - `Description` / `Description_JP`: 英語／日本語の機能説明
@@ -163,16 +88,7 @@ single-context（リポジトリ直下の `CONTEXT.md` + `docs/adr/`、いずれ
 
 ### `datasheets/7400_series_ic_datasheet_collection_status.json`
 
-```json
-{
-  "PartNumber": "74x00",
-  "GottenItems_MakerOfDataSheet": {
-    "SN74HC00N": "TI(Texas Instruments)",
-    "74HC00N": "(収集予定:NXP Semiconductors)",
-    "74S00N": "(保留)"
-  }
-}
-```
+`GottenItems_MakerOfDataSheet` の構造例は [README.md](README.md#データシート管理) を参照。
 
 - キー = 実際のメーカー型番（入手履歴に基づく）
 - 値の形式:
@@ -231,16 +147,7 @@ single-context（リポジトリ直下の `CONTEXT.md` + `docs/adr/`、いずれ
 
 ### メーカー型番接頭辞
 
-| 接頭辞 | メーカー |
-| --- | --- |
-| `SN74*`, `CD74*` | TI (Texas Instruments) |
-| `U74*` | UTC (Unisonic Technologies) |
-| `HD74*` | RENESAS |
-| `TC74*` | TOSHIBA |
-| `MM74*`, `MC74*` | FAIRCHILD (Fairchild Semiconductor) |
-| `74HC*`（接頭辞なし） | PHILIPS (NXP Semiconductors) |
-
-メーカー推定は **保守的に**。不確実な推定で勝手にデータを埋めないこと。
+[README.md の対応表](README.md) を参照。メーカー推定は保守的に行い、現物の刻印やロゴによる確認を優先する。
 
 ---
 
@@ -248,50 +155,10 @@ single-context（リポジトリ直下の `CONTEXT.md` + `docs/adr/`、いずれ
 
 すべて Python3。リポジトリルートから実行。開発用の `.venv` を作成してテストする手順は [README の「Python 開発環境とテスト」](README.md#python-開発環境とテスト) を参照。
 
-### データ管理・生成
-
-- `merge_fp.py`: データ統合処理（レア度別購入予定 JSON の生成等）
-- `refine_descriptions.py`: 説明文の洗練化
-- `split_overview_by_logic_category.py`: マスタを論理分類で `overview/categories/` に分割
-- `sync_category_fields.py`: カテゴリ JSON 間のフィールド同期
-- `sort_datasheet_by_partnumber.py`: データシート収集状況のソート
-- `autofill_gottenitems.py`: 入手履歴 → データシート収集状況の自動同期（メーカー推定込み、既存上書き回避）
-
-### usage / チートシート
-
-- `generate_usage_cheatsheets.py`: `usage/{カテゴリ}/{74xNN}/{74xNN}.md` チートシートを生成
-- `generate_usage_samples_owned_01_04.py`: 入手済みパーツの回路サンプル生成（カテゴリ 01〜04 系）
-- `append_usage_factcheck_footer.py`: usage Markdown にファクトチェック用フッターを追加
-- `migrate_usage_structure.py`: 旧 usage 構造を `{カテゴリ}/{74xNN}` 構造へ移行
-- `auto_check_factcheck.py`: `usage/.../{74xNN}.md` のファクトチェック項目（`- [ ]`）を自動更新。入手履歴から実型番を確定して「対象の実型番」を `[x]` に、`datasheet_sources.json` の確認済み URL で「参照先」を更新。既に `[x]` の項目は冪等スキップ。実行: `python3 scripts/auto_check_factcheck.py`
-
-### データシート / 一次資料
-
-- `check_datasheet_sources.py`: `datasheet_sources.json` の URL 到達性チェック / 任意 DL / sha256 算出 / レポート出力
-  - 例: `python3 scripts/check_datasheet_sources.py --skip-empty`
-  - 例（DL+sha256）: `python3 scripts/check_datasheet_sources.py --download --report .temp/datasheet_fetch/report.json`
-  - 例（メタ情報を sources へ反映）: `python3 scripts/check_datasheet_sources.py --skip-empty --download --update`
-- `seed_datasheet_sources_from_usage_and_history.py`: usage / 入手履歴から `datasheet_sources.json` の雛形を生成
-- `render_datasheet_pages.py`: ローカル PDF を `datasheets/.cache/pdf_render/{part}_{stem}/page_XXX.png` へ PNG レンダリング（要 PyMuPDF / Git 管理外）
-  - 例: `python3 scripts/render_datasheet_pages.py --part 74x00 --pages 1-6 --dpi 150`
-  - データブックは `--pdf` と `--pages` でページを指定する（100 ページを超える PDF は `--pages` なしだとエラーで止まる）。ページ探しは `--find 品番`（「データブック（二次資料）の使い方」参照）
-  - **確認後は `datasheets/.cache/pdf_render/` を整理・削除する**（`.cache/` 外のファイルはみだりに削除しない）
-- `batch_factcheck_from_pdf.py`: 入手済み全パーツのローカル PDF からテキスト抽出し、**信頼度 85% 以上**の項目のみ一括自動確認。画像主体 PDF / PDF 無しパーツはスキップ
-  - 例: `python3 scripts/batch_factcheck_from_pdf.py --dry-run`
-  - 例: `python3 scripts/batch_factcheck_from_pdf.py --part 74x86 --verbose`
-  - 例（全適用）: `python3 scripts/batch_factcheck_from_pdf.py`
-
-### PCB デモ
-
-- `generate_pcb_demo_projects.py`: `pcb-demo/` の KiCAD プロジェクトを一括生成
-- `kicad_sch_gen.py`: KiCAD 8 形式（version 20231120）の実回路図生成モジュール。KiCAD 標準ライブラリ `74xx.kicad_sym` のシンボルを `lib_symbols` に埋め込む。フットプリント（DIP）も自動割当。
-- `kicad_lib.py`: `.kicad_sym` を **sexpdata** で堅牢にパースする共通モジュール（シンボル列挙 / extends 解決 / ピン抽出 / `74xNN`→実シンボルの自動探索）。`kicad_sch_gen.py` が依存。**`pip install sexpdata` が必要。**
-- `verify_kicad_sch.py`: 生成済み `.kicad_sch` を `kicad-cli sch erc` でヘッドレス一括検証（GUI目視確認の代替）。
-- `audit_kicad_coverage.py`: 入手済み全型番について実シンボル化可能か（override / 自動探索 / 未対応）を一覧・CSV 出力。
-- `generate_specimen_tile.py`: Specimen Tile（PCBA 化）の回路図・基板・プロジェクトを型番ごとに生成。**KiCAD 同梱 python** で実行。出力は `pcb-demo/_carrier/tiles/{型番}/`（仕様は `pcb-demo/_carrier/README.md`）
-- `generate_pcb_layout.py`: 回路図→PCB の下流パイプライン（ERC→netlist→フットプリント配置→Freerouting自動配線→DRC→Gerber）。kicad-cli ステージは通常 python、配置/配線ステージは **KiCAD 同梱 python**（`import pcbnew`）+ Freerouting(`java -jar freerouting.jar`)が必要。
-
-> **依存**: `kicad_lib.py` / `kicad_sch_gen.py` が使う `sexpdata` は `requirements.txt` に含まれる。シンボル解決はハードコード表に依存せず `74xx.kicad_sym` を実行時に走査するため、入手済み型番のカバレッジは `audit_kicad_coverage.py` で実数を確認できる。
+- **データ同期**は `autofill_gottenitems.py`（既存上書き回避）・`sync_category_fields.py`・`split_overview_by_logic_category.py` を用途に応じて使う。入手・分類データの操作は [README.md](README.md) も参照。
+- **usage** は `generate_usage_cheatsheets.py` で生成する。`auto_check_factcheck.py` は入手履歴と確認済み URL を同期し、既存の `[x]` は保持する。`batch_factcheck_from_pdf.py --dry-run` で照合候補を調べられる。機能表はページ画像で照合する。
+- **資料**は `check_datasheet_sources.py --skip-empty --download` で到達性と SHA-256 を確認できる。記録も更新する場合は `--update` を付ける。画像確認は `render_datasheet_pages.py` を使う。100 ページを超える資料には `--pages` が必要。
+- **KiCad** は `generate_pcb_demo_projects.py`（デモ）、`audit_kicad_coverage.py`（実シンボル対応）、`verify_kicad_sch.py`（ERC）、`generate_specimen_tile.py`（タイル）、`generate_pcb_layout.py`（基板化）を用途に応じて使う。シンボル解決は `kicad_lib.py` と標準 `74xx.kicad_sym` を使い、`sexpdata` は `requirements.txt` で導入する。基板配置・配線・タイル生成には KiCad 同梱 Python が必要。
 
 ### Python コーディング指針
 
@@ -307,22 +174,9 @@ single-context（リポジトリ直下の `CONTEXT.md` + `docs/adr/`、いずれ
 
 ---
 
-## VS Code タスク（`.vscode/tasks.json`）
+## VS Code タスク
 
-- `Generate FP/ALL JSONs` → `merge_fp.py`
-- `Refine Descriptions` → `refine_descriptions.py`
-- `Regenerate ALL after refine` → `merge_fp.py`
-- `PCB Demo: dry-run (show targets)` → `generate_pcb_demo_projects.py`
-- `PCB Demo: generate all projects` → `... --apply`
-- `PCB Demo: overwrite all projects` → `... --apply --overwrite`
-- `KiCAD CLI: export Gerber` → `kicad-cli.exe pcb export gerbers ...`
-- `KiCAD CLI: run DRC` → `kicad-cli.exe pcb drc ...`
-- `KiCAD: verify schematics (ERC, real only)` → `verify_kicad_sch.py --only-real`
-- `KiCAD: audit symbol coverage` → `audit_kicad_coverage.py`
-- `PCB Layout: erc + netlist (plain python)` → `generate_pcb_layout.py --stages erc,netlist`
-- `PCB Layout: full pipeline (KiCAD bundled python)` → KiCAD 同梱 python で配置〜Gerber
-
-KiCAD CLI のフルパスは `tasks.json` 内（`C:\Program Files\KiCad\10.0\bin\kicad-cli.exe`）を参照。
+実行コマンドと KiCad CLI の設定は [タスク定義](.vscode/tasks.json) を参照。
 
 ---
 
@@ -410,15 +264,23 @@ overview 由来の説明（機能/カテゴリ/レア度）、一般的な配線
 ### 対話型ファクトチェック手順
 
 1. **対象確認**: 指定の汎用型番について、`usage/{カテゴリ}/{型番}/{型番}.md`・入手履歴・`datasheet_sources.json`・収集状況 JSON を読む。`datasheets/_download/{メーカー}/_databooks/README.md` の索引で、データブックに該当ページがあるかも確かめる。
-2. **レンダリング**: `render_datasheet_pages.py --part {型番}` で PDF を PNG 化する（大きい PDF は `--pages` で絞る。CMOS 系・TI SN74HC を優先）。データブックに該当ページがあれば同じく PNG 化して相互確認に使う。所蔵品と同じメーカーの個別データシートが無いときは、データブックを主な照合元にする。
-3. **目視と信頼度**: ピン配置・真理値表・絶対最大定格と推奨動作条件・電気特性・未使用入力の扱いを読み取り、項目ごとに信頼度 0〜100% を自己評価して、根拠（何が明瞭で何が不明瞭か）と一緒に報告する。
+2. **レンダリング**: 照合対象の実型番・メーカー・パッケージに合う資料を選ぶ。`render_datasheet_pages.py --pdf {PDF} --pages {ページ}` で該当ページを PNG 化する。複数の現物で優先指定が無ければ、CMOS 系や TI SN74HC から着手してよい。資料の優先順位とデータブックの扱いは上記に従う。
+3. **目視と信頼度**: ピン配置、機能表、絶対最大定格、推奨動作条件、電気特性、未使用端子の扱いを、依頼された範囲で画像から読む。信頼度（0〜100%）には資料・PDF ページ・読み取りの根拠を添える。
    - 下げる要因: 小さい・かすれた文字 −5〜15%、多列・多行の表 −5〜20%、紛らわしい文字（0/O・1/l・µ/u）−3〜10%、ページをまたぐ表 −5〜10%、低画質（モアレ・歪み）−10〜30%
    - 上げる要因: 複数の PDF での相互確認 +5〜10%（個別データシートとデータブックの一致を含む）
 4. **確認**: **85% 以上は自動確認**（`[x]` 更新）、**85% 未満はユーザーに目視確認を依頼**。「それっぽい」だけで高い信頼度を与えない。
 5. **更新**: 確認した項目を `- [ ]` → `- [x]` にし、確認日・信頼度・参照 PDF を付記する（例: `（TI データシートより確認 2026-02-14, 読み取り信頼度 95%）`）。データブックを使ったときは、名前と印刷ページ・PDF ページの両方を書く。読み取れなかった項目は `- [ ]` のまま。
-6. **後片付け**: `datasheets/.cache/pdf_render/{型番}*` の一時 PNG を削除する。
+6. **後片付け**: 今回生成した一時 PNG を削除する。
 
-エージェントごとの実行方法: Claude は `CLAUDE.md`、GitHub Copilot は `.github/prompts/factcheck-interactive.prompt.md`（VS Code の Agent チャットで `#factcheck-interactive 74x00`）。Codex はこの手順をそのまま行う。
+Codex は PNG を画像表示ツールで開き、読みにくい箇所は解像度を上げて再確認する。Claude と Copilot の起動方法は [Claude の入口](CLAUDE.md) と [Copilot の入口](.github/copilot-instructions.md) を参照。
+
+---
+
+## 目視確認と未対応作業の補助
+
+未対応作業の補助を依頼され、型番・基板の指定がなければ、直近の `work-in-progress/` の「残課題」と対象のチェックリストを照合し、資料と対象が揃う項目から確認する。PCB の目視項目は製造データを描画して確認し、発注プレビューと実機の確認は対象の記録に残す。
+
+確認した項目には根拠を付け、保留項目には必要な資料、画像または現物の確認箇所を記録する。
 
 ---
 
@@ -428,28 +290,13 @@ overview 由来の説明（機能/カテゴリ/レア度）、一般的な配線
 
 ### 環境
 
-- KiCAD 10.0.3 / CLI: `C:\Program Files\KiCad\10.0\bin\kicad-cli.exe`
 - テンプレートは KiCAD 8 互換形式（version 20231120 / 20240108。KiCAD 10 が初回保存で自動アップグレード）
 
 ### 生成
 
-```bash
-python3 scripts/generate_pcb_demo_projects.py                 # dry-run（生成予定表示）
-python3 scripts/generate_pcb_demo_projects.py --apply         # 新規のみ生成
-python3 scripts/generate_pcb_demo_projects.py --apply --category 01_buffers_inverters
-python3 scripts/generate_pcb_demo_projects.py --apply --overwrite   # 既存も上書き
-```
+まず `python3 scripts/generate_pcb_demo_projects.py` で対象を確認する。`--apply` で新規を生成し、`--overwrite` を付けると既存も上書きする。
 
-`kicad_sch_gen.py` が KiCAD 標準ライブラリ（`74xx`）の実シンボルを使った `.kicad_sch` を生成する。シンボル解決は **オーバーライド表 → 自動探索（`kicad_lib.discover_symbol` が `74xx.kicad_sym` を走査）** の順で、ライブラリに実在する型番は自動的に対象になる（ハードコード表の手動メンテ不要）。実在しない型番のみテキスト注釈版／テンプレートスタブにフォールバック。フットプリント（DIP）も自動割当。
-
-回路図生成後の下流は手動 GUI 不要で自動化できる:
-
-```bash
-python3 scripts/audit_kicad_coverage.py             # 実シンボル化カバレッジ確認（Windows）
-python  scripts/verify_kicad_sch.py --only-real     # ERC ヘッドレス一括検証
-python  scripts/generate_pcb_layout.py --stages erc,netlist           # netlist まで
-& 'C:\Program Files\KiCad\10.0\bin\python.exe' scripts/generate_pcb_layout.py --part 74x00 --freerouting-jar C:\tools\freerouting.jar  # 配置〜Gerber
-```
+シンボルはオーバーライド、KiCad 標準ライブラリの順に解決する。解決できない型番はテキスト注記またはスタブにする。基板化では `generate_pcb_layout.py --stages erc,netlist` で ERC とネットリスト出力まで実行できる。配置・配線には KiCad 同梱 Python と Freerouting が必要。
 
 ### 設計ルール（必須）
 
@@ -457,7 +304,7 @@ python  scripts/generate_pcb_layout.py --stages erc,netlist           # netlist 
 2. **KiCAD 標準ライブラリ（`74xx`）を優先。** `.kicad_sym` スタブはプレースホルダ。
 3. テンプレートのプレースホルダ: `{{PART_NUMBER}}` / `{{DESCRIPTION}}` / `{{DESCRIPTION_JP}}` / `{{CATEGORY}}` / `{{CMOS_PARTS}}` / `{{TTL_PARTS}}` / `{{OTHER_PARTS}}` / `{{ALL_OWNED_PARTS}}` / `{{DATE}}`
 4. PCB 基本仕様（テンプレ既定）: 基板 50×50 mm（Edge.Cuts に外形線）/ 銅箔 35µm（1oz）/ 基板厚 1.6 mm / 最小パターン幅 0.2 mm / **IC 1 個につき 100nF を VCC–GND 直近に配置**
-5. KiCAD CLI（Gerber 出力・DRC）は VS Code タスク経由で実行。
+5. VS Code では Gerber 出力・DRC のタスクを使う。ターミナルでは同じタスク定義を参照して `kicad-cli` を実行する。
 
 ### Git 管理方針
 
@@ -471,7 +318,7 @@ python  scripts/generate_pcb_layout.py --stages erc,netlist           # netlist 
 
 | ドキュメント | 役割 |
 |---|---|
-| `pcb-demo/REQUIREMENTS.md` | 要件定義。決定事項（D1〜D12）・制約・段階計画・非目標・リスク |
+| `pcb-demo/REQUIREMENTS.md` | 要件定義。決定事項・制約・段階計画・非目標・リスク |
 | `pcb-demo/_carrier/README.md` | 共通キャリア設計仕様。回路方式・定数・リファレンス命名規則・型番別生成規則 |
 | `pcb-demo/ORDER_CHECKLIST.md` | 発注ゲート。全項目 `[x]` になるまで発注しない |
 
@@ -479,26 +326,14 @@ python  scripts/generate_pcb_layout.py --stages erc,netlist           # netlist 
 
 1. 回路トポロジ・部品配置は**全型番共通**。型番ごとに変えてよいのは**電源接点・セル種別（DNP の組合せ）・シルクの 3 点だけ**
 2. リファレンス指定子は接点番号 k と 1 対 1（`Dk` / `Rk` / `R(20+k)`）。**手で振り直さない**
-3. 入力駆動の直列抵抗 `Rd` 1kΩ は**出力ピン誤操作時の電流制限器**。省略・470Ω 以下への変更は禁止
+3. 入力駆動の直列抵抗 `Rd` は出力ピン誤操作時の電流制限に使う。値と変更制約は [要件 D16](pcb-demo/REQUIREMENTS.md) と [共通キャリア仕様 §2.2](pcb-demo/_carrier/README.md) に従う。
 4. 電源ピン位置を「角ピン」と決め打ちしない（74x73/75/90/93 は非標準）
 5. 基板生成の前に**各ピンの方向をデータシートで確認**し `pcb-demo/_carrier/pinspec/{型番}.json` に記録する（REQUIREMENTS §4.1）。出力接点は LED のみ、入力接点はスイッチのみ（D25）。pinspec の無い型番は生成・発注しない
-6. SMD 部品は**上面のみ**（JLCPCB Economic 組立の制約）。ソケットとピンヘッダは手はんだ
+6. SMD 部品は上面のみ。ソケットとピンヘッダは手はんだ。組立サービスの選択は要件 D34 と発注チェックリストに従う。
 
 ### KiCAD MCP Server
 
-Windows 機 halvan の **kicad-mcp v2.7.0**（MIT, 233 ツール / 24 カテゴリ）を、Claude Code（`~/.claude.json` の `mcpServers.kicad`）・Codex（`~/.codex/config.toml` の `mcp_servers.kicad`）・Claude デスクトップ（Cowork。2026-11-23 から利用可）に登録している。
-**MCP は起動時に読み込まれるため、登録後に開始したセッションでのみ利用できる。** MCP が使えない環境では作業を止めず、`kicad-cli` と既存スクリプトで代える。
-
-既存スクリプトとは**置き換えではなく併用**する。162 件の一括バッチは既存スクリプトが速く、1 枚を作り込む作業は MCP が向く。
-
-| 作業 | 担当 |
-|---|---|
-| 収集 DB・対象型番リスト・ファクトチェック | 既存 Python スクリプト（`scripts/`） |
-| 回路図の作図・一括編集、基板レイアウト | KiCAD MCP |
-| ERC / DRC | KiCAD MCP `run_erc` / `run_drc`（一括検証は `verify_kicad_sch.py` を併用） |
-| LCSC 部品選定・Basic/Extended 判定 | KiCAD MCP `search_jlcpcb_parts` / `get_jlcpcb_part` / `suggest_jlcpcb_alternatives` |
-| Gerber / ドリル / CPL / BOM 出力 | KiCAD MCP `export_gerbers` / `export_drill` / `export_pos` / `export_bom` |
-| 自動配線 | 本設計では不要。必要時のみ `autoroute`（Java / Docker / Podman） |
+接続済みの環境では、単体の回路図・PCB 編集、ERC/DRC、部品検索、製造データ出力に使える。MCP の登録は新しいセッションに反映される。一括検証や未接続の環境では `kicad-cli` と既存スクリプトを使う。
 
 ---
 
@@ -526,18 +361,6 @@ Windows 機 halvan の **kicad-mcp v2.7.0**（MIT, 233 ツール / 24 カテゴ�
 
 ---
 
-## プロジェクト開発ポリシー
-
-このプロジェクトは精密なデータ管理を要求します。常に次を最優先してください。
-
-- **データ整合性**: 全 JSON ファイル間の一貫性維持
-- **既存構造の尊重**: 既定スキーマ・フォーマットの遵守
-- **段階的な変更**: 大規模変更は小さなステップに分割
-- **検証の徹底**: 変更後は必ずデータの妥当性を確認
-- **国際化**: 英語・日本語両対応（説明文）
-
----
-
 ## Code Review Rules
 
 このリポジトリの変更をレビューするときに確かめること。書式や表記の細部は指摘しない。
@@ -555,4 +378,4 @@ Windows 機 halvan の **kicad-mcp v2.7.0**（MIT, 233 ツール / 24 カテゴ�
 ### Specimen Tiles（`pcb-demo/_carrier/`）
 
 - `tiles/` と `panels/` の生成物を、`scripts/generate_specimen_tile.py`・`build_mixed_panel.py` を直さずに手で編集していたら指摘する。
-- 型番ごとに変えてよいのは電源接点・セル種別（DNP の組合せ）・シルクの 3 点だけ。リファレンスの振り直し、`Rd`（1 kΩ）の省略や 470 Ω 以下への変更、pinspec の無い型番の生成を指摘する。
+- 上記「PCBA 化プロジェクト（Specimen Tiles）」の型番別変更範囲、リファレンス、`Rd` の制約、pinspec の確認に違反する変更を指摘する。
