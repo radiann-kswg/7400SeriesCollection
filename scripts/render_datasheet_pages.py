@@ -4,10 +4,9 @@
 render_datasheet_pages.py
 
 データシートPDFを画像（PNG）としてレンダリングする。
-factcheck-interactive.prompt.md と組み合わせて、
-Copilot Agent によるファクトチェック対話フローで使用する。
+AGENTS.md の「対話型ファクトチェック手順」で使用する。
 
-出力先: .temp/pdf_render/{part_stem}/page_001.png
+既定の出力先: datasheets/.cache/pdf_render/ 以下の資料別ディレクトリ。
 
 Usage:
     # 汎用型番で自動検索（入手履歴と _download/ を照合）
@@ -23,7 +22,7 @@ Usage:
     # 解像度を指定（省略時=150dpi）
     python3 scripts/render_datasheet_pages.py --part 74x00 --dpi 200
 
-    # 出力先ディレクトリを指定（省略時=.temp/pdf_render/{stem}）
+    # 出力先ディレクトリを指定
     python3 scripts/render_datasheet_pages.py --part 74x00 --outdir .temp/pdf_render/74x00_SN74HC00
 
     # データブック（_databooks/）のページ探し（OCR テキスト層を品番で検索。レンダリングはしない）

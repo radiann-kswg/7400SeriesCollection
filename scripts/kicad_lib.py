@@ -191,8 +191,7 @@ def parse_pins_by_unit(symbol_node) -> dict[int, list[dict]]:
 # ============================================================
 
 # 探索するロジックファミリの優先順位（先頭ほど優先）。
-# CLAUDE.md のファクトチェック方針（CMOS / TI HC 優先）に合わせつつ、
-# 既存マップが LS 中心だったため LS を先頭に据える（出力の連続性確保）。
+# 既存マップの出力傾向を保つため、LS を先頭に据える。
 DEFAULT_FAMILY_PREF = [
     "LS", "HC", "HCT", "S", "F", "ALS", "AS",
     "AHC", "AHCT", "AC", "ACT", "LV", "LVC", "LVT",
