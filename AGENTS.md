@@ -12,7 +12,7 @@
 | エージェント | 読むファイル | エージェント別の補足 |
 |---|---|---|
 | Codex（CLI・アプリ・GitHub のコードレビュー） | `AGENTS.md` | 置かない。レビューの観点はこのファイル末尾の「Code Review Rules」 |
-| Claude Code・Claude（Cowork） | `CLAUDE.md`（先頭の `@AGENTS.md` でこのファイルを読み込む） | `CLAUDE.md`（対話型ファクトチェックの Claude での実行方法など） |
+| Claude Code・Claude（Cowork） | `CLAUDE.md`（その案内に従い、最初にこのファイルを開いて読む。`@` では取り込まない） | `CLAUDE.md`（対話型ファクトチェックの Claude での実行方法など） |
 | GitHub Copilot（コーディングエージェント・コードレビュー・VS Code） | ルートの `AGENTS.md`。`AGENTS.md` を読まない機能向けに `.github/copilot-instructions.md` を入口として置く | `.github/copilot-instructions.md`（`AGENTS.md` への案内と Copilot のプロンプトだけ）、`.github/prompts/` |
 
 - 自動読み込みが途中で切れていたら、このファイルを開く。資料確認は「対話型ファクトチェック手順」、基板は「KiCAD PCB デモ制作ガイド」、レビューは「Code Review Rules」を読む。
