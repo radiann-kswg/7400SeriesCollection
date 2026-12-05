@@ -12,7 +12,7 @@
 | エージェント | 読むファイル | エージェント別の補足 |
 |---|---|---|
 | Codex（CLI・アプリ・GitHub のコードレビュー） | `AGENTS.md` | 置かない。レビューの観点はこのファイル末尾の「Code Review Rules」 |
-| Claude Code・Claude（Cowork） | `CLAUDE.md`（先頭の `@AGENTS.md` でこのファイルを読み込む） | `CLAUDE.md`（対話型ファクトチェックの Claude での実行方法など） |
+| Claude Code・Claude（Cowork） | `CLAUDE.md`（その案内に従い、最初にこのファイルを開いて読む。`@` では取り込まない） | `CLAUDE.md`（対話型ファクトチェックの Claude での実行方法など） |
 | GitHub Copilot（コーディングエージェント・コードレビュー・VS Code） | ルートの `AGENTS.md`。`AGENTS.md` を読まない機能向けに `.github/copilot-instructions.md` を入口として置く | `.github/copilot-instructions.md`（`AGENTS.md` への案内と Copilot のプロンプトだけ）、`.github/prompts/` |
 
 - 共通の指示を変えるときは、このファイルだけを直す。`CLAUDE.md`・`.github/copilot-instructions.md` に同じ内容を足さない。
@@ -86,7 +86,7 @@ single-context（リポジトリ直下の `CONTEXT.md` + `docs/adr/`、いずれ
 ```
 7400SeriesCollection/
 ├── AGENTS.md                              # このファイル：全エージェント共通指示の単一の正本
-├── CLAUDE.md                              # Claude 向けの入口（@AGENTS.md と Claude 固有の手順のみ）
+├── CLAUDE.md                              # Claude 向けの入口（AGENTS.md を最初に読む案内と Claude 固有の手順のみ）
 ├── README.md                              # プロジェクト概要
 ├── .github/
 │   ├── copilot-instructions.md            # GitHub Copilot 向けの入口（AGENTS.md への案内のみ）
