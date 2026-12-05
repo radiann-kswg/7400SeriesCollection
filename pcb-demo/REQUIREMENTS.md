@@ -156,7 +156,7 @@ IC pin i  (i >  n/2)  ->  ソケット接点 i + (20 - n)
 ### 4.1 ピン仕様の確認工程（基板生成の前段）
 
 1. `datasheets/_download/` に対象型番のデータシートがあるか確認する。無ければ `scripts/fetch_missing_datasheets.py --part {型番}` でメーカー公式サイトから収集する（TI の SN74HC / CD74HC を優先）
-2. `scripts/render_datasheet_pages.py --pdf {PDF} --pages 1-4` で PNG 化し、ピン機能表を目視で読む（CLAUDE.md の手順。信頼度 85% 未満はユーザーに確認）
+2. `scripts/render_datasheet_pages.py --pdf {PDF} --pages 1-4` で PNG 化し、ピン機能表を目視で読む。資料の選び方と確認基準は [対話型ファクトチェック手順](../AGENTS.md#対話型ファクトチェック手順)に従う。
 3. `_carrier/pinspec/{型番}.json` に記録する。`dir` は `input / output / tri_state / open_collector / bidirectional / nc / power / ground`、`attr` に `active_low` / `clock` 等
 4. 共通回路で扱えないピン（チャタリングが問題になるクロック入力など）は `notes` に書き、ユーザーに相談する。オープンコレクタ出力は D29 のプルアップ LED で扱う
 

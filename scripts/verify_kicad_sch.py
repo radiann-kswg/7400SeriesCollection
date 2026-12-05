@@ -3,7 +3,7 @@
 verify_kicad_sch.py
 
 生成済みの .kicad_sch を **GUI を開かずに** kicad-cli で一括 ERC 検証する。
-「KiCAD で開いて目視確認」という手動工程を不要にするためのスクリプト。
+ここで検証するのは回路図の電気的なルール（ERC）。図面の表示や製造データの目視確認は別工程。
 
 使い方 (Windows / KiCAD 10.0 インストール環境):
   python scripts/verify_kicad_sch.py                       # pcb-demo 配下を全検証

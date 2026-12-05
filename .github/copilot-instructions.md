@@ -1,7 +1,6 @@
 # GitHub Copilot 向けの入口 — 7400 シリーズ IC Collection Database
 
-このリポジトリの指示は、ルートの [`AGENTS.md`](../AGENTS.md) にまとめてある（全エージェント共通の単一の正本）。**作業の前に必ず `AGENTS.md` を読み、それに従うこと。** 回答は日本語で行う。
+作業の前にルートの [`AGENTS.md`](../AGENTS.md) を読み、その指示に従う。
 
 - Copilot のコーディングエージェント・コードレビュー・VS Code（`AGENTS.md` を読む設定）は、ルートの `AGENTS.md` を直接読む。このファイルは、`AGENTS.md` を読まない Copilot の機能のための入口として置いている。
-- このファイルに共通の指示を書き足さない。指示を変えるときは `AGENTS.md` を直す。
-- Copilot での対話型ファクトチェックは [`.github/prompts/factcheck-interactive.prompt.md`](prompts/factcheck-interactive.prompt.md)（VS Code の Agent チャットで `#factcheck-interactive 74x00`）。手順と信頼度の基準は `AGENTS.md` の「対話型ファクトチェック手順」。
+- VS Code の Local チャットでは [`/factcheck-interactive 74x00`](prompts/factcheck-interactive.prompt.md) で起動する。Copilot セッションでは型番を添えて [対話型ファクトチェック手順](../AGENTS.md#対話型ファクトチェック手順)の実施をチャットで依頼できる。
