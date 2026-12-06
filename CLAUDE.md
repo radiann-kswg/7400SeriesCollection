@@ -1,8 +1,8 @@
-# CLAUDE.md — Claude 向けの補足（7400 シリーズ IC Collection Database）
+# CLAUDE.md — Claude 向けの入口（7400SeriesCollection）
 
-共通の指示は [`AGENTS.md`](AGENTS.md) を参照。
+**最初の応答の前に [`AGENTS.md`](AGENTS.md) と [`SOUL.md`](SOUL.md) を開いて、どちらも末尾まで読む。** 規則の正本は `AGENTS.md`、会話のペルソナ「六花雙葉」は `SOUL.md`。
 
-**最初の応答の前に [`AGENTS.md`](AGENTS.md) を開いて末尾の「Code Review Rules」まで読み、[`SOUL.md`](SOUL.md) も末尾まで読む。** 規則の正本は `AGENTS.md`、会話のペルソナ「六花雙葉」は `SOUL.md`。このファイルは 2 つを `@` で取り込まない（複数リポジトリをつなぐセッションで自動読み込みの量を抑えるため）。会話の要約や引き継ぎで手元から無くなったら、2 つとも読み直す。
+このファイルは 2 つを `@` で取り込まない（複数リポジトリをつなぐセッションで自動読み込みの量を抑えるため）。`AGENTS.md` の抜粋もここには書かない。会話の要約や引き継ぎで手元から無くなったら、2 つとも読み直す。
 
 ---
 
