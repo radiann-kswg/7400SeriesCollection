@@ -601,18 +601,27 @@
   },
   {
     "PartNumber": "74x4015",
+    "CompatiblePartNumbers": [
+      "40x15"
+    ],
     "Description": "dual 4-stage serial-in, parallel-out shift register",
     "Description_JP": "2回路4段シフトレジスタ（シリアル入力、パラレル出力）",
     "Rarity": "Normal"
   },
   {
     "PartNumber": "74x4094",
+    "CompatiblePartNumbers": [
+      "40x94"
+    ],
     "Description": "8-stage shift register with output storage and three-state parallel outputs",
     "Description_JP": "出力保持付き8段シフトレジスタ（3状態パラレル出力）",
     "Rarity": "Normal"
   },
   {
     "PartNumber": "74x40104",
+    "CompatiblePartNumbers": [
+      "40x104"
+    ],
     "Description": "4-bit bidirectional universal shift register with parallel load and three-state outputs",
     "Description_JP": "4ビット双方向ユニバーサルシフトレジスタ（パラレルロード、3状態出力）",
     "Rarity": "Abolition(R+)"

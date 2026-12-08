@@ -289,6 +289,7 @@
   {
     "PartNumber": "74x50",
     "Category": "02_nand_and_gates",
+    "CompatiblePartNumbers": ["K1x55LR1"],
     "Description": "Dual 2-2-input AND-OR-Invert gate, one gate expandable",
     "Description_JP": "2回路2入力AND-OR-インバートゲート（1つのゲートは拡張可能）",
     "Rarity": "Maniac(SR+)"
@@ -310,6 +311,7 @@
   {
     "PartNumber": "74x53",
     "Category": "02_nand_and_gates",
+    "CompatiblePartNumbers": ["K1x31LR3"],
     "Description": "2-2-2-2-input AND-OR-Invert gate, expandable",
     "Description_JP": "2回路2入力AND-OR-インバートゲート（拡張可能）",
     "Rarity": "Maniac(SR+)"
@@ -877,6 +879,7 @@
   {
     "PartNumber": "74x141",
     "Category": "06_encoders_decoders",
+    "CompatiblePartNumbers": ["K1x551D1"],
     "Description": "BCD to decimal decoder/driver for cold-cathode indicator or Nixie tube",
     "Description_JP": "BCD-10進デコーダ/ドライバー（冷陰極表示器/ニキシー管用）",
     "Rarity": "Maniac(SR+)"
@@ -5000,6 +5003,7 @@
   {
     "PartNumber": "74x4002",
     "Category": "03_nor_or_gates",
+    "CompatiblePartNumbers": ["40x02"],
     "Description": "dual 4-input NOR gate",
     "Description_JP": "2回路4入力NORゲート",
     "Rarity": "Normal"
@@ -5007,6 +5011,7 @@
   {
     "PartNumber": "74x4015",
     "Category": "09_registers",
+    "CompatiblePartNumbers": ["40x15"],
     "Description": "dual 4-stage serial-in, parallel-out shift register",
     "Description_JP": "2回路4段シフトレジスタ（シリアル入力、パラレル出力）",
     "Rarity": "Normal"
@@ -5014,6 +5019,7 @@
   {
     "PartNumber": "74x4016",
     "Category": "16_analog_mixed_signal",
+    "CompatiblePartNumbers": ["40x16"],
     "Description": "quad independently controlled bilateral analog switch",
     "Description_JP": "4回路双方向アナログスイッチ（各回路を独立制御）",
     "Rarity": "Normal+"
@@ -5021,6 +5027,7 @@
   {
     "PartNumber": "74x4017",
     "Category": "08_counters",
+    "CompatiblePartNumbers": ["40x17"],
     "Description": "5-stage Johnson decade counter with 10 decoded outputs",
     "Description_JP": "5段ジョンソン10進カウンタ（10本のデコード出力）",
     "Rarity": "Commons"
@@ -5028,6 +5035,7 @@
   {
     "PartNumber": "74x4020",
     "Category": "08_counters",
+    "CompatiblePartNumbers": ["40x20"],
     "Description": "14-stage binary ripple counter",
     "Description_JP": "14段2進リップルカウンタ",
     "Rarity": "Commons"
@@ -5035,6 +5043,7 @@
   {
     "PartNumber": "74x4022",
     "Category": "08_counters",
+    "CompatiblePartNumbers": ["40x22"],
     "Description": "4-stage Johnson divide-by-8 counter with 8 decoded outputs",
     "Description_JP": "4段ジョンソン8進カウンタ（8本のデコード出力）",
     "Rarity": "Rare"
@@ -5042,6 +5051,7 @@
   {
     "PartNumber": "74x4024",
     "Category": "08_counters",
+    "CompatiblePartNumbers": ["40x24"],
     "Description": "7-stage binary ripple counter",
     "Description_JP": "7段2進リップルカウンタ",
     "Rarity": "Normal"
@@ -5049,6 +5059,7 @@
   {
     "PartNumber": "74x4028",
     "Category": "06_encoders_decoders",
+    "CompatiblePartNumbers": ["40x28"],
     "Description": "BCD-to-decimal decoder with 10 outputs",
     "Description_JP": "BCD→10進デコーダ（10出力）",
     "Rarity": "Rare"
@@ -5056,6 +5067,7 @@
   {
     "PartNumber": "74x4040",
     "Category": "08_counters",
+    "CompatiblePartNumbers": ["40x40"],
     "Description": "12-stage binary ripple counter",
     "Description_JP": "12段2進リップルカウンタ",
     "Rarity": "Commons"
@@ -5063,6 +5075,7 @@
   {
     "PartNumber": "74x4046",
     "Category": "16_analog_mixed_signal",
+    "CompatiblePartNumbers": ["40x46"],
     "Description": "PLL with an integrated voltage-controlled oscillator",
     "Description_JP": "電圧制御発振器（VCO）内蔵PLL",
     "Rarity": "Normal"
@@ -5070,6 +5083,7 @@
   {
     "PartNumber": "74x4049",
     "Category": "01_buffers_inverters",
+    "CompatiblePartNumbers": ["40x49"],
     "Description": "hex inverting buffer with high-to-low level shifting",
     "Description_JP": "6回路反転バッファ（高レベル側から低レベル側へレベルシフト）",
     "Rarity": "Normal"
@@ -5077,6 +5091,7 @@
   {
     "PartNumber": "74x4050",
     "Category": "01_buffers_inverters",
+    "CompatiblePartNumbers": ["40x50"],
     "Description": "hex non-inverting buffer with high-to-low level shifting",
     "Description_JP": "6回路非反転バッファ（高レベル側から低レベル側へレベルシフト）",
     "Rarity": "Normal"
@@ -5084,6 +5099,7 @@
   {
     "PartNumber": "74x4051",
     "Category": "07_data_selectors_mux_demux",
+    "CompatiblePartNumbers": ["40x51"],
     "Description": "8-channel bidirectional analog multiplexer/demultiplexer",
     "Description_JP": "8チャネル双方向アナログマルチプレクサ/デマルチプレクサ",
     "Rarity": "Commons"
@@ -5091,6 +5107,7 @@
   {
     "PartNumber": "74x4052",
     "Category": "07_data_selectors_mux_demux",
+    "CompatiblePartNumbers": ["40x52"],
     "Description": "dual 4-channel bidirectional analog multiplexer/demultiplexer",
     "Description_JP": "2回路4チャネル双方向アナログマルチプレクサ/デマルチプレクサ",
     "Rarity": "Normal"
@@ -5098,6 +5115,7 @@
   {
     "PartNumber": "74x4053",
     "Category": "07_data_selectors_mux_demux",
+    "CompatiblePartNumbers": ["40x53"],
     "Description": "triple 2-channel bidirectional analog multiplexer/demultiplexer",
     "Description_JP": "3回路2チャネル双方向アナログマルチプレクサ/デマルチプレクサ",
     "Rarity": "Normal"
@@ -5105,6 +5123,7 @@
   {
     "PartNumber": "74x4059",
     "Category": "08_counters",
+    "CompatiblePartNumbers": ["40x59"],
     "Description": "presettable divide-by-N down counter",
     "Description_JP": "分周比設定式ダウンカウンタ（N分周）",
     "Rarity": "Normal+"
@@ -5112,6 +5131,7 @@
   {
     "PartNumber": "74x4060",
     "Category": "08_counters",
+    "CompatiblePartNumbers": ["40x60"],
     "Description": "14-stage binary ripple counter with oscillator",
     "Description_JP": "発振回路付き14段2進リップルカウンタ",
     "Rarity": "Commons"
@@ -5126,6 +5146,7 @@
   {
     "PartNumber": "74x4066",
     "Category": "16_analog_mixed_signal",
+    "CompatiblePartNumbers": ["40x66"],
     "Description": "quad independently controlled bilateral SPST analog switch",
     "Description_JP": "4回路双方向SPSTアナログスイッチ（各回路を独立制御）",
     "Rarity": "Commons"
@@ -5133,6 +5154,7 @@
   {
     "PartNumber": "74x4067",
     "Category": "07_data_selectors_mux_demux",
+    "CompatiblePartNumbers": ["40x67"],
     "Description": "16-channel bidirectional analog multiplexer/demultiplexer",
     "Description_JP": "16チャネル双方向アナログマルチプレクサ/デマルチプレクサ",
     "Rarity": "Commons"
@@ -5140,6 +5162,7 @@
   {
     "PartNumber": "74x4072",
     "Category": "03_nor_or_gates",
+    "CompatiblePartNumbers": ["40x72"],
     "Description": "dual 4-input OR gate",
     "Description_JP": "2回路4入力ORゲート",
     "Rarity": "Abolition(R+)"
@@ -5147,6 +5170,7 @@
   {
     "PartNumber": "74x4075",
     "Category": "03_nor_or_gates",
+    "CompatiblePartNumbers": ["40x75"],
     "Description": "triple 3-input OR gate",
     "Description_JP": "3回路3入力ORゲート",
     "Rarity": "Normal"
@@ -5154,6 +5178,7 @@
   {
     "PartNumber": "74x4078",
     "Category": "03_nor_or_gates",
+    "CompatiblePartNumbers": ["40x78"],
     "Description": "8-input gate with complementary OR and NOR outputs",
     "Description_JP": "8入力ゲート（ORとNORの相補出力）",
     "Rarity": "Rare"
@@ -5161,6 +5186,7 @@
   {
     "PartNumber": "74x4094",
     "Category": "09_registers",
+    "CompatiblePartNumbers": ["40x94"],
     "Description": "8-stage shift register with output storage and three-state parallel outputs",
     "Description_JP": "出力保持付き8段シフトレジスタ（3状態パラレル出力）",
     "Rarity": "Normal"
@@ -5175,6 +5201,7 @@
   {
     "PartNumber": "74x40102",
     "Category": "08_counters",
+    "CompatiblePartNumbers": ["40x102"],
     "Description": "presettable synchronous two-decade BCD down counter with terminal-count output",
     "Description_JP": "プリセット付き2桁BCDダウンカウンタ（各段を同一クロックで更新、終端カウント出力付き）",
     "Rarity": "Abolition(R+)"
@@ -5182,6 +5209,7 @@
   {
     "PartNumber": "74x40103",
     "Category": "08_counters",
+    "CompatiblePartNumbers": ["40x103"],
     "Description": "presettable synchronous 8-bit binary down counter with terminal-count output",
     "Description_JP": "プリセット付き8ビット2進ダウンカウンタ（各段を同一クロックで更新、終端カウント出力付き）",
     "Rarity": "Normal"
@@ -5189,6 +5217,7 @@
   {
     "PartNumber": "74x40104",
     "Category": "09_registers",
+    "CompatiblePartNumbers": ["40x104"],
     "Description": "4-bit bidirectional universal shift register with parallel load and three-state outputs",
     "Description_JP": "4ビット双方向ユニバーサルシフトレジスタ（パラレルロード、3状態出力）",
     "Rarity": "Abolition(R+)"
@@ -5196,6 +5225,7 @@
   {
     "PartNumber": "74x40105",
     "Category": "12_memory_storage",
+    "CompatiblePartNumbers": ["40x105"],
     "Description": "16-word by 4-bit asynchronous FIFO with three-state data outputs",
     "Description_JP": "16ワード×4ビット非同期FIFO（3状態データ出力）",
     "Rarity": "Normal"
