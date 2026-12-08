@@ -670,5 +670,11 @@
     "Description": "64-bit RAM (16x4), inverting output",
     "Description_JP": "64ビットRAM（16×4、反転出力）",
     "Rarity": "Abolition(R+)"
+  },
+  {
+    "PartNumber": "74x40105",
+    "Description": "16-word by 4-bit asynchronous FIFO with three-state data outputs",
+    "Description_JP": "16ワード×4ビット非同期FIFO（3状態データ出力）",
+    "Rarity": "Normal"
   }
 ]

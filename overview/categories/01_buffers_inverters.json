@@ -394,5 +394,17 @@
     "Description": "octal buffer / driver, non-inverting (lower-power version of 74x244)",
     "Description_JP": "8回路バッファ/ドライバ（非反転、74x244の低消費電力版）",
     "Rarity": "Rare"
+  },
+  {
+    "PartNumber": "74x4049",
+    "Description": "hex inverting buffer with high-to-low level shifting",
+    "Description_JP": "6回路反転バッファ（高レベル側から低レベル側へレベルシフト）",
+    "Rarity": "Normal"
+  },
+  {
+    "PartNumber": "74x4050",
+    "Description": "hex non-inverting buffer with high-to-low level shifting",
+    "Description_JP": "6回路非反転バッファ（高レベル側から低レベル側へレベルシフト）",
+    "Rarity": "Normal"
   }
 ]

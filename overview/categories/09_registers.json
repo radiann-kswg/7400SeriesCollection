@@ -598,5 +598,23 @@
     "Description": "12-bit successive approximation register",
     "Description_JP": "12ビット 逐次比較型レジスタ",
     "Rarity": "Abolition(R+)"
+  },
+  {
+    "PartNumber": "74x4015",
+    "Description": "dual 4-stage serial-in, parallel-out shift register",
+    "Description_JP": "2回路4段シフトレジスタ（シリアル入力、パラレル出力）",
+    "Rarity": "Normal"
+  },
+  {
+    "PartNumber": "74x4094",
+    "Description": "8-stage shift register with output storage and three-state parallel outputs",
+    "Description_JP": "出力保持付き8段シフトレジスタ（3状態パラレル出力）",
+    "Rarity": "Normal"
+  },
+  {
+    "PartNumber": "74x40104",
+    "Description": "4-bit bidirectional universal shift register with parallel load and three-state outputs",
+    "Description_JP": "4ビット双方向ユニバーサルシフトレジスタ（パラレルロード、3状態出力）",
+    "Rarity": "Abolition(R+)"
   }
 ]
