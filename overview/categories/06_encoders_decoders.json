@@ -61,6 +61,9 @@
   },
   {
     "PartNumber": "74x141",
+    "CompatiblePartNumbers": [
+      "K1x551D1"
+    ],
     "Description": "BCD to decimal decoder/driver for cold-cathode indicator or Nixie tube",
     "Description_JP": "BCD-10進デコーダ/ドライバー（冷陰極表示器/ニキシー管用）",
     "Rarity": "Maniac(SR+)"
@@ -271,6 +274,9 @@
   },
   {
     "PartNumber": "74x4028",
+    "CompatiblePartNumbers": [
+      "40x28"
+    ],
     "Description": "BCD-to-decimal decoder with 10 outputs",
     "Description_JP": "BCD→10進デコーダ（10出力）",
     "Rarity": "Rare"

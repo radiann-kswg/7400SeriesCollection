@@ -53,15 +53,11 @@
   },
   {
     "PartNumber": "74x06",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS06N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS06N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x07",
-    "GottenItems_MakerOfDataSheet": {
-      "74HC07AP": "TOSHIBA"
-    }
+    "GottenItems_MakerOfDataSheet": { "74HC07AP": "TOSHIBA" }
   },
   {
     "PartNumber": "74x08",
@@ -76,9 +72,7 @@
   },
   {
     "PartNumber": "74x09",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS09N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS09N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x10",
@@ -97,9 +91,7 @@
   },
   {
     "PartNumber": "74x12",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS12N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS12N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x14",
@@ -110,9 +102,7 @@
   },
   {
     "PartNumber": "74x15",
-    "GottenItems_MakerOfDataSheet": {
-      "M74LS15P": "(保留)"
-    }
+    "GottenItems_MakerOfDataSheet": { "M74LS15P": "(保留)" }
   },
   {
     "PartNumber": "74x20",
@@ -134,9 +124,7 @@
   },
   {
     "PartNumber": "74x23",
-    "GottenItems_MakerOfDataSheet": {
-      "SN7423N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN7423N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x26",
@@ -171,9 +159,7 @@
   },
   {
     "PartNumber": "74x33",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74ALS33AN": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74ALS33AN": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x34",
@@ -189,9 +175,7 @@
   },
   {
     "PartNumber": "74x37",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS37N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS37N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x38",
@@ -202,51 +186,35 @@
   },
   {
     "PartNumber": "74x40",
-    "GottenItems_MakerOfDataSheet": {
-      "74S40N": "(保留)"
-    }
+    "GottenItems_MakerOfDataSheet": { "74S40N": "(保留)" }
   },
   {
     "PartNumber": "74x42",
-    "GottenItems_MakerOfDataSheet": {
-      "TC74HC42AP": "TOSHIBA"
-    }
+    "GottenItems_MakerOfDataSheet": { "TC74HC42AP": "TOSHIBA" }
   },
   {
     "PartNumber": "74x47",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS47N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS47N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x50",
-    "GottenItems_MakerOfDataSheet": {
-      "K1LR551/К1ЛР551": "OTHER(メーカー不明)"
-    }
+    "GottenItems_MakerOfDataSheet": { "K1LR551/К1ЛР551": "OTHER(メーカー不明)" }
   },
   {
     "PartNumber": "74x51",
-    "GottenItems_MakerOfDataSheet": {
-      "DM74S51N": "(保留)"
-    }
+    "GottenItems_MakerOfDataSheet": { "DM74S51N": "(保留)" }
   },
   {
     "PartNumber": "74x53",
-    "GottenItems_MakerOfDataSheet": {
-      "K131LR3/К131ЛР3": "OTHER(メーカー不明)"
-    }
+    "GottenItems_MakerOfDataSheet": { "K131LR3/К131ЛР3": "OTHER(メーカー不明)" }
   },
   {
     "PartNumber": "74x54",
-    "GottenItems_MakerOfDataSheet": {
-      "DM74LS54N": "(保留)"
-    }
+    "GottenItems_MakerOfDataSheet": { "DM74LS54N": "(保留)" }
   },
   {
     "PartNumber": "74x60",
-    "GottenItems_MakerOfDataSheet": {
-      "SN7460N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN7460N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x64",
@@ -257,9 +225,7 @@
   },
   {
     "PartNumber": "74x73",
-    "GottenItems_MakerOfDataSheet": {
-      "CD74HC73E": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "CD74HC73E": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x74",
@@ -282,21 +248,15 @@
   },
   {
     "PartNumber": "74x76",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS76AN": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS76AN": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x82",
-    "GottenItems_MakerOfDataSheet": {
-      "SN7482N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN7482N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x85",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74S85N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74S85N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x86",
@@ -308,15 +268,11 @@
   },
   {
     "PartNumber": "74x89",
-    "GottenItems_MakerOfDataSheet": {
-      "SN7489N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN7489N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x90",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS90N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS90N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x93",
@@ -369,15 +325,11 @@
   },
   {
     "PartNumber": "74x123",
-    "GottenItems_MakerOfDataSheet": {
-      "74HC123AP": "TOSHIBA"
-    }
+    "GottenItems_MakerOfDataSheet": { "74HC123AP": "TOSHIBA" }
   },
   {
     "PartNumber": "74x124",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74S124N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74S124N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x125",
@@ -389,16 +341,11 @@
   },
   {
     "PartNumber": "74x126",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74HC126N": "XBLW"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74HC126N": "XBLW" }
   },
   {
     "PartNumber": "74x132",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74HC132N": "XBLW",
-      "74S132": "(保留)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74HC132N": "XBLW", "74S132": "(保留)" }
   },
   {
     "PartNumber": "74x133",
@@ -416,9 +363,7 @@
   },
   {
     "PartNumber": "74x137",
-    "GottenItems_MakerOfDataSheet": {
-      "CD74HC137E": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "CD74HC137E": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x138",
@@ -437,21 +382,15 @@
   },
   {
     "PartNumber": "74x141",
-    "GottenItems_MakerOfDataSheet": {
-      "K155ID1/К155ИД1": "OTHER(メーカー不明)"
-    }
+    "GottenItems_MakerOfDataSheet": { "K155ID1/К155ИД1": "OTHER(メーカー不明)" }
   },
   {
     "PartNumber": "74x145",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS145N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS145N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x147",
-    "GottenItems_MakerOfDataSheet": {
-      "CD74HC147E": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "CD74HC147E": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x148",
@@ -481,9 +420,7 @@
   },
   {
     "PartNumber": "74x154",
-    "GottenItems_MakerOfDataSheet": {
-      "CD74HC154EN": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "CD74HC154EN": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x155",
@@ -530,9 +467,7 @@
   },
   {
     "PartNumber": "74x162",
-    "GottenItems_MakerOfDataSheet": {
-      "DM74LS162AN": "(保留)"
-    }
+    "GottenItems_MakerOfDataSheet": { "DM74LS162AN": "(保留)" }
   },
   {
     "PartNumber": "74x163",
@@ -569,9 +504,7 @@
   },
   {
     "PartNumber": "74x170",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS170N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS170N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x173",
@@ -602,21 +535,15 @@
   },
   {
     "PartNumber": "74x181",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74S181NC": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74S181NC": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x182",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74S182N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74S182N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x189",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS189AN": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS189AN": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x190",
@@ -628,9 +555,7 @@
   },
   {
     "PartNumber": "74x191",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74HC191N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74HC191N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x192",
@@ -669,21 +594,15 @@
   },
   {
     "PartNumber": "74x227",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS227N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS227N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x237",
-    "GottenItems_MakerOfDataSheet": {
-      "CD74HC237E": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "CD74HC237E": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x238",
-    "GottenItems_MakerOfDataSheet": {
-      "CD74HC238E": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "CD74HC238E": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x240",
@@ -735,15 +654,11 @@
   },
   {
     "PartNumber": "74x247",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS247N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS247N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x249",
-    "GottenItems_MakerOfDataSheet": {
-      "SK74LS249": "(保留)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SK74LS249": "(保留)" }
   },
   {
     "PartNumber": "74x251",
@@ -779,21 +694,15 @@
   },
   {
     "PartNumber": "74x259",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74HC259N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74HC259N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x260",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74S260N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74S260N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x265",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74265N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74265N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x273",
@@ -832,33 +741,23 @@
   },
   {
     "PartNumber": "74x283",
-    "GottenItems_MakerOfDataSheet": {
-      "CD74HC283E": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "CD74HC283E": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x284",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74284N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74284N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x285",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74285N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74285N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x293",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS293N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS293N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x295",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS295BN": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS295BN": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x298",
@@ -869,9 +768,7 @@
   },
   {
     "PartNumber": "74x299",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS299N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS299N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x354",
@@ -947,15 +844,11 @@
   },
   {
     "PartNumber": "74x377",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74HC377N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74HC377N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x378",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS378N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS378N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x379",
@@ -965,27 +858,19 @@
   },
   {
     "PartNumber": "74x381",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS381AN": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS381AN": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x382",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS382AN": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS382AN": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x385",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS385N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS385N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x386",
-    "GottenItems_MakerOfDataSheet": {
-      "M74LS386P": "(保留)"
-    }
+    "GottenItems_MakerOfDataSheet": { "M74LS386P": "(保留)" }
   },
   {
     "PartNumber": "74x390",
@@ -997,33 +882,23 @@
   },
   {
     "PartNumber": "74x393",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74HC393N": "(収集予定:XBLW)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74HC393N": "(収集予定:XBLW)" }
   },
   {
     "PartNumber": "74x395",
-    "GottenItems_MakerOfDataSheet": {
-      "74LS395": "(保留)"
-    }
+    "GottenItems_MakerOfDataSheet": { "74LS395": "(保留)" }
   },
   {
     "PartNumber": "74x396",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS396N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS396N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x399",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS399N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS399N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x423",
-    "GottenItems_MakerOfDataSheet": {
-      "74HC423AP": "TOSHIBA"
-    }
+    "GottenItems_MakerOfDataSheet": { "74HC423AP": "TOSHIBA" }
   },
   {
     "PartNumber": "74x461",
@@ -1063,21 +938,15 @@
   },
   {
     "PartNumber": "74x543",
-    "GottenItems_MakerOfDataSheet": {
-      "74F543N": "(保留)"
-    }
+    "GottenItems_MakerOfDataSheet": { "74F543N": "(保留)" }
   },
   {
     "PartNumber": "74x563",
-    "GottenItems_MakerOfDataSheet": {
-      "CD74HC563E": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "CD74HC563E": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x564",
-    "GottenItems_MakerOfDataSheet": {
-      "CD74HC564E": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "CD74HC564E": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x573",
@@ -1099,15 +968,11 @@
   },
   {
     "PartNumber": "74x590",
-    "GottenItems_MakerOfDataSheet": {
-      "74HC590AP": "TOSHIBA"
-    }
+    "GottenItems_MakerOfDataSheet": { "74HC590AP": "TOSHIBA" }
   },
   {
     "PartNumber": "74x592",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74LS592N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74LS592N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x595",
@@ -1119,15 +984,11 @@
   },
   {
     "PartNumber": "74x597",
-    "GottenItems_MakerOfDataSheet": {
-      "CD74HC597E": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "CD74HC597E": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x620",
-    "GottenItems_MakerOfDataSheet": {
-      "HD74HC620P": "RENESAS"
-    }
+    "GottenItems_MakerOfDataSheet": { "HD74HC620P": "RENESAS" }
   },
   {
     "PartNumber": "74x623",
@@ -1152,15 +1013,11 @@
   },
   {
     "PartNumber": "74x646",
-    "GottenItems_MakerOfDataSheet": {
-      "TC74HC646P": "TOSHIBA"
-    }
+    "GottenItems_MakerOfDataSheet": { "TC74HC646P": "TOSHIBA" }
   },
   {
     "PartNumber": "74x648",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74ALS648NT": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74ALS648NT": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x670",
@@ -1185,9 +1042,7 @@
   },
   {
     "PartNumber": "74x725",
-    "GottenItems_MakerOfDataSheet": {
-      "74F725": "(保留)"
-    }
+    "GottenItems_MakerOfDataSheet": { "74F725": "(保留)" }
   },
   {
     "PartNumber": "74x760",
@@ -1198,27 +1053,19 @@
   },
   {
     "PartNumber": "74x804",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74ALS804BN": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74ALS804BN": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x825",
-    "GottenItems_MakerOfDataSheet": {
-      "74F825SPC": "(保留)"
-    }
+    "GottenItems_MakerOfDataSheet": { "74F825SPC": "(保留)" }
   },
   {
     "PartNumber": "74x841",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74ALS841NT": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74ALS841NT": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x845",
-    "GottenItems_MakerOfDataSheet": {
-      "74F845N": "(保留)"
-    }
+    "GottenItems_MakerOfDataSheet": { "74F845N": "(保留)" }
   },
   {
     "PartNumber": "74x1000",
@@ -1229,27 +1076,19 @@
   },
   {
     "PartNumber": "74x1002",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74ALS1002AN": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74ALS1002AN": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x1004",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74ALS1004N": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74ALS1004N": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x1032",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74ALS1032AN": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74ALS1032AN": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x1034",
-    "GottenItems_MakerOfDataSheet": {
-      "SN74AS1034AN": "TI(Texas Instruments)"
-    }
+    "GottenItems_MakerOfDataSheet": { "SN74AS1034AN": "TI(Texas Instruments)" }
   },
   {
     "PartNumber": "74x1244",
@@ -1265,8 +1104,6 @@
   },
   {
     "PartNumber": "74x5074",
-    "GottenItems_MakerOfDataSheet": {
-      "74F5074N": "(保留)"
-    }
+    "GottenItems_MakerOfDataSheet": { "74F5074N": "(保留)" }
   }
 ]

@@ -313,24 +313,36 @@
   },
   {
     "PartNumber": "74x4051",
+    "CompatiblePartNumbers": [
+      "40x51"
+    ],
     "Description": "8-channel bidirectional analog multiplexer/demultiplexer",
     "Description_JP": "8チャネル双方向アナログマルチプレクサ/デマルチプレクサ",
     "Rarity": "Commons"
   },
   {
     "PartNumber": "74x4052",
+    "CompatiblePartNumbers": [
+      "40x52"
+    ],
     "Description": "dual 4-channel bidirectional analog multiplexer/demultiplexer",
     "Description_JP": "2回路4チャネル双方向アナログマルチプレクサ/デマルチプレクサ",
     "Rarity": "Normal"
   },
   {
     "PartNumber": "74x4053",
+    "CompatiblePartNumbers": [
+      "40x53"
+    ],
     "Description": "triple 2-channel bidirectional analog multiplexer/demultiplexer",
     "Description_JP": "3回路2チャネル双方向アナログマルチプレクサ/デマルチプレクサ",
     "Rarity": "Normal"
   },
   {
     "PartNumber": "74x4067",
+    "CompatiblePartNumbers": [
+      "40x67"
+    ],
     "Description": "16-channel bidirectional analog multiplexer/demultiplexer",
     "Description_JP": "16チャネル双方向アナログマルチプレクサ/デマルチプレクサ",
     "Rarity": "Commons"
