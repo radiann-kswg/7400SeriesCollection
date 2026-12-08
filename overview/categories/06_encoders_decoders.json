@@ -268,5 +268,11 @@
     "Description": "4-digit up/down counter, decoder and LCD driver, leading zero blanking",
     "Description_JP": "4桁 アップ/ダウン・カウンタ＋デコーダ＋LCDドライバ（先頭ゼロ消去）",
     "Rarity": "SuperRare"
+  },
+  {
+    "PartNumber": "74x4028",
+    "Description": "BCD-to-decimal decoder with 10 outputs",
+    "Description_JP": "BCD→10進デコーダ（10出力）",
+    "Rarity": "Rare"
   }
 ]
