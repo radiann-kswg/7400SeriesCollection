@@ -10,6 +10,8 @@
 - 発注日 未定
 - [Gerber・ドリル ZIP](74x157_74x257_tile_gerbers.zip)・[BOM](74x157_74x257_bom.csv)・[CPL](74x157_74x257_cpl.csv)・[上面プレビュー](tile_top.png)
 
+表面右側の型番 2 件は「でんきチップ」v1.100。1 ドット 0.20 mm、文字高 2.00 mm の塗りつぶし図形として Gerber に出力した。[シルク原版](../../shared_mux_silkscreen.svg)・[作者の配布元](https://github.com/hicchicc/x8y12pxDenkiChip/releases/tag/v1.100)
+
 ## A. 設計データ
 
 - [x] 対象全型番について **VCC / GND のピン位置を一次資料で確認**した（→ REQUIREMENTS §2.5、`_carrier/README.md` §6.4）

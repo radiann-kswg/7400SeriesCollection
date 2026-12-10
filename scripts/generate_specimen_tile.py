@@ -27,6 +27,7 @@ import re
 import sys
 import textwrap
 import uuid
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pcbnew
@@ -410,6 +411,22 @@ def wrap_cjk(text, width):
 assert wrap_cjk("4回路2入力NANDゲート", 9) == ["4回路2入力", "NANDゲート"], "wrap_cjk"
 
 
+def add_shared_mux_silkscreen(board):
+    """でんきチップで組んだ二つの型番を表面シルクの塗りつぶしポリゴンにする。"""
+    artwork = ET.parse(CARRIER / "shared_mux_silkscreen.svg")
+    # SVG の原点は上側のラベルの左上。1 単位を 0.20 mm とする。
+    left, top, pixel_mm = 40.2, 20.2, 0.20
+    for polygon in artwork.iterfind(".//{http://www.w3.org/2000/svg}polygon"):
+        points = [tuple(map(int, point.split(","))) for point in polygon.attrib["points"].split()]
+        shape = pcbnew.PCB_SHAPE(board)
+        shape.SetShape(pcbnew.SHAPE_T_POLY)
+        shape.SetPolyPoints([V(left + x * pixel_mm, top + y * pixel_mm) for x, y in points])
+        shape.SetLayer(pcbnew.F_SilkS)
+        shape.SetWidth(0)
+        shape.SetFilled(True)
+        board.Add(shape)
+
+
 def write_pcb(p, comps, path):
     board = pcbnew.NewBoard(str(path))
     nets = {}
@@ -592,11 +609,12 @@ def write_pcb(p, comps, path):
             text(label, frame(k)["xc"], RAIL if k > 10 else H - RAIL, 0.8)
     # 接点 11 のクロックセルでは D11/R11 が型番ラベルの定位置に掛かる。
     # ソケットと右側の M2 穴の間にある余白へ、文字サイズを保って移す（R9）。
-    part_label_xy = (43.2, 22.6) if cell_kind.get(11) == "clk" else (43.8, 21.2)
     silk_parts = p.get("silk_parts", (p["part"],))
-    text(silk_parts[0], *part_label_xy, 1.6)
-    if len(silk_parts) == 2:
-        text(silk_parts[1], 43.8, 28.8, 1.6)
+    if p["part"] == SHARED_MUX_TILE:
+        add_shared_mux_silkscreen(board)
+    else:
+        part_label_xy = (43.2, 22.6) if cell_kind.get(11) == "clk" else (43.8, 21.2)
+        text(p["part"], *part_label_xy, 1.6)
     # D27: 説明は上段セルとソケットの間の横帯(y16.8〜20.2)へ全幅・中央寄せ。右中央を空けて
     #      額装用 M2 を左右対称に置くため。帯はマスク下の配線の上なのでシルクを重ねてよい。
     en, jp = textwrap.wrap(p["silk_desc"], 62), wrap_cjk(p["silk_desc_jp"], 34)
