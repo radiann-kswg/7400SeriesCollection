@@ -294,7 +294,7 @@ python3 scripts/generate_usage_cheatsheets.py
 
 ## 🧩 回路構造と仮想 IC（`structures/`）
 
-回路の中身（ゲートレベルの構造の型と、ロジックファミリ別のトランジスタレベルの構造）は、サブモジュール [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) にあります。Unity・.NET・JavaScript で動く仮想 IC も Structures 側で配布しています。このリポジトリが指すサブモジュールの版が仮想 IC より前の場合は、Structures の `main` を直接参照してください。
+回路の中身（ゲートレベルの構造の型と、ロジックファミリ別のトランジスタレベルの構造）は、サブモジュール [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) にあります。Unity・.NET・JavaScript で動く仮想 IC も Structures 側で配布しています（導入方法は [`structures/unity/Documentation~/usage.md`](structures/unity/Documentation~/usage.md)）。収集済みの型番のうち仮想 IC にした範囲は [作業記録](work-in-progress/2026-12-10_expand_virtual_7400_catalog.md) にあります。
 
 ## 🛡️ データ整合性の維持
 
