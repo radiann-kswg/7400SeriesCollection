@@ -75,7 +75,7 @@
 
 ## 製造データの場所
 
-テスト発注その1の Gerber・BOM・CPL をこのディレクトリに保存している。現行 KiCad ソースは D27 を反映した版で、発注済みの製造データとは版が異なる。
+テスト発注その1の Gerber・BOM・CPL をこのディレクトリに保存している。現行 KiCad ソースは D27 と R9 の対策を反映した版で、発注済みの製造データとは版が異なる。
 
 - Gerber + ドリル: `pcb-demo/_carrier/tiles/74x273/74x273_tile_gerbers.zip`
 - BOM: `pcb-demo/_carrier/tiles/74x273/74x273_bom.csv`
