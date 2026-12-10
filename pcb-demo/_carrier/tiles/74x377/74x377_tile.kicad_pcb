@@ -16704,7 +16704,7 @@
 		)
 	)
 	(gr_text "74x377"
-		(at 43.8 21.2 0)
+		(at 43.2 22.6 0)
 		(layer "F.SilkS")
 		(uuid "e1675a39-26b4-4b6b-aa23-b0c439ad56ac")
 		(effects

@@ -587,7 +587,10 @@ def write_pcb(p, comps, path):
         label = {p["vcc"]: "VCC", p["gnd"]: "GND"}.get(k, p["names"].get(k, ""))
         if label:
             text(label, frame(k)["xc"], RAIL if k > 10 else H - RAIL, 0.8)
-    text(p["part"], 43.8, 21.2, 1.6)
+    # 接点 11 のクロックセルでは D11/R11 が型番ラベルの定位置に掛かる。
+    # ソケットと右側の M2 穴の間にある余白へ、文字サイズを保って移す（R9）。
+    part_label_xy = (43.2, 22.6) if cell_kind.get(11) == "clk" else (43.8, 21.2)
+    text(p["part"], *part_label_xy, 1.6)
     # D27: 説明は上段セルとソケットの間の横帯(y16.8〜20.2)へ全幅・中央寄せ。右中央を空けて
     #      額装用 M2 を左右対称に置くため。帯はマスク下の配線の上なのでシルクを重ねてよい。
     en, jp = textwrap.wrap(p["silk_desc"], 62), wrap_cjk(p["silk_desc_jp"], 34)
