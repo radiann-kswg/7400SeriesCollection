@@ -2,6 +2,10 @@
 
 7400 シリーズ汎用 IC の収集状況、購入履歴、データシート収集状況を管理する JSON データベースです。
 
+どのデータも汎用型番 `74xNN` で引きます。マスター（`overview/`）を軸に、資料（`datasheets/`）、使い方（`usage/`）、回路構造（`structures/`）、現物の展示基板（`pcb-demo/`）がつながります。
+
+![図1　マスターの型番を軸に、資料・使い方・回路構造・現物の展示がつながる](docs/design/images/collection_map.png)
+
 ## 📋 プロジェクト概要
 
 このリポジトリは以下の目的で運用されています：
@@ -12,6 +16,7 @@
 - **データシート管理**: メーカー別データシートの収集状況追跡
 - **回路設計ナレッジベース**: 実際の使用例・回路設計情報の蓄積
 - **汎用型番チートシート**: `74xNN` ごとの要点・注意点・一次資料確認の導線
+- **現物の展示基板**: 収集した DIP IC を動いている状態で見せる Specimen Tile（`pcb-demo/`）
 
 ## 🗂️ ディレクトリ構造
 
@@ -32,12 +37,14 @@
 │       │   └── SN74{ABT,AHC,ALS,AS,F,HC,LS,S}/
 │       ├── TOSHIBA/
 │       └── UTC(UnisonicTechnologies)/
+├── docs/design/images/                   # 概要の図（この README の図1）
 ├── getstarting/                          # 入手・購入管理【git 管理外】
 │   ├── 7400_series_ic_collection_acquisition_history.json
 │   ├── 7400_series_ic_purchase_plan_normal_or_lower.json
 │   ├── 7400_series_ic_purchase_plan_rare.json
 │   ├── 7400_series_ic_purchase_plan_maniac.json
 │   └── 7400_series_ic_purchase_wishlist_very_nerd.json
+├── pcb-demo/                             # デモ基板 Specimen Tile（要件・共通キャリア・型番別 KiCAD）
 ├── scripts/                              # 自動化スクリプト
 │   ├── autofill_gottenitems.py          # データシート情報自動同期
 │   ├── merge_fp.py                      # データ統合処理
@@ -45,6 +52,7 @@
 │   ├── split_overview_by_logic_category.py # overviewを論理分類で分割
 │   └── sort_datasheet_by_partnumber.py  # データシートソート
 ├── structures/                           # 【サブモジュール】回路構造資料（7400SeriesStructures）
+├── work-in-progress/                     # 調査と照合の記録
 └── usage/                                # 回路設計実例
   ├── 06_encoders_decoders/             # カテゴリ
   │   └── 74x141/                       # パーツ番号
@@ -197,8 +205,6 @@ python3 scripts/split_overview_by_logic_category.py
 - `16_analog_mixed_signal.json`
 - `99_other.json`
 
-````
-
 ### VS Code タスク
 
 VS Code から実行可能なタスク：
@@ -239,7 +245,7 @@ usage/
     ├── 01_*回路名.md
     ├── 02_*回路名.md
     └── ...
-````
+```
 
 ## 🧾 汎用型番チートシート（usage/{カテゴリ名}/{74xNN}/{74xNN}.md）
 
@@ -283,7 +289,12 @@ python3 scripts/generate_usage_cheatsheets.py
 | [`pcb-demo/REQUIREMENTS.md`](pcb-demo/REQUIREMENTS.md) | 要件定義（決定事項・制約・段階計画・非目標・リスク） |
 | [`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md) | 共通キャリア設計仕様（回路方式・定数・命名規則・生成規則） |
 | [`pcb-demo/ORDER_CHECKLIST.md`](pcb-demo/ORDER_CHECKLIST.md) | JLCPCB 発注チェックリスト（発注ゲート） |
+| [`pcb-demo/PCBA_REVIEW_PROCEDURE.md`](pcb-demo/PCBA_REVIEW_PROCEDURE.md) | PCBA のチェック結果の反映と再レビューの手順 |
 | [`pcb-demo/index.md`](pcb-demo/index.md) | 型番別 KiCAD プロジェクト一覧 |
+
+## 🧩 回路構造と仮想 IC（`structures/`）
+
+回路の中身（ゲートレベルの構造の型と、ロジックファミリ別のトランジスタレベルの構造）は、サブモジュール [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) にあります。Unity・.NET・JavaScript で動く仮想 IC も Structures 側で配布しています。このリポジトリが指すサブモジュールの版が仮想 IC より前の場合は、Structures の `main` を直接参照してください。
 
 ## 🛡️ データ整合性の維持
 
@@ -313,8 +324,4 @@ MIT License（[LICENSE](LICENSE)）。
 ---
 
 **管理者**: radiann-kswg
-**最終更新**: 2026 年 2 月 14 日
-
-```
-
-```
+**最終更新**: 2026 年 12 月 10 日
