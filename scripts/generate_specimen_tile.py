@@ -19,6 +19,7 @@ generate_specimen_tile.py — Specimen Tile（共通キャリア）の回路図�
 出力:
   pcb-demo/_carrier/tiles/{型番}/{型番}_tile.kicad_{pro,sch,pcb} と fp-lib-table
   pcb-demo/_carrier/Specimen.pretty/（タイル専用フットプリント）
+  共通設計 74x157_74x257 は両型番を照合して 1 タイルを生成する。
 """
 import datetime
 import json
@@ -38,6 +39,8 @@ KICAD_FP = Path(r"C:\Program Files\KiCad\10.0\share\kicad\footprints")
 CARRIER = ROOT / "pcb-demo" / "_carrier"
 SPEC_LIB = CARRIER / "Specimen.pretty"
 SW_FP = "SW_SPDT_Shouhan_MSS12C02LS"
+SHARED_MUX_PARTS = ("74x157", "74x257")
+SHARED_MUX_TILE = "_".join(SHARED_MUX_PARTS)
 FP_TABLE = ('(fp_lib_table\n  (version 7)\n'
             '  (lib (name "Specimen")(type "KiCad")(uri "${KIPRJMOD}/../../Specimen.pretty")'
             '(options "")(descr "Specimen Tile footprints"))\n)\n')
@@ -590,7 +593,10 @@ def write_pcb(p, comps, path):
     # 接点 11 のクロックセルでは D11/R11 が型番ラベルの定位置に掛かる。
     # ソケットと右側の M2 穴の間にある余白へ、文字サイズを保って移す（R9）。
     part_label_xy = (43.2, 22.6) if cell_kind.get(11) == "clk" else (43.8, 21.2)
-    text(p["part"], *part_label_xy, 1.6)
+    silk_parts = p.get("silk_parts", (p["part"],))
+    text(silk_parts[0], *part_label_xy, 1.6)
+    if len(silk_parts) == 2:
+        text(silk_parts[1], 43.8, 28.8, 1.6)
     # D27: 説明は上段セルとソケットの間の横帯(y16.8〜20.2)へ全幅・中央寄せ。右中央を空けて
     #      額装用 M2 を左右対称に置くため。帯はマスク下の配線の上なのでシルクを重ねてよい。
     en, jp = textwrap.wrap(p["silk_desc"], 62), wrap_cjk(p["silk_desc_jp"], 34)
@@ -607,7 +613,7 @@ def write_pcb(p, comps, path):
         text(line, XC, 17.2 + 1.45 * i, 0.8)  # 和文グリフは公称より高いので 1.45mm ピッチ
     text("+5V", 5.5, 22.0, 0.8)
     text("GND", 5.5, 28.9, 0.8)
-    back = [f"7400 Specimen Tile v0.1  {p['part']}", p["cat"], "MIT License"]
+    back = [f"7400 Specimen Tile v0.1  {' / '.join(silk_parts)}", p["cat"], "MIT License"]
     clr = clear_pins(p)
     if clr:
         back.append(f"Power-on: clear via {'/'.join(clr)}")  # D24: 長すぎて J1 に達するため短縮(詳細は D21)
@@ -757,7 +763,21 @@ def main():
         sys.exit(__doc__)
     make_switch_fp()
     for part in parts:
-        p = load_part(part)
+        if part == SHARED_MUX_TILE:
+            p = load_part(SHARED_MUX_PARTS[0])
+            other = load_part(SHARED_MUX_PARTS[1])
+            if p["n"] != other["n"] or p["names"] != other["names"] or components(p) != components(other):
+                sys.exit(f"{part}: 共通基板のピン表示または回路・実装指定が一致しません")
+            p.update(
+                part=part,
+                silk_parts=SHARED_MUX_PARTS,
+                desc="Quad 2-to-1 multiplexer",
+                desc_jp="4回路 2対1マルチプレクサ",
+                silk_desc="Quad 2-to-1 multiplexer",
+                silk_desc_jp="4回路 2対1マルチプレクサ",
+            )
+        else:
+            p = load_part(part)
         check_clock_contacts(p)
         check_corner_contact(p)
         out = CARRIER / "tiles" / part
