@@ -71,5 +71,6 @@
 
 ## 関連ドキュメント
 
+- PCBA のチェック結果を受領したとき: [チェック結果の反映と再レビュー](PCBA_REVIEW_PROCEDURE.md)
 - 要件定義: [`REQUIREMENTS.md`](REQUIREMENTS.md)
 - 共通キャリア設計仕様: [`_carrier/README.md`](_carrier/README.md)
