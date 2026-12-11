@@ -9,6 +9,7 @@ generate_specimen_tile.py — Specimen Tile（共通キャリア）の回路図�
 - リファレンス: 接点 k ごとに SWk / R(20+k)=Rd 220 / Rk=Rled 4.7k / Dk、ソケット U1 のパッド k。
   クロック入力（pinspec attr=clock）は SWk/R(20+k) の代わりに SWTk（タクトスイッチ）/ RCk（10k プルアップ）/
   CKk（1uF）/ UGk（74LVC1G14 シュミットトリガ）を使うクロック整形回路になる（D17）。
+  接点 1・11 は深いセル、それ以外は通常セルと同じ奥行きの小型セル（D37）。
 - 接点の種類: 入力・双方向 = スイッチ + LED、出力（output / tri_state / open_collector）= LED のみ
   （SWk・R(20+k) は DNP）、未使用・NC = 全部 DNP。
   出力 LED は白、ただし active_low 属性を持つ出力は赤+プルアップ配線（点灯=アクティブ）にする（D18/D22）。
@@ -30,7 +31,10 @@ import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-import pcbnew
+try:
+    import pcbnew
+except ImportError:  # KiCad 同梱 Python 以外。pinspec の解釈だけを使う export_tile_catalog.py 向け
+    pcbnew = None
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -61,6 +65,9 @@ PARTS = {
     "RCK": ("Device:R", "Resistor_SMD:R_0603_1608Metric", "10k", "C25804"),
     "CCK": ("Device:C", "Capacitor_SMD:C_0603_1608Metric", "1uF", "C106248"),
     "UG": ("74xGxx:74LVC1G14", "Package_TO_SOT_SMD:SOT-23-5", "SN74LVC1G14DBVR", "C7835"),
+    # 小型クロックセル（D37）の RC。列幅に 2 個を横に並べるため 0402 にする
+    "RCKS": ("Device:R", "Resistor_SMD:R_0402_1005Metric", "10k", "C25744"),
+    "CCKS": ("Device:C", "Capacitor_SMD:C_0402_1005Metric", "1uF", "C52923"),
 }
 MPN = {  # LCSC 部品ページで確認（2026-09-16）
     "SW": ("SHOU HAN", "MSS12C02LS-BB2.0"),
@@ -73,6 +80,8 @@ MPN = {  # LCSC 部品ページで確認（2026-09-16）
     "RCK": ("UNI-ROYAL", "0603WAF1002T5E"),
     "CCK": ("YAGEO", "CC0603KRX7R7BB105"),
     "UG": ("Texas Instruments", "SN74LVC1G14DBVR"),
+    "RCKS": ("UNI-ROYAL", "0402WGF1002TCE"),            # LCSC 部品ページで確認（2026-12-11）
+    "CCKS": ("Samsung Electro-Mechanics", "CL05A105KA5NQNC"),
 }
 
 # 基板 [mm]。原点は左上、y は下向き
@@ -195,10 +204,10 @@ def cells(p):
     return out
 
 
-# R10: クロック整形回路セル（D17）を置ける接点。セルの奥行きがソケット上の引き回し帯（v≈11〜13）に掛かり、
-# かつソケットへの引き出しを局所 +u 側に決め打ちしているため、列端で +u 側にソケットがある接点 1・11 に限る。
-# 接点 1 は接点 11 の 180 度回転で、DRC/ERC 0 を確認済み（2026-11-22）。他の接点は回路方式が未設計のため生成を停止する。
-CLOCK_CONTACTS = (1, 11)
+# クロック整形回路セル（D17）は 2 種類ある。接点 1・11 は従来の深いセル（R10。発注済みの 74x273 などと同じ配置）、
+# それ以外は通常セルと同じ奥行きに収めた小型セル（D37、place_compact_clock_cell）。
+DEEP_CLOCK_CONTACTS = (1, 11)
+CLKS_VIA_U = -2.5    # 小型クロックセルの +5V ビア（外周レール上）と裏面の +5V 線の u 座標
 
 
 def check_corner_contact(p):
@@ -206,13 +215,6 @@ def check_corner_contact(p):
     電源ピンが非標準で接点 20 に I/O セル（DNP 含む）が来る型番は、穴とスイッチが衝突するため生成を停止する"""
     if 20 not in (p["vcc"], p["gnd"]):
         sys.exit(f"{p['part']}: 接点 20 が {p['names'].get(20)} で I/O セルが置かれ、左上のツーリングホール（D27）と衝突するため生成を停止（REQUIREMENTS R11）")
-
-
-def check_clock_contacts(p):
-    bad = sorted(k for k, kind in cells(p).items() if kind == "clk" and k not in CLOCK_CONTACTS)
-    if bad:
-        names = ", ".join(f"接点{k}={p['names'][k]}" for k in bad)
-        sys.exit(f"{p['part']}: クロック入力 {names} は接点 {CLOCK_CONTACTS} 以外のため生成を停止（REQUIREMENTS R10）")
 
 
 def clear_pins(p):
@@ -229,9 +231,10 @@ def components(p):
     for k, kind in cells(p).items():
         if kind == "clk":
             # タクトスイッチ + RC ローパス + 74LVC1G14 シュミットトリガ（D17）。LED 表示(Rk/Dk)は通常配線のまま
+            small = "" if k in DEEP_CLOCK_CONTACTS else "S"
             out += [(f"SWT{k}", "SWT", {"1": "GND", "2": f"CLKR{k}"}, False),
-                    (f"RC{k}", "RCK", {"1": "+5V", "2": f"CLKR{k}"}, False),
-                    (f"CK{k}", "CCK", {"1": f"CLKR{k}", "2": "GND"}, False),
+                    (f"RC{k}", "RCK" + small, {"1": "+5V", "2": f"CLKR{k}"}, False),
+                    (f"CK{k}", "CCK" + small, {"1": f"CLKR{k}", "2": "GND"}, False),
                     (f"UG{k}", "UG", {"2": f"CLKR{k}", "3": "GND", "4": f"P{k}", "5": "+5V"}, False),
                     (f"R{k}", "RL", {"1": f"P{k}", "2": f"LA{k}"}, False),
                     (f"D{k}", "D", {"1": "GND", "2": f"LA{k}"}, False)]
@@ -316,7 +319,7 @@ def write_sch(p, comps, path):
 
     fixed = {"U1": (48, 118), "J1": (32, 176), "C1": (56, 176)}
     offs = {"SW": 0, "RD": 12, "RL": 20, "D": 30, "DW": 30}
-    clk_offs = {"SWT": 0, "RCK": 10, "CCK": 18, "UG": 26}  # 専用行（offs は 48 幅の列に収まらないため別枠、D24）
+    clk_offs = {"SWT": 0, "RCK": 10, "RCKS": 10, "CCK": 18, "CCKS": 18, "UG": 26}  # 専用行（offs は 48 幅の列に収まらないため別枠、D24）
     clk_idx = {}
     for ref, kind, nets, dnp in comps:
         if ref in fixed:
@@ -376,6 +379,9 @@ def make_switch_fp():
                   'Switch-terminal pads (1/2/3) and NPTH holes re-derived from SHOU HAN drawing C3008585 and user-confirmed 2026-09-16. '
                   'SH corner pads and body outline still inherited from SW_SPDT_Shouhan_MSK12C02 (cross-checked against the drawing but not independently re-derived)")', body)
     body = body.replace(f'"{old}"', f'"{SW_FP}"')
+    # KiCad 標準ライブラリにこの部品の 3D モデルは無い。リポジトリ内の概形を指す（D40、scripts/make_switch_3dmodel.py）
+    body, n = re.subn(r'\(model "[^"]*"', f'(model "${{KIPRJMOD}}/../../Specimen.3dshapes/{SW_FP}.step"', body)
+    assert n == 1, "switch fp: 3D model entry not found"
     # SHOU HAN純正図面(C3008585)で確認した端子パッド・NPTH穴の寸法に置き換える（2026-09-16, REQUIREMENTS R8）
     for at_old, at_new in [
         ("(at -1.5 0)\n\t\t(size 0.85 0.85)\n\t\t(drill 0.85)", "(at -1.5 0)\n\t\t(size 0.8 0.8)\n\t\t(drill 0.8)"),
@@ -512,7 +518,7 @@ def write_pcb(p, comps, path):
         f = frame(k)
         g = f["g"]
         if kind == "clk":
-            place_clock_cell(k, f, fps, track, via)
+            (place_clock_cell if k in DEEP_CLOCK_CONTACTS else place_compact_clock_cell)(k, f, fps, track, via)
             continue
         for ref in (f"SW{k}", f"R{20 + k}", f"R{k}", f"D{k}"):
             fp, comp_kind = fps[ref]
@@ -534,9 +540,9 @@ def write_pcb(p, comps, path):
 
     # +5V: 外周レール（上・下・左）と、ソケット下を通って VCC 接点へ行くバス
     top = max([frame(k)["g"](SW_PAD_U, 0)[0] for k in cell_kind if k > 10] +
-              [frame(k)["g"](CLK_BYPASS_U, 0)[0] for k in cell_kind if k > 10 and cell_kind[k] == "clk"])  # クロックセルはバイパスレーンがレールに乗るように(D24)
+              [frame(k)["g"](clock_rail_u(k), 0)[0] for k in cell_kind if k > 10 and cell_kind[k] == "clk"])  # クロックセルはバイパスレーンがレールに乗るように(D24)
     bot = max([frame(k)["g"](SW_PAD_U, 0)[0] for k in cell_kind if k <= 10] +
-              [frame(k)["g"](CLK_BYPASS_U, 0)[0] for k in cell_kind if k <= 10 and cell_kind[k] == "clk"])
+              [frame(k)["g"](clock_rail_u(k), 0)[0] for k in cell_kind if k <= 10 and cell_kind[k] == "clk"])
     track([(top, RAIL), (RAIL, RAIL), (RAIL, H - RAIL), (bot, H - RAIL)], "+5V", PWR)
     j1, c1 = fps["J1"][0], fps["C1"][0]
     j1.SetPosition(V(J1_X, BUS_Y))  # D23: 左取付穴の実測コートヤードとのクリアランスのため右へ移動
@@ -763,6 +769,63 @@ def place_clock_cell(k, f, fps, track, via):
     track([la2, d2], f"LA{k}", SIG)
 
 
+def clock_rail_u(k):
+    """クロックセルが外周レールから +5V を取る位置の u 座標（レールをそこまで延ばす）"""
+    return CLK_BYPASS_U if k in DEEP_CLOCK_CONTACTS else CLKS_VIA_U
+
+
+def place_compact_clock_cell(k, f, fps, track, via):
+    """小型クロックセル（D37）。回路は D17 と同じ（SWTk + RCk/CKk + UGk 74LVC1G14 -> 接点 k、Rk/Dk で表示）。
+    通常セルと同じ列幅・奥行き（銅箔は v <= 10.7）に収め、列の途中の接点にも置けるようにした。
+    v 方向に SWT、RCk と CKk（0402 を横並び）、UGk（横向き）、Rk と Dk の順に積む。
+    +5V は外周レール上のビアから裏面を u = CLKS_VIA_U で下ろし、RC の横で表へ戻す（タクトスイッチの下は表が空かないため）。
+    """
+    g = f["g"]
+    pos = {"SWT": (-0.65, -1.0, 0), "RC": (-1.5, 3.1, -90), "CK": (0.6, 3.1, -90),
+           "UG": (-0.5, 5.6, 90), "R": (-1.6375, 8.8, 0), "D": (0.3, 8.8, 0)}  # (u, v, 通常セルの向きからの回転)
+    for prefix, (u, v, turn) in pos.items():
+        fp = fps[f"{prefix}{k}"][0]
+        fp.SetOrientationDegrees(f["rot"] + turn)
+        fp.SetPosition(V(*g(u, v)))
+
+    def expect(ref, num, want):
+        pads = [q.GetPosition() for q in fps[ref][0].Pads() if q.GetNumber() == num]
+        got = [(round(pcbnew.ToMM(q.x), 3), round(pcbnew.ToMM(q.y), 3)) for q in pads]
+        assert any(abs(x - want[0]) < 0.01 and abs(y - want[1]) < 0.01 for x, y in got), (ref, num, got, want)
+
+    # 配線の端点にしているパッド位置を自己検査する
+    pads = {"SWT1": (-1.5, 1.575), "SWT2": (0.2, 1.575), "RC1": (-2.01, 3.1), "RC2": (-0.99, 3.1),
+            "CK1": (0.12, 3.1), "CK2": (1.08, 3.1), "UG2": (0.6375, 5.6), "UG3": (0.6375, 6.55),
+            "UG4": (-1.6375, 6.55), "UG5": (-1.6375, 4.65), "R1": (-1.6375, 7.975), "R2": (-1.6375, 9.625),
+            "D1": (0.3, 8.0125), "D2": (0.3, 9.5875)}
+    for name, uv in pads.items():
+        expect(f"{name[:-1]}{k}", name[-1], g(*uv))
+
+    def line(net, w, pts, layer=pcbnew.F_Cu):
+        track([g(*q) for q in pts], net, w, layer)
+
+    clkr, pk, la = f"CLKR{k}", f"P{k}", f"LA{k}"
+    # SWT は同じ番号のパッドが 2 枚ずつある。両方へ届かせる
+    line("GND", GNDW, [(-1.5, -3.575), (-1.5, 1.575)])
+    via(*g(-1.5, -1.0), "GND")
+    line(clkr, SIG, [(0.2, -3.575), (0.2, 1.575), (0.12, 2.3), (0.12, 3.1), (-0.99, 3.1)])
+    line(clkr, SIG, [(-0.5, 3.1), (-0.5, 5.6), (0.6375, 5.6)])  # UG の左右のパッド列の間を通して入力(2)へ
+    # +5V: レール上のビア -> 裏面 -> RC の横のビア -> RC(1) と UG(5)
+    via(*g(CLKS_VIA_U, -5.0), "+5V")
+    line("+5V", SIG, [(CLKS_VIA_U, -5.0), (CLKS_VIA_U, 3.9)], pcbnew.B_Cu)
+    via(*g(CLKS_VIA_U, 3.9), "+5V")
+    line("+5V", SIG, [(-2.01, 3.1), (CLKS_VIA_U, 3.9), (CLKS_VIA_U, 4.65), (-1.6375, 4.65)])
+    # GND: CK(2)、UG(3) と D のカソード
+    line("GND", GNDW, [(1.08, 3.1), (1.5, 3.1)])
+    via(*g(1.5, 3.1), "GND")
+    line("GND", GNDW, [(0.6375, 6.55), (1.25, 6.55), (1.25, 8.0125), (0.3, 8.0125)])
+    via(*g(1.25, 7.3), "GND")
+    # P: UG の出力(4) -> R(1)。R と D の外側を回って通常セルと同じレーンでソケットへ
+    line(pk, SIG, [(-1.6375, 6.55), (-1.6375, 7.975), (-2.55, 7.975), (-2.55, 10.5), (0, 10.5)])
+    track([g(0, 10.5), (f["xc"], f["lane"]), (f["xpad"], f["lane"]), (f["xpad"], f["ypad"])], pk, SIG)
+    line(la, SIG, [(-1.6375, 9.625), (0.3, 9.625)])
+
+
 def write_pro(path):
     src = path if path.exists() else ROOT / "pcb-demo" / "_templates" / "template.kicad_pro"
     pro = json.loads(src.read_text(encoding="utf-8"))
@@ -779,6 +842,8 @@ def main():
     parts = sys.argv[1:]
     if not parts:
         sys.exit(__doc__)
+    if pcbnew is None:
+        sys.exit("pcbnew が無い。KiCad 同梱の Python で実行する")
     make_switch_fp()
     for part in parts:
         if part == SHARED_MUX_TILE:
@@ -796,7 +861,6 @@ def main():
             )
         else:
             p = load_part(part)
-        check_clock_contacts(p)
         check_corner_contact(p)
         out = CARRIER / "tiles" / part
         out.mkdir(parents=True, exist_ok=True)
