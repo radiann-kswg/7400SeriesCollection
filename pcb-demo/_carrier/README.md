@@ -2,7 +2,7 @@
 
 全タイルで共通の回路トポロジ。型番ごとに変わるのは**電源ピン配線・未実装セル・シルクの 3 点だけ**（→ [`../REQUIREMENTS.md`](../REQUIREMENTS.md) §2.3）。
 
-- 版: 0.9（2026-12-10: 接点 11 にクロックセルがあるタイルの型番シルクを移動。REQUIREMENTS R9）。0.8（2026-11-22: プルアップ LED セル（active_low / open_collector 出力）の +5V を裏面経由に変更（REQUIREMENTS D31）。クロックセルは接点 1・11 のみ（D30、R10））。0.7（2026-11-22: オープンコレクタ出力を赤 LED + プルアップ配線で表示（REQUIREMENTS D29））。0.6（2026-09-17: 入力接点の LED 表示を廃止しスイッチのみに変更（REQUIREMENTS D25）。2026-09-16: Rd を 220Ω に変更（旧 1kΩ、REQUIREMENTS D16）。LED を負論理=赤／通常=白の2色に変更（D22）。クロック入力クリーンアップ回路（タクトスイッチ+RC+74x1G14）を実装・DRC/ERC検証済み（REQUIREMENTS §4.2/D17・D24））
+- 版: 0.10（2026-12-11: 小型クロックセル、タイル一覧 JSON、スイッチの 3D 概形。REQUIREMENTS D37・D39・D40）。0.9（2026-12-10: 接点 11 にクロックセルがあるタイルの型番シルクを移動。REQUIREMENTS R9）。0.8（2026-11-22: プルアップ LED セル（active_low / open_collector 出力）の +5V を裏面経由に変更（REQUIREMENTS D31）。クロックセルは接点 1・11 のみ（D30、R10））。0.7（2026-11-22: オープンコレクタ出力を赤 LED + プルアップ配線で表示（REQUIREMENTS D29））。0.6（2026-09-17: 入力接点の LED 表示を廃止しスイッチのみに変更（REQUIREMENTS D25）。2026-09-16: Rd を 220Ω に変更（旧 1kΩ、REQUIREMENTS D16）。LED を負論理=赤／通常=白の2色に変更（D22）。クロック入力クリーンアップ回路（タクトスイッチ+RC+74x1G14）を実装・DRC/ERC検証済み（REQUIREMENTS §4.2/D17・D24））
 - 対象: DIP-14 / DIP-16 / DIP-20（300mil）= 所持品の 118/120
 
 ---
@@ -76,6 +76,8 @@ SPDT スイッチの単価が見積もりを圧迫する場合のみ、**SPST + 
 SMD 実装点数は最大約 61。**抵抗を 4 素子アレイにまとめると 36 → 9 個に減り、合計約 34 点**になる（→ REQUIREMENTS §5）。アレイも Basic で揃うが、50×50mm では個別 0603 で収まったため現状は個別（REQUIREMENTS D14）。スイッチだけが Extended。
 
 抵抗値は `Rled` と `Rd` の 2 種類のみ。部品種類を増やさないこと。
+
+クロック入力（pinspec の `attr` に `clock`）の接点は、スイッチと `Rd` の代わりにクロック整形回路（`SWTk`・`RCk`・`CKk`・`UGk`）を置く。接点 1・11 は深いセル（RC は 0603）、それ以外は通常セルと同じ奥行きの小型セル（RC は 0402 の 10kΩ C25744 と 1µF C52923）になる（REQUIREMENTS D30・D37）。
 
 ---
 
@@ -187,6 +189,21 @@ IC pin i  (i >  n/2)  ->  ソケット接点 i + (20 - n)
 - ピン数・VCC/GND・各ピンの方向は `pinspec/{型番}.json` から読む（作り方は REQUIREMENTS §4.1）。無い型番はエラーで止まる
 - 仕様を変えるときはスクリプトを直して再生成する。生成物を手で編集しない
 - 検証: `kicad-cli sch erc --severity-all` と `kicad-cli pcb drc --severity-all --schematic-parity`
+- スライドスイッチの 3D モデルは `Specimen.3dshapes/` の概形（`scripts/make_switch_3dmodel.py` で作る。寸法の検討には使わない。REQUIREMENTS D40）
+
+### 9.1 タイル一覧 JSON
+
+```powershell
+python scripts\export_tile_catalog.py          # tiles/index.json を書き出す
+python scripts\export_tile_catalog.py --check  # index.json の古さと BOM との食い違いを調べる
+```
+
+`tiles/index.json` は、基板ファイルを解析せずにタイルの構成を読むための一覧（REQUIREMENTS D39）。タイルを足したり pinspec を直したりしたら書き出し直す。
+
+- `tiles[]`: `tile`（フォルダ名）、`parts`（載せられる型番。共通基板は 2 つ）、`package_pins`、`board` / `schematic` / `pinspec`（リポジトリ相対パス）、`power`、`assembled_refs`（実装する部品）、`contacts`
+- `contacts[]`（接点 1〜20）: `contact`、`pin`（IC のピン番号。空き接点は `null`）、`name`、`dir`、`attr`、`cell`
+- `cell`: `switch`（スイッチ + 直列抵抗で入力を与える）/ `led`（出力を LED で表示）/ `clock`（タクトスイッチのクロック入力 + LED）/ `power` / `ground` / `unused`
+- `led`: `ref`、`resistor`、`color`、`lit_when`（`H` か `L`。負論理出力とオープンコレクタ出力は `L` で点灯）
 
 ---
 
