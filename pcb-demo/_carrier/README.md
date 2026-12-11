@@ -9,6 +9,8 @@
 
 ## 1. ブロック構成
 
+![標本タイル 1 枚の構成。中央のソケットと上下 20 個の接点、接点ごとのスイッチ・押しボタン・LED](../../docs/design/images/tile_anatomy.png)
+
 ```text
         +5V ──┬──────────────────────────────── 電源ピン（型番依存）
               │
@@ -122,6 +124,8 @@ I/O セルは接点順に規則的に並べる。これにより自動配線が�
 
 ## 6. 型番別の生成規則
 
+![DIP-14・16・20 を 20 ピンソケットへ挿したときのピン番号と接点番号の対応](../../docs/design/images/tile_contacts.png)
+
 ### 6.1 接点マッピング
 
 n ピン IC をピン 1 側へ端寄せして挿入する前提:
@@ -180,6 +184,10 @@ IC pin i  (i >  n/2)  ->  ソケット接点 i + (20 - n)
 ---
 
 ## 9. 生成
+
+![ピン仕様からタイルの設計データとタイル一覧ができ、現物とショールームが使う流れ](../../docs/design/images/tile_pipeline.png)
+
+仮想 IC（`structures/`）の型番のうちどれにタイルがあるかは [`tile_coverage.png`](../../docs/design/images/tile_coverage.png) にまとめています。
 
 ```powershell
 & 'C:\Program Files\KiCad\10.0\bin\python.exe' scripts\generate_specimen_tile.py 74x00 74x244 74x273

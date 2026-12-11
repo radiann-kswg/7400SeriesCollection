@@ -170,7 +170,7 @@ single-context（リポジトリ直下の `CONTEXT.md` + `docs/adr/`、いずれ
 - **データ同期**は `autofill_gottenitems.py`（既存上書き回避）・`sync_category_fields.py`・`split_overview_by_logic_category.py` を用途に応じて使う。入手・分類データの操作は [README.md](README.md) も参照。
 - **usage** は `generate_usage_cheatsheets.py` で生成する。`auto_check_factcheck.py` は入手履歴と確認済み URL を同期し、既存の `[x]` は保持する。`batch_factcheck_from_pdf.py --dry-run` で照合候補を調べられる。機能表はページ画像で照合する。
 - **資料**は `check_datasheet_sources.py --skip-empty --download` で到達性と SHA-256 を確認できる。記録も更新する場合は `--update` を付ける。画像確認は `render_datasheet_pages.py` を使う。100 ページを超える資料には `--pages` が必要。
-- **KiCad** は `generate_pcb_demo_projects.py`（デモ）、`audit_kicad_coverage.py`（実シンボル対応）、`verify_kicad_sch.py`（ERC）、`generate_specimen_tile.py`（タイル）、`export_tile_catalog.py`（タイル一覧 JSON。`--check` で古さと BOM との食い違いを確認）、`generate_pcb_layout.py`（基板化）を用途に応じて使う。シンボル解決は `kicad_lib.py` と標準 `74xx.kicad_sym` を使い、`sexpdata` は `requirements.txt` で導入する。基板配置・配線・タイル生成には KiCad 同梱 Python が必要。
+- **KiCad** は `generate_pcb_demo_projects.py`（デモ）、`audit_kicad_coverage.py`（実シンボル対応）、`verify_kicad_sch.py`（ERC）、`generate_specimen_tile.py`（タイル）、`export_tile_catalog.py`（タイル一覧 JSON。`--check` で古さと BOM との食い違いを確認）、`make_tile_diagrams.py`・`shoot_tile_diagrams.py`（タイルの図解 4 枚の作図と PNG 書き出し）、`generate_pcb_layout.py`（基板化）を用途に応じて使う。シンボル解決は `kicad_lib.py` と標準 `74xx.kicad_sym` を使い、`sexpdata` は `requirements.txt` で導入する。基板配置・配線・タイル生成には KiCad 同梱 Python が必要。
 
 ### Python コーディング指針
 
