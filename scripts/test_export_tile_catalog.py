@@ -10,7 +10,7 @@ class TileCatalogTest(unittest.TestCase):
         cls.catalog = etc.build()
 
     def test_index_json_is_current_and_matches_boms(self):
-        self.assertEqual(etc.check(self.catalog), [])
+        self.assertEqual(etc.check(self.catalog)[0], [])
 
     def test_every_tile_board_is_listed(self):
         listed = {t["tile"] for t in self.catalog["tiles"]}

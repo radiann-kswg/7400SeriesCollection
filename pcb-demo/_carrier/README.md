@@ -77,7 +77,7 @@ SPDT スイッチの単価が見積もりを圧迫する場合のみ、**SPST + 
 
 SMD 実装点数は最大約 61。**抵抗を 4 素子アレイにまとめると 36 → 9 個に減り、合計約 34 点**になる（→ REQUIREMENTS §5）。アレイも Basic で揃うが、50×50mm では個別 0603 で収まったため現状は個別（REQUIREMENTS D14）。スイッチだけが Extended。
 
-抵抗値は `Rled` と `Rd` の 2 種類のみ。部品種類を増やさないこと。
+通常セルの抵抗値は `Rled` と `Rd` の 2 種類のみ。部品種類を増やさないこと（クロック整形回路セルの RC は下の段落のとおり別）。
 
 クロック入力（pinspec の `attr` に `clock`）の接点は、スイッチと `Rd` の代わりにクロック整形回路（`SWTk`・`RCk`・`CKk`・`UGk`）を置く。接点 1・11 は深いセル（RC は 0603）、それ以外は通常セルと同じ奥行きの小型セル（RC は 0402 の 10kΩ C25744 と 1µF C52923）になる（REQUIREMENTS D30・D37）。
 
@@ -208,10 +208,10 @@ python scripts\export_tile_catalog.py --check  # index.json の古さと BOM と
 
 `tiles/index.json` は、基板ファイルを解析せずにタイルの構成を読むための一覧（REQUIREMENTS D39）。タイルを足したり pinspec を直したりしたら書き出し直す。
 
-- `tiles[]`: `tile`（フォルダ名）、`parts`（載せられる型番。共通基板は 2 つ）、`package_pins`、`board` / `schematic` / `pinspec`（リポジトリ相対パス）、`power`、`assembled_refs`（実装する部品）、`contacts`
-- `contacts[]`（接点 1〜20）: `contact`、`pin`（IC のピン番号。空き接点は `null`）、`name`、`dir`、`attr`、`cell`
+- `tiles[]`: `tile`（フォルダ名）、`parts`（載せられる型番。共通基板は 2 つ）、`package_pins`、`board` / `schematic`（リポジトリ相対パス）、`pinspec`（リポジトリ相対パスの配列。共通基板は 2 つ）、`power`、`assembled_refs`（実装する部品。`--check` は BOM のあるタイルだけ BOM と照合し、BOM の無いタイルは未照合として数える）、`contacts`
+- `contacts[]`（接点 1〜20）: `contact`、`pin`（IC のピン番号。空き接点は `null`）、`name`、`dir`、`attr`（この 3 つは空き接点には無い）、`cell`
 - `cell`: `switch`（スイッチ + 直列抵抗で入力を与える）/ `led`（出力を LED で表示）/ `clock`（タクトスイッチのクロック入力 + LED）/ `power` / `ground` / `unused`
-- `led`: `ref`、`resistor`、`color`、`lit_when`（`H` か `L`。負論理出力とオープンコレクタ出力は `L` で点灯）
+- `led`: `ref`、`resistor`、`color`、`lit_when`（`H` か `L`。負論理出力とオープンコレクタ出力は `L` で点灯。`clock` の接点の LED は赤で、`H` で点灯）
 
 ---
 

@@ -115,23 +115,28 @@ def bom_refs(path):
 
 
 def check(catalog):
-    errors = []
+    """(食い違いの一覧, BOM が無く実装部品を照合できなかったタイルの一覧)"""
+    errors, unchecked = [], []
     if not OUT.exists() or json.loads(OUT.read_text(encoding="utf-8")) != catalog:
         errors.append(f"{rel(OUT)} が現在の pinspec・生成規則と一致しない（--check を外して再生成する）")
     for t in catalog["tiles"]:
         bom = TILES / t["tile"] / f"{t['tile']}_bom.csv"
-        if bom.exists() and bom_refs(bom) != t["assembled_refs"]:
+        if not bom.exists():
+            unchecked.append(t["tile"])
+        elif bom_refs(bom) != t["assembled_refs"]:
             errors.append(f"{t['tile']}: assembled_refs が {rel(bom)} の Designator と一致しない")
-    return errors
+    return errors, unchecked
 
 
 def main():
     catalog = build()
     if "--check" in sys.argv[1:]:
-        errors = check(catalog)
+        errors, unchecked = check(catalog)
         for e in errors:
             print(e, file=sys.stderr)
-        print(f"{len(catalog['tiles'])} タイルを確認、問題 {len(errors)} 件")
+        print(f"{len(catalog['tiles'])} タイルを確認、問題 {len(errors)} 件、BOM が無く実装部品を未照合 {len(unchecked)} 件")
+        if unchecked:
+            print("未照合: " + " ".join(unchecked))
         sys.exit(1 if errors else 0)
     OUT.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{len(catalog['tiles'])} タイル -> {rel(OUT)}")

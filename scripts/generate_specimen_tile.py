@@ -208,6 +208,22 @@ def cells(p):
 # それ以外は通常セルと同じ奥行きに収めた小型セル（D37、place_compact_clock_cell）。
 DEEP_CLOCK_CONTACTS = (1, 11)
 CLKS_VIA_U = -2.5    # 小型クロックセルの +5V ビア（外周レール上）と裏面の +5V 線の u 座標
+# 小型クロックセルを DRC で確かめた接点（隣は通常セル。REQUIREMENTS R10）。8・20 は電源の位置、10 は未試験
+COMPACT_CLOCK_CONTACTS = (2, 3, 4, 5, 6, 7, 9, 12, 13, 14, 15, 16, 17, 18, 19)
+
+
+def check_clock_contacts(p):
+    """R10: クロック整形回路セルは、DRC で確かめた配置だけを生成する。
+    小型セルが同じ辺で隣り合うと、左のセルの GND ビアと右のセルの裏面 +5V 線の間隔が 0.175 mm になり、
+    最小クリアランス 0.2 mm を下回る（未試験の配置）"""
+    clk = sorted(k for k, kind in cells(p).items() if kind == "clk")
+    bad = [k for k in clk if k not in DEEP_CLOCK_CONTACTS + COMPACT_CLOCK_CONTACTS]
+    if bad:
+        sys.exit(f"{p['part']}: 接点 {bad} のクロック整形回路セルは未試験のため生成を停止（REQUIREMENTS R10）")
+    adj = [(a, b) for a, b in zip(clk, clk[1:]) if b - a == 1 and (a <= 10) == (b <= 10)
+           and not {a, b} & set(DEEP_CLOCK_CONTACTS)]
+    if adj:
+        sys.exit(f"{p['part']}: 小型クロックセルが隣り合う接点 {adj} は未試験のため生成を停止（REQUIREMENTS R10）")
 
 
 def check_corner_contact(p):
@@ -862,6 +878,7 @@ def main():
         else:
             p = load_part(part)
         check_corner_contact(p)
+        check_clock_contacts(p)
         out = CARRIER / "tiles" / part
         out.mkdir(parents=True, exist_ok=True)
         stem = out / f"{part}_tile"
