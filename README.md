@@ -1,12 +1,47 @@
 # 7400 シリーズ汎用 IC Collection Database
 
-7400 シリーズ汎用 IC の収集状況、購入履歴、データシート収集状況を管理する JSON データベースです。
+**7400 シリーズ汎用 IC の型番・資料・使い方・回路構造・現物の展示基板を、汎用型番 `74xNN` でつないで管理するデータベースです。**
 
-どのデータも汎用型番 `74xNN` で引きます。マスター（`overview/`）を軸に、資料（`datasheets/`）、使い方（`usage/`）、回路構造（`structures/`）、現物の展示基板（`pcb-demo/`）がつながります。
+マスター（`overview/`）を軸に、資料（`datasheets/`）、使い方（`usage/`）、回路構造（`structures/`）、現物の展示基板（`pcb-demo/`）がつながります。入手と購入の記録（`getstarting/`）は私物の情報なので、Git では管理していません。
 
 ![図1　マスターの型番を軸に、資料・使い方・回路構造・現物の展示がつながる](docs/design/images/collection_map.png)
 
-## 📋 プロジェクト概要
+## 早見表
+
+| 知りたいこと | 見る場所 |
+| --- | --- |
+| 型番の一覧・説明・レア度 | [`overview/7400_series_ic_overview.json`](overview/7400_series_ic_overview.json)、分類別は [`overview/categories/`](overview/categories/) |
+| 型番ごとの要点と回路例 | [`usage/index.md`](usage/index.md) |
+| データシートの収集状況 | [`datasheets/7400_series_ic_datasheet_collection_status.json`](datasheets/7400_series_ic_datasheet_collection_status.json) |
+| 展示基板（Specimen Tile）の一覧 | [`pcb-demo/index.md`](pcb-demo/index.md)、機械で読む一覧は [`pcb-demo/_carrier/tiles/index.json`](pcb-demo/_carrier/tiles/index.json) |
+| 回路の中身と仮想 IC | [`structures/`](https://github.com/radiann-kswg/7400SeriesStructures)（サブモジュール） |
+| 開発の規則 | [`AGENTS.md`](AGENTS.md)（Codex・Claude・Copilot 共通の正本） |
+
+![図2　標本タイル 1 枚の構成。ソケットと 20 個の接点、接点ごとの部品](docs/design/images/tile_anatomy.png)
+
+- 型番は、どのファイルでも汎用表記の `74xNN` で書きます。実際の型番（`SN74HC00N` など）は、入手と資料の記録の中にだけ書きます。
+- ピン配置・真理値表・電気特性は、一次資料で照合してから書きます。データシートの図表と文章は転載しません。
+- 展示基板は、現物の DIP IC をソケットに挿して、動いている状態で見せます。全型番で基板の形は同じです。
+
+## まず試す
+
+サブモジュールごと取得して、テストを実行します（Windows の手順は「詳しく」の「スクリプト」にあります）。
+
+```sh
+git clone --recurse-submodules https://github.com/radiann-kswg/7400SeriesCollection.git
+cd 7400SeriesCollection
+sh scripts/setup-dev.sh
+.venv/bin/python -m unittest discover -s scripts -v
+```
+
+読み物から入るときは、[`usage/index.md`](usage/index.md) で型番を選ぶか、[`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md) で展示基板の仕組みを読みます。
+
+## 詳しく
+
+見出しを開くと、その項目の説明が出ます。
+
+<details>
+<summary><b>このリポジトリの目的</b>　コレクション管理から展示基板まで</summary>
 
 このリポジトリは以下の目的で運用されています：
 
@@ -18,7 +53,10 @@
 - **汎用型番チートシート**: `74xNN` ごとの要点・注意点・一次資料確認の導線
 - **現物の展示基板**: 収集した DIP IC を動いている状態で見せる Specimen Tile（`pcb-demo/`）
 
-## 🗂️ ディレクトリ構造
+</details>
+
+<details>
+<summary><b>ディレクトリ構造</b>　フォルダごとの役割</summary>
 
 ```
 7400SeriesCollection/
@@ -62,7 +100,10 @@
     └── 74x181,182/                   # 複数IC連携サンプル（カンマ区切り）
 ```
 
-## 📊 データファイル説明
+</details>
+
+<details>
+<summary><b>データファイル</b>　マスター、入手管理、データシート管理の JSON</summary>
 
 ### マスターデータ
 
@@ -132,7 +173,10 @@
 - `"(収集予定:メーカー名)"`: 未入手、収集予定
 - `"(保留)"`: 収集保留中
 
-## 🔧 スクリプト使用方法
+</details>
+
+<details>
+<summary><b>スクリプト</b>　開発環境、テスト、データの同期と分割</summary>
 
 ### Python 開発環境とテスト
 
@@ -215,7 +259,10 @@ VS Code から実行可能なタスク：
 
 ※ これらのタスクは `scripts/merge_fp.py` / `scripts/refine_descriptions.py` を実行します。
 
-## 📝 メーカー型番接頭辞
+</details>
+
+<details>
+<summary><b>メーカー型番接頭辞</b>　接頭辞からメーカーを読む</summary>
 
 | 接頭辞               | メーカー                            |
 | -------------------- | ----------------------------------- |
@@ -226,16 +273,16 @@ VS Code から実行可能なタスク：
 | `MM74*`, `MC74*`     | FAIRCHILD (Fairchild Semiconductor) |
 | `74HC*` (接頭辞なし) | PHILIPS (NXP Semiconductors)        |
 
-## 🔗 参照リソース
+</details>
 
-- [List of 7400-series integrated circuits - Wikipedia](https://en.wikipedia.org/wiki/List_of_7400-series_integrated_circuits)
-- [AGENTS.md](AGENTS.md) - 詳細な開発ガイドライン（Codex・Claude・Copilot 共通の単一の正本）
+<details>
+<summary><b>使い方の資料（<code>usage/</code>）</b>　回路設計例とチートシート</summary>
 
-## 📐 回路設計例の作成
+### 回路設計例の作成
 
 `usage/`ディレクトリに実際の回路設計例を追加できます。
 
-### ディレクトリ命名規則
+#### ディレクトリ命名規則
 
 ```text
 usage/
@@ -247,7 +294,7 @@ usage/
     └── ...
 ```
 
-## 🧾 汎用型番チートシート（usage/{カテゴリ名}/{74xNN}/{74xNN}.md）
+### 汎用型番チートシート（usage/{カテゴリ名}/{74xNN}/{74xNN}.md）
 
 `overview/7400_series_ic_overview.json` を元に、汎用型番（`74xNN`）ごとのチートシートを生成します。
 
@@ -262,7 +309,7 @@ python3 scripts/generate_usage_cheatsheets.py
 
 複数 IC 連携のシリーズは `usage/A_combinated_samples/74x181,182/` のようにカンマ区切りでまとめる。
 
-### 必須記載項目
+#### 必須記載項目
 
 1. 回路概要
 2. 回路の仕様
@@ -276,7 +323,10 @@ python3 scripts/generate_usage_cheatsheets.py
 
 詳細は [AGENTS.md の回路設計ドキュメント作成ガイド](AGENTS.md#回路設計ドキュメント作成ガイドusage)を参照。
 
-## 🔌 デモ基板の製作（`pcb-demo/`）
+</details>
+
+<details>
+<summary><b>展示基板 Specimen Tile（<code>pcb-demo/</code>）</b>　現物を動かして見せる基板、タイルの一覧、ショールームとの連携</summary>
 
 収集した現物の DIP IC をソケットに挿し、**その IC が実際に動いている状態**で展示する基板群。
 「本物の元素を封入した周期表」の 7400 シリーズ版という位置づけ。
@@ -292,11 +342,27 @@ python3 scripts/generate_usage_cheatsheets.py
 | [`pcb-demo/PCBA_REVIEW_PROCEDURE.md`](pcb-demo/PCBA_REVIEW_PROCEDURE.md) | PCBA のチェック結果の反映と再レビューの手順 |
 | [`pcb-demo/index.md`](pcb-demo/index.md) | 型番別 KiCAD プロジェクト一覧 |
 
-## 🧩 回路構造と仮想 IC（`structures/`）
+![図3　DIP-14・16・20 を 20 ピンソケットへ挿したときの、ピン番号と接点番号の対応](docs/design/images/tile_contacts.png)
+
+![図4　ピン仕様からタイルの設計データとタイル一覧ができ、現物とショールームがそれを使う流れ](docs/design/images/tile_pipeline.png)
+
+タイルの一覧 [`pcb-demo/_carrier/tiles/index.json`](pcb-demo/_carrier/tiles/index.json) は、型番ごとの接点の構成（接点の名前・向き・部品）を機械で読める形にしたものです。VRChat のショールームなど、現物以外の展示もこの一覧を読みます。書式は [`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md) にあります。
+
+![図5　仮想 IC の型番のうち、タイルがあるもの・今の規則で作れるもの・規則の追加が要るもの](docs/design/images/tile_coverage.png)
+
+</details>
+
+<details>
+<summary><b>回路構造と仮想 IC（<code>structures/</code>）</b>　ゲートとトランジスタの構造、Unity・.NET・JavaScript の仮想 IC</summary>
 
 回路の中身（ゲートレベルの構造の型と、ロジックファミリ別のトランジスタレベルの構造）は、サブモジュール [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) にあります。Unity・.NET・JavaScript で動く仮想 IC も Structures 側で配布しています（導入方法は [`structures/unity/Documentation~/usage.md`](structures/unity/Documentation~/usage.md)）。収集済みの型番のうち仮想 IC にした範囲は [作業記録](work-in-progress/2026-12-10_expand_virtual_7400_catalog.md) にあります。
 
-## 🛡️ データ整合性の維持
+</details>
+
+<details>
+<summary><b>データ整合性と禁止事項</b>　JSON を直すときの決まり</summary>
+
+### データ整合性の維持
 
 このプロジェクトは複数の JSON ファイル間で整合性を保つ必要があります：
 
@@ -305,7 +371,7 @@ python3 scripts/generate_usage_cheatsheets.py
 - **配列順序**: PartNumber 昇順を維持
 - **型番表記**: 汎用表記（`74x00`）と実際の型番（`SN74HC00N`）を区別
 
-## 🚫 禁止事項
+### 禁止事項
 
 1. 既存データの意図しない改変
 2. PartNumber 体系の破壊（`74x`形式の維持）
@@ -313,7 +379,17 @@ python3 scripts/generate_usage_cheatsheets.py
 4. JSON スキーマの勝手な変更
 5. ファイル間の不整合を引き起こす操作
 
-## 📄 ライセンス
+</details>
+
+<details>
+<summary><b>参照リソース</b>　外部の一覧と開発ガイドライン</summary>
+
+- [List of 7400-series integrated circuits - Wikipedia](https://en.wikipedia.org/wiki/List_of_7400-series_integrated_circuits)
+- [AGENTS.md](AGENTS.md) - 詳細な開発ガイドライン（Codex・Claude・Copilot 共通の単一の正本）
+
+</details>
+
+## ライセンス
 
 MIT License（[LICENSE](LICENSE)）。
 
@@ -324,4 +400,4 @@ MIT License（[LICENSE](LICENSE)）。
 ---
 
 **管理者**: radiann-kswg
-**最終更新**: 2026 年 12 月 10 日
+**最終更新**: 2026 年 12 月 11 日
