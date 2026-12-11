@@ -1,6 +1,8 @@
 """タイルの図解のアートボード（.temp/diagrams/*.dc.html）を PNG に書き出す。
-<x-dc> の中身をそのまま HTML にして、ヘッドレスの Chrome か Edge で 2 倍の解像度で撮る。"""
+pcb_style.py で基板の見た目に変えてから、<x-dc> の中身を HTML にして、ヘッドレスの Chrome か Edge で 2 倍の解像度で撮る。
+フォントを置いたフォルダを環境変数 PCB_FONT_DIR に指定する（取得先は docs/design/images/README.md）。"""
 import re, sys, subprocess, pathlib, os, shutil
+from pcb_style import convert
 # ブラウザは環境変数 CHROME_PATH か PATH から探す（機械ごとの絶対パスをここに書かない）
 chrome = os.environ.get("CHROME_PATH") or next((w for w in map(shutil.which, ("chrome", "google-chrome", "chromium", "msedge")) if w), None)
 if not chrome or not os.path.exists(chrome):
@@ -12,7 +14,7 @@ tmp = here / "html"; tmp.mkdir(exist_ok=True)
 names = {"TileAnatomy": "tile_anatomy", "TileContacts": "tile_contacts", "TileCoverage": "tile_coverage", "TilePipeline": "tile_pipeline"}
 for n, png in names.items():
     if len(sys.argv) > 1 and n not in sys.argv[1:]: continue
-    s = (here / f"{n}.dc.html").read_text(encoding="utf-8")
+    s = convert((here / f"{n}.dc.html").read_text(encoding="utf-8"))
     inner = re.search(r"<x-dc>(.*)</x-dc>", s, re.S).group(1).replace("<helmet>", "").replace("</helmet>", "")
     h = int(re.search(r'"height":(\d+)', s).group(1))
     f = tmp / f"{n}.html"
