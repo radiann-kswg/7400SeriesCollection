@@ -9,9 +9,9 @@
 
 - `README.md`: 太字の要点 → 冒頭の図と早見表 → まず試す → 「詳しく」（章ごとの折りたたみ）→ ライセンス の順に組み直した。本文は元の内容を保っている。
 - `docs/design/images/*.png`（5 枚）: 基板の見た目で書き出し直した。緑の地、白のシルク、黒の IC、四隅の取付穴。線の色は金がデータ、水色が制御。
-- 書体: 本文はマルミーニャ、型番・信号名・ファイル名はでんきチップ、18 px 以上の行にある電気特性の値はヘッドアップデイジー（いずれも患者長ひっくさんのドットフォント）。フォントのファイルはリポジトリに入れていない。
+- 書体: 本文はマルミーニャ、型番・信号名・ファイル名はでんきチップ、18 px 以上の行にある電気特性の値はヘッドアップデイジー（いずれも患者長ひっくさんのドットフォント）。マルミーニャとでんきチップは `third_party/fonts/` のサブモジュール（ユーザーの選択で 3 リポジトリとも）、ヘッドアップデイジーは Git 管理外の手置き。
 - `scripts/pcb_style.py`（新規）: 白地のアートボードの色を対応表で写し、書体を当て、取付穴を足す。
-- `scripts/shoot_tile_diagrams.py`: 書き出しの前に `pcb_style.py` を通す。環境変数 `PCB_FONT_DIR` が要る。
+- `scripts/shoot_tile_diagrams.py`: 書き出しの前に `pcb_style.py` を通す。フォントは `third_party/fonts/` から読む（`PCB_FONT_DIR` で別の場所も指定できる）。
 - `docs/design/images/README.md`: 図の約束（配色・書体・フォントの取得先とライセンス）を書き直した。
 - `AGENTS.md`: スクリプトの一覧に `pcb_style.py` を足した。
 
@@ -21,7 +21,7 @@
 python scripts/shoot_tile_diagrams.py
 ```
 
-（`CHROME_PATH` と `PCB_FONT_DIR` を指定して実行。`collection_map.png` はキャンバスのアートボードを同じ変換に通して書き出した）
+（`CHROME_PATH` を指定して実行。`collection_map.png` はキャンバスのアートボードを同じ変換に通して書き出した）
 
 ## 検証結果
 
