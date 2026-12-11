@@ -277,7 +277,7 @@
 			(uuid "9a8b9ccb-05a5-4c65-a9df-f64a9daa8f1b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2876,7 +2876,7 @@
 			(uuid "17eb5220-9fe1-4e8a-a4ee-fab921e6b129")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3485,7 +3485,7 @@
 			(uuid "ffa86a10-0963-4925-a08f-4dfacc16be6a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3862,7 +3862,7 @@
 			(uuid "a98e7189-3d33-480e-ade6-94524b5f7fbc")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5252,7 +5252,7 @@
 			(uuid "27d7232a-5fb3-4680-bce0-ce1ab84dd0f0")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6467,7 +6467,7 @@
 			(uuid "17da27f2-01cd-449d-8e66-0eda0a7f7a53")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7259,7 +7259,7 @@
 			(uuid "53550839-83ca-4a8c-9ff1-7a2fed5c668b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8109,7 +8109,7 @@
 			(uuid "84b3475a-c98c-4139-b531-d36555a3eb96")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8535,7 +8535,7 @@
 			(uuid "f527d197-36d7-4355-91af-21376da2b2a1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9510,7 +9510,7 @@
 			(uuid "5165c7c9-b095-4ebc-b6a3-e0de8c22d18b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10609,7 +10609,7 @@
 			(uuid "e9245ce5-04f7-4820-8c3c-56fe5f80d116")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10803,7 +10803,7 @@
 			(uuid "f09cb9c3-e8c7-4357-b75f-d0e3bd0d5710")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10997,7 +10997,7 @@
 			(uuid "b41fed1d-63c8-498a-ac21-a688e7a538be")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11740,7 +11740,7 @@
 			(uuid "c31cde69-90cd-42a2-8195-7dd803cdc244")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11934,7 +11934,7 @@
 			(uuid "b5a80d1d-1d2b-40de-aaa9-b43cb00550c0")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12360,7 +12360,7 @@
 			(uuid "fc14ab53-1fd8-4c10-b47f-bcb9fdbcb302")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12968,7 +12968,7 @@
 			(uuid "bbe39c38-e36c-4521-98ed-f965c5c76ea7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15455,7 +15455,7 @@
 			(uuid "bfe09e62-e6d9-4c3c-8277-2f2d63eb1060")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/../../Specimen.3dshapes/SW_SPDT_Shouhan_MSS12C02LS.step"
 			(offset
 				(xyz 0 0 0)
 			)
