@@ -1,7 +1,10 @@
 """タイルの図解のアートボード（.temp/diagrams/*.dc.html）を PNG に書き出す。
 <x-dc> の中身をそのまま HTML にして、ヘッドレスの Chrome か Edge で 2 倍の解像度で撮る。"""
-import re, sys, subprocess, pathlib, os
-chrome = next(p for p in [r"C:\Program Files\Google\Chrome\Application\chrome.exe", r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe", r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"] if os.path.exists(p))
+import re, sys, subprocess, pathlib, os, shutil
+# ブラウザは環境変数 CHROME_PATH か PATH から探す（機械ごとの絶対パスをここに書かない）
+chrome = os.environ.get("CHROME_PATH") or next((w for w in map(shutil.which, ("chrome", "google-chrome", "chromium", "msedge")) if w), None)
+if not chrome or not os.path.exists(chrome):
+    sys.exit("Chrome か Edge が見つからない。環境変数 CHROME_PATH に実行ファイルを指定する")
 root = pathlib.Path(__file__).resolve().parents[1]
 here = root / ".temp/diagrams"
 out = root / "docs/design/images"
@@ -15,4 +18,6 @@ for n, png in names.items():
     f = tmp / f"{n}.html"
     f.write_text('<!doctype html><html lang="ja"><head><meta charset="utf-8"></head><body>' + inner + "</body></html>", encoding="utf-8")
     subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2", f"--window-size=1128,{h}", f"--screenshot={out / (png + '.png')}", f.as_uri()], check=True, capture_output=True)
+    if not (out / (png + ".png")).exists():
+        sys.exit(f"{png}.png を書き出せなかった")
     print(png, h, (out / (png + ".png")).stat().st_size)

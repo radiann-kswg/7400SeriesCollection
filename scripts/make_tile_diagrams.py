@@ -3,15 +3,15 @@
     python3 scripts/make_tile_diagrams.py   # .temp/diagrams/*.dc.html
     python scripts/shoot_tile_diagrams.py   # docs/design/images/tile_*.png（Chrome か Edge が要る）
 tiles/index.json と structures の仮想 IC の一覧から描くので、タイルが増えたら作り直す。"""
-import json, re, html, datetime
+import json, re, html
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / ".temp/diagrams"
 OUT.mkdir(parents=True, exist_ok=True)
 CAT = json.loads((ROOT / "pcb-demo/_carrier/tiles/index.json").read_text(encoding="utf-8"))
-SRC = ROOT.parent / "7400SeriesStructures/scripts/virtual_part_sources.json"
+SRC = ROOT / "structures/scripts/virtual_part_sources.json"
 if not SRC.exists():
-    SRC = ROOT / "structures/scripts/virtual_part_sources.json"
+    raise SystemExit(f"{SRC.relative_to(ROOT)} が無い（サブモジュール structures/ を取得する）")
 VIRT = json.loads(SRC.read_text(encoding="utf-8"))
 
 INK, GREY, LINE, FILL, RED = "#222222", "#5c6166", "#c9cdd2", "#f3f4f6", "#c8372d"
@@ -171,6 +171,7 @@ def coverage():
         pins = [x.rsplit(":", 1) for x in v["pinLayout"].split()]
         n = len(pins); dirs = [d for _, d in pins]
         if n > 20: return "big"
+        if n not in (14, 16, 20): return "no"
         if any(d.startswith("bidir") for d in dirs): return "no"
         if dirs[-1] != "power" or dirs[n // 2 - 1] != "ground" or dirs.count("power") != 1 or dirs.count("ground") != 1: return "no"
         return "todo"
@@ -195,8 +196,8 @@ def coverage():
             b.append(chip(64 + (i % 12) * 84, y + (i // 12) * 34, p, "tile"))
         y += ((len(only_tile) + 11) // 12) * 34 + 12
     H = y + 132
-    foot = (f"「回路の規則を足す必要がある」は、双方向のピンがある型番と、電源が角のピンに無い型番。判定は仮想 IC のピン一覧からの機械的な見立てで、タイルを作るときは一次資料で確かめる。<br>"
-            f"{datetime.date.today().isoformat()} 時点。タイルが増えたら描き直す。")
+    foot = (f"「回路の規則を足す必要がある」は、双方向のピンがある型番、電源が角のピンに無い型番、14・16・20 ピン以外の型番。判定は仮想 IC のピン一覧からの機械的な見立てで、タイルを作るときは一次資料で確かめる。<br>"
+            f"タイルや仮想 IC が増えたら描き直す。")
     return page("TileCoverage", "仮想 IC のうち、どの型番にタイルがあるか",
                 f"マス 1 つが {m('structures/')} の仮想 IC 1 型番。黒いマスは、現物を挿して動かせるタイルの設計がある。", H, b, foot)
 
