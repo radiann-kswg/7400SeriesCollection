@@ -14,12 +14,16 @@
 | `tile_coverage.png` | TileCoverage | 仮想 IC の型番のうち、タイルがあるもの・今の規則で作れるもの・規則の追加が要るもの | `pcb-demo/_carrier/tiles/index.json`、`structures/scripts/virtual_part_sources.json` |
 | `tile_pipeline.png` | TilePipeline | ピン仕様からタイルの設計データとタイル一覧ができ、現物とショールームがそれを使う流れ | `pcb-demo/REQUIREMENTS.md` D36〜D41、`pcb-demo/_carrier/README.md` |
 
-書き出し: `collection_map.png` は 2026-12-10、`tile_*.png` は 2026-12-11。
+書き出し: 2026-12-11（5 枚とも基板の見た目に変えて書き出し直しました）。
 
-`tile_*.png` の 4 枚は `scripts/make_tile_diagrams.py` がアートボード（`.temp/diagrams/*.dc.html`）を作り、`scripts/shoot_tile_diagrams.py` が PNG に書き出します。タイル一覧と仮想 IC の一覧から描くので、タイルが増えたら作り直してキャンバスにも送ります。`tile_coverage.png` の「作れる・規則の追加が要る」は仮想 IC のピン一覧からの機械的な見立てで、一次資料の確認に代わるものではありません。
+`tile_*.png` の 4 枚は `scripts/make_tile_diagrams.py` がアートボード（`.temp/diagrams/*.dc.html`）を作り、`scripts/shoot_tile_diagrams.py` が `scripts/pcb_style.py` で基板の見た目に変えてから PNG に書き出します（フォントを置いたフォルダを環境変数 `PCB_FONT_DIR` に、ブラウザを `CHROME_PATH` に指定します）。タイル一覧と仮想 IC の一覧から描くので、タイルが増えたら作り直してキャンバスにも送ります。`tile_coverage.png` の「作れる・規則の追加が要る」は仮想 IC のピン一覧からの機械的な見立てで、一次資料の確認に代わるものではありません。
 
 ## 図の約束
 
-- 太い枠の箱は軸になるデータと現物、灰色の箱は読み物、破線の枠は Git 管理外の範囲です。
-- 文字は図の幅 1128 px に対して 13 px 以上です。
-- 書体は見出しが明朝（Noto Serif JP）、本文がゴシック（BIZ UDP ゴシック）、ファイル名が等幅です。
+- 図は基板の見た目にそろえています（2026-12-11 から）。緑の地が基板、白い字と線がシルク、四隅の金の輪が取付穴です。線の色は、金がデータ、水色が制御です。
+- 太い枠の箱は軸になるデータと現物、細い枠の箱は読み物、破線の枠は Git 管理外の範囲です。
+- 文字は図の幅 1128 px に対して 12 px 以上です。
+- 書体はドット文字の 3 つで、どれも患者長ひっく（hicc）さんの作です。本文がマルミーニャ（x12y12pxMaruMinya、SIL OFL 1.1）、型番・信号名・ファイル名がでんきチップ（x8y12pxDenkiChip、SIL OFL 1.1）、18 px 以上の行にある電気特性の値（電圧・抵抗・時間など）がヘッドアップデイジー（x14y24pxHeadUpDaisy、作者サイトの独自ライセンス）です。でんきチップに無い Ω は、線の太さがそろうようにヘッドアップデイジーを倍の大きさで補います。
+- フォントのファイルはこのリポジトリに入れていません。図に描いた画像だけを置いています。取得先は GitHub の `hicchicc/x12y12pxMaruMinya`・`hicchicc/x8y12pxDenkiChip` と、作者サイト（`hicchicc.github.io/00ff/`）の `x14y24pxHeadUpDaisy.ttf` です。
+- ドットをくずさないよう、文字は 12 px の倍数（ヘッドアップデイジーは 24 px）にそろえ、2 倍の解像度で書き出します。
+- キャンバスのアートボードも同じ見た目です。`pcb_style.py` は白地のアートボードの色を対応表で写し、書体を当て、取付穴を足します。
