@@ -33,3 +33,8 @@ python scripts/shoot_tile_diagrams.py
 
 - ヘッドアップデイジーは作者サイトの独自ライセンス版（OFL 版は未公開）。OFL 版が出たら取得先を差し替える。
 - 「データの流れ」の図（README 用）は未作成。
+
+## 追記: データの流れの図
+
+- `docs/design/images/data_flow.png` を新しく作り、README の「データファイル」に図3として入れた（後ろの図は番号を 1 つずつ送った）。内容は `scripts/split_overview_by_logic_category.py`・`merge_fp.py`・`autofill_gottenitems.py` の入出力を読んで確かめた。`getstarting/` の中身は図に写していない（フォルダ名だけ）。
+- 「残課題」の「データの流れ」の図は解消。

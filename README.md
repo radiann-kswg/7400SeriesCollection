@@ -75,7 +75,7 @@ sh scripts/setup-dev.sh
 │       │   └── SN74{ABT,AHC,ALS,AS,F,HC,LS,S}/
 │       ├── TOSHIBA/
 │       └── UTC(UnisonicTechnologies)/
-├── docs/design/images/                   # 概要の図（この README の図1）
+├── docs/design/images/                   # 概要の図（この README の図1〜6）
 ├── getstarting/                          # 入手・購入管理【git 管理外】
 │   ├── 7400_series_ic_collection_acquisition_history.json
 │   ├── 7400_series_ic_purchase_plan_normal_or_lower.json
@@ -104,6 +104,8 @@ sh scripts/setup-dev.sh
 
 <details>
 <summary><b>データファイル</b>　マスター、入手管理、データシート管理の JSON</summary>
+
+![図3　マスターと入手履歴から、分類別の一覧・購入予定・データシートの収集状況ができる流れ](docs/design/images/data_flow.png)
 
 ### マスターデータ
 
@@ -342,13 +344,13 @@ python3 scripts/generate_usage_cheatsheets.py
 | [`pcb-demo/PCBA_REVIEW_PROCEDURE.md`](pcb-demo/PCBA_REVIEW_PROCEDURE.md) | PCBA のチェック結果の反映と再レビューの手順 |
 | [`pcb-demo/index.md`](pcb-demo/index.md) | 型番別 KiCAD プロジェクト一覧 |
 
-![図3　DIP-14・16・20 を 20 ピンソケットへ挿したときの、ピン番号と接点番号の対応](docs/design/images/tile_contacts.png)
+![図4　DIP-14・16・20 を 20 ピンソケットへ挿したときの、ピン番号と接点番号の対応](docs/design/images/tile_contacts.png)
 
-![図4　ピン仕様からタイルの設計データとタイル一覧ができ、現物とショールームがそれを使う流れ](docs/design/images/tile_pipeline.png)
+![図5　ピン仕様からタイルの設計データとタイル一覧ができ、現物とショールームがそれを使う流れ](docs/design/images/tile_pipeline.png)
 
 タイルの一覧 [`pcb-demo/_carrier/tiles/index.json`](pcb-demo/_carrier/tiles/index.json) は、型番ごとの接点の構成（接点の名前・向き・部品）を機械で読める形にしたものです。VRChat のショールームなど、現物以外の展示もこの一覧を読みます。書式は [`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md) にあります。
 
-![図5　仮想 IC の型番のうち、タイルがあるもの・今の規則で作れるもの・規則の追加が要るもの](docs/design/images/tile_coverage.png)
+![図6　仮想 IC の型番のうち、タイルがあるもの・今の規則で作れるもの・規則の追加が要るもの](docs/design/images/tile_coverage.png)
 
 </details>
 
