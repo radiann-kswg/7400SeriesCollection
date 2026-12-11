@@ -1,6 +1,6 @@
 """タイルの図解のアートボード（.temp/diagrams/*.dc.html）を PNG に書き出す。
 pcb_style.py で基板の見た目に変えてから、<x-dc> の中身を HTML にして、ヘッドレスの Chrome か Edge で 2 倍の解像度で撮る。
-フォントを置いたフォルダを環境変数 PCB_FONT_DIR に指定する（取得先は docs/design/images/README.md）。"""
+フォントは third_party/fonts から読む（サブモジュールの取得と、手で置く 1 ファイルは docs/design/images/README.md）。"""
 import re, sys, subprocess, pathlib, os, shutil
 from pcb_style import convert
 # ブラウザは環境変数 CHROME_PATH か PATH から探す（機械ごとの絶対パスをここに書かない）

@@ -7,7 +7,7 @@
 等幅の書体を指定した要素には data-em を付け、型番や信号名の書体（でんきチップ）を当てる。本文はマルミーニャ。
 18 px 以上の行にある電気特性の値（170 V、2.5 µs など）には data-el を付け、値の書体（ヘッドアップデイジー、24 px）を当てる。
 でんきチップに無い字（Ω）は data-fill を付け、値の書体を倍の大きさで補う。
-フォントは環境変数 PCB_FONT_DIR のフォルダから読む（取得先は docs/design/images/README.md）。
+フォントは third_party/fonts（サブモジュールと、手で置くヘッドアップデイジー）から読む。取得先は docs/design/images/README.md。
 ドットの書体なので、文字の大きさは 12・18・24・30・36 px にそろえる（2 倍で書き出すと 12 px の整数倍になる）。
 対応表に無い色は変えずに残し、最後に一覧を出す。"""
 import re, sys, pathlib
@@ -138,7 +138,7 @@ def electrical(html):
         out.append(t)
     return ''.join(out)
 
-FONT_FILES = {  # PCB_FONT_DIR（フォントを置いたフォルダ）からの相対パス
+FONT_FILES = {  # third_party/fonts（または PCB_FONT_DIR）からの相対パス
     'MaruMinya': 'x12y12pxMaruMinya/fonts/ttf/x12y12pxMaruMinya.ttf',
     'DenkiChip': 'x8y12pxDenkiChip/fonts/ttf_no-bitmap/x8y12pxDenkiChip.ttf',
     'HeadUpDaisy': 'x14y24pxHeadUpDaisy.ttf',
@@ -146,9 +146,12 @@ FONT_FILES = {  # PCB_FONT_DIR（フォントを置いたフォルダ）から�
 def font_css():
     """書体の指定。フォントは data URI で埋め込む（書き出し用の一時ファイルにだけ入り、リポジトリには入らない）。"""
     import base64, os
-    d = os.environ.get('PCB_FONT_DIR')
-    if not d or not all((pathlib.Path(d) / f).is_file() for f in FONT_FILES.values()):
-        sys.exit('フォントが見つからない。環境変数 PCB_FONT_DIR に、x12y12pxMaruMinya と x8y12pxDenkiChip を clone し、x14y24pxHeadUpDaisy.ttf を置いたフォルダを指定する'
+    # 既定はサブモジュールのある third_party/fonts。別の場所に置いたときは環境変数 PCB_FONT_DIR で指定する
+    d = os.environ.get('PCB_FONT_DIR') or pathlib.Path(__file__).resolve().parents[1] / 'third_party/fonts'
+    missing = [f for f in FONT_FILES.values() if not (pathlib.Path(d) / f).is_file()]
+    if missing:
+        sys.exit('フォントが見つからない: ' + ', '.join(missing) + '。git submodule update --init third_party/fonts/x12y12pxMaruMinya'
+                 ' third_party/fonts/x8y12pxDenkiChip を実行し、x14y24pxHeadUpDaisy.ttf を third_party/fonts/ に置く'
                  '（取得先は docs/design/images/README.md）')
     def face(fam):
         b = base64.b64encode((pathlib.Path(d) / FONT_FILES[fam]).read_bytes()).decode()
