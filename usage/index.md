@@ -2,6 +2,10 @@
 
 このディレクトリは、7400シリーズICの **実回路例** と、汎用型番（`74xNN`）単位の **チートシート** を、カテゴリ別に統合して置きます。
 
+照合済みの動作例には、操作と期待結果を並べた図があります。[図の読み方](../docs/design/usage.md) · [74x245 でバスの向きを変える](./09_registers/74x245/74x245.md)
+
+[![74x245 の転送を A→B から B→A へ切り替える。出力を解放してから方向を変える](./09_registers/74x245/operation.png)](./09_registers/74x245/74x245.md)
+
 ## 用途から探す
 
 | やりたいこと | 動作例 |
@@ -22,7 +26,7 @@
 | LCD に途中の値を呼び出す、先頭のゼロを消す | [74x945](./06_encoders_decoders/74x945/74x945.md) · [74x947](./06_encoders_decoders/74x947/74x947.md) |
 | パルスを整形する、アナログ信号を切り替える | [74x123](./16_analog_mixed_signal/74x123/74x123.md) · [74x4051](./07_data_selectors_mux_demux/74x4051/74x4051.md) |
 
-[4000 系の動作例と端子・電源の比較](../series4000/usage/index.md)も参照できる。GitHub でサブモジュールを直接たどれないときは[4000SeriesCollection の目次](https://github.com/radiann-kswg/4000SeriesCollection/blob/9d8cf6fac0bd6feb8eb276709bfbc1f93bcd2735/usage/index.md)を開く。番号の一致だけで置換を判断しない。
+[4000 系の動作例と端子・電源の比較](../series4000/usage/index.md)も参照できる。GitHub でサブモジュールを直接たどれないときは[4000SeriesCollection の目次](https://github.com/radiann-kswg/4000SeriesCollection/blob/a8e1d463e024b64d5a500feecade9b5bf8ae6163/usage/index.md)を開く。番号の一致だけで置換を判断しない。
 
 ## カテゴリ一覧
 
