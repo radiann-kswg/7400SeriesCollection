@@ -5486,5 +5486,95 @@
         "LocalCheckedAt": "2026-11-23"
       }
     ]
+  },
+  {
+    "PartNumber": "74x4049",
+    "Sources": [
+      {
+        "ExactPartNumber": "TC74HC4049P",
+        "Manufacturer": "TOSHIBA",
+        "DocumentId": "",
+        "Revision": "1986 databook",
+        "Url": "https://bitsavers.trailing-edge.com/components/toshiba/_dataBook/1986_Toshiba_Logic_TC74HC_Series.pdf#page=583",
+        "LastAccessed": "2026-12-12",
+        "Notes": "Toshiba America 1986 Logic TC74HC SeriesのTC74HC4049P/F（PRELIMINARY）。印刷 p.580〜582、PDF pp.583〜585。所蔵のTC74HC4049APとは別表記（A付きの版の個別資料は未入手）。",
+        "LocalPath": "datasheets/_download/TOSHIBA/_databooks/1986_Toshiba_Logic_TC74HC_Series.pdf",
+        "LocalBytes": 23616851,
+        "LocalSha256": "c583041228cb88a50e6a67b2c8a44f1708839c33e0baab99b7a0af41c6397ee0",
+        "LocalCheckedAt": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "PartNumber": "74x4050",
+    "Sources": [
+      {
+        "ExactPartNumber": "TC74HC4050P",
+        "Manufacturer": "TOSHIBA",
+        "DocumentId": "",
+        "Revision": "1986 databook",
+        "Url": "https://bitsavers.trailing-edge.com/components/toshiba/_dataBook/1986_Toshiba_Logic_TC74HC_Series.pdf#page=583",
+        "LastAccessed": "2026-12-12",
+        "Notes": "Toshiba America 1986 Logic TC74HC SeriesのTC74HC4050P/F（PRELIMINARY）。印刷 p.580〜582、PDF pp.583〜585。所蔵のTC74HC4050APとは別表記（A付きの版の個別資料は未入手）。",
+        "LocalPath": "datasheets/_download/TOSHIBA/_databooks/1986_Toshiba_Logic_TC74HC_Series.pdf",
+        "LocalBytes": 23616851,
+        "LocalSha256": "c583041228cb88a50e6a67b2c8a44f1708839c33e0baab99b7a0af41c6397ee0",
+        "LocalCheckedAt": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "PartNumber": "74x4052",
+    "Sources": [
+      {
+        "ExactPartNumber": "TC74HC4052AP",
+        "Manufacturer": "TOSHIBA",
+        "DocumentId": "",
+        "Revision": "2014-03-01",
+        "Url": "https://akizukidenshi.com/goodsaffix/TC74HC4051_TC74HC4052_TC74HC4053.pdf",
+        "LastAccessed": "2026-12-12",
+        "Notes": "東芝 TC74HC4051,4052,4053AP/AF/AFT 日本語版（2014-03-01）。東芝の製品ページは2026-12-12時点で削除済みのため、秋月電子通商の掲載分を取得。p.2 ピン接続図、p.3 真理値表、p.5 絶対最大定格・動作範囲、p.6 DC特性。",
+        "LocalPath": "datasheets/_download/TOSHIBA/TC74HC4051AP,TC74HC4052AP,TC74HC4053AP.PDF",
+        "LocalBytes": 390846,
+        "LocalSha256": "89eebb9ebc74034a37c0d6cf14459b6ef9bdd2a593d24138b453216f9482c110",
+        "LocalCheckedAt": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "PartNumber": "74x4053",
+    "Sources": [
+      {
+        "ExactPartNumber": "TC74HC4053AP",
+        "Manufacturer": "TOSHIBA",
+        "DocumentId": "",
+        "Revision": "2014-03-01",
+        "Url": "https://akizukidenshi.com/goodsaffix/TC74HC4051_TC74HC4052_TC74HC4053.pdf",
+        "LastAccessed": "2026-12-12",
+        "Notes": "東芝 TC74HC4051,4052,4053AP/AF/AFT 日本語版（2014-03-01）。東芝の製品ページは2026-12-12時点で削除済みのため、秋月電子通商の掲載分を取得。p.2 ピン接続図、p.3 真理値表、p.5 絶対最大定格・動作範囲、p.6 DC特性。",
+        "LocalPath": "datasheets/_download/TOSHIBA/TC74HC4051AP,TC74HC4052AP,TC74HC4053AP.PDF",
+        "LocalBytes": 390846,
+        "LocalSha256": "89eebb9ebc74034a37c0d6cf14459b6ef9bdd2a593d24138b453216f9482c110",
+        "LocalCheckedAt": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "PartNumber": "74x40105",
+    "Sources": [
+      {
+        "ExactPartNumber": "TC74HC40105AP",
+        "Manufacturer": "TOSHIBA",
+        "DocumentId": "",
+        "Revision": "2014-03-01",
+        "Url": "https://hkjdwchip.com/image//files/toshiba-tc74hc40105aff-datasheets-3593.pdf",
+        "LastAccessed": "2026-12-12",
+        "Notes": "東芝 TC74HC40105AP/AF 英語版（2014-03-01、各頁に Not Recommended for New Design の透かしと Downloaded from Arrow.com の印字）。東芝の製品ページは削除済みのため、販売店サイトの写しを取得。p.2 ピン配置、p.4 機能説明・絶対最大定格、p.5 動作範囲・DC特性。",
+        "LocalPath": "datasheets/_download/TOSHIBA/TC74HC40105AP.PDF",
+        "LocalBytes": 327370,
+        "LocalSha256": "32b016603bc8fcd91a46a61bf28bb8bb0a3841848252fc7b35db6be6143c0ea6",
+        "LocalCheckedAt": "2026-12-12"
+      }
+    ]
   }
 ]
