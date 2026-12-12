@@ -1,0 +1,22 @@
+# 4000SeriesCollection を `series4000/` サブモジュールとして追加
+
+## 目的
+
+CMOS 4000 シリーズの実品を収録する別リポジトリ [4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection) を、本リポジトリから参照できるようにする。`74x40NN`・`74x4010N` の `CompatiblePartNumbers`（`40x02` の形）の参照先になる。
+
+## 変更点
+
+- `.gitmodules` と `series4000/`: サブモジュールを追加した。参照先は 4000SeriesCollection の main の 4898eb1。
+- `AGENTS.md`: 「4000 シリーズ（`series4000/` サブモジュール）」の節を追加した（対応の持ち方、突き合わせのコマンド、編集は 4000 側で行うこと、片方向であること）。
+- `README.md`: フォルダの構成に `series4000/` を足し、`CompatiblePartNumbers` の説明に突き合わせのコマンドを足した。
+
+## 検証結果
+
+- `python series4000/scripts/check_overview.py --crossref overview/7400_series_ic_overview.json`: 4000 側 140 件、7400 側との対応は一致 27 組、食い違い 0 件。
+- 本リポジトリのスクリプトが走査するのは `usage/`・`datasheets/`・`pcb-demo/`・`overview/` の下で、`series4000/` は対象にならない（`scripts/*.py` の `glob`・`rglob` の起点を確認）。
+
+## 残課題
+
+- 7400SeriesProcessor は `collection/` をサブモジュールに持つ。入れ子のサブモジュールは初期化しない決まりなので、`collection/series4000` は空のままになる。Processor 側の文書への追記は、Processor の `collection` の参照先を進めるときに行う。
+- 7400SeriesStructures への 4000B の構造頁の追加は未着手。
+- 4000 側の機能未照合 112 型番の照合が進んだら、サブモジュールの参照先を進める。
