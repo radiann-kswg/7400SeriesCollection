@@ -106,6 +106,7 @@ sh scripts/setup-dev.sh
 │   ├── refine_descriptions.py           # 説明文洗練化
 │   ├── split_overview_by_logic_category.py # overviewを論理分類で分割
 │   └── sort_datasheet_by_partnumber.py  # データシートソート
+├── series4000/                           # 【サブモジュール】CMOS 4000 シリーズの収集データベース（4000SeriesCollection）
 ├── structures/                           # 【サブモジュール】回路構造資料と仮想 IC（7400SeriesStructures）
 ├── third_party/fonts/                    # 【サブモジュール】図に使う書体
 ├── work-in-progress/                     # 調査と照合の記録
@@ -144,6 +145,12 @@ sh scripts/setup-dev.sh
 `CompatiblePartNumbers` は、資料で機能上の対応を確認できた場合に記載する任意の文字列配列。
 `74x40103` では `["40x103"]`、`74x141` では `["K1x551D1"]` とする。分類別 JSON にも同じ値を収録する。
 特定のロジックファミリだけに対応する場合がある。たとえば `74x53` の `K1x31LR3` は `74H53` に対応する。 [互換番号の照合記録](work-in-progress/2026-12-08_compatible_part_numbers.md)
+
+`40x` で始まる互換番号は、サブモジュール [`series4000/`](https://github.com/radiann-kswg/4000SeriesCollection)（4000SeriesCollection）の汎用型番に対応する。4000 側のマスターにも逆向きの `74x40NN` を書き、次のコマンドで両方向を突き合わせる。
+
+```sh
+python series4000/scripts/check_overview.py --crossref overview/7400_series_ic_overview.json
+```
 部品を置き換える際は、選んだ実型番の資料でピン配置、動作条件および電気特性を確認する。
 
 **レア度分類**:
