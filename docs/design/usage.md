@@ -10,6 +10,14 @@
 
 次に [74x245](../../usage/09_registers/74x245/74x245.md) の転送結果を左からたどる。両側を解放したまま方向を変える区間が中央の2列に当たる。出力を禁止した後は、実際に解放されるまでの時間を取る。
 
+## 似た型番を並べて比べる
+
+型番ごとの図は1型番の動作例を追う。下の比較図は、取り違えやすい型番を同じ向き・同じ段階で並べたもの。
+
+[![74x244 は第1組が L と H を出す間も第2組は Z。74x245 は A から B、出力禁止、方向変更、B から A の順で、中央の2段階は両側を解放する](images/usage_bus_turnaround.png)](../../usage/09_registers/74x245/74x245.md)
+
+金の塗りつぶしの矢印は IC の出力、白抜きの矢印は外部の駆動、破線は解放した出力。[74x244](../../usage/01_buffers_inverters/74x244/74x244.md) と [74x245](../../usage/09_registers/74x245/74x245.md) の動作例から描いた。4000 系の比較図（表示の保持と消灯、アナログスイッチの切替、並列入力の取込み）は [4000 系の図の読み方](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/docs/design/usage.md)にある。
+
 ## 記号の読み方
 
 | 表記 | 読み方 |
@@ -49,3 +57,5 @@ python scripts/make_usage_diagrams.py --check
 ```
 
 [描画スクリプト](../../scripts/make_usage_diagrams.py) は照合欄の実型番を読み、[基板の配色](../../scripts/pcb_style.py)と[既存の書体](images/README.md)で図を作る。`--check` は型番の対応・画像リンク・表示幅・再描画した画素を検査する。本文の操作と期待結果が図と一致するかは別途読んで確認する。4000 系は[独立した作業コピー](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/docs/design/usage.md)を `--root` で指定する。
+
+比較図は [作図スクリプト](../../scripts/make_usage_comparisons.py) が基板の見た目で直接描く。Chrome か Edge を環境変数 `CHROME_PATH` に指定して `python scripts/make_usage_comparisons.py` を実行すると、アートボード（`.temp/diagrams/*.dc.html`）と PNG を書き出す。4000 系の3枚は隣の作業コピー `../4000SeriesCollection` に置く。描く値はスクリプトの中に持つので、型番ページの動作例を変えたときは読み合わせる。
