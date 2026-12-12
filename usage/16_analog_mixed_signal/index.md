@@ -12,6 +12,9 @@
 - [74x325](./74x325/74x325.md) — dual voltage-controlled oscillator (or crystal controlled), complementary outputs (analog)
 - [74x326](./74x326/74x326.md) — dual voltage-controlled oscillator (or crystal controlled), enable, complementary outputs (analog)
 - [74x327](./74x327/74x327.md) — dual voltage-controlled oscillator (or crystal controlled) (analog)
+- [74x4016](./74x4016/74x4016.md) — quad independently controlled bilateral analog switch
+- [74x4046](./74x4046/74x4046.md) — PLL with an integrated voltage-controlled oscillator
+- [74x4066](./74x4066/74x4066.md) — quad independently controlled bilateral SPST analog switch
 - [74x422](./74x422/74x422.md) — Retriggerable monostable multivibrators, two inputs
 - [74x423](./74x423/74x423.md) — Dual retriggerable monostable multivibrator
 - [74x500](./74x500/74x500.md) — 6-bit flash analog-to-digital converter (ADC)
@@ -43,4 +46,4 @@
 
 ---
 
-生成日時: 2026-02-14
+生成日時: 2026-12-12

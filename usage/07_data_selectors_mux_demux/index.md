@@ -21,6 +21,10 @@
 - [74x357](./74x357/74x357.md) — 8-line to 1-line data selector/multiplexer, edge-triggered registers, open-collector
 - [74x398](./74x398/74x398.md) — quad 2-input multiplexers, storage and complementary outputs
 - [74x399](./74x399/74x399.md) — Quad 2-input multiplexer with storage, positive-edge-triggered, true outputs
+- [74x4051](./74x4051/74x4051.md) — 8-channel bidirectional analog multiplexer/demultiplexer
+- [74x4052](./74x4052/74x4052.md) — dual 4-channel bidirectional analog multiplexer/demultiplexer
+- [74x4053](./74x4053/74x4053.md) — triple 2-channel bidirectional analog multiplexer/demultiplexer
+- [74x4067](./74x4067/74x4067.md) — 16-channel bidirectional analog multiplexer/demultiplexer
 - [74x604](./74x604/74x604.md) — Octal 2-input multiplexer with latch, high-speed, three-state
 - [74x605](./74x605/74x605.md) — Octal 2-input multiplexer with latch, high-speed, open-collector
 - [74x606](./74x606/74x606.md) — Octal 2-input multiplexer with latch, glitch-free, three-state
@@ -57,4 +61,4 @@
 
 ---
 
-生成日時: 2026-12-03
+生成日時: 2026-12-12

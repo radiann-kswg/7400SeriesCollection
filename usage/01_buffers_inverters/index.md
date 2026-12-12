@@ -43,6 +43,8 @@
 - [74x38](./74x38/74x38.md) — Quad 2-input NAND buffer/driver with open-collector outputs
 - [74x39](./74x39/74x39.md) — Quad 2-input AND buffer/driver with open-collector outputs
 - [74x40](./74x40/74x40.md) — Hex inverter buffer/driver with open-collector outputs
+- [74x4049](./74x4049/74x4049.md) — hex inverting buffer with high-to-low level shifting
+- [74x4050](./74x4050/74x4050.md) — hex non-inverting buffer with high-to-low level shifting
 - [74x425](./74x425/74x425.md) — Quad bus buffers, active-low enables
 - [74x426](./74x426/74x426.md) — Quad bus buffers, active-high enables
 - [74x465](./74x465/74x465.md) — Octal buffer/line driver, non-inverting, three-state
@@ -71,4 +73,4 @@
 
 ---
 
-生成日時: 2026-02-14
+生成日時: 2026-12-12
