@@ -398,7 +398,7 @@
   {
     "PartNumber": "74x4049",
     "CompatiblePartNumbers": [
-      "40x49"
+      "4049"
     ],
     "Description": "hex inverting buffer with high-to-low level shifting",
     "Description_JP": "6回路反転バッファ（高レベル側から低レベル側へレベルシフト）",
@@ -407,7 +407,7 @@
   {
     "PartNumber": "74x4050",
     "CompatiblePartNumbers": [
-      "40x50"
+      "4050"
     ],
     "Description": "hex non-inverting buffer with high-to-low level shifting",
     "Description_JP": "6回路非反転バッファ（高レベル側から低レベル側へレベルシフト）",

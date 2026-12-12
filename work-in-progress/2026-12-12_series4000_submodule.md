@@ -2,7 +2,7 @@
 
 ## 目的
 
-CMOS 4000 シリーズの実品を収録する別リポジトリ [4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection) を、本リポジトリから参照できるようにする。`74x40NN`・`74x4010N` の `CompatiblePartNumbers`（`40x02` の形）の参照先になる。
+CMOS 4000 シリーズの実品を収録する別リポジトリ [4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection) を、本リポジトリから参照できるようにする。`74x40NN`・`74x4010N` の `CompatiblePartNumbers`（`4002` の形）の参照先になる。
 
 ## 変更点
 

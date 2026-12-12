@@ -50,7 +50,7 @@
   {
     "PartNumber": "74x4002",
     "CompatiblePartNumbers": [
-      "40x02"
+      "4002"
     ],
     "Description": "dual 4-input NOR gate",
     "Description_JP": "2回路4入力NORゲート",
@@ -59,7 +59,7 @@
   {
     "PartNumber": "74x4072",
     "CompatiblePartNumbers": [
-      "40x72"
+      "4072"
     ],
     "Description": "dual 4-input OR gate",
     "Description_JP": "2回路4入力ORゲート",
@@ -68,7 +68,7 @@
   {
     "PartNumber": "74x4075",
     "CompatiblePartNumbers": [
-      "40x75"
+      "4075"
     ],
     "Description": "triple 3-input OR gate",
     "Description_JP": "3回路3入力ORゲート",
@@ -77,7 +77,7 @@
   {
     "PartNumber": "74x4078",
     "CompatiblePartNumbers": [
-      "40x78"
+      "4078"
     ],
     "Description": "8-input gate with complementary OR and NOR outputs",
     "Description_JP": "8入力ゲート（ORとNORの相補出力）",

@@ -230,7 +230,7 @@
   {
     "PartNumber": "74x4016",
     "CompatiblePartNumbers": [
-      "40x16"
+      "4016"
     ],
     "Description": "quad independently controlled bilateral analog switch",
     "Description_JP": "4回路双方向アナログスイッチ（各回路を独立制御）",
@@ -239,7 +239,7 @@
   {
     "PartNumber": "74x4046",
     "CompatiblePartNumbers": [
-      "40x46"
+      "4046"
     ],
     "Description": "PLL with an integrated voltage-controlled oscillator",
     "Description_JP": "電圧制御発振器（VCO）内蔵PLL",
@@ -248,7 +248,7 @@
   {
     "PartNumber": "74x4066",
     "CompatiblePartNumbers": [
-      "40x66"
+      "4066"
     ],
     "Description": "quad independently controlled bilateral SPST analog switch",
     "Description_JP": "4回路双方向SPSTアナログスイッチ（各回路を独立制御）",

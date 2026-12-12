@@ -152,7 +152,7 @@
   {
     "PartNumber": "74x4017",
     "CompatiblePartNumbers": [
-      "40x17"
+      "4017"
     ],
     "Description": "5-stage Johnson decade counter with 10 decoded outputs",
     "Description_JP": "5段ジョンソン10進カウンタ（10本のデコード出力）",
@@ -161,7 +161,7 @@
   {
     "PartNumber": "74x4020",
     "CompatiblePartNumbers": [
-      "40x20"
+      "4020"
     ],
     "Description": "14-stage binary ripple counter",
     "Description_JP": "14段2進リップルカウンタ",
@@ -170,7 +170,7 @@
   {
     "PartNumber": "74x4022",
     "CompatiblePartNumbers": [
-      "40x22"
+      "4022"
     ],
     "Description": "4-stage Johnson divide-by-8 counter with 8 decoded outputs",
     "Description_JP": "4段ジョンソン8進カウンタ（8本のデコード出力）",
@@ -179,7 +179,7 @@
   {
     "PartNumber": "74x4024",
     "CompatiblePartNumbers": [
-      "40x24"
+      "4024"
     ],
     "Description": "7-stage binary ripple counter",
     "Description_JP": "7段2進リップルカウンタ",
@@ -188,7 +188,7 @@
   {
     "PartNumber": "74x4040",
     "CompatiblePartNumbers": [
-      "40x40"
+      "4040"
     ],
     "Description": "12-stage binary ripple counter",
     "Description_JP": "12段2進リップルカウンタ",
@@ -197,7 +197,7 @@
   {
     "PartNumber": "74x4059",
     "CompatiblePartNumbers": [
-      "40x59"
+      "4059"
     ],
     "Description": "presettable divide-by-N down counter",
     "Description_JP": "分周比設定式ダウンカウンタ（N分周）",
@@ -206,7 +206,7 @@
   {
     "PartNumber": "74x4060",
     "CompatiblePartNumbers": [
-      "40x60"
+      "4060"
     ],
     "Description": "14-stage binary ripple counter with oscillator",
     "Description_JP": "発振回路付き14段2進リップルカウンタ",
@@ -221,7 +221,7 @@
   {
     "PartNumber": "74x40102",
     "CompatiblePartNumbers": [
-      "40x102"
+      "40102"
     ],
     "Description": "presettable synchronous two-decade BCD down counter with terminal-count output",
     "Description_JP": "プリセット付き2桁BCDダウンカウンタ（各段を同一クロックで更新、終端カウント出力付き）",
@@ -230,7 +230,7 @@
   {
     "PartNumber": "74x40103",
     "CompatiblePartNumbers": [
-      "40x103"
+      "40103"
     ],
     "Description": "presettable synchronous 8-bit binary down counter with terminal-count output",
     "Description_JP": "プリセット付き8ビット2進ダウンカウンタ（各段を同一クロックで更新、終端カウント出力付き）",

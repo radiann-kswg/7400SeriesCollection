@@ -674,7 +674,7 @@
   {
     "PartNumber": "74x40105",
     "CompatiblePartNumbers": [
-      "40x105"
+      "40105"
     ],
     "Description": "16-word by 4-bit asynchronous FIFO with three-state data outputs",
     "Description_JP": "16ワード×4ビット非同期FIFO（3状態データ出力）",
