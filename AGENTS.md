@@ -238,9 +238,9 @@ overview 由来の説明（機能/カテゴリ/レア度）、一般的な配線
 
 ## 4000 シリーズ（`series4000/` サブモジュール）
 
-`series4000/` は別リポジトリ [4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection) の git サブモジュール。CMOS 4000 シリーズ（4000B・4000UB、4500 番台、40100 番台）の実品を、汎用型番 `40xNN` で収録する。4000 の番号を引き継いだ 74 系品（`74x40NN`、`74x4010N`）は、これまでどおり本リポジトリが収録する。
+`series4000/` は別リポジトリ [4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection) の git サブモジュール。CMOS 4000 シリーズ（4000B・4000UB、4500 番台、40100 番台）の実品を、4桁または5桁の数字だけの汎用型番で収録する。4000 の番号を引き継いだ 74 系品（`74x40NN`、`74x4010N`）は、これまでどおり本リポジトリが収録する。
 
-- 対応は両方のマスターの `CompatiblePartNumbers` に持つ（本リポジトリは `40x02`、4000 側は `74x4002`）。片方を変えたら、もう片方も同じ作業で直す。
+- 対応は両方のマスターの `CompatiblePartNumbers` に持つ（本リポジトリは `4002`、4000 側は `74x4002`）。片方を変えたら、もう片方も同じ作業で直す。
 - 突き合わせは `python series4000/scripts/check_overview.py --crossref overview/7400_series_ic_overview.json`。食い違いがあれば終了コードが 0 以外になる。
 - 内容の追加・修正は **4000SeriesCollection 側の作業コピーで行い**、push 後に本リポジトリのサブモジュールポインタを更新する（`git submodule update --remote series4000` → commit）。サブモジュール内で直接編集・commit しない。
 - 向きは片方向。4000SeriesCollection は本リポジトリも 7400SeriesStructures もサブモジュールにしない。

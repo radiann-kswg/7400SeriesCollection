@@ -275,7 +275,7 @@
   {
     "PartNumber": "74x4028",
     "CompatiblePartNumbers": [
-      "40x28"
+      "4028"
     ],
     "Description": "BCD-to-decimal decoder with 10 outputs",
     "Description_JP": "BCD→10進デコーダ（10出力）",
