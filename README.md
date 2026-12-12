@@ -18,7 +18,7 @@
 | 現物を動かして見せる | 展示基板 Specimen Tile の KiCAD 設計 57 型番。ソケットに挿した現物の IC を、スイッチと LED で動かす | [`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md)、[`pcb-demo/index.md`](pcb-demo/index.md) |
 | 仮想の展示に使う | タイルの接点の構成（名前・向き・部品）を機械で読める一覧。VRChat のショールーム（別のリポジトリ）がこれを読む | [`pcb-demo/_carrier/tiles/index.json`](pcb-demo/_carrier/tiles/index.json) |
 
-件数は 2026 年 12 月 12 日時点です。展示基板は、試作した 3 型番（74x00・74x244・74x273）の実機確認の途中で、ほかのタイルは設計データまでです。
+件数は 2026 年 12 月 12 日時点です。展示基板は、試作した 3 型番（74x00・74x244・74x273）の外観とスイッチの切り替えまで確かめてあり、電気的な動作確認はこれからです。ほかのタイルは設計データまでで、次の発注はその確認のあとに見積もります（[Issue #5](https://github.com/radiann-kswg/7400SeriesCollection/issues/5)）。
 
 ## どこから触るか
 
