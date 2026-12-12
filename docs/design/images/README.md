@@ -8,6 +8,7 @@
 
 | ファイル | アートボード | 内容 | 対応する箇所 |
 |---|---|---|---|
+| `collection_features.png` | CollectionFeatures | 汎用型番ひとつから、調べる・資料をたどる・配線する・中を見る・仮想で動かす・現物で見せる、の 6 つへたどれる。README の最初の図 | `README.md`「できること」、`structures/README.md`、`pcb-demo/_carrier/README.md` |
 | `collection_map.png` | CollectionMap | マスター（`overview/`）の汎用型番を軸に、`datasheets/`・`usage/`・`structures/`・`pcb-demo/` がつながる。`getstarting/` は Git 管理外 | `README.md` 冒頭と「ディレクトリ構造」、`AGENTS.md` |
 | `data_flow.png` | CollectionData | 人が書くマスターと入手履歴から、スクリプトが分類別の一覧・購入予定・データシートの収集状況を作る流れ | `README.md`「データファイル」「スクリプト」、`scripts/split_overview_by_logic_category.py`・`merge_fp.py`・`autofill_gottenitems.py` |
 | `tile_anatomy.png` | TileAnatomy | 標本タイル 1 枚の構成。ソケットと 20 個の接点、接点ごとの部品（スイッチ・押しボタン・LED・空き）。例は 74x161 | `pcb-demo/_carrier/README.md`、`pcb-demo/_carrier/tiles/index.json` |
@@ -15,7 +16,7 @@
 | `tile_coverage.png` | TileCoverage | 仮想 IC の型番のうち、タイルがあるもの・今の規則で作れるもの・規則の追加が要るもの | `pcb-demo/_carrier/tiles/index.json`、`structures/scripts/virtual_part_sources.json` |
 | `tile_pipeline.png` | TilePipeline | ピン仕様からタイルの設計データとタイル一覧ができ、現物とショールームがそれを使う流れ | `pcb-demo/REQUIREMENTS.md` D36〜D41、`pcb-demo/_carrier/README.md` |
 
-書き出し: 2026-12-11（5 枚を基板の見た目に変えて書き出し直し、`data_flow.png` を新しく作りました）。
+書き出し: 2026-12-11（5 枚を基板の見た目に変えて書き出し直し、`data_flow.png` を新しく作りました）。2026-12-12 に `collection_features.png` を足しました。この 1 枚は初めから基板の見た目で描いてあり、`pcb_style.py` を通していません。
 
 `tile_*.png` の 4 枚は `scripts/make_tile_diagrams.py` がアートボード（`.temp/diagrams/*.dc.html`）を作り、`scripts/shoot_tile_diagrams.py` が `scripts/pcb_style.py` で基板の見た目に変えてから PNG に書き出します（ブラウザを環境変数 `CHROME_PATH` に指定します。フォントは `third_party/fonts/` から読みます）。タイル一覧と仮想 IC の一覧から描くので、タイルが増えたら作り直してキャンバスにも送ります。`tile_coverage.png` の「作れる・規則の追加が要る」は仮想 IC のピン一覧からの機械的な見立てで、一次資料の確認に代わるものではありません。
 
