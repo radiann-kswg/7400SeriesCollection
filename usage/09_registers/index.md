@@ -27,7 +27,10 @@
 - [74x388](./74x388/74x388.md) — 4-bit D-type register, three-state and standard outputs
 - [74x395](./74x395/74x395.md) — 4-bit cascadable shift register
 - [74x396](./74x396/74x396.md) — octal storage registers, parallel access
+- [74x40104](./74x40104/74x40104.md) — 4-bit bidirectional universal shift register with parallel load and three-state outputs
+- [74x4015](./74x4015/74x4015.md) — dual 4-stage serial-in, parallel-out shift register
 - [74x407](./74x407/74x407.md) — Data access register
+- [74x4094](./74x4094/74x4094.md) — 8-stage shift register with output storage and three-state parallel outputs
 - [74x440](./74x440/74x440.md) — Quad tridirectional bus transceiver, non-inverting, open-collector
 - [74x441](./74x441/74x441.md) — Quad tridirectional bus transceiver, inverting, open-collector
 - [74x442](./74x442/74x442.md) — Quad tridirectional bus transceiver, non-inverting, three-state
@@ -105,4 +108,4 @@
 
 ---
 
-生成日時: 2026-02-14
+生成日時: 2026-12-12

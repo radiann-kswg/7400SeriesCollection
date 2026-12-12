@@ -8,6 +8,16 @@
 - [74x321](./74x321/74x321.md) — crystal-controlled oscillators with F/2 and F/4 count-down outputs
 - [74x390](./74x390/74x390.md) — Dual 4-bit decade counter
 - [74x393](./74x393/74x393.md) — Dual 4-bit binary counter
+- [74x40102](./74x40102/74x40102.md) — presettable synchronous two-decade BCD down counter with terminal-count output
+- [74x40103](./74x40103/74x40103.md) — presettable synchronous 8-bit binary down counter with terminal-count output
+- [74x4017](./74x4017/74x4017.md) — 5-stage Johnson decade counter with 10 decoded outputs
+- [74x4020](./74x4020/74x4020.md) — 14-stage binary ripple counter
+- [74x4022](./74x4022/74x4022.md) — 4-stage Johnson divide-by-8 counter with 8 decoded outputs
+- [74x4024](./74x4024/74x4024.md) — 7-stage binary ripple counter
+- [74x4040](./74x4040/74x4040.md) — 12-stage binary ripple counter
+- [74x4059](./74x4059/74x4059.md) — presettable divide-by-N down counter
+- [74x4060](./74x4060/74x4060.md) — 14-stage binary ripple counter with oscillator
+- [74x4061](./74x4061/74x4061.md) — 14-stage binary ripple counter with oscillator and counter-only reset
 - [74x417](./74x417/74x417.md) — Modulo-2 and modulo-5 counters, shared preload and clear
 - [74x461](./74x461/74x461.md) — 8-bit presettable binary counter
 - [74x490](./74x490/74x490.md) — Dual decade counter
@@ -30,4 +40,4 @@
 
 ---
 
-生成日時: 2026-12-03
+生成日時: 2026-12-12

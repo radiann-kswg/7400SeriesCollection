@@ -24,6 +24,7 @@
 - [74x255](./74x255/74x255.md) — Dual 2-to-4 decoder/demux, inverting outputs, tri-state
 - [74x347](./74x347/74x347.md) — BCD to 7-segment decoders/drivers, low voltage version of 7447, open-collector
 - [74x348](./74x348/74x348.md) — 8 to 3-line priority encoder, three-state
+- [74x4028](./74x4028/74x4028.md) — BCD-to-decimal decoder with 10 outputs
 - [74x405](./74x405/74x405.md) — 3-to-8 line decoder (equivalent to Intel 8205)
 - [74x42](./74x42/74x42.md) — BCD to decimal decoder
 - [74x44](./74x44/74x44.md) — Gray code to decimal decoder
@@ -50,4 +51,4 @@
 
 ---
 
-生成日時: 2026-02-14
+生成日時: 2026-12-12

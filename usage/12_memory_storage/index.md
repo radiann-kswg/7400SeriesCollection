@@ -54,6 +54,7 @@
 - [74x370](./74x370/74x370.md) — 2048-bit ROM (512x4), three-state
 - [74x371](./74x371/74x371.md) — 2048-bit ROM (256x8), three-state
 - [74x387](./74x387/74x387.md) — 1024-bit PROM (256x4), open-collector
+- [74x40105](./74x40105/74x40105.md) — 16-word by 4-bit asynchronous FIFO with three-state data outputs
 - [74x403](./74x403/74x403.md) — 64-bit FIFO memory (16x4)
 - [74x409](./74x409/74x409.md) — Controller/driver for 16k/64k/256k DRAM
 - [74x410](./74x410/74x410.md) — 64-bit RAM (16x4) with output register
@@ -117,4 +118,4 @@
 
 ---
 
-生成日時: 2026-02-14
+生成日時: 2026-12-12
