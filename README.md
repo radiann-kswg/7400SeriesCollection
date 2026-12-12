@@ -1,27 +1,46 @@
 # 7400 シリーズ汎用 IC Collection Database
 
-**7400 シリーズ汎用 IC の型番・資料・使い方・回路構造・現物の展示基板を、汎用型番 `74xNN` でつないで管理するデータベースです。**
+**7400 シリーズ汎用ロジック IC を、調べる・配線する・中身を見る・現物を動かして見せるためのデータベースです。どの資料も汎用型番 `74xNN` でつながっています。**
+
+型番を 1 つ決めると、機能とレア度、データシートの出典、配線の要点と回路例、ゲートとトランジスタの構造、Unity・.NET・JavaScript で動く仮想 IC、現物を挿して動かす展示基板まで、同じ番号でたどれます。
+
+![図1　汎用型番ひとつから、調べる・資料をたどる・配線する・中を見る・仮想で動かす・現物で見せる、の 6 つへたどれる](docs/design/images/collection_features.png)
+
+## できること
+
+| やりたいこと | ここにあるもの | 入口 |
+| --- | --- | --- |
+| 型番を調べる | 743 型番のマスター（機能の説明・レア度・互換型番）と、19 の分類別一覧 | [`overview/7400_series_ic_overview.json`](overview/7400_series_ic_overview.json)、[`overview/categories/`](overview/categories/) |
+| 配線の前に確かめる | 型番ごとのチートシート 715 件と、回路例 173 件。ピン配置や真理値表は、一次資料で照合した項目にだけ確認済みの印が付く | [`usage/index.md`](usage/index.md) |
+| 資料の出典をたどる | データシートの収集状況と、出典の記録（URL・文書番号・版・参照日）182 型番分。PDF 本体は Git に入れていない | [`datasheets/datasheet_sources.json`](datasheets/datasheet_sources.json)、[収集状況](datasheets/7400_series_ic_datasheet_collection_status.json) |
+| 回路の中身を読む | ゲートレベルの構造の型と、ロジックファミリ別のトランジスタレベルの構造（KiCAD の回路図と SVG） | [`structures/`](https://github.com/radiann-kswg/7400SeriesStructures)（サブモジュール） |
+| 仮想 IC で動かす | Unity・.NET・JavaScript で同じ動きをする仮想 IC 180 型番 | [仮想 IC の使い方](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/unity/Documentation~/usage.md) |
+| 現物を動かして見せる | 展示基板 Specimen Tile の KiCAD 設計 57 型番。ソケットに挿した現物の IC を、スイッチと LED で動かす | [`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md)、[`pcb-demo/index.md`](pcb-demo/index.md) |
+| 仮想の展示に使う | タイルの接点の構成（名前・向き・部品）を機械で読める一覧。VRChat のショールーム（別のリポジトリ）がこれを読む | [`pcb-demo/_carrier/tiles/index.json`](pcb-demo/_carrier/tiles/index.json) |
+
+件数は 2026 年 12 月 12 日時点です。展示基板は、試作した 3 型番（74x00・74x244・74x273）の実機確認の途中で、ほかのタイルは設計データまでです。
+
+## どこから触るか
+
+| 立場 | 最初に開くもの |
+| --- | --- |
+| 型番の使い方を知りたい | [`usage/index.md`](usage/index.md) で分類から型番を選ぶ |
+| 展示基板の仕組みを知りたい | [`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md)、下の図3 |
+| データをプログラムから使いたい | [`overview/7400_series_ic_overview.json`](overview/7400_series_ic_overview.json) と [`pcb-demo/_carrier/tiles/index.json`](pcb-demo/_carrier/tiles/index.json)。書式は「詳しく」の「データファイル」と [`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md) |
+| 仮想 IC を自分のプロジェクトに入れたい | [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) の README |
+| このリポジトリを直したい | [`AGENTS.md`](AGENTS.md)（Codex・Claude・Copilot 共通の規則の正本）と、下の「まず試す」 |
+
+## しくみ
 
 マスター（`overview/`）を軸に、資料（`datasheets/`）、使い方（`usage/`）、回路構造（`structures/`）、現物の展示基板（`pcb-demo/`）がつながります。入手と購入の記録（`getstarting/`）は私物の情報なので、Git では管理していません。
 
-![図1　マスターの型番を軸に、資料・使い方・回路構造・現物の展示がつながる](docs/design/images/collection_map.png)
-
-## 早見表
-
-| 知りたいこと | 見る場所 |
-| --- | --- |
-| 型番の一覧・説明・レア度 | [`overview/7400_series_ic_overview.json`](overview/7400_series_ic_overview.json)、分類別は [`overview/categories/`](overview/categories/) |
-| 型番ごとの要点と回路例 | [`usage/index.md`](usage/index.md) |
-| データシートの収集状況 | [`datasheets/7400_series_ic_datasheet_collection_status.json`](datasheets/7400_series_ic_datasheet_collection_status.json) |
-| 展示基板（Specimen Tile）の一覧 | [`pcb-demo/index.md`](pcb-demo/index.md)、機械で読む一覧は [`pcb-demo/_carrier/tiles/index.json`](pcb-demo/_carrier/tiles/index.json) |
-| 回路の中身と仮想 IC | [`structures/`](https://github.com/radiann-kswg/7400SeriesStructures)（サブモジュール） |
-| 開発の規則 | [`AGENTS.md`](AGENTS.md)（Codex・Claude・Copilot 共通の正本） |
-
-![図2　標本タイル 1 枚の構成。ソケットと 20 個の接点、接点ごとの部品](docs/design/images/tile_anatomy.png)
+![図2　マスターの型番を軸に、資料・使い方・回路構造・現物の展示がつながる](docs/design/images/collection_map.png)
 
 - 型番は、どのファイルでも汎用表記の `74xNN` で書きます。実際の型番（`SN74HC00N` など）は、入手と資料の記録の中にだけ書きます。
 - ピン配置・真理値表・電気特性は、一次資料で照合してから書きます。データシートの図表と文章は転載しません。
 - 展示基板は、現物の DIP IC をソケットに挿して、動いている状態で見せます。全型番で基板の形は同じです。
+
+![図3　標本タイル 1 枚の構成。ソケットと 20 個の接点、接点ごとの部品](docs/design/images/tile_anatomy.png)
 
 ## まず試す
 
@@ -33,8 +52,6 @@ cd 7400SeriesCollection
 sh scripts/setup-dev.sh
 .venv/bin/python -m unittest discover -s scripts -v
 ```
-
-読み物から入るときは、[`usage/index.md`](usage/index.md) で型番を選ぶか、[`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md) で展示基板の仕組みを読みます。
 
 ## 詳しく
 
@@ -75,7 +92,7 @@ sh scripts/setup-dev.sh
 │       │   └── SN74{ABT,AHC,ALS,AS,F,HC,LS,S}/
 │       ├── TOSHIBA/
 │       └── UTC(UnisonicTechnologies)/
-├── docs/design/images/                   # 概要の図（この README の図1〜6）
+├── docs/design/images/                   # 概要の図（この README の図1〜7）
 ├── getstarting/                          # 入手・購入管理【git 管理外】
 │   ├── 7400_series_ic_collection_acquisition_history.json
 │   ├── 7400_series_ic_purchase_plan_normal_or_lower.json
@@ -89,7 +106,8 @@ sh scripts/setup-dev.sh
 │   ├── refine_descriptions.py           # 説明文洗練化
 │   ├── split_overview_by_logic_category.py # overviewを論理分類で分割
 │   └── sort_datasheet_by_partnumber.py  # データシートソート
-├── structures/                           # 【サブモジュール】回路構造資料（7400SeriesStructures）
+├── structures/                           # 【サブモジュール】回路構造資料と仮想 IC（7400SeriesStructures）
+├── third_party/fonts/                    # 【サブモジュール】図に使う書体
 ├── work-in-progress/                     # 調査と照合の記録
 └── usage/                                # 回路設計実例
   ├── 06_encoders_decoders/             # カテゴリ
@@ -105,7 +123,7 @@ sh scripts/setup-dev.sh
 <details>
 <summary><b>データファイル</b>　マスター、入手管理、データシート管理の JSON</summary>
 
-![図3　マスターと入手履歴から、分類別の一覧・購入予定・データシートの収集状況ができる流れ](docs/design/images/data_flow.png)
+![図4　マスターと入手履歴から、分類別の一覧・購入予定・データシートの収集状況ができる流れ](docs/design/images/data_flow.png)
 
 ### マスターデータ
 
@@ -249,6 +267,8 @@ python3 scripts/split_overview_by_logic_category.py
 - `14_system_controllers_timing.json`
 - `15_interfaces_links.json`
 - `16_analog_mixed_signal.json`
+- `17_expanders.json`
+- `18_carry_generators.json`
 - `99_other.json`
 
 ### VS Code タスク
@@ -344,13 +364,13 @@ python3 scripts/generate_usage_cheatsheets.py
 | [`pcb-demo/PCBA_REVIEW_PROCEDURE.md`](pcb-demo/PCBA_REVIEW_PROCEDURE.md) | PCBA のチェック結果の反映と再レビューの手順 |
 | [`pcb-demo/index.md`](pcb-demo/index.md) | 型番別 KiCAD プロジェクト一覧 |
 
-![図4　DIP-14・16・20 を 20 ピンソケットへ挿したときの、ピン番号と接点番号の対応](docs/design/images/tile_contacts.png)
+![図5　DIP-14・16・20 を 20 ピンソケットへ挿したときの、ピン番号と接点番号の対応](docs/design/images/tile_contacts.png)
 
-![図5　ピン仕様からタイルの設計データとタイル一覧ができ、現物とショールームがそれを使う流れ](docs/design/images/tile_pipeline.png)
+![図6　ピン仕様からタイルの設計データとタイル一覧ができ、現物とショールームがそれを使う流れ](docs/design/images/tile_pipeline.png)
 
 タイルの一覧 [`pcb-demo/_carrier/tiles/index.json`](pcb-demo/_carrier/tiles/index.json) は、型番ごとの接点の構成（接点の名前・向き・部品）を機械で読める形にしたものです。VRChat のショールームなど、現物以外の展示もこの一覧を読みます。書式は [`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md) にあります。
 
-![図6　仮想 IC の型番のうち、タイルがあるもの・今の規則で作れるもの・規則の追加が要るもの](docs/design/images/tile_coverage.png)
+![図7　仮想 IC の型番のうち、タイルがあるもの・今の規則で作れるもの・規則の追加が要るもの](docs/design/images/tile_coverage.png)
 
 </details>
 
@@ -402,4 +422,4 @@ MIT License（[LICENSE](LICENSE)）。
 ---
 
 **管理者**: radiann-kswg
-**最終更新**: 2026 年 12 月 11 日
+**最終更新**: 2026 年 12 月 12 日
