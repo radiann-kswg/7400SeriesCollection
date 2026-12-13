@@ -60,6 +60,50 @@ class RarityMergeTest(unittest.TestCase):
                     moved = next(r for r in rows if r["PartNumber"] == "74x508")
                     self.assertEqual(moved["Comments"], entry["Comments"])
 
+    def test_ratings_match_categories_and_usage(self):
+        rows = json.loads((ROOT / MASTER).read_text(encoding="utf-8"))
+        catalog = {row["PartNumber"]: row for row in rows}
+        self.assertEqual(len(catalog), len(rows))
+        categorized = []
+        for path in (ROOT / "overview/categories").glob("*.json"):
+            for item in json.loads(path.read_text(encoding="utf-8")):
+                pn = item["PartNumber"]
+                categorized.append(pn)
+                self.assertEqual(path.stem, catalog[pn]["Category"], pn)
+                for key in ("Rarity", "Description", "Description_JP"):
+                    self.assertEqual(item[key], catalog[pn][key], pn)
+                page = ROOT / "usage" / path.stem / pn / f"{pn}.md"
+                lines = page.read_text(encoding="utf-8").splitlines()
+                self.assertEqual([line for line in lines if line.startswith("- **レア度**")],
+                                 [f"- **レア度**: `{item['Rarity']}`"], pn)
+        self.assertCountEqual(categorized, catalog.keys())
+
+    def test_local_plans_are_disjoint_subsets(self):
+        from merge_fp import output_specs
+
+        allowed = {Path(spec.path).name: spec.allowed_rarities
+                   for _, spec in output_specs(str(ROOT / "getstarting"))}
+        rows = json.loads((ROOT / MASTER).read_text(encoding="utf-8"))
+        directory = ROOT / "getstarting"
+        if not directory.is_dir():
+            self.skipTest("ローカル台帳なし")
+        catalog = {item["PartNumber"]: item for item in rows}
+        seen = set()
+        for path in directory.glob("7400_series_ic_purchase_*.json"):
+            self.assertIn(path.name, allowed)
+            previous = -1
+            for item in json.loads(path.read_text(encoding="utf-8")):
+                pn = item["PartNumber"]
+                self.assertIn(pn, catalog)
+                self.assertNotIn(pn, seen)
+                seen.add(pn)
+                self.assertGreater(int(pn[3:]), previous, pn)
+                previous = int(pn[3:])
+                self.assertIn(catalog[pn]["Rarity"], allowed[path.name], pn)
+                self.assertEqual(item["Category"], catalog[pn]["Category"], pn)
+                if "Rarity" in item:
+                    self.assertEqual(item["Rarity"], catalog[pn]["Rarity"], pn)
+
     def test_retired_rarity_is_rejected_before_writing(self):
         row = {"PartNumber": "74x1244", "Category": "01_buffers_inverters", "Rarity": "Rare+"}
         (self.root / MASTER).write_text(json.dumps([row], indent=2, ensure_ascii=False), encoding="utf-8")
