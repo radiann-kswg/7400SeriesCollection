@@ -49,7 +49,8 @@
 - `AGENTS.md` と `README.md` に10番目の区分と専用台帳を記載。マスター、分類別 JSON 6 ファイル、usage 16 ページのレア度を同期した。旧区分は UR 10件、SSR 5件、SR+ 1件。ほかの727件はレア度を維持した。
 - `scripts/merge_fp.py` に LU 専用の出力を追加し、`scripts/sync_category_fields.py` の対象に加えた。手元では既存の対象行だけを移し、対象外の選別内容を保持した。全件生成はテストの一時ディレクトリだけで実施。
 - 目視の再現例は `python scripts/render_datasheet_pages.py --pdf "datasheets/_download/MMI(MonolithicMemories)/_databooks/1985_MMI_LSI_Databook_6ed.pdf" --pages 459,472,488,729 --outdir .temp/lu_mmi`。PDF と作業画像は Git 管理外。
-- `python -m unittest discover -s scripts` で11件成功。専用台帳への移動、再実行時の情報保持、SSR/UR との分離、未知の区分の拒否を含む。`python ../4000SeriesCollection/scripts/check_overview.py --crossref overview/7400_series_ic_overview.json` で互換27組一致。
+- `python -m unittest discover -s scripts` で13件成功。専用台帳への移動、再実行時の情報保持、SSR/UR との分離、未知の区分の拒否を含む。`python ../4000SeriesCollection/scripts/check_overview.py --crossref overview/7400_series_ic_overview.json` で互換27組一致。
+- 全10区分の743件でマスターと分類別 JSON の分類・レア度・日英の説明、型番別ページのレア度が一致した。手元にある購入予定・希望は、各行の分類、所属する台帳、順序、重複を読み取り専用で検査する。
 - 販売情報は型番、価格、数量、注文操作、販売終了表示を比較した。個別の購入先や台帳の照合記録は Git 管理外。
 
 ## 残課題
