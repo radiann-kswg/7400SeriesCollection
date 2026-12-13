@@ -315,7 +315,7 @@
     "PartNumber": "74x361",
     "Description": "bubble memory function timing generator",
     "Description_JP": "バブルメモリ機能タイミングジェネレータ",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x370",
@@ -357,7 +357,7 @@
     "PartNumber": "74x411",
     "Description": "FIFO RAM controller",
     "Description_JP": "FIFO RAMコントローラ",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x413",
@@ -369,7 +369,7 @@
     "PartNumber": "74x420",
     "Description": "32-bit check/syndrome bit generator",
     "Description_JP": "32ビットチェック/シンドロームビットジェネレータ",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x429",

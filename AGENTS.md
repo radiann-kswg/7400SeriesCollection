@@ -146,6 +146,7 @@ single-context（リポジトリ直下の `CONTEXT.md` + `docs/adr/`、いずれ
 - `..._purchase_plan_rare.json`: Rare
 - `..._purchase_plan_maniac.json`: SuperRare, Abolition(R+), Maniac(SR+)
 - `..._purchase_wishlist_very_nerd.json`: ManiacRare(SSR), VeryNerd(UR)
+- `..._purchase_wishlist_legendary_nerd.json`: LegendaryNerd(LU) 専用
 
 ---
 
@@ -155,7 +156,9 @@ single-context（リポジトリ直下の `CONTEXT.md` + `docs/adr/`、いずれ
 
 **一般流通品**: `Commons`（容易）/ `Normal` / `Normal+`（やや困難）/ `Rare` / `SuperRare`（極めてレア）
 
-**一般流通していない品**: `Abolition(R+)`（廃止品系）/ `Maniac(SR+)`（マニア向け）/ `ManiacRare(SSR)`（マニア向けレア）/ `VeryNerd(UR)`（超マニア向け・極めて入手困難）
+**一般流通していない品**: `Abolition(R+)`（廃止品系）/ `Maniac(SR+)`（マニア向け）/ `ManiacRare(SSR)`（マニア向けレア）/ `VeryNerd(UR)`（超マニア向け・極めて入手困難）/ `LegendaryNerd(LU)`（最上位。74x508 と同等以上に個人での小口入手が困難）
+
+LU は、メーカー資料で品種を確認し、同番号の別系列・外形を含めて小売や余剰在庫を調べても個人向けの小口販売や具体的な調達数量を確認できない場合に限る。型番の索引や見積フォームだけでは購入可能とみなさない。判定日と理由を残す。
 
 ### メーカー型番接頭辞
 
