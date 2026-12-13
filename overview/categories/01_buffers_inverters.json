@@ -51,7 +51,8 @@
     "PartNumber": "74x34",
     "Description": "hex buffer gate",
     "Description_JP": "6回路バッファゲート",
-    "Rarity": "Abolition(R+)"
+    "Rarity": "Abolition(R+)",
+    "FakeCaution": true
   },
   {
     "PartNumber": "74x37",

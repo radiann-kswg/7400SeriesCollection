@@ -39,7 +39,8 @@
     "PartNumber": "74x36",
     "Description": "quad 2-input NOR gate (different pinout than 74x02)",
     "Description_JP": "4回路2入力NORゲート(74x02と異なるピン配置)",
-    "Rarity": "Abolition(R+)"
+    "Rarity": "Abolition(R+)",
+    "FakeCaution": true
   },
   {
     "PartNumber": "74x260",
