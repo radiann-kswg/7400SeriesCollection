@@ -35,6 +35,7 @@ class Part:
     description: str
     description_jp: str
     rarity: str
+    fake_caution: bool | None = None
 
 
 def _read_json(path: Path) -> Any:
@@ -89,6 +90,11 @@ def _render_part_page(part: Part) -> str:
         )
 
     caveats_md = "\n".join([f"- {c}" for c in caveats])
+    caution = ""
+    if part.fake_caution is True:
+        caution = "\n- **贋作注意**　購入前にメーカー、系列、末尾記号と現物の刻印を照合してください。"
+    elif part.fake_caution is False:
+        caution = "\n- **贋作の心配なし**（判定時点の対象に限る）"
 
     today = date.today().isoformat()
 
@@ -103,7 +109,7 @@ def _render_part_page(part: Part) -> str:
 - **カテゴリ**: `{part.category}`
 - **機能（EN）**: {part.description}
 - **機能（JP）**: {part.description_jp}
-- **レア度**: `{part.rarity}`
+- **レア度**: `{part.rarity}`{caution}
 
 ## 使いどころ（ざっくり）
 
@@ -202,6 +208,8 @@ def load_parts(overview_path: Path) -> list[Part]:
         description = str(item.get("Description", "")).strip()
         description_jp = str(item.get("Description_JP", "")).strip()
         rarity = str(item.get("Rarity", "")).strip()
+        if "FakeCaution" in item and not isinstance(item["FakeCaution"], bool):
+            raise ValueError(f"{part_number}: FakeCaution は真偽値で指定してください")
 
         if not part_number:
             continue
@@ -213,6 +221,7 @@ def load_parts(overview_path: Path) -> list[Part]:
                 description=description,
                 description_jp=description_jp,
                 rarity=rarity,
+                fake_caution=item.get("FakeCaution"),
             )
         )
 

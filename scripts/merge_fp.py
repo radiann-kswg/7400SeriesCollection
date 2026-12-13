@@ -211,6 +211,7 @@ def main() -> int:
 
     # 生成対象PN一覧（bucketごと）
     pn_by_bucket: Dict[str, List[str]] = {name: [] for name, _ in outputs}
+    cautions: Dict[str, bool] = {}
 
     for obj in overview_items:
         pn = obj.get("PartNumber")
@@ -221,6 +222,10 @@ def main() -> int:
         if bucket is None:
             # 未定義のレア度は一旦 normal_or_lower に寄せない（データミス検知のため）
             raise ValueError(f"Unknown Rarity '{rarity}' for PartNumber={pn}")
+        if "FakeCaution" in obj:
+            if not isinstance(obj["FakeCaution"], bool):
+                raise ValueError(f"FakeCaution must be boolean for PartNumber={pn}")
+            cautions[pn] = obj["FakeCaution"]
         pn_by_bucket[bucket].append(pn)
 
     # 書き込み（既存エントリは内容を保持しつつ、正しいbucketに再配置）
@@ -232,11 +237,12 @@ def main() -> int:
             if not isinstance(category, str) or not category:
                 raise ValueError(f"Category not found for PartNumber={pn}")
 
-            if pn in existing_by_pn:
-                out.append(ordered_with_category(existing_by_pn[pn], category))
-            else:
-                out.append(ordered_with_category(
-                    make_skeleton_entry(pn), category))
+            item = existing_by_pn[pn] if pn in existing_by_pn else make_skeleton_entry(pn)
+            row = ordered_with_category(item, category)
+            # 番号の注意表示はマスターから反映。未判定なら個別の判断を残す。
+            if pn in cautions:
+                row["FakeCaution"] = cautions[pn]
+            out.append(row)
         save_json_array(spec.path, out)
         print(f"[INFO] Wrote {bucket_name}: {spec.path} ({len(out)} items)")
 

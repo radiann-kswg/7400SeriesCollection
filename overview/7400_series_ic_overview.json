@@ -200,14 +200,16 @@
     "Category": "01_buffers_inverters",
     "Description": "hex buffer gate",
     "Description_JP": "6回路バッファゲート",
-    "Rarity": "Abolition(R+)"
+    "Rarity": "Abolition(R+)",
+    "FakeCaution": true
   },
   {
     "PartNumber": "74x36",
     "Category": "03_nor_or_gates",
     "Description": "quad 2-input NOR gate (different pinout than 74x02)",
     "Description_JP": "4回路2入力NORゲート(74x02と異なるピン配置)",
-    "Rarity": "Abolition(R+)"
+    "Rarity": "Abolition(R+)",
+    "FakeCaution": true
   },
   {
     "PartNumber": "74x37",
