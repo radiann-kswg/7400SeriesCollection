@@ -98,7 +98,8 @@ sh scripts/setup-dev.sh
 │   ├── 7400_series_ic_purchase_plan_normal_or_lower.json
 │   ├── 7400_series_ic_purchase_plan_rare.json
 │   ├── 7400_series_ic_purchase_plan_maniac.json
-│   └── 7400_series_ic_purchase_wishlist_very_nerd.json
+│   ├── 7400_series_ic_purchase_wishlist_very_nerd.json        # SSR・UR
+│   └── 7400_series_ic_purchase_wishlist_legendary_nerd.json   # LU
 ├── pcb-demo/                             # デモ基板 Specimen Tile（要件・共通キャリア・型番別 KiCAD）
 ├── scripts/                              # 自動化スクリプト
 │   ├── autofill_gottenitems.py          # データシート情報自動同期
@@ -156,7 +157,9 @@ python series4000/scripts/check_overview.py --crossref overview/7400_series_ic_o
 **レア度分類**:
 
 - **一般流通品**: `Commons`, `Normal`, `Normal+`, `Rare`, `SuperRare`
-- **廃止品/特殊品**: `Abolition(R+)`, `Maniac(SR+)`, `ManiacRare(SSR)`, `VeryNerd(UR)`
+- **廃止品/特殊品**: `Abolition(R+)`, `Maniac(SR+)`, `ManiacRare(SSR)`, `VeryNerd(UR)`, `LegendaryNerd(LU)`
+
+最上位の `LegendaryNerd(LU)` は、個人での小口入手が `74x508` 並みかそれ以上に難しい品です。[判定記録](work-in-progress/2026-12-13_legendary_nerd.md)に実型番、出典、比較した販売情報をまとめています。
 
 ### 入手管理データ
 
@@ -242,7 +245,7 @@ python3 scripts/autofill_gottenitems.py
 
 ### データ統合処理
 
-レア度別購入予定 JSON の生成：
+`merge_fp.py` はマスター全件からレア度別の購入予定 JSON を再生成します。手元の台帳から外していた型番も再び作られるため、選別済みの台帳を移行する際は対象行だけを移してください。
 
 ```bash
 python3 scripts/merge_fp.py

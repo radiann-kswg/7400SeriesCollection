@@ -195,7 +195,7 @@
     "PartNumber": "74x889",
     "Description": "8-bit processor slice",
     "Description_JP": "8ビット プロセッサ・スライス（派生）",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x897",
@@ -213,6 +213,6 @@
     "PartNumber": "74x1017",
     "Description": "16x16-bit parallel multiplier",
     "Description_JP": "16×16ビット 並列乗算器",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "LegendaryNerd(LU)"
   }
 ]

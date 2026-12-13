@@ -220,6 +220,8 @@ def main() -> int:
                      "7400_series_ic_purchase_plan_maniac.json"),
         os.path.join(getstarting_dir,
                      "7400_series_ic_purchase_wishlist_very_nerd.json"),
+        os.path.join(getstarting_dir,
+                     "7400_series_ic_purchase_wishlist_legendary_nerd.json"),
     ]
 
     for path in purchase_files:

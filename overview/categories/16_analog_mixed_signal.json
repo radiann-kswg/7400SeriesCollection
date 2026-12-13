@@ -81,13 +81,13 @@
     "PartNumber": "74x500",
     "Description": "6-bit flash analog-to-digital converter (ADC)",
     "Description_JP": "6ビット・フラッシュA/Dコンバータ",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x505",
     "Description": "8-bit successive approximation ADC",
     "Description_JP": "8ビット逐次比較A/Dコンバータ",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x518",

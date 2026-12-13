@@ -27,13 +27,13 @@
     "PartNumber": "74x430",
     "Description": "Cyclic redundancy checker/corrector",
     "Description_JP": "CRC生成/検出・訂正回路",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x480",
     "Description": "Single burst error recovery circuit",
     "Description_JP": "バースト誤り回復回路（単発）",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x616",

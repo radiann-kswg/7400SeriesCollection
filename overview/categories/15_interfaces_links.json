@@ -15,13 +15,13 @@
     "PartNumber": "74x463",
     "Description": "Fiber-optic data-link receiver",
     "Description_JP": "ファイバ・データリンク受信器",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x488",
     "Description": "IEEE-488 bus interface",
     "Description_JP": "IEEE-488（GPIB）バスインタフェース",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x588",
@@ -33,13 +33,13 @@
     "PartNumber": "74x707",
     "Description": "8-bit TTL–ECL shift register",
     "Description_JP": "8ビット TTL–ECL 変換シフトレジスタ",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x710",
     "Description": "8-bit single-supply TTL–ECL shift register",
     "Description_JP": "8ビット 単電源TTL–ECLシフトレジスタ",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x979",

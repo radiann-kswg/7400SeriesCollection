@@ -2142,7 +2142,7 @@
     "Category": "12_memory_storage",
     "Description": "bubble memory function timing generator",
     "Description_JP": "バブルメモリ機能タイミングジェネレータ",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x362",
@@ -2415,7 +2415,7 @@
     "Category": "12_memory_storage",
     "Description": "FIFO RAM controller",
     "Description_JP": "FIFO RAMコントローラ",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x412",
@@ -2450,7 +2450,7 @@
     "Category": "12_memory_storage",
     "Description": "32-bit check/syndrome bit generator",
     "Description_JP": "32ビットチェック/シンドロームビットジェネレータ",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x422",
@@ -2499,7 +2499,7 @@
     "Category": "11_error_detection_correction",
     "Description": "Cyclic redundancy checker/corrector",
     "Description_JP": "CRC生成/検出・訂正回路",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x432",
@@ -2625,7 +2625,7 @@
     "Category": "15_interfaces_links",
     "Description": "Fiber-optic data-link receiver",
     "Description_JP": "ファイバ・データリンク受信器",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x465",
@@ -2737,7 +2737,7 @@
     "Category": "11_error_detection_correction",
     "Description": "Single burst error recovery circuit",
     "Description_JP": "バースト誤り回復回路（単発）",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x481",
@@ -2772,7 +2772,7 @@
     "Category": "15_interfaces_links",
     "Description": "IEEE-488 bus interface",
     "Description_JP": "IEEE-488（GPIB）バスインタフェース",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x490",
@@ -2800,7 +2800,7 @@
     "Category": "16_analog_mixed_signal",
     "Description": "6-bit flash analog-to-digital converter (ADC)",
     "Description_JP": "6ビット・フラッシュA/Dコンバータ",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x502",
@@ -2828,14 +2828,14 @@
     "Category": "16_analog_mixed_signal",
     "Description": "8-bit successive approximation ADC",
     "Description_JP": "8ビット逐次比較A/Dコンバータ",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x508",
     "Category": "08_counters",
     "Description": "8-bit multiplier/divider",
     "Description_JP": "8ビット乗算/除算器",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x515",
@@ -2849,7 +2849,7 @@
     "Category": "08_counters",
     "Description": "16-bit multiplier/divider",
     "Description_JP": "16ビット乗算/除算器",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x518",
@@ -3094,7 +3094,7 @@
     "Category": "08_counters",
     "Description": "8-bit expandable two's complement multiplier/divider, three-state",
     "Description_JP": "拡張可能8ビット2の補数 乗算/除算器（3状態）",
-    "Rarity": "Maniac(SR+)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x560",
@@ -3997,7 +3997,7 @@
     "Category": "15_interfaces_links",
     "Description": "8-bit TTL–ECL shift register",
     "Description_JP": "8ビット TTL–ECL 変換シフトレジスタ",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x708",
@@ -4011,7 +4011,7 @@
     "Category": "15_interfaces_links",
     "Description": "8-bit single-supply TTL–ECL shift register",
     "Description_JP": "8ビット 単電源TTL–ECLシフトレジスタ",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x711",
@@ -4648,7 +4648,7 @@
     "Category": "10_arithmetic",
     "Description": "8-bit processor slice",
     "Description_JP": "8ビット プロセッサ・スライス（派生）",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x890",
@@ -4963,7 +4963,7 @@
     "Category": "10_arithmetic",
     "Description": "16x16-bit parallel multiplier",
     "Description_JP": "16×16ビット 並列乗算器",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x1018",

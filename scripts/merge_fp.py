@@ -117,14 +117,8 @@ def ordered_with_category(obj: Dict[str, Any], category: str) -> Dict[str, Any]:
     return out
 
 
-def main() -> int:
-    repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-
-    overview_path = os.path.join(
-        repo_root, "overview", "7400_series_ic_overview.json")
-    getstarting_dir = os.path.join(repo_root, "getstarting")
-
-    outputs: List[Tuple[str, OutputSpec]] = [
+def output_specs(getstarting_dir: str) -> List[Tuple[str, OutputSpec]]:
+    return [
         (
             "normal_or_lower",
             OutputSpec(
@@ -160,7 +154,22 @@ def main() -> int:
                 allowed_rarities=("ManiacRare(SSR)", "VeryNerd(UR)"),
             ),
         ),
+        (
+            "legendary_nerd",
+            OutputSpec(
+                path=os.path.join(
+                    getstarting_dir, "7400_series_ic_purchase_wishlist_legendary_nerd.json"
+                ),
+                allowed_rarities=("LegendaryNerd(LU)",),
+            ),
+        ),
     ]
+
+
+def main() -> int:
+    repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    overview_path = os.path.join(repo_root, "overview", "7400_series_ic_overview.json")
+    outputs = output_specs(os.path.join(repo_root, "getstarting"))
 
     if not os.path.exists(overview_path):
         raise FileNotFoundError(f"overview not found: {overview_path}")
