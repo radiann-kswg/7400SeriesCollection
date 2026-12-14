@@ -222,9 +222,9 @@ def main() -> int:
         if bucket is None:
             # 未定義のレア度は一旦 normal_or_lower に寄せない（データミス検知のため）
             raise ValueError(f"Unknown Rarity '{rarity}' for PartNumber={pn}")
-        if "FakeCaution" in obj:
+        if obj.get("FakeCaution") is not None:
             if not isinstance(obj["FakeCaution"], bool):
-                raise ValueError(f"FakeCaution must be boolean for PartNumber={pn}")
+                raise ValueError(f"FakeCaution must be boolean or null for PartNumber={pn}")
             cautions[pn] = obj["FakeCaution"]
         pn_by_bucket[bucket].append(pn)
 

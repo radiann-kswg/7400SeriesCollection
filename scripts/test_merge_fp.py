@@ -72,14 +72,14 @@ class RarityMergeTest(unittest.TestCase):
                 self.assertEqual(path.stem, catalog[pn]["Category"], pn)
                 for key in ("Rarity", "Description", "Description_JP"):
                     self.assertEqual(item[key], catalog[pn][key], pn)
-                if "FakeCaution" in catalog[pn]:
+                if catalog[pn].get("FakeCaution") is not None:
                     self.assertIsInstance(catalog[pn]["FakeCaution"], bool)
                     self.assertIs(item["FakeCaution"], catalog[pn]["FakeCaution"], pn)
                 else:
-                    self.assertNotIn("FakeCaution", item, pn)
+                    self.assertIsNone(item.get("FakeCaution"), pn)
                 page = ROOT / "usage" / path.stem / pn / f"{pn}.md"
                 lines = page.read_text(encoding="utf-8").splitlines()
-                for value, label in [(True, "贋作注意"), (False, "贋作の心配なし")]:
+                for value, label in [(True, "贋作注意"), (False, "贋作注意は不要")]:
                     count = sum(line.startswith(f"- **{label}**") for line in lines)
                     self.assertEqual(count, int(item.get("FakeCaution") is value), pn)
                 self.assertEqual([line for line in lines if line.startswith("- **レア度**")],
@@ -111,18 +111,19 @@ class RarityMergeTest(unittest.TestCase):
                 self.assertEqual(item["Category"], catalog[pn]["Category"], pn)
                 if "Rarity" in item:
                     self.assertEqual(item["Rarity"], catalog[pn]["Rarity"], pn)
-                if "FakeCaution" in item:
+                if item.get("FakeCaution") is not None:
                     self.assertIsInstance(item["FakeCaution"], bool, pn)
-                if "FakeCaution" in catalog[pn]:
+                if catalog[pn].get("FakeCaution") is not None:
                     self.assertIs(item.get("FakeCaution"), catalog[pn]["FakeCaution"], pn)
 
     def test_fake_caution_distinguishes_false_from_unrated(self):
         from generate_usage_cheatsheets import _render_part_page, load_parts
 
         rows = [{"PartNumber": f"74x0{i}", "Category": "test", "Rarity": "Rare"}
-                for i in range(3)]
+                for i in range(4)]
         rows[0]["FakeCaution"] = True
         rows[1]["FakeCaution"] = False
+        rows[3]["FakeCaution"] = None
         path = self.root / MASTER
         path.write_text(json.dumps(rows, indent=2, ensure_ascii=False), encoding="utf-8")
         subprocess.run([sys.executable, self.script], cwd=self.root, check=True)
@@ -133,8 +134,14 @@ class RarityMergeTest(unittest.TestCase):
         self.assertNotIn("FakeCaution", result[2])
         pages = [_render_part_page(p) for p in load_parts(path)]
         self.assertIn("贋作注意", pages[0])
-        self.assertIn("贋作の心配なし", pages[1])
+        self.assertIn("贋作注意は不要", pages[1])
         self.assertNotIn("贋作", pages[2])
+        self.assertNotIn("贋作", pages[3])
+        self.assertIsNone(result[3].get("FakeCaution"))
+        rows[0]["GottenItemsCheck"] = {}
+        path.write_text(json.dumps(rows), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "入手履歴"):
+            load_parts(path)
 
     def test_retired_rarity_is_rejected_before_writing(self):
         row = {"PartNumber": "74x1244", "Category": "01_buffers_inverters", "Rarity": "Rare+"}

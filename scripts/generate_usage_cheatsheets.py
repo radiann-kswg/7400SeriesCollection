@@ -94,7 +94,7 @@ def _render_part_page(part: Part) -> str:
     if part.fake_caution is True:
         caution = "\n- **贋作注意**　購入前にメーカー、系列、末尾記号と現物の刻印を照合してください。"
     elif part.fake_caution is False:
-        caution = "\n- **贋作の心配なし**（判定時点の対象に限る）"
+        caution = "\n- **贋作注意は不要**（判定時点の対象に限る）"
 
     today = date.today().isoformat()
 
@@ -208,8 +208,10 @@ def load_parts(overview_path: Path) -> list[Part]:
         description = str(item.get("Description", "")).strip()
         description_jp = str(item.get("Description_JP", "")).strip()
         rarity = str(item.get("Rarity", "")).strip()
-        if "FakeCaution" in item and not isinstance(item["FakeCaution"], bool):
-            raise ValueError(f"{part_number}: FakeCaution は真偽値で指定してください")
+        if "GottenItemsCheck" in item or "GetStartingECS_JP" in item:
+            raise ValueError("入手履歴は公開ページのマスターに使えません")
+        if item.get("FakeCaution") is not None and not isinstance(item["FakeCaution"], bool):
+            raise ValueError(f"{part_number}: FakeCaution は真偽値または null で指定してください")
 
         if not part_number:
             continue
