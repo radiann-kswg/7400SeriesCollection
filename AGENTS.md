@@ -95,7 +95,7 @@ single-context（リポジトリ直下の `CONTEXT.md` + `docs/adr/`、いずれ
 - `PartNumber`: 汎用型番（`74x` 形式、`x` は任意のロジックファミリ）
 - `Description` / `Description_JP`: 英語／日本語の機能説明
 - `Rarity`: レア度（後述「レア度分類システム」）
-- `FakeCaution`（任意の真偽値）: `true` は贋作注意、`false` は贋作の心配なし、省略は未判定。レア度とは独立。入手履歴での判断はその入手分に限り、マスターへ転記しない。
+- `FakeCaution`（三値）: `true` は注意が必要、`null` は未判定、`false` は注意不要。公開データでは省略も未判定。レア度とは独立。入手履歴での判断はその入手分に限り、マスターへ転記しない。
 
 `overview/categories/` は上記を論理分類ごとに分割した JSON 群（同一元データから分割したもの同士がまとまる）。Wikipedia の見出しに加え「メモリ/ストレージ」「誤り検出・訂正」「システム制御・タイミング」「インタフェース/リンク」「アナログ/混載」等の実用カテゴリを追加。
 
@@ -121,6 +121,8 @@ single-context（リポジトリ直下の `CONTEXT.md` + `docs/adr/`、いずれ
 一次資料の **再現可能な参照情報**（URL / Document ID / Revision / 参照日 / sha256 等）。本文 PDF を Git に含めない将来の公開状態でも検証できるようにするためのメタ情報。雛形は `datasheet_sources.example.json`。
 
 ### `getstarting/7400_series_ic_collection_acquisition_history.json`（入手履歴）
+
+実型番別の `GottenItemsCheck` と注文明細の三値は [README の台帳の三値判定](README.md#台帳の三値判定) に従う。汎用型番の集計は `tools/ledger` で計算し、未着の別注文を含めない。下例は従来の型番・メーカー部分のみ。
 
 ```json
 {

@@ -14,6 +14,7 @@ datasheets/.cache/
 # Personal collection data (purchase history / plans / wishlist).
 # Kept on disk so scripts keep working, but never tracked.
 getstarting/
+/tools/ledger/node_modules/
 
 # KiCad generated artifacts (gerber / backups / local project state)
 pcb-demo/**/gerber/

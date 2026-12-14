@@ -161,7 +161,7 @@ python series4000/scripts/check_overview.py --crossref overview/7400_series_ic_o
 
 最上位の `LegendaryNerd(LU)` は、個人での小口入手が `74x508` 並みかそれ以上に難しい品です。[判定記録](work-in-progress/2026-12-13_legendary_nerd.md)に実型番、出典、比較した販売情報をまとめています。
 
-`FakeCaution` は任意の真偽値です。`true` は「贋作注意」、`false` は「贋作の心配なし」、キーの省略は未判定です。レア度と独立して扱います。番号に付いた注意は、すべての系列や個体が贋作という判定を意味しません。入手履歴の `false` は購入経路と実型番を照合した入手分だけに適用し、別の出品や番号全体には引き継ぎません。
+`FakeCaution` は `true` が注意が必要、`null` が未判定、`false` が注意不要です。公開マスターではキーの省略も未判定とします。レア度と独立して扱います。番号に付いた注意は、すべての系列や個体が贋作という判定を意味しません。入手分の判定を別の出品や番号全体に引き継ぎません。
 
 ### 入手管理データ
 
@@ -178,8 +178,42 @@ python series4000/scripts/check_overview.py --crossref overview/7400_series_ic_o
   "Comments": ["Amazonの74HCシリーズICキットから入手"],
   "GottenItemsMN_CMOS": ["74HC00N", "SN74HC00N"],
   "GottenItemsMN_TTL": ["SN74S00N"],
-  "GottenItemsMN_Other": []
+  "GottenItemsMN_Other": [],
+  "GottenItemsCheck": {
+    "74HC00N": {"ItemState": "owner", "FakeCaution": false, "isConfirmated": true},
+    "SN74HC00N": {"ItemState": "photo", "FakeCaution": true, "isConfirmated": null},
+    "SN74S00N": {"ItemState": "received", "FakeCaution": null, "isConfirmated": null}
+  },
+  "FakeCaution": true,
+  "isConfirmated": null
 }
+```
+
+#### 台帳の三値判定
+
+上の状態値は説明用の例です。[用語集](GLOSSARY.md)も参照してください。入手履歴では `GottenItemsMN_*` の実型番と同じキーを `GottenItemsCheck` に置きます。注文履歴（`getstarting/7400_series_ic_collection_order_history.json`）では `Orders[].Items[]` の各明細に同じ項目を置きます。同じ実型番の再注文も、その入手分の受領・判定を個別に記録します。
+
+入力は `ItemState` と `FakeCaution` です。判定する根拠がなければ `null` を明記します。写真の重複は配置・向き・周辺の刻印を突き合わせます。メールだけで現物の型番や真贋は決めません。
+
+| ItemState | 意味 | FakeCaution が false | true または null |
+| --- | --- | --- | --- |
+| `unreceived` | 実物未受領 | false | false |
+| `received` | 受領済み、実型番の現物照合が未了 | null | null |
+| `photo` | 写真の刻印で型番を特定 | true | null |
+| `owner` | 本人が現物で型番を特定 | true | null |
+| `null` | 受領状況が不明 | null | null |
+
+右の2列が `isConfirmated` の計算結果です。注意が必要な間は確認済みにしません。写真が届いていなくても本人の照合記録を採用できます。写真の不足と実物の未受領は区別します。
+
+汎用型番の行は入手履歴の実型番だけを [trit-logic v0.5.0](https://github.com/radiann-kswg/trit-logic/tree/v0.5.0) で集計します。`FakeCaution` は `or`（1件でも注意が必要なら true、すべて注意不要なら false）、`isConfirmated` は `consensus`（全件 true または全件 false のときだけその値）。それ以外と空の行は null です。注文履歴から入手履歴への自動転記は行いません。
+
+Node.js 24.2 以降と Git を使用します。台帳がない環境でもテストは実行できます。入力欄の編集後は `check` で差を確認し、`update` で2台帳の計算欄のみを更新します。
+
+```sh
+npm --prefix tools/ledger ci --ignore-scripts
+npm --prefix tools/ledger test
+npm --prefix tools/ledger run check
+npm --prefix tools/ledger run update
 ```
 
 ### データシート管理
