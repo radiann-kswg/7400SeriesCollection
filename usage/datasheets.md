@@ -43,9 +43,9 @@
 
 | 型番 | 分かっている範囲 | 未確認の点 |
 |---|---|---|
-| [74x59](02_nand_and_gates/74x59/74x59.md) | TI の対照表にある Sprague の型番 | 直接置換、入力の組合せ |
-| [74x117](05_flipflops_latches/74x117/74x117.md) | Motorola の選択ガイドの索引 | J・K 入力の極性とクロック条件 |
-| [74x119](05_flipflops_latches/74x119/74x119.md) | D.A.T.A. の型番欄 | 回路数、セットとリセットの優先順位 |
+| [74x59](02_nand_and_gates/74x59/74x59.md) | Sprague の型番と D.A.T.A. の 2 版の対照 | 直接置換、入力の組合せ |
+| [74x117](05_flipflops_latches/74x117/74x117.md) | Motorola の選択ガイドと互換表の図 198 | J・K 入力の極性とクロック条件 |
+| [74x119](05_flipflops_latches/74x119/74x119.md) | D.A.T.A.・Towers・Hoebeek における図の相違 | 回路数、セットとリセットの優先順位 |
 | [74x515](06_encoders_decoders/74x515/74x515.md) | 74HCT515 の二次資料と参考書の書誌 | 原典、許可条件の設定と初期状態 |
 
 ## 機能と掲載箇所を確認した132型番
