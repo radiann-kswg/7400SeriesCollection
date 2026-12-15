@@ -66,12 +66,15 @@ def parse(record):
         if i in pins or not name or role not in ROLES:
             raise ValueError(f"端子の重複・範囲・役割を確認 {field}")
         pins[i] = (name, role)
+    unresolved = set(record.get("unresolved", []))
+    if unresolved != {i for i, (name, _) in pins.items() if name.endswith("*")}:
+        raise ValueError("保留中の信号名と端子番号を確認")
     wires = []
     for wire in record["wires"]:
         group, text = wire.split("|")
         ids = [location(k) for k in group.split(",")]
         if (len(ids) != len(set(ids)) or not text.strip()
-                or any(i not in pins or pins[i][1] == "nc" for i in ids)):
+                or any(i not in pins or i in unresolved or pins[i][1] == "nc" for i in ids)):
             raise ValueError(f"対象端子を確認 {wire}")
         wires.append((ids, text))
     if not pins or not wires:
@@ -94,6 +97,8 @@ def draw(record):
         lines = list(wrap(" · ".join(map(str, numbers)), 34))
         notes.append((tag, lines, list(wrap(message, 40))))
     rails = [f"{n} {s}" for n, (s, role) in sorted(pins.items()) if role in ("power", "ground")]
+    if record.get("unresolved"):
+        notes.append(("", ["IN* の入力記号は保留"], ["端子表と接続図で順序が異なる"]))
     if rails:
         notes.append(("", ["電源・基準端子"], list(wrap("   /   ".join(rails), 40))))
     quip = record["package"].startswith("QUIP-")
@@ -236,7 +241,7 @@ def update(text, record, reason=None):
     text = text[:start] + block + text[start:]
     text = text.replace("機能の概要と掲載箇所を目視。パッケージ別の配線や電気特性は未照合。",
                         "機能の概要と掲載箇所を目視。端子の照合範囲は次節に記載。")
-    if record and parse(record)[2]:
+    if record and parse(record)[2] and not record.get("unresolved"):
         stamp = (f"- [x] **ピン配置**（上の端子図に示した {record['variant']} に限る。"
                  f"{record['checked']} 照合、読み取り信頼度 {record['confidence']}%）")
         text = re.sub(r"^- \[[ x]\] \*\*ピン配置\*\*（(?:DIP/SOIC/TSSOP など|上の端子図に示した [^\n]+)）$",
