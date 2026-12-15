@@ -24,7 +24,30 @@ def check_vias(board, name, footprints):
                                      f"via hole gap {distance / pcbnew.FromMM(1):.3f} mm")
 
 
-def audit(tile, via_gap):
+def check_legend(board, path, tile):
+    """新版のプロジェクト設定と、実際に印字される端子名の順番を照合する。"""
+    project = json.loads(path.with_suffix(".kicad_pro").read_text(encoding="utf-8"))
+    rules = project["board"]["design_settings"]["rules"]
+    if rules["min_text_height"] < 1 or rules["min_text_thickness"] < 0.15:
+        raise ValueError(f"{path}: insufficient text limits")
+    if not path.with_suffix(".kicad_dru").is_file():
+        raise ValueError(f"{path}: missing silkscreen rule")
+
+    labels = [t for t in board.GetDrawings()
+              if isinstance(t, pcbnew.PCB_TEXT) and t.GetLayer() == pcbnew.F_SilkS]
+    for top in (False, True):
+        row = [t for t in labels if (t.GetPosition().y < pcbnew.FromMM(2) if top
+                                    else t.GetPosition().y > pcbnew.FromMM(48))]
+        actual = [t.GetText() for t in sorted(row, key=lambda t: t.GetPosition().x)]
+        expected = [c["name"].replace("~{", "/").replace("}", "") for c in tile["contacts"]
+                    if c["pin"] and (c["contact"] > 10) == top]
+        if top:
+            expected.reverse()
+        if actual != expected:
+            raise ValueError(f"{path}: contact labels {actual} != {expected}")
+
+
+def audit(tile, via_gap, legend=False):
     name = tile["tile"]
     path = Path(tile["board"])
     board = pcbnew.LoadBoard(str(path.resolve()))
@@ -35,14 +58,17 @@ def audit(tile, via_gap):
             for ref in row["Designator"].split(","):
                 if ref in bom:
                     raise ValueError(f"{name}: duplicate {ref}")
-                bom[ref] = row["Comment"], row["LCSC Part #"]
-    actual = {r: (fp.GetValue(), fp.GetFieldText("LCSC Part #")) for r, fp in components.items()
-              if not fp.IsDNP() and fp.GetAttributes() & pcbnew.FP_SMD}
+                bom[ref] = row["Comment"], row["LCSC Part #"], row["Footprint"]
+    actual = {r: (fp.GetValue(), fp.GetFieldText("LCSC Part #"),
+                  f"{fp.GetFPID().GetLibNickname()}:{fp.GetFPID().GetLibItemName()}")
+              for r, fp in components.items() if not fp.IsDNP() and fp.GetAttributes() & pcbnew.FP_SMD}
     if actual != bom or sorted(actual) != sorted(tile["assembled_refs"]):
         raise ValueError(f"{name}: PCB/BOM/index mismatch {actual.items() ^ bom.items()}")
     if any(components[r].GetLayer() != pcbnew.F_Cu for r in actual):
         raise ValueError(f"{name}: bottom SMD")
 
+    if legend:
+        check_legend(board, path, tile)
     if via_gap:
         check_vias(board, name, (components[r] for r in actual))
 
@@ -68,7 +94,14 @@ def audit(tile, via_gap):
                 net(c["pulldown_resistor"], 1, "GND")
                 net(c["pulldown_resistor"], 2, signal)
         if c["cell"] == "clock":
-            for pad, dest in enumerate((f"/CLKR{k}", "GND", signal, "+5V"), 2):
+            rc = f"/CLKR{k}"
+            net(c["push_switch"], 1, "GND")
+            net(c["push_switch"], 2, rc)
+            net(c["pullup_resistor"], 1, "+5V")
+            net(c["pullup_resistor"], 2, rc)
+            net(c["capacitor"], 1, rc)
+            net(c["capacitor"], 2, "GND")
+            for pad, dest in enumerate((rc, "GND", signal, "+5V"), 2):
                 net(c["schmitt_inverter"], pad, dest)
         if "led" in c:
             led = c["led"]
@@ -86,8 +119,9 @@ if __name__ == "__main__":
     by_name = {tile["tile"]: tile for tile in tiles}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--via-gap", action="store_true", help="旧版に未適用のビア穴間隔も検査する")
+    parser.add_argument("--legend", action="store_true", help="新版のシルク制約と端子表示を検査する")
     parser.add_argument("names", nargs="*")
     args = parser.parse_args()
     names = args.names or list(by_name)
-    count = sum(audit(by_name[n], args.via_gap) for n in names)
+    count = sum(audit(by_name[n], args.via_gap, args.legend) for n in names)
     print(f"{len(names)} boards, {count} assembled SMDs: OK")

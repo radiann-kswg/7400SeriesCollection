@@ -4652,7 +4652,7 @@
 			)
 		)
 	)
-	(footprint "Resistor_SMD:R_0402_1005Metric"
+	(footprint "Specimen:R_0402_1005Metric_NoSilk"
 		(layer "F.Cu")
 		(uuid "40e2fba7-b739-4ede-89b0-7b6b4f678215")
 		(at 12 40.9)
@@ -4753,26 +4753,6 @@
 		(sheetfile "74x74_tile.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.153641 -0.38)
-			(end 0.153641 -0.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "d151283b-5320-4509-9815-ab825761da2c")
-		)
-		(fp_line
-			(start -0.153641 0.38)
-			(end 0.153641 0.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "ad134160-d57b-4e92-9080-f0935e6196c4")
-		)
 		(fp_rect
 			(start -0.93 -0.47)
 			(end 0.93 0.47)
@@ -8814,7 +8794,7 @@
 			)
 		)
 	)
-	(footprint "Capacitor_SMD:C_0402_1005Metric"
+	(footprint "Specimen:C_0402_1005Metric_NoSilk"
 		(layer "F.Cu")
 		(uuid "97e36ae8-b75a-4e52-b0c7-1cf85ec8fc26")
 		(at 17.5 9.1 180)
@@ -8915,26 +8895,6 @@
 		(sheetfile "74x74_tile.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.107836 0.36)
-			(end 0.107836 0.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "53aa3858-74ab-46ad-853e-8145630c5b86")
-		)
-		(fp_line
-			(start -0.107836 -0.36)
-			(end 0.107836 -0.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "67bb2ab5-ea43-462e-8d16-a1eb1e17a480")
-		)
 		(fp_rect
 			(start -0.91 -0.46)
 			(end 0.91 0.46)
@@ -9229,7 +9189,7 @@
 			)
 		)
 	)
-	(footprint "Capacitor_SMD:C_0402_1005Metric"
+	(footprint "Specimen:C_0402_1005Metric_NoSilk"
 		(layer "F.Cu")
 		(uuid "9ab3fef9-807b-4f4c-8b41-7e3abb1d3479")
 		(at 14.1 40.9)
@@ -9330,26 +9290,6 @@
 		(sheetfile "74x74_tile.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.107836 -0.36)
-			(end 0.107836 -0.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "7d392c6a-e176-4260-a7a1-010960a4795d")
-		)
-		(fp_line
-			(start -0.107836 0.36)
-			(end 0.107836 0.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "1b2fc9ef-06f8-4263-a509-29e91ee869ca")
-		)
 		(fp_rect
 			(start -0.91 -0.46)
 			(end 0.91 0.46)
@@ -9789,7 +9729,7 @@
 			)
 		)
 	)
-	(footprint "Resistor_SMD:R_0402_1005Metric"
+	(footprint "Specimen:R_0402_1005Metric_NoSilk"
 		(layer "F.Cu")
 		(uuid "aa285e92-e7b8-4ca7-a458-d851f83e903a")
 		(at 19.6 9.1 180)
@@ -9890,26 +9830,6 @@
 		(sheetfile "74x74_tile.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.153641 0.38)
-			(end 0.153641 0.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "ee6ed43a-1473-4e51-850f-76e93283331a")
-		)
-		(fp_line
-			(start -0.153641 -0.38)
-			(end 0.153641 -0.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "f51942c2-1a1d-48a2-a238-d5318e986f3f")
-		)
 		(fp_rect
 			(start -0.93 -0.47)
 			(end 0.93 0.47)
@@ -17220,23 +17140,23 @@
 		(uuid "e0b9e956-390f-4686-93c7-8c98417d90eb")
 	)
 	(gr_text "VCC"
-		(at 4.3 1 0)
+		(at 4.3 0.85 0)
 		(layer "F.SilkS")
 		(uuid "11e62815-805d-4848-8296-e078db437268")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
-	(gr_text "~{1CLR}"
-		(at 4.3 49 0)
+	(gr_text "/1CLR"
+		(at 4.3 49.15 0)
 		(layer "F.SilkS")
 		(uuid "a3dfde73-cc9f-4bc6-9f0b-474b4fecc80d")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.7)
 				(thickness 0.15)
 			)
 		)
@@ -17247,172 +17167,172 @@
 		(uuid "cb2fa3c1-0b03-49f6-b917-c4b14d309169")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "GND"
-		(at 5.5 28.9 0)
+		(at 5.5 28.55 0)
 		(layer "F.SilkS")
 		(uuid "607f830c-13ac-4c6c-a3e5-2c981a029d92")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
-	(gr_text "~{2CLR}"
-		(at 8.9 1 0)
+	(gr_text "/2CLR"
+		(at 8.9 0.85 0)
 		(layer "F.SilkS")
 		(uuid "cb07fb44-0ca7-4a45-9c6a-4c930ffb9474")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.7)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "1D"
-		(at 8.9 49 0)
+		(at 8.9 49.15 0)
 		(layer "F.SilkS")
 		(uuid "b3d5d9fd-55ee-4afb-ac7e-aa6b96621ed7")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "2D"
-		(at 13.5 1 0)
+		(at 13.5 0.85 0)
 		(layer "F.SilkS")
 		(uuid "a9b95e4c-3932-4725-a7b6-53e3529b6c18")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "1CLK"
-		(at 13.5 49 0)
+		(at 13.5 49.15 0)
 		(layer "F.SilkS")
 		(uuid "4d51563d-f909-4f02-8295-086084d7c0f4")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "2CLK"
-		(at 18.1 1 0)
+		(at 18.1 0.85 0)
 		(layer "F.SilkS")
 		(uuid "ed60405b-c795-4cd1-89ed-f9fb126a8348")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
-	(gr_text "~{1PRE}"
-		(at 18.1 49 0)
+	(gr_text "/1PRE"
+		(at 18.1 49.15 0)
 		(layer "F.SilkS")
 		(uuid "8834ed14-f97e-4b62-8c01-a0105733bce5")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.7)
 				(thickness 0.15)
 			)
 		)
 	)
-	(gr_text "~{2PRE}"
-		(at 22.7 1 0)
+	(gr_text "/2PRE"
+		(at 22.7 0.85 0)
 		(layer "F.SilkS")
 		(uuid "deff5313-e408-4ff1-af35-b7e78e7f9d50")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.7)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "1Q"
-		(at 22.7 49 0)
+		(at 22.7 49.15 0)
 		(layer "F.SilkS")
 		(uuid "03de48c3-eae6-4ed4-96cd-c753d3c8ebe4")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "Dual D flip-flop"
-		(at 25 17.2 0)
+		(at 25 17.25 0)
 		(layer "F.SilkS")
 		(uuid "e3e242bf-50c1-40bf-a60d-f524056541fd")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "D フリップフロップ × 2"
-		(at 25 18.65 0)
+		(at 25 19.1 0)
 		(layer "F.SilkS")
 		(uuid "4fa9ec2c-789c-4094-a619-5c06562e10bb")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "2Q"
-		(at 27.3 1 0)
+		(at 27.3 0.85 0)
 		(layer "F.SilkS")
 		(uuid "32389c4e-7739-4e10-848c-5a3354d44d4f")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
-	(gr_text "~{1Q}"
-		(at 27.3 49 0)
+	(gr_text "/1Q"
+		(at 27.3 49.15 0)
 		(layer "F.SilkS")
 		(uuid "d566d60c-0f48-4f1e-a889-cb44846d8b16")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
-	(gr_text "~{2Q}"
-		(at 31.9 1 0)
+	(gr_text "/2Q"
+		(at 31.9 0.85 0)
 		(layer "F.SilkS")
 		(uuid "d9366406-e6a7-40d5-9dc6-ac8784043727")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "GND"
-		(at 31.9 49 0)
+		(at 31.9 49.15 0)
 		(layer "F.SilkS")
 		(uuid "814ae27e-370d-4260-b721-a0ffa693b9be")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
@@ -17429,48 +17349,48 @@
 		)
 	)
 	(gr_text "7400 Specimen Tile v0.1  74x74"
-		(at 25 22.9 0)
+		(at 25 16.8 0)
 		(layer "B.SilkS")
 		(uuid "e14b44f1-e5a7-452a-840d-e55e9f86827f")
 		(effects
 			(font
-				(size 0.9 0.9)
+				(size 1 0.9)
 				(thickness 0.15)
 			)
 			(justify mirror)
 		)
 	)
 	(gr_text "05_flipflops_latches"
-		(at 25 24.299999 0)
+		(at 25 18.8 0)
 		(layer "B.SilkS")
 		(uuid "28374741-6bf0-4671-89bc-fe4e255f0869")
 		(effects
 			(font
-				(size 0.9 0.9)
+				(size 1 0.9)
 				(thickness 0.15)
 			)
 			(justify mirror)
 		)
 	)
 	(gr_text "MIT | CLK: RC + Schmitt"
-		(at 25 25.7 0)
+		(at 25 24 0)
 		(layer "B.SilkS")
 		(uuid "f0232819-3a1f-4c14-8642-0aa43b62f1e2")
 		(effects
 			(font
-				(size 0.9 0.9)
+				(size 1 0.9)
 				(thickness 0.15)
 			)
 			(justify mirror)
 		)
 	)
 	(gr_text "Init: PRE H, CLR L"
-		(at 25 27.099999 0)
+		(at 25 26 0)
 		(layer "B.SilkS")
 		(uuid "4e9ff8aa-1daf-41b9-ae8d-23d1708aa0cf")
 		(effects
 			(font
-				(size 0.9 0.9)
+				(size 1 0.9)
 				(thickness 0.15)
 			)
 			(justify mirror)
