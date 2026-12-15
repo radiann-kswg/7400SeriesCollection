@@ -1,8 +1,8 @@
-"""構造資料の端子図、代替テキスト、出典頁を照合する。PNG の図中の文字や線は別途目視する。"""
+"""構造資料の端子図、代替テキスト、出典頁と、Collection の使用例に載せた清書を照合する。PNG の図中の文字や線は別途目視する。"""
 import argparse
 from pathlib import Path
 
-from make_pin_diagrams import ROOT, load, parse, pin_records, read
+from make_pin_diagrams import FIGURE, ROOT, load, parse, pin_records, read
 
 
 def figure_errors(row, text):
@@ -33,6 +33,7 @@ def figure_errors(row, text):
 
 def check(base, structure):
     _, rows = pin_records(base)
+    own = set(rows)
     extra = structure / "docs/design/pinouts.json"
     if extra.exists():
         for row in load(extra):
@@ -51,6 +52,12 @@ def check(base, structure):
         problems = list(figure_errors(row, read(parts / f"{pn}.md")))
         if pn not in images:
             problems.append("PNG 未掲載")
+        elif pn in own:
+            # 使用例の「ピン配置と配線」は構造資料の端子図と同じ清書を載せる。
+            shown = list((base / "usage").glob(f"*/{pn}/{FIGURE}"))
+            pins = structure / "docs/design/images/parts" / pn / "pins.png"
+            if len(shown) != 1 or shown[0].read_bytes() != pins.read_bytes():
+                problems.append("使用例の清書")
         if problems:
             errors[pn] = problems
     for pn in images - rows.keys():

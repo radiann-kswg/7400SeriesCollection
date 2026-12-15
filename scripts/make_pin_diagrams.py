@@ -1,4 +1,8 @@
-"""両 Collection の照合記録からピン配置と配線例を描く。--write を省略すると差分検査。"""
+"""両 Collection の照合記録から「ピン配置と配線」の節を書く。--write を省略すると差分検査。
+
+節の挿絵は Claude Design で清書した pinout.png（構造資料の pins.png と同じ画像）。
+draw() の SVG は照合記録を目で確かめるための下書きで、ファイルには書き出さない。
+"""
 import argparse
 import json
 import re
@@ -13,6 +17,7 @@ ROLES = dict(input="入力", output="出力", tri_state="出力", open_collector
 GOLD, BLUE, WHITE, LIGHT = "#ffcd72", "#87e4ed", "#f6faf4", "#b7d5c7"
 PANEL = "#0a3028"
 HEAD = "## ピン配置と配線"
+FIGURE = "pinout.png"
 END = "<!-- /pinout -->"
 
 
@@ -213,8 +218,8 @@ def section(record):
     source = f"{record['manufacturer']} `{variant}`（{record['package']}）"
     url = f"{record['url']}#page={record['page']}"
     lines = [HEAD, "", f"{source} · [{record['document']}　{record['pages']}]({url})",
-             "", f"[![{variant} の端子と配線例。{wires[0][1]}](pinout.svg)](pinout.svg)", "",
-             f"端子図の下書き · {record['checked']} 照合 · 読み取り信頼度 {record['confidence']}%"]
+             "", f"[![{variant} の端子と配線例。{wires[0][1]}]({FIGURE})]({FIGURE})", "",
+             f"端子図 · {record['checked']} 照合 · 読み取り信頼度 {record['confidence']}%"]
     if not complete:
         lines += ["", "掲載は照合済みの端子に限る。未掲載の端子の扱いは出典で確認する。"]
     if record.get("note"):
@@ -295,7 +300,7 @@ def outputs(base):
         try:
             if record:
                 check_package(item, record)
-                yield folder / "pinout.svg", draw(record)
+                yield folder / FIGURE, None
             if not cmos:
                 path = folder / f"{pn}.md"
                 yield path, update(read(path), record, pending.get(pn))
@@ -311,17 +316,23 @@ def main():
     mode.add_argument("--check", action="store_true", help="差分を検査（既定）")
     args = parser.parse_args()
     files = dict(outputs(args.root))
-    extra = set((args.root / "usage").glob("*/*/pinout.svg")) - files.keys()
+    figures = {p for p, s in files.items() if s is None}
+    usage = args.root / "usage"
+    extra = (set(usage.glob(f"*/*/{FIGURE}")) - figures) | set(usage.glob("*/*/pinout.svg"))
     if extra:
         raise ValueError(f"対象外の端子図を確認 {sorted(extra)}")
-    stale = [p for p, s in files.items() if not p.is_file() or read(p) != s]
+    # 清書の PNG はこのスクリプトでは描かない。無いものは書き出し待ちとして示す。
+    missing = sorted(p for p in figures if not p.is_file())
+    for path in missing:
+        print("清書待ち", path)
+    stale = [p for p, s in files.items() if s is not None and (not p.is_file() or read(p) != s)]
     for path in stale:
         if args.write:
             path.write_text(files[path], encoding="utf-8")
         else:
             print(path)
-    print(f"図 {sum(p.suffix == '.svg' for p in files)} 件、{'更新' if args.write else '差分'} {len(stale)} 件")
-    return bool(stale and not args.write)
+    print(f"図 {len(figures)} 件（清書待ち {len(missing)} 件）、{'更新' if args.write else '差分'} {len(stale)} 件")
+    return bool(missing or (stale and not args.write))
 
 
 if __name__ == "__main__":
