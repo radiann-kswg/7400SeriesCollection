@@ -82,7 +82,7 @@ class PinDiagramsTest(unittest.TestCase):
         self.assertEqual(result, update(result, self.gate))
         self.assertIn("[x] **ピン配置**", result)
         pending = update(result, None, "照合待ち")
-        self.assertNotIn("pinout.svg", pending)
+        self.assertNotIn("pinout.png", pending)
         self.assertEqual(pending, update(text, None, "照合待ち"))
         partial = update(result, self.rows["74x334"])
         self.assertIn("入力記号の確定を保留", partial)
