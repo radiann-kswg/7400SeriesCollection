@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1128" height="532" viewBox="0 0 1128 532" role="img" aria-labelledby="title desc">
 <title id="title">74x597　CD74HC597E　PDIP-16 のピン配置と配線例</title>
-<desc id="desc">7,6 番　D7 と D6 に異なる値を入力。12,13 番　STCP と PL で取込みと転送を制御。11,9 番　SHCP を駆動し Q7 を読む</desc>
+<desc id="desc">7,6 番　D7 と D6 に異なる値を入力。12,13 番　STCP と /PL で取込み・転送。11,9 番　SHCP を駆動し Q7 を読む</desc>
 <style>text{font-family:"BIZ UDPGothic","Yu Gothic UI","Noto Sans CJK JP",sans-serif;font-weight:600;font-variant-numeric:tabular-nums}</style>
 <rect x="0" y="0" width="1128" height="532" rx="18" fill="#104437"/>
 <circle cx="22" cy="22" r="8" fill="#10271e" stroke="#ffcd72" stroke-width="4"/>
@@ -75,7 +75,7 @@
 <text x="335" y="418" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 413h33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M406 413l10 -6v12Z" fill="#a1c1b3"/>
-<text x="447" y="420" font-size="22" fill="#f6faf4" text-anchor="start">MR</text>
+<text x="447" y="420" font-size="22" fill="#f6faf4" text-anchor="start">/MR</text>
 <text x="375" y="379" font-size="23" fill="#f6faf4" text-anchor="middle">11</text>
 <text x="335" y="376" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 371h33" stroke="#ffcd72" stroke-width="3"/>
@@ -94,7 +94,7 @@
 <text x="335" y="292" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 287h33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M406 287l10 -6v12Z" fill="#ffcd72"/>
-<text x="447" y="294" font-size="22" fill="#f6faf4" text-anchor="start">PL</text>
+<text x="447" y="294" font-size="22" fill="#f6faf4" text-anchor="start">/PL</text>
 <rect x="550" y="273" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="564" y="293" font-size="19" fill="#0a3028" text-anchor="middle">B</text>
 <text x="375" y="253" font-size="23" fill="#f6faf4" text-anchor="middle">14</text>
@@ -119,7 +119,7 @@
 <rect x="632" y="238" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="646" y="258" font-size="19" fill="#0a3028" text-anchor="middle">B</text>
 <text x="677" y="259" font-size="20" fill="#ffcd72" text-anchor="start">12 · 13</text>
-<text x="677" y="287" font-size="20" fill="#f6faf4" text-anchor="start">STCP と PL で取込みと転送を制御</text>
+<text x="677" y="287" font-size="21" fill="#f6faf4" text-anchor="start">STCP と /PL で取込み・転送</text>
 <rect x="632" y="315" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="646" y="335" font-size="19" fill="#0a3028" text-anchor="middle">C</text>
 <text x="677" y="336" font-size="20" fill="#ffcd72" text-anchor="start">11 · 9</text>

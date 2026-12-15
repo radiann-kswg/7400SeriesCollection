@@ -80,14 +80,14 @@
 <text x="335" y="376" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 371h33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M406 371l10 -6v12Z" fill="#ffcd72"/>
-<text x="447" y="378" font-size="22" fill="#f6faf4" text-anchor="start">RE</text>
+<text x="447" y="378" font-size="22" fill="#f6faf4" text-anchor="start">/RE</text>
 <rect x="550" y="357" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="564" y="377" font-size="19" fill="#0a3028" text-anchor="middle">B</text>
 <text x="375" y="337" font-size="23" fill="#f6faf4" text-anchor="middle">12</text>
 <text x="335" y="334" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 329h33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M406 329l10 -6v12Z" fill="#ffcd72"/>
-<text x="447" y="336" font-size="22" fill="#f6faf4" text-anchor="start">WE</text>
+<text x="447" y="336" font-size="22" fill="#f6faf4" text-anchor="start">/WE</text>
 <rect x="550" y="315" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="564" y="335" font-size="19" fill="#0a3028" text-anchor="middle">A</text>
 <text x="375" y="295" font-size="23" fill="#f6faf4" text-anchor="middle">13</text>
