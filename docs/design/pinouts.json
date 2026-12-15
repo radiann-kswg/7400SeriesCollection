@@ -5099,16 +5099,29 @@
     "document": "LS333–336（抜粋、版記号未確認）",
     "pages": "PDF pp.2, 5（印刷 pp.19, 22）",
     "checked": "2026-12-15",
-    "pins": "1:IN:input 2:IN:input 3:IN:input 4:IN:input 5:E:input 6:IN:input 7:IN:input 8:IN:input 9:IN:input 10:F0:tri_state 11:F1:tri_state 12:GND:ground 13:F2:tri_state 14:F3:tri_state 15:F4:tri_state 16:F5:tri_state 17:PS:input 18:/CS:input 19:PM:input 20:PL:input 21:L/OE:input 24:VCC:power",
+    "pins": "1:IN*:input 2:IN*:input 3:IN*:input 4:IN*:input 5:E:input 6:IN*:input 7:IN*:input 8:IN*:input 9:IN*:input 10:F0:tri_state 11:F1:tri_state 12:GND:ground 13:F2:tri_state 14:F3:tri_state 15:F4:tri_state 16:F5:tri_state 17:PS:input 18:/CS:input 19:PM:input 20:PL:input 21:L/OE:input 22:IN*:input 23:IN*:input 24:VCC:power",
     "wires": [
-      "9,8,7|AND 行列の各入力へデータを与える",
-      "17,18,21|極性と許可の条件を設定",
-      "10,11|F0 と F1 の出力を別々に観測"
+      "5|E に論理入力を与える",
+      "17,18|PS で極性を選び /CS を L にする",
+      "21|設定に応じて入力または出力許可に使う",
+      "10,11|F0 と F1 を個別に観測"
     ],
     "page": 2,
     "confidence": 90,
     "package": "DIP-24",
-    "note": "PDF 2 頁の端子表と 5 頁の図では 1〜4、6〜9、22・23 番の入力記号の順序が異なる。記号を保留し、1〜4、6〜9 番は IN と略記。22・23 番の図示は保留。 18 番は同じ資料の端子表で CS、図では OE と表記され、いずれも L で出力を許可する。"
+    "note": "**IN\\* は入力記号の確定を保留。** 各端子は独立した AND 行列入力。1〜9 番は [端子表](https://datasheet.datasheetarchive.com/originals/distributors/Datasheets-111/DSAP0036733.pdf#page=2)で I〜A、[接続図](https://datasheet.datasheetarchive.com/originals/distributors/Datasheets-111/DSAP0036733.pdf#page=5)で A〜I の順で、共通するのは 5 番の E。22・23 番は表が K・J、図が J・K。実装前に現物の資料で確認する。18 番は表で CS、図で OE と表記され、いずれも L で出力を許可する。",
+    "unresolved": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      22,
+      23
+    ]
   },
   {
     "part": "74x335",
@@ -5138,16 +5151,29 @@
     "document": "LS333–336（抜粋、版記号未確認）",
     "pages": "PDF pp.2, 5（印刷 pp.19, 22）",
     "checked": "2026-12-15",
-    "pins": "1:IN:input 2:IN:input 3:IN:input 4:IN:input 5:E:input 6:IN:input 7:IN:input 8:IN:input 9:IN:input 10:F0:open_collector 11:F1:open_collector 12:GND:ground 13:F2:open_collector 14:F3:open_collector 15:F4:open_collector 16:F5:open_collector 17:PS:input 18:/CS:input 19:PM:input 20:PL:input 21:L/OE:input 24:VCC:power",
+    "pins": "1:IN*:input 2:IN*:input 3:IN*:input 4:IN*:input 5:E:input 6:IN*:input 7:IN*:input 8:IN*:input 9:IN*:input 10:F0:open_collector 11:F1:open_collector 12:GND:ground 13:F2:open_collector 14:F3:open_collector 15:F4:open_collector 16:F5:open_collector 17:PS:input 18:/CS:input 19:PM:input 20:PL:input 21:L/OE:input 22:IN*:input 23:IN*:input 24:VCC:power",
     "wires": [
-      "9,8,7|AND 行列の各入力へデータを与える",
-      "17,18,21|極性と許可の条件を設定",
-      "10,11|F0 と F1 の出力を別々に観測"
+      "5|E に論理入力を与える",
+      "17,18|PS で極性を選び /CS を L にする",
+      "21|設定に応じて入力または出力許可に使う",
+      "10,11|F0 と F1 を個別にプルアップして観測"
     ],
     "page": 2,
     "confidence": 90,
     "package": "DIP-24",
-    "note": "PDF 2 頁の端子表と 5 頁の図では 1〜4、6〜9、22・23 番の入力記号の順序が異なる。記号を保留し、1〜4、6〜9 番は IN と略記。22・23 番の図示は保留。 18 番は同じ資料の端子表で CS、図では OE と表記され、いずれも L で出力を許可する。"
+    "note": "**IN\\* は入力記号の確定を保留。** 各端子は独立した AND 行列入力。1〜9 番は [端子表](https://datasheet.datasheetarchive.com/originals/distributors/Datasheets-111/DSAP0036733.pdf#page=2)で I〜A、[接続図](https://datasheet.datasheetarchive.com/originals/distributors/Datasheets-111/DSAP0036733.pdf#page=5)で A〜I の順で、共通するのは 5 番の E。22・23 番は表が K・J、図が J・K。実装前に現物の資料で確認する。18 番は表で CS、図で OE と表記され、いずれも L で出力を許可する。",
+    "unresolved": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      22,
+      23
+    ]
   },
   {
     "part": "74x337",

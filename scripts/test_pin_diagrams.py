@@ -53,5 +53,8 @@ class PinDiagramsTest(unittest.TestCase):
         self.assertNotIn("pinout.svg", pending)
         self.assertEqual(pending, update(text, None, "照合待ち"))
         partial = update(result, self.rows["74x334"])
-        self.assertIn("未掲載", partial)
+        self.assertIn("入力記号の確定を保留", partial)
+        self.assertIn("23 `IN*`", partial)
+        with self.assertRaises(ValueError):
+            parse(self.rows["74x334"] | {"wires": ["23|信号"]})
         self.assertIn("[ ] **ピン配置**", partial)
