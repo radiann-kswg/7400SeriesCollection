@@ -157,10 +157,15 @@ def load_part(part):
     if not f.exists():
         sys.exit(f"{part}: {f.relative_to(ROOT)} が無い（データシートで各ピンの方向を確認してから作る）")
     spec = json.loads(f.read_text(encoding="utf-8"))
+    if spec["part"] != part:
+        sys.exit(f"{part}: pinspec の型番が一致しない")
     n = spec["package_pins"]
     pins = {int(k): v for k, v in spec["pins"].items()}
     if n not in (14, 16, 20) or sorted(pins) != list(range(1, n + 1)):
         sys.exit(f"{part}: pinspec が DIP-14/16/20 として不完全（{n} 本）")
+    for i, pin in pins.items():
+        if pin["dir"] not in {"power", "ground", "input", "output", "open_collector", "tri_state", "nc", "bidirectional"}:
+            sys.exit(f"{part}: pin {i} の方向が不明")
     vcc = [i for i, v in pins.items() if v["dir"] == "power"]
     gnd = [i for i, v in pins.items() if v["dir"] == "ground"]
     if len(vcc) != 1 or len(gnd) != 1:
@@ -186,7 +191,7 @@ def load_part(part):
 
 
 def cells(p):
-    """電源以外の接点 k -> "io"（スイッチ+LED）/ "clk"（クロック整形回路+LED, D17）/
+    """電源以外の接点 k -> "io"（スイッチのみ）/ "clk"（クロック整形回路+LED, D17）/
     "out"（LEDのみ）/ "dnp"（未実装）"""
     out = {}
     for k in range(1, 21):
@@ -214,15 +219,14 @@ COMPACT_CLOCK_CONTACTS = (2, 3, 4, 5, 6, 7, 9, 12, 13, 14, 15, 16, 17, 18, 19)
 
 def check_clock_contacts(p):
     """R10: クロック整形回路セルは、DRC で確かめた配置だけを生成する。
-    小型セルが同じ辺で隣り合うと、左のセルの GND ビアと右のセルの裏面 +5V 線の間隔が 0.175 mm になり、
-    最小クリアランス 0.2 mm を下回る（未試験の配置）"""
+    隣接は GND ビアを移動して検査した 74x595 の接点 15・16 に限る。"""
     clk = sorted(k for k, kind in cells(p).items() if kind == "clk")
     bad = [k for k in clk if k not in DEEP_CLOCK_CONTACTS + COMPACT_CLOCK_CONTACTS]
     if bad:
         sys.exit(f"{p['part']}: 接点 {bad} のクロック整形回路セルは未試験のため生成を停止（REQUIREMENTS R10）")
     adj = [(a, b) for a, b in zip(clk, clk[1:]) if b - a == 1 and (a <= 10) == (b <= 10)
            and not {a, b} & set(DEEP_CLOCK_CONTACTS)]
-    if adj:
+    if adj and not (p["part"] == "74x595" and clk == [15, 16]):
         sys.exit(f"{p['part']}: 小型クロックセルが隣り合う接点 {adj} は未試験のため生成を停止（REQUIREMENTS R10）")
 
 
@@ -354,8 +358,8 @@ def write_sch(p, comps, path):
 
     note = (f"{part} Specimen Tile v0.1 ({p['desc']})\\n"
             f"DIP-{p['n']}: VCC = contact {p['vcc']}, GND = contact {p['gnd']}\\n"
-            "Cell k: SWk selects +5V/GND -> R(20+k) 220R -> contact k -> Rk 4.7k -> Dk -> GND\\n"
-            "Output contacts (per pinspec): SWk and R(20+k) are DNP, LED only (white; active_low / open_collector = red + pull-up, lit = L)\\n"
+            "Input: SWk selects +5V/GND -> R(20+k) 220R -> contact k (Rk and Dk DNP)\\n"
+            "Output contacts (per pinspec): SWk and R(20+k) are DNP, Rk 4.7k + LED (white H, active_low / OC red L)\\n"
             "Clock contacts (attr=clock): tact SWTk + RCk/CKk RC + UGk 74LVC1G14 Schmitt trigger -> contact k\\n"
             "Spec: pcb-demo/_carrier/README.md")
     body.append(f'  (text "{note}" (exclude_from_sim no) (at 25.4 20.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "{uuid.uuid4()}"))\n')
@@ -454,7 +458,7 @@ def write_pcb(p, comps, path):
     nets = {}
 
     def net(name):
-        name = name if name in ("+5V", "GND") else f"/{name}"  # 回路図のローカルラベルはシート名付き
+        name = name if name in ("+5V", "GND") or name.startswith("unconnected-") else f"/{name}"  # 回路図のローカルラベルはシート名付き
         if name not in nets:
             nets[name] = pcbnew.NETINFO_ITEM(board, name)
             board.Add(nets[name])
@@ -521,6 +525,9 @@ def write_pcb(p, comps, path):
         for pad in fp.Pads():
             if pad.GetNumber() in pad_nets:
                 pad.SetNet(net(pad_nets[pad.GetNumber()]))
+            elif kind == "UG" and pad.GetNumber() == "1":
+                # KiCad が回路図の NC に割り当てる単独ネット名。銅箔は引かない。
+                pad.SetNet(net(f"unconnected-({ref}-NC-Pad1)"))
         fps[ref] = (fp, kind)
 
     # ソケット: ピン 1 を左下、1..10 を下段、11..20 を上段に
@@ -534,7 +541,10 @@ def write_pcb(p, comps, path):
         f = frame(k)
         g = f["g"]
         if kind == "clk":
-            (place_clock_cell if k in DEEP_CLOCK_CONTACTS else place_compact_clock_cell)(k, f, fps, track, via)
+            if k in DEEP_CLOCK_CONTACTS:
+                place_clock_cell(k, f, fps, track, via)
+            else:
+                place_compact_clock_cell(k, f, fps, track, via, adjacent=cell_kind.get(k + 1) == "clk")
             continue
         for ref in (f"SW{k}", f"R{20 + k}", f"R{k}", f"D{k}"):
             fp, comp_kind = fps[ref]
@@ -790,7 +800,7 @@ def clock_rail_u(k):
     return CLK_BYPASS_U if k in DEEP_CLOCK_CONTACTS else CLKS_VIA_U
 
 
-def place_compact_clock_cell(k, f, fps, track, via):
+def place_compact_clock_cell(k, f, fps, track, via, adjacent=False):
     """小型クロックセル（D37）。回路は D17 と同じ（SWTk + RCk/CKk + UGk 74LVC1G14 -> 接点 k、Rk/Dk で表示）。
     通常セルと同じ列幅・奥行き（銅箔は v <= 10.7）に収め、列の途中の接点にも置けるようにした。
     v 方向に SWT、RCk と CKk（0402 を横並び）、UGk（横向き）、Rk と Dk の順に積む。
@@ -832,8 +842,10 @@ def place_compact_clock_cell(k, f, fps, track, via):
     via(*g(CLKS_VIA_U, 3.9), "+5V")
     line("+5V", SIG, [(-2.01, 3.1), (CLKS_VIA_U, 3.9), (CLKS_VIA_U, 4.65), (-1.6375, 4.65)])
     # GND: CK(2)、UG(3) と D のカソード
-    line("GND", GNDW, [(1.08, 3.1), (1.5, 3.1)])
-    via(*g(1.5, 3.1), "GND")
+    # 隣の小型セルの裏面電源線との間隔を 0.175 → 0.295 mm に広げる。
+    ground_u = 1.38 if adjacent else 1.5
+    line("GND", GNDW, [(1.08, 3.1), (ground_u, 3.1)])
+    via(*g(ground_u, 3.1), "GND")
     line("GND", GNDW, [(0.6375, 6.55), (1.25, 6.55), (1.25, 8.0125), (0.3, 8.0125)])
     via(*g(1.25, 7.3), "GND")
     # P: UG の出力(4) -> R(1)。R と D の外側を回って通常セルと同じレーンでソケットへ
