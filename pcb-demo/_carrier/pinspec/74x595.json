@@ -8,7 +8,13 @@
     "table": "Pin Configurations / Pin Description",
     "checked": "2026-11-27",
     "method": "PDF（画像 PDF、文字層なし）を PNG 化して目視。ピン配置図と Pin Description の表を相互確認",
-    "confidence": 95
+    "confidence": 95,
+    "manufacturer": "XBLW",
+    "device": "SN74HC595N",
+    "package": "DIP-16",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/6b5cf1cb4e8d819dbf0dbf0c3b052d79.pdf?productCode=C49242126",
+    "review_pages": "5-8",
+    "review_date": "2026-12-15"
   },
   "dir_values": [
     "input",
@@ -58,7 +64,7 @@
       "dir": "output"
     },
     "10": {
-      "name": "SRCLR",
+      "name": "~{SRCLR}",
       "dir": "input",
       "attr": [
         "active_low",
@@ -80,7 +86,7 @@
       ]
     },
     "13": {
-      "name": "OE",
+      "name": "~{OE}",
       "dir": "input",
       "attr": [
         "active_low"
@@ -102,6 +108,10 @@
   "notes": [
     "QA〜QH は OE で高インピーダンスになる 3 ステート出力。QH' はカスケード用の通常出力",
     "SRCLK・RCLK ともクロックセル（D17）",
-    "2026-11-27: 所蔵の SN74HC595N は XBLW 製。XBLW の資料でピン数・VCC/GND の位置・各ピンの方向を照合し、以前の TI の資料 datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC595.PDF（SCLS041J p.3、2026-09-25） による記録と一致した。名前は XBLW では Q0〜Q7 / Q7S / MR / SHCP / STCP / OE / DS（TI の QA〜QH / QH' / SRCLR / SRCLK / RCLK / OE / SER にあたる）"
-  ]
+    "2026-11-27: 所蔵の SN74HC595N は XBLW 製。XBLW の資料でピン数・VCC/GND の位置・各ピンの方向を照合し、以前の TI の資料 datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC595.PDF（SCLS041J p.3、2026-09-25） による記録と一致した。名前は XBLW では Q0〜Q7 / Q7S / MR / SHCP / STCP / OE / DS（TI の QA〜QH / QH' / SRCLR / SRCLK / RCLK / OE / SER にあたる）",
+    "SRCLR はシフト部のみをクリア。初期化では SRCLR=L の間に RCLK を立ち上げてから SRCLR を戻し、OE=L とする。"
+  ],
+  "silk_desc": "8-bit shift register with latch",
+  "silk_desc_jp": "ラッチ付き8ビットシフトレジスタ",
+  "silk_reset": "Init: SRCLR L + RCLK rise"
 }
