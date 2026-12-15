@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1128" height="532" viewBox="0 0 1128 532" role="img" aria-labelledby="title desc">
 <title id="title">74x257　SN74HC257N　PDIP-16 のピン配置と配線例</title>
-<desc id="desc">1,15 番　選択信号と許可信号を設定。2,3 番　1A と 1B に異なる値を入れる。4 番　選択を切り替えて 1Y を観測</desc>
+<desc id="desc">1,15 番　選択信号と許可信号を設定。2,3 番　1A と 1B に異なる値を入れる。4 番　選択した入力の値を 1Y で観測</desc>
 <style>text{font-family:"BIZ UDPGothic","Yu Gothic UI","Noto Sans CJK JP",sans-serif;font-weight:600;font-variant-numeric:tabular-nums}</style>
 <rect x="0" y="0" width="1128" height="532" rx="18" fill="#104437"/>
 <circle cx="22" cy="22" r="8" fill="#10271e" stroke="#ffcd72" stroke-width="4"/>
@@ -121,9 +121,9 @@
 <rect x="632" y="315" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="646" y="335" font-size="19" fill="#0a3028" text-anchor="middle">C</text>
 <text x="677" y="336" font-size="20" fill="#ffcd72" text-anchor="start">4</text>
-<text x="677" y="364" font-size="21" fill="#f6faf4" text-anchor="start">選択を切り替えて 1Y を観測</text>
+<text x="677" y="364" font-size="21" fill="#f6faf4" text-anchor="start">選択した入力の値を 1Y で観測</text>
 <text x="677" y="413" font-size="20" fill="#87e4ed" text-anchor="start">電源・基準端子</text>
 <text x="677" y="441" font-size="21" fill="#f6faf4" text-anchor="start">8 GND   /   16 VCC</text>
 <text x="50" y="513" font-size="17" fill="#f6faf4" text-anchor="start">番号の列は参照先。端子同士の接続は配線例の記述に従う。</text>
-<text x="1078" y="513" font-size="17" fill="#b7d5c7" text-anchor="end">資料 1 頁   /   下書き</text>
+<text x="1078" y="513" font-size="17" fill="#b7d5c7" text-anchor="end">資料 3 頁   /   下書き</text>
 </svg>

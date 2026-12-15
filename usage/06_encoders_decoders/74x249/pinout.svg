@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1128" height="532" viewBox="0 0 1128 532" role="img" aria-labelledby="title desc">
 <title id="title">74x249　SN74LS249N　PDIP-16 のピン配置と配線例</title>
-<desc id="desc">7,1,2,6 番　A を下位桁として BCD を入力。3,4,5 番　試験と消灯の条件を設定。13,12 番　a と b に個別の負荷を用意</desc>
+<desc id="desc">7,1,2,6 番　A を最下位として BCD を入力。3,4,5 番　試験と消灯の条件を設定。13,12 番　各線をプルアップし H を観測</desc>
 <style>text{font-family:"BIZ UDPGothic","Yu Gothic UI","Noto Sans CJK JP",sans-serif;font-weight:600;font-variant-numeric:tabular-nums}</style>
 <rect x="0" y="0" width="1128" height="532" rx="18" fill="#104437"/>
 <circle cx="22" cy="22" r="8" fill="#10271e" stroke="#ffcd72" stroke-width="4"/>
@@ -38,21 +38,21 @@
 <text x="281" y="250" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M212 245h-33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M210 245l-10 -6v12Z" fill="#ffcd72"/>
-<text x="169" y="252" font-size="22" fill="#f6faf4" text-anchor="end">LT</text>
+<text x="169" y="252" font-size="22" fill="#f6faf4" text-anchor="end">/LT</text>
 <rect x="38" y="231" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="52" y="251" font-size="19" fill="#0a3028" text-anchor="middle">B</text>
 <text x="241" y="295" font-size="23" fill="#f6faf4" text-anchor="middle">4</text>
 <text x="281" y="291" font-size="13" fill="#b7d5c7" text-anchor="middle">入出力</text>
 <path d="M212 287h-33" stroke="#ffcd72" stroke-width="3"/>
 <circle cx="181" cy="287" r="4" fill="#ffcd72"/>
-<text x="169" y="294" font-size="22" fill="#f6faf4" text-anchor="end">BI_RBO</text>
+<text x="169" y="294" font-size="22" fill="#f6faf4" text-anchor="end">/BI_RBO</text>
 <rect x="38" y="273" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="52" y="293" font-size="19" fill="#0a3028" text-anchor="middle">B</text>
 <text x="241" y="337" font-size="23" fill="#f6faf4" text-anchor="middle">5</text>
 <text x="281" y="334" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M212 329h-33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M210 329l-10 -6v12Z" fill="#ffcd72"/>
-<text x="169" y="336" font-size="22" fill="#f6faf4" text-anchor="end">RBI</text>
+<text x="169" y="336" font-size="22" fill="#f6faf4" text-anchor="end">/RBI</text>
 <rect x="38" y="315" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="52" y="335" font-size="19" fill="#0a3028" text-anchor="middle">B</text>
 <text x="241" y="379" font-size="23" fill="#f6faf4" text-anchor="middle">6</text>
@@ -121,7 +121,7 @@
 <rect x="632" y="161" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="646" y="181" font-size="19" fill="#0a3028" text-anchor="middle">A</text>
 <text x="677" y="182" font-size="20" fill="#ffcd72" text-anchor="start">7 · 1 · 2 · 6</text>
-<text x="677" y="210" font-size="21" fill="#f6faf4" text-anchor="start">A を下位桁として BCD を入力</text>
+<text x="677" y="210" font-size="21" fill="#f6faf4" text-anchor="start">A を最下位として BCD を入力</text>
 <rect x="632" y="238" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="646" y="258" font-size="19" fill="#0a3028" text-anchor="middle">B</text>
 <text x="677" y="259" font-size="20" fill="#ffcd72" text-anchor="start">3 · 4 · 5</text>
@@ -129,7 +129,7 @@
 <rect x="632" y="315" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="646" y="335" font-size="19" fill="#0a3028" text-anchor="middle">C</text>
 <text x="677" y="336" font-size="20" fill="#ffcd72" text-anchor="start">13 · 12</text>
-<text x="677" y="364" font-size="21" fill="#f6faf4" text-anchor="start">a と b に個別の負荷を用意</text>
+<text x="677" y="364" font-size="21" fill="#f6faf4" text-anchor="start">各線をプルアップし H を観測</text>
 <text x="677" y="413" font-size="20" fill="#87e4ed" text-anchor="start">電源・基準端子</text>
 <text x="677" y="441" font-size="21" fill="#f6faf4" text-anchor="start">8 GND   /   16 VCC</text>
 <text x="50" y="513" font-size="17" fill="#f6faf4" text-anchor="start">番号の列は参照先。端子同士の接続は配線例の記述に従う。</text>
