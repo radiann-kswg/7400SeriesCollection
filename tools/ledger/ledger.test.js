@@ -4,6 +4,28 @@ import { confirm, summarize, updateHistory, updateOrders } from './ledger.js';
 
 const item = (ItemState, FakeCaution) => ({ ItemState, FakeCaution });
 
+test('isDIP は汎用型番ごとに同期し、null・省略・マスター外の行を区別する', () => {
+  const row = { PartNumber: '74x00', GottenItemsMN_CMOS: [], GottenItemsMN_TTL: [],
+    GottenItemsMN_Other: [], GottenItemsCheck: {} };
+  const part = {};
+  const catalog = new Map([[row.PartNumber, part]]);
+  for (const value of [true, false, null]) {
+    part.isDIP = value;
+    updateHistory([row], catalog);
+    assert.equal(row.isDIP, value);
+  }
+  updateHistory([row], new Map());
+  assert.equal(row.isDIP, null);
+  delete part.isDIP;
+  updateHistory([row], catalog);
+  assert.equal(Object.hasOwn(row, 'isDIP'), false);
+  for (const value of [0, 1, 'false', 'null']) {
+    part.isDIP = value;
+    assert.throws(() => updateHistory([row], catalog));
+    assert.throws(() => updateHistory([{ ...row, isDIP: value }]));
+  }
+});
+
 test('注意ありと未判定は特定済みにならない。未受領だけが false', () => {
   for (const state of ['photo', 'owner', 'received', 'unreceived', null]) {
     for (const caution of [true, null, false]) {

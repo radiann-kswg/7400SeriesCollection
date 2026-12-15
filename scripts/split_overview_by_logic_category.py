@@ -368,6 +368,8 @@ def main() -> int:
         pn = obj.get("PartNumber")
         if not isinstance(pn, str):
             continue
+        if obj.get("isDIP") is not None and type(obj["isDIP"]) is not bool:
+            raise ValueError(f"{pn}: isDIP は true、null、false のいずれかを指定")
         desc = obj.get("Description")
         desc_jp = obj.get("Description_JP")
         if not isinstance(desc, str):

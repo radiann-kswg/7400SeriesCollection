@@ -137,11 +137,27 @@ sh scripts/setup-dev.sh
 ```json
 {
   "PartNumber": "74x00",
+  "isDIP": true,
   "Description": "Quad 2-input NAND gate",
   "Description_JP": "4回路2入力NANDゲート",
   "Rarity": "Commons"
 }
 ```
+
+#### ロジック番号ごとの外形
+
+`isDIP` は、同じ番号の各ファミリについて旧版を含むメーカー資料で確認した外形を表します。分類別 JSON と入手履歴の汎用型番行にも同じ判定を使います。
+
+| 値 | 意味 |
+|---|---|
+| `true` | DIP 品がある。PDIP、CDIP、細幅 DIP、DIL を含み、他の外形が併存しても該当 |
+| `null` | DIP 品がなく、QUIP などの類似パッケージがある |
+| `false` | DIP 品も QUIP などの類似品もない |
+| キー省略 | 外形を判定する資料が不足 |
+
+例えば `74x481` は QUIP と DIP の両方があるので `true` です。[判定根拠と保留番号](work-in-progress/2026-12-15_isDIP.md)を参照してください。現物の外形や現在の入手可否は実型番ごとに確認してください。
+
+#### 互換番号
 
 `CompatiblePartNumbers` は、資料で機能上の対応を確認できた場合に記載する任意の文字列配列。
 `74x40103` では `["40103"]`、`74x141` では `["K1x551D1"]` とする。分類別 JSON にも同じ値を収録する。
@@ -174,6 +190,7 @@ python series4000/scripts/check_overview.py --crossref overview/7400_series_ic_o
 ```json
 {
   "PartNumber": "74x00",
+  "isDIP": true,
   "GetStartingECS_JP": ["秋月電子", "Amazon"],
   "Comments": ["Amazonの74HCシリーズICキットから入手"],
   "GottenItemsMN_CMOS": ["74HC00N", "SN74HC00N"],
@@ -207,7 +224,7 @@ python series4000/scripts/check_overview.py --crossref overview/7400_series_ic_o
 
 汎用型番の行は入手履歴の実型番だけを [trit-logic v0.5.0](https://github.com/radiann-kswg/trit-logic/tree/v0.5.0) で集計します。`FakeCaution` は `or`（1件でも注意が必要なら true、すべて注意不要なら false）、`isConfirmated` は `consensus`（全件 true または全件 false のときだけその値）。それ以外と空の行は null です。注文履歴から入手履歴への自動転記は行いません。
 
-Node.js 24.2 以降と Git を使用します。台帳がない環境でもテストは実行できます。入力欄の編集後は `check` で差を確認し、`update` で2台帳の計算欄のみを更新します。
+Node.js 24.2 以降と Git を使用します。台帳がない環境でもテストは実行できます。入力欄の編集後は `check` で差を確認し、`update` で2台帳の計算欄を更新します。入手履歴の `isDIP` はマスターの同じ番号から同期し、キー省略も反映します。マスターにない番号では入手履歴の値を保持します。
 
 ```sh
 npm --prefix tools/ledger ci --ignore-scripts
