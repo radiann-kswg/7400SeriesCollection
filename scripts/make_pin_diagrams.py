@@ -8,7 +8,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
-ROLES = dict(input="入力", output="出力", tri_state="出力", open_collector="出力",
+ROLES = dict(input="入力", output="出力", tri_state="出力", open_collector="出力", open_drain="OD",
              inout="入出力", analog="ANA", power="電源", ground="基準", nc="NC", other="専用")
 GOLD, BLUE, WHITE, LIGHT = "#ffcd72", "#87e4ed", "#f6faf4", "#b7d5c7"
 PANEL = "#0a3028"
@@ -175,7 +175,7 @@ def draw(record):
             put(f'<circle cx="{pad}" cy="{y}" r="6" stroke="{trace}" stroke-width="3" fill="{PANEL}"/>')
         elif role != "nc":
             put(f'<path d="M{x} {y}h{side*33}" stroke="{trace}" stroke-width="3"/>')
-            sign = -1 if role == "input" else 1 if role in ("output", "tri_state", "open_collector") else 0
+            sign = -1 if role == "input" else 1 if role in ("output", "tri_state", "open_collector", "open_drain") else 0
             if sign:
                 tip = x + side * (32 if sign > 0 else 2)
                 put(f'<path d="M{tip} {y}l{-sign*side*10} -6v12Z" fill="{trace}"/>')

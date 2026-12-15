@@ -28,7 +28,7 @@
 <rect x="38" y="147" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="52" y="167" font-size="19" fill="#0a3028" text-anchor="middle">A</text>
 <text x="241" y="211" font-size="23" fill="#f6faf4" text-anchor="middle">2</text>
-<text x="281" y="208" font-size="15" fill="#b7d5c7" text-anchor="middle">出力</text>
+<text x="281" y="208" font-size="15" fill="#b7d5c7" text-anchor="middle">OD</text>
 <path d="M212 203h-33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M180 203l10 -6v12Z" fill="#ffcd72"/>
 <text x="169" y="210" font-size="22" fill="#f6faf4" text-anchor="end">1Y</text>
@@ -40,7 +40,7 @@
 <path d="M210 245l-10 -6v12Z" fill="#a1c1b3"/>
 <text x="169" y="252" font-size="22" fill="#f6faf4" text-anchor="end">2A</text>
 <text x="241" y="295" font-size="23" fill="#f6faf4" text-anchor="middle">4</text>
-<text x="281" y="292" font-size="15" fill="#b7d5c7" text-anchor="middle">出力</text>
+<text x="281" y="292" font-size="15" fill="#b7d5c7" text-anchor="middle">OD</text>
 <path d="M212 287h-33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M180 287l10 -6v12Z" fill="#a1c1b3"/>
 <text x="169" y="294" font-size="22" fill="#f6faf4" text-anchor="end">2Y</text>
@@ -50,7 +50,7 @@
 <path d="M210 329l-10 -6v12Z" fill="#a1c1b3"/>
 <text x="169" y="336" font-size="22" fill="#f6faf4" text-anchor="end">3A</text>
 <text x="241" y="379" font-size="23" fill="#f6faf4" text-anchor="middle">6</text>
-<text x="281" y="376" font-size="15" fill="#b7d5c7" text-anchor="middle">出力</text>
+<text x="281" y="376" font-size="15" fill="#b7d5c7" text-anchor="middle">OD</text>
 <path d="M212 371h-33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M180 371l10 -6v12Z" fill="#a1c1b3"/>
 <text x="169" y="378" font-size="22" fill="#f6faf4" text-anchor="end">3Y</text>
@@ -60,7 +60,7 @@
 <circle cx="181" cy="413" r="4" fill="#87e4ed"/>
 <text x="169" y="420" font-size="22" fill="#87e4ed" text-anchor="end">GND</text>
 <text x="375" y="421" font-size="23" fill="#f6faf4" text-anchor="middle">8</text>
-<text x="335" y="418" font-size="15" fill="#b7d5c7" text-anchor="middle">出力</text>
+<text x="335" y="418" font-size="15" fill="#b7d5c7" text-anchor="middle">OD</text>
 <path d="M404 413h33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M436 413l-10 -6v12Z" fill="#a1c1b3"/>
 <text x="447" y="420" font-size="22" fill="#f6faf4" text-anchor="start">4Y</text>
@@ -70,7 +70,7 @@
 <path d="M406 371l10 -6v12Z" fill="#a1c1b3"/>
 <text x="447" y="378" font-size="22" fill="#f6faf4" text-anchor="start">4A</text>
 <text x="375" y="337" font-size="23" fill="#f6faf4" text-anchor="middle">10</text>
-<text x="335" y="334" font-size="15" fill="#b7d5c7" text-anchor="middle">出力</text>
+<text x="335" y="334" font-size="15" fill="#b7d5c7" text-anchor="middle">OD</text>
 <path d="M404 329h33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M436 329l-10 -6v12Z" fill="#a1c1b3"/>
 <text x="447" y="336" font-size="22" fill="#f6faf4" text-anchor="start">5Y</text>
@@ -80,7 +80,7 @@
 <path d="M406 287l10 -6v12Z" fill="#a1c1b3"/>
 <text x="447" y="294" font-size="22" fill="#f6faf4" text-anchor="start">5A</text>
 <text x="375" y="253" font-size="23" fill="#f6faf4" text-anchor="middle">12</text>
-<text x="335" y="250" font-size="15" fill="#b7d5c7" text-anchor="middle">出力</text>
+<text x="335" y="250" font-size="15" fill="#b7d5c7" text-anchor="middle">OD</text>
 <path d="M404 245h33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M436 245l-10 -6v12Z" fill="#a1c1b3"/>
 <text x="447" y="252" font-size="22" fill="#f6faf4" text-anchor="start">6Y</text>
