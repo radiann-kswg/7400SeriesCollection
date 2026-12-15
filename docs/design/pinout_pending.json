@@ -19,7 +19,6 @@
   "74x694": "**端子番号は保留**　ALS694 は選択表で 20 端子の DIP 品を確認。端子図がなく、十進計数とリセットの制御端子を確定できない。\n\n信号の流れ（機能の概略）\n\n```text\n十進計数部 → ラッチ → 選択回路 → 3 状態出力\n```",
   "74x695": "**端子番号は保留**　ALS695 は選択表で 20 端子の DIP 品を確認。端子図がなく、二進計数とリセットの制御端子を確定できない。\n\n信号の流れ（機能の概略）\n\n```text\n二進計数部 → ラッチ → 選択回路 → 3 状態出力\n```",
   "74x705": "**端子図の対象外。** Fairchild `74ACT705` の[資料（PDF 351 頁）](https://ftpmirror.your.org/pub/misc/bitsavers/components/fairchild/_dataBooks/1987_Fairchild_FACT_Logic_Data_Book.pdf#page=351)で確認できたのは PCC-84。公開マスターの外形判定は DIP・QUIP ともになし。",
-  "74x819": "**端子番号は保留**　選択表からは外形別の番号を確定できない。TI の個別資料 SDAS105 が必要。\n\n信号の流れ（機能の概略）\n\n```text\n8 ビット入力 → 診断・パイプライン用レジスタ → 出力\n```",
   "74x887": "**端子図の対象外。** Texas Instruments `SN74AS887FN` の[資料（PDF 279 頁）](https://ftpmirror.your.org/pub/misc/bitsavers/components/ti/_dataBooks/1986_TI_LSI_Logic_Data_Book.pdf#page=279)で確認できたのは PLCC-68。公開マスターの外形判定は DIP・QUIP ともになし。",
   "74x889": "**端子図の対象外。** TI `SN74AS889FN` の[資料（PDF 645 頁）](https://ftpmirror.your.org/pub/misc/bitsavers/components/ti/_dataBooks/1983_TI_ALS_AL_Logic_Circuits_Data_Book.pdf#page=645)で確認できたのは PLCC-68。公開マスターの外形判定は DIP・QUIP ともになし。",
   "74x891": "**端子図の対象外。** TI `SN74AS891FN` の[資料（PDF 687 頁）](https://ftpmirror.your.org/pub/misc/bitsavers/components/ti/_dataBooks/1983_TI_ALS_AL_Logic_Circuits_Data_Book.pdf#page=687)で確認できたのは PLCC-68。公開マスターの外形判定は DIP・QUIP ともになし。",
