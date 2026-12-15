@@ -1,13 +1,30 @@
 """KiCad 同梱 Python で実装 BOM・接点一覧と保存済み PCB のパッドを照合する。"""
+import argparse
 import csv
 import json
-import sys
+import math
 from pathlib import Path
 
 import pcbnew
 
 
-def audit(tile):
+def check_vias(board, name, footprints):
+    """実装面のパッド外接矩形とビア穴縁の間に公称 0.10 mm 以上を確保する。"""
+    vias = [(v.GetPosition().x, v.GetPosition().y, v.GetDrillValue() / 2)
+            for v in board.GetTracks() if isinstance(v, pcbnew.PCB_VIA)]
+    for fp in footprints:
+        for pad in fp.Pads():
+            box = pad.GetBoundingBox()
+            left, right = box.GetLeft(), box.GetRight()
+            top, bottom = box.GetTop(), box.GetBottom()
+            for x, y, radius in vias:
+                distance = math.hypot(max(left - x, 0, x - right), max(top - y, 0, y - bottom)) - radius
+                if distance < pcbnew.FromMM(0.10):
+                    raise ValueError(f"{name}: {fp.GetReference()}.{pad.GetNumber()} "
+                                     f"via hole gap {distance / pcbnew.FromMM(1):.3f} mm")
+
+
+def audit(tile, via_gap):
     name = tile["tile"]
     path = Path(tile["board"])
     board = pcbnew.LoadBoard(str(path.resolve()))
@@ -25,6 +42,9 @@ def audit(tile):
         raise ValueError(f"{name}: PCB/BOM/index mismatch {actual.items() ^ bom.items()}")
     if any(components[r].GetLayer() != pcbnew.F_Cu for r in actual):
         raise ValueError(f"{name}: bottom SMD")
+
+    if via_gap:
+        check_vias(board, name, (components[r] for r in actual))
 
     def net(ref, pad, expected):
         got = [p.GetNetname() for p in components[ref].Pads() if p.GetNumber() == str(pad)]
@@ -64,6 +84,10 @@ def audit(tile):
 if __name__ == "__main__":
     tiles = json.loads(Path("pcb-demo/_carrier/tiles/index.json").read_text(encoding="utf-8"))["tiles"]
     by_name = {tile["tile"]: tile for tile in tiles}
-    names = sys.argv[1:] or list(by_name)
-    count = sum(audit(by_name[n]) for n in names)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--via-gap", action="store_true", help="旧版に未適用のビア穴間隔も検査する")
+    parser.add_argument("names", nargs="*")
+    args = parser.parse_args()
+    names = args.names or list(by_name)
+    count = sum(audit(by_name[n], args.via_gap) for n in names)
     print(f"{len(names)} boards, {count} assembled SMDs: OK")

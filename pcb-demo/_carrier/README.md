@@ -194,6 +194,17 @@ IC pin i  (i >  n/2)  ->  ソケット接点 i + (20 - n)
 - 検証: `kicad-cli sch erc --severity-all` と `kicad-cli pcb drc --severity-all --schematic-parity`
 - スライドスイッチの 3D モデルは `Specimen.3dshapes/` の概形（`scripts/make_switch_3dmodel.py` で作る。寸法の検討には使わない。REQUIREMENTS D40）
 
+新規単体の検証例（KiCad 同梱 Python と kicad-cli を PATH に設定）。発注済みの版は上書きしない。
+
+```powershell
+python scripts/check_specimen_tiles.py --write-bom 74x595
+python scripts/export_tile_catalog.py
+python scripts/export_tile_catalog.py --check
+python scripts/audit_tile_assembly.py --via-gap 74x595
+```
+
+ERC・DRC・未配線・等価性の全項目が 0 件のときだけ BOM を出力する。ORDER.md があれば一時出力に留める。一覧更新後、保存済み基板の実装面、部品、接点のネットを照合する。`--via-gap` は同一ネットも含め、実装 SMD のパッド外接矩形からビア穴の縁まで公称 0.10 mm 以上あるかを調べる追加検査。製造公差・マスク開口は別途確認する。2026-12-15 より前の版には近接箇所があるため、再製作前に対象ごとに検査する。
+
 ### 9.1 タイル一覧 JSON
 
 ```powershell
