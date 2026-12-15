@@ -92,15 +92,16 @@
     "package": "PDIP-14",
     "document": "SCLS080F, 2021-04",
     "pages": "PDF pp.3, 10",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc05.pdf",
     "page": 3,
-    "pins": "1:1A:input 2:1Y:output 3:2A:input 4:2Y:output 5:3A:input 6:3Y:output 7:GND:ground 8:4Y:output 9:4A:input 10:5Y:output 11:5A:input 12:6Y:output 13:6A:input 14:VCC:power",
+    "pins": "1:1A:input 2:1Y:open_drain 3:2A:input 4:2Y:open_drain 5:3A:input 6:3Y:open_drain 7:GND:ground 8:4Y:open_drain 9:4A:input 10:5Y:open_drain 11:5A:input 12:6Y:open_drain 13:6A:input 14:VCC:power",
     "wires": [
       "1|信号源から 1A に入力",
       "2|抵抗でプルアップして反転出力を観測"
-    ]
+    ],
+    "note": "SN74HC05N は反転出力のオープンドレイン。入力が L のとき、解放された出力を外付け抵抗で H にする。"
   },
   {
     "part": "74x06",
@@ -126,15 +127,16 @@
     "package": "PDIP-14",
     "document": "TC74HC07AP/AF, 2007-10-01",
     "pages": "PDF pp.1–2",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://radiotovar.kz/pdf/15471.pdf",
     "page": 1,
-    "pins": "1:1A:input 2:1Y:output 3:2A:input 4:2Y:output 5:3A:input 6:3Y:output 7:GND:ground 8:4Y:output 9:4A:input 10:5Y:output 11:5A:input 12:6Y:output 13:6A:input 14:VCC:power",
+    "pins": "1:1A:input 2:1Y:open_drain 3:2A:input 4:2Y:open_drain 5:3A:input 6:3Y:open_drain 7:GND:ground 8:4Y:open_drain 9:4A:input 10:5Y:open_drain 11:5A:input 12:6Y:open_drain 13:6A:input 14:VCC:power",
     "wires": [
       "1|信号源から 1A に入力",
       "2|抵抗でプルアップして非反転出力を観測"
-    ]
+    ],
+    "note": "東芝 TC74HC07AP の 6 出力はオープンドレイン。入力 L で出力 L、入力 H で高インピーダンスになる。外付けのプルアップ抵抗は負荷に合わせて選定する。PDF 3 頁の 1 kΩ は測定条件。"
   },
   {
     "part": "74x08",
@@ -2568,16 +2570,18 @@
     "package": "PDIP-16",
     "document": "SCHS157D, 2022-02",
     "pages": "PDF pp.3, 10–11",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/cd74hc166.pdf",
     "page": 3,
-    "pins": "1:SER:input 2:A:input 3:B:input 4:C:input 5:D:input 6:INH:input 7:CLK:input 8:GND:ground 9:CLR:input 10:E:input 11:F:input 12:G:input 13:QH:output 14:H:input 15:LOAD:input 16:VCC:power",
+    "pins": "1:SER:input 2:A:input 3:B:input 4:C:input 5:D:input 6:INH:input 7:CLK:input 8:GND:ground 9:/CLR:input 10:E:input 11:F:input 12:G:input 13:QH:output 14:H:input 15:/LOAD:input 16:VCC:power",
     "wires": [
-      "2,16,6|A にデータを入れ、読込と禁止を設定",
-      "7,1|クロックと直列入力を接続",
-      "13|直列出力を観測"
-    ]
+      "9,6|/CLR は H、INH は L にする",
+      "2,3,4,5,10,11,12,14,15|A〜H を設定し、/LOAD を L にする",
+      "7,13|CLK の立上りで H 入力を QH に取り込む",
+      "15,1,7|/LOAD を H にし、SER を設定してシフト"
+    ],
+    "note": "読込みの制御は 15 番 SH/LD（図の /LOAD）。16 番は VCC。並列取込みとシフトはどちらも CLK の立上りで行う。[TI 表 7-1](https://www.ti.com/lit/ds/symlink/cd74hc166.pdf#page=11) を参照。"
   },
   {
     "part": "74x167",
@@ -3922,17 +3926,17 @@
     "package": "PDIP-20",
     "document": "SCLS131F, 2022-08",
     "pages": "PDF pp.3, 9",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc245.pdf",
     "page": 3,
-    "pins": "1:DIR:input 2:A1:inout 3:A2:inout 4:A3:inout 5:A4:inout 6:A5:inout 7:A6:inout 8:A7:inout 9:A8:inout 10:GND:ground 11:B8:inout 12:B7:inout 13:B6:inout 14:B5:inout 15:B4:inout 16:B3:inout 17:B2:inout 18:B1:inout 19:OE:input 20:VCC:power",
+    "pins": "1:DIR:input 2:A1:inout 3:A2:inout 4:A3:inout 5:A4:inout 6:A5:inout 7:A6:inout 8:A7:inout 9:A8:inout 10:GND:ground 11:B8:inout 12:B7:inout 13:B6:inout 14:B5:inout 15:B4:inout 16:B3:inout 17:B2:inout 18:B1:inout 19:/OE:input 20:VCC:power",
     "wires": [
-      "19|OE を H にして出力を解放",
+      "19|/OE を H にして出力を解放",
       "1|DIR で方向を設定。受信側の駆動を停止",
-      "2,18|OE を L にして A1 と B1 の転送を確認"
+      "2,18|/OE を L にし A1 と B1 の転送を確認"
     ],
-    "note": "本文の動作例は XBLW SN74HC245N。この図の対象品とは別に照合する。"
+    "note": "本文の動作例は XBLW SN74HC245N。この図の対象品とは別に照合する。2 番と 18 番は TI では A1・B1、[XBLW 版 2.0 の端子図](https://datasheet.lcsc.com/datasheet/pdf/73b661d00787eb2b92e96134a0144798.pdf?productCode=C18723518#page=4) では A0・B0。"
   },
   {
     "part": "74x246",
@@ -6779,7 +6783,7 @@
     "document": "Bipolar LSI Databook（1984）",
     "pages": "PDF p.193（印刷 8-8）",
     "checked": "2026-12-15",
-    "pins": "1:CK:input 2:/LD:input 3:D0:input 4:D1:input 5:D2:input 6:D3:input 7:D4:input 8:D5:input 9:D6:input 10:D7:input 11:/UD:input 12:GND:ground 13:/OE:input 14:/CBO:output 15:Q7:output 16:Q6:output 17:Q5:output 18:Q4:output 19:Q3:output 20:Q2:output 21:Q1:output 22:Q0:output 23:/CBI:input 24:VCC:power",
+    "pins": "1:CK:input 2:/LD:input 3:D0:input 4:D1:input 5:D2:input 6:D3:input 7:D4:input 8:D5:input 9:D6:input 10:D7:input 11:/UD:input 12:GND:ground 13:/OE:input 14:/CBO:output 15:Q7:tri_state 16:Q6:tri_state 17:Q5:tri_state 18:Q4:tri_state 19:Q3:tri_state 20:Q2:tri_state 21:Q1:tri_state 22:Q0:tri_state 23:/CBI:input 24:VCC:power",
     "wires": [
       "2,23|/LD を H、/CBI を L に固定",
       "11,1|立上りで /UD が L なら加算、H なら減算",
@@ -6788,7 +6792,7 @@
     "page": 193,
     "confidence": 90,
     "package": "PDIP-24（NS）",
-    "note": "PDF p.193（印刷8-8）のNS品発注欄・端子番号とPDF pp.5, 490（印刷1-4, 15-25）の外形記号・寸法図を照合。幅の狭いN24S外形で列間7.62 mm。"
+    "note": "PDF p.193（印刷8-8）のNS品発注欄・端子番号とPDF pp.5, 490（印刷1-4, 15-25）の外形記号・寸法図を照合。幅の狭いN24S外形で列間7.62 mm。13 番 /OE を H にすると Q0〜Q7 は高インピーダンスになる。計数は継続できる。14 番 /CBO はこの出力制御の対象外。"
   },
   {
     "part": "74x470",
