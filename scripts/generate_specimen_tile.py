@@ -66,8 +66,8 @@ PARTS = {
     "CCK": ("Device:C", "Capacitor_SMD:C_0603_1608Metric", "1uF", "C106248"),
     "UG": ("74xGxx:74LVC1G14", "Package_TO_SOT_SMD:SOT-23-5", "SN74LVC1G14DBVR", "C7835"),
     # 小型クロックセル（D37）の RC。列幅に 2 個を横に並べるため 0402 にする
-    "RCKS": ("Device:R", "Resistor_SMD:R_0402_1005Metric", "10k", "C25744"),
-    "CCKS": ("Device:C", "Capacitor_SMD:C_0402_1005Metric", "1uF", "C52923"),
+    "RCKS": ("Device:R", "Specimen:R_0402_1005Metric_NoSilk", "10k", "C25744"),
+    "CCKS": ("Device:C", "Specimen:C_0402_1005Metric_NoSilk", "1uF", "C52923"),
 }
 MPN = {  # LCSC 部品ページで確認（2026-09-16）
     "SW": ("SHOU HAN", "MSS12C02LS-BB2.0"),
@@ -430,6 +430,22 @@ def make_switch_fp(spec_lib=SPEC_LIB):
     (spec_lib / f"{SW_FP}.kicad_mod").write_text(body, encoding="utf-8")
 
 
+def make_clock_fps():
+    """0402 のパッドから 0.10 mm しか離れていない上下の飾り線だけを除く。"""
+    for kind, library in [("RCKS", "Resistor_SMD"), ("CCKS", "Capacitor_SMD")]:
+        name = PARTS[kind][1].split(":")[1]
+        old = name.removesuffix("_NoSilk")
+        src = (KICAD_FP / f"{library}.pretty" / f"{old}.kicad_mod").read_text(encoding="utf-8")
+        lines = re.findall(r'(?ms)^\t\(fp_line\n.*?^\t\)\n', src)
+        silk = [line for line in lines if '(layer "F.SilkS")' in line]
+        if len(silk) != 2:
+            raise ValueError(f"{old}: 標準フットプリントのシルクを再確認すること")
+        for line in silk:
+            src = src.replace(line, "")
+        (SPEC_LIB / f"{name}.kicad_mod").write_text(
+            src.replace(f'(footprint "{old}"', f'(footprint "{name}"'), encoding="utf-8")
+
+
 def wrap_cjk(text, width):
     """空白の無い和文を折り返す。textwrap と違い ASCII 英数字の連なり(NAND 等)を割らない"""
     lines, cur = [], ""
@@ -490,14 +506,12 @@ def write_pcb(p, comps, path, *, parts=PARTS, mpns=MPN, spec_lib=SPEC_LIB):
         v.SetNet(net(name))
         board.Add(v)
 
-    def text(s, x, y, size, left=False, layer=pcbnew.F_SilkS):
+    def text(s, x, y, width, layer=pcbnew.F_SilkS):
         t = pcbnew.PCB_TEXT(board)
         t.SetText(s)
         t.SetLayer(layer)
-        t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+        t.SetTextSize(pcbnew.VECTOR2I(mm(width), mm(max(1.0, width))))
         t.SetTextThickness(mm(0.15))
-        if left:
-            t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT)
         if layer == pcbnew.B_SilkS:
             t.SetMirrored(True)
         t.SetPosition(V(x, y))
@@ -657,7 +671,9 @@ def write_pcb(p, comps, path, *, parts=PARTS, mpns=MPN, spec_lib=SPEC_LIB):
         if p["series"] == "7400":
             label = {p["vcc"]: "VCC", p["gnd"]: "GND"}.get(k, label)
         if label:
-            text(label, frame(k)["xc"], RAIL if k > 10 else H - RAIL, 0.8)
+            # 上線と SH パッドの干渉を避け、負論理は端子図の本文と同じ / 表記にする。
+            label = re.sub(r"~[{]([^}]+)[}]", r"/\1", label)
+            text(label, frame(k)["xc"], 0.85 if k > 10 else H - 0.85, 0.70 if len(label) >= 5 else 0.8)
     # 接点 11 のクロックセルでは D11/R11 が型番ラベルの定位置に掛かる。
     # ソケットと右側の M2 穴の間にある余白へ、文字サイズを保って移す（R9）。
     silk_parts = p.get("silk_parts", (p["part"],))
@@ -673,23 +689,25 @@ def write_pcb(p, comps, path, *, parts=PARTS, mpns=MPN, spec_lib=SPEC_LIB):
         # 3 行目は上段ソケットのパッドとシルク外形に掛かるため、英文が実測で帯幅(46mm)に収まるなら 1 行にする
         probe = pcbnew.PCB_TEXT(board)
         probe.SetText(p["silk_desc"])
-        probe.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
+        probe.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(1.0)))
         probe.SetTextThickness(mm(0.15))
         if pcbnew.ToMM(probe.GetBoundingBox().GetWidth()) <= 46.0:
             en = [p["silk_desc"]]
-    assert len(en) + len(jp) <= 3, (p["part"], "説明が横帯に収まらない", en, jp)
+    if len(en) + len(jp) > 2:
+        raise ValueError(f"{p['part']}: 文字高 1 mm で 2 行に収まるよう D32 の短縮名を指定すること")
     for i, line in enumerate(en + jp):
-        text(line, XC, 17.2 + 1.45 * i, 0.8)  # 和文グリフは公称より高いので 1.45mm ピッチ
+        text(line, XC, 17.25 + 1.85 * i, 0.8)
     text("+5V", 5.5, 22.0, 0.8)
-    text("GND", 5.5, 28.9, 0.8)
+    text("GND", 5.5, 28.55, 0.8)
     back = [f"{p['series']} Specimen Tile v0.1  {' / '.join(silk_parts)}", p["cat"], "MIT License"]
     clr = clear_pins(p)
     if "clk" in cell_kind.values():
         back[2] = "MIT | CLK: RC + Schmitt"
     if clr:
         back.append(p.get("silk_reset") or f"Power-on: clear via {'/'.join(clr)}")  # D24: 長すぎて J1 に達するため短縮(詳細は D21)
-    for i, s in enumerate(back):
-        text(s, XC, 22.9 + 1.4 * i, 0.9, layer=pcbnew.B_SilkS)  # 裏面はソケットのパッド行の間に(D24: 4行時も収まる寸法に調整)
+    # 裏面上部は識別情報、ソケットのパッド列の間は操作情報。
+    for s, y in zip(back, (16.8, 18.8, 24.0, 26.0)):
+        text(s, XC, y, 0.9, layer=pcbnew.B_SilkS)
 
     tb = board.GetTitleBlock()
     tb.SetTitle(f"{p['part']} Specimen Tile")
@@ -876,9 +894,20 @@ def place_compact_clock_cell(k, f, fps, track, via):
 
 
 def write_pro(path, template=ROOT / "pcb-demo" / "_templates" / "template.kicad_pro"):
+    # パッドとシルクの間を検査する。部品の外形線どうしの間隔とは別の制約。
+    dru = path.with_suffix(".kicad_dru")
+    rule = """(version 1)
+(rule "Specimen legend and exposed pads"
+    (condition "A.Type == 'Pad' || B.Type == 'Pad'")
+    (constraint silk_clearance (min 0.15mm)))
+"""
+    if dru.exists() and dru.read_text(encoding="utf-8") != rule:
+        raise ValueError(f"{dru}: 既存のカスタムルールを確認すること")
+    dru.write_text(rule, encoding="utf-8")
     src = path if path.exists() else template
     pro = json.loads(src.read_text(encoding="utf-8"))
     pro.setdefault("board", {}).setdefault("design_settings", {}).setdefault("rules", {}).update(
+        min_text_height=1.0, min_text_thickness=0.15,
         min_clearance=0.25, min_track_width=0.25, min_via_diameter=0.6, min_through_hole_diameter=0.3,
         min_hole_clearance=0.25, min_hole_to_hole=0.5, min_copper_edge_clearance=0.5)
     classes = pro.setdefault("net_settings", {}).setdefault("classes", [{"name": "Default"}])
@@ -894,6 +923,7 @@ def main():
     if pcbnew is None:
         sys.exit("pcbnew が無い。KiCad 同梱の Python で実行する")
     make_switch_fp()
+    make_clock_fps()
     for part in parts:
         if part == SHARED_MUX_TILE:
             p = load_part(SHARED_MUX_PARTS[0])

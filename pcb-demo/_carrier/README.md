@@ -115,6 +115,8 @@ I/O セルは接点順に規則的に並べる。これにより自動配線が�
 
 表面の型番シルクは文字高さ 1.6 mm。通常はタイル左上を原点として (43.8, 21.2) mm、接点 11 がクロックセルの場合は D11 / R11 のパッド開口を避けて (43.2, 22.6) mm に中心を置く。英文・和文の説明は上段セルとソケット間の横帯に置く（D27）。
 
+2026-12-15 の[再検証版](../../work-in-progress/2026-12-15_tile_silk.md)では文字高 1.0 mm 以上、線幅 0.15 mm 以上とし、説明文は 2 行に収める（D32）。端子名の先頭の `/` は反転を表す。例えば `/1CLR` は L で有効、`/1Q` は 1Q の反転出力。74x295 の `LD/SH` の区切りはモードの選択を表す。裏面は型番・分類と操作説明を分けて配置する。小型クロックの 0402 は標準フットプリントからパッドに近い上下のシルク線だけを除いた `Specimen:*_NoSilk` を使う。
+
 ---
 
 ## 6. 型番別の生成規則
@@ -194,13 +196,15 @@ IC pin i  (i >  n/2)  ->  ソケット接点 i + (20 - n)
 - 検証: `kicad-cli sch erc --severity-all` と `kicad-cli pcb drc --severity-all --schematic-parity`
 - スライドスイッチの 3D モデルは `Specimen.3dshapes/` の概形（`scripts/make_switch_3dmodel.py` で作る。寸法の検討には使わない。REQUIREMENTS D40）
 
+`--legend` は新版のプロジェクト設定、パッドとシルクの間隔を指定する `.kicad_dru` の有無と両列の端子名を調べる。制約の適用結果は KiCad の DRC で確認する。既存の発注版は生成コマンドの対象から外す。
+
 新規単体の検証例（KiCad 同梱 Python と kicad-cli を PATH に設定）。発注済みの版は上書きしない。
 
 ```powershell
 python scripts/check_specimen_tiles.py --write-bom 74x595
 python scripts/export_tile_catalog.py
 python scripts/export_tile_catalog.py --check
-python scripts/audit_tile_assembly.py --via-gap 74x595
+python scripts/audit_tile_assembly.py --via-gap --legend 74x595
 ```
 
 ERC・DRC・未配線・等価性の全項目が 0 件のときだけ BOM を出力する。ORDER.md があれば一時出力に留める。一覧更新後、保存済み基板の実装面、部品、接点のネットを照合する。`--via-gap` は同一ネットも含め、実装 SMD のパッド外接矩形からビア穴の縁まで公称 0.10 mm 以上あるかを調べる追加検査。製造公差・マスク開口は別途確認する。2026-12-15 より前の版には近接箇所があるため、再製作前に対象ごとに検査する。
