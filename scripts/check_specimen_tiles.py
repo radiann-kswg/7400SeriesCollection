@@ -39,6 +39,9 @@ def check(part, cli, write_bom):
             rows = list(csv.DictReader(f))
         if not rows or any(not re.fullmatch(r"C[0-9]+", r["LCSC Part #"]) for r in rows):
             raise ValueError(f"{part}: 空の BOM または LCSC 番号が無い部品")
+        if (folder / "ORDER.md").exists():
+            print(f"{part}: ORDER.md があるため {bom} にのみ出力")
+            return True
         (folder / f"{part}_bom.csv").write_text(bom.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     return True
 
