@@ -31,7 +31,7 @@
 <text x="281" y="208" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M212 203h-33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M210 203l-10 -6v12Z" fill="#ffcd72"/>
-<text x="169" y="210" font-size="22" fill="#f6faf4" text-anchor="end">1CLR</text>
+<text x="169" y="210" font-size="22" fill="#f6faf4" text-anchor="end">/1CLR</text>
 <rect x="38" y="189" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="52" y="209" font-size="19" fill="#0a3028" text-anchor="middle">A</text>
 <text x="241" y="253" font-size="23" fill="#f6faf4" text-anchor="middle">3</text>
@@ -55,7 +55,7 @@
 <text x="281" y="376" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M212 371h-33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M210 371l-10 -6v12Z" fill="#a1c1b3"/>
-<text x="169" y="378" font-size="22" fill="#f6faf4" text-anchor="end">2CLR</text>
+<text x="169" y="378" font-size="22" fill="#f6faf4" text-anchor="end">/2CLR</text>
 <text x="241" y="421" font-size="23" fill="#f6faf4" text-anchor="middle">7</text>
 <text x="281" y="418" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M212 413h-33" stroke="#a1c1b3" stroke-width="3"/>
@@ -65,7 +65,7 @@
 <text x="335" y="418" font-size="15" fill="#b7d5c7" text-anchor="middle">出力</text>
 <path d="M404 413h33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M436 413l-10 -6v12Z" fill="#a1c1b3"/>
-<text x="447" y="420" font-size="22" fill="#f6faf4" text-anchor="start">2QN</text>
+<text x="447" y="420" font-size="22" fill="#f6faf4" text-anchor="start">/2Q</text>
 <text x="375" y="379" font-size="23" fill="#f6faf4" text-anchor="middle">9</text>
 <text x="335" y="376" font-size="15" fill="#b7d5c7" text-anchor="middle">出力</text>
 <path d="M404 371h33" stroke="#a1c1b3" stroke-width="3"/>
@@ -92,7 +92,7 @@
 <text x="335" y="208" font-size="15" fill="#b7d5c7" text-anchor="middle">出力</text>
 <path d="M404 203h33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M436 203l-10 -6v12Z" fill="#a1c1b3"/>
-<text x="447" y="210" font-size="22" fill="#f6faf4" text-anchor="start">1QN</text>
+<text x="447" y="210" font-size="22" fill="#f6faf4" text-anchor="start">/1Q</text>
 <text x="375" y="169" font-size="23" fill="#f6faf4" text-anchor="middle">14</text>
 <text x="335" y="166" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 161h33" stroke="#ffcd72" stroke-width="3"/>

@@ -93,7 +93,7 @@
 <text x="335" y="250" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 245h33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M406 245l10 -6v12Z" fill="#a1c1b3"/>
-<text x="447" y="252" font-size="22" fill="#f6faf4" text-anchor="start">XN</text>
+<text x="447" y="252" font-size="22" fill="#f6faf4" text-anchor="start">/X</text>
 <text x="375" y="211" font-size="23" fill="#f6faf4" text-anchor="middle">13</text>
 <text x="335" y="208" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 203h33" stroke="#ffcd72" stroke-width="3"/>

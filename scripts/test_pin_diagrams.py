@@ -28,6 +28,24 @@ class PinDiagramsTest(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 parse(self.gate | change)
 
+    def test_control_and_supply_are_distinct(self):
+        pins, wires, _ = parse(self.rows["74x166"])
+        self.assertEqual(pins[15], ("/LOAD", "input"))
+        self.assertEqual(pins[16], ("VCC", "power"))
+        self.assertIn(15, wires[1][0])
+        self.assertTrue(all(16 not in group for group, _ in wires))
+        for pn, expected in (("74x125", "/1OE"), ("74x126", "1OE"), ("74x245", "/OE")):
+            pins, wires, _ = parse(self.rows[pn])
+            self.assertEqual(pins[wires[0][0][0]], (expected, "input"))
+            self.assertTrue(wires[0][1].startswith(expected + " "))
+
+    def test_output_stages(self):
+        for pn, role in (("74x05", "open_drain"), ("74x06", "open_collector"),
+                         ("74x07", "open_drain"), ("74x469", "tri_state")):
+            pins, _, _ = parse(self.rows[pn])
+            outputs = [r for name, r in pins.values() if name.endswith("Y") or name.startswith("Q")]
+            self.assertEqual(outputs, [role] * (8 if pn == "74x469" else 6))
+
     def test_is_dip(self):
         check_package({}, self.gate)
         check_package({"isDIP": True}, self.gate)

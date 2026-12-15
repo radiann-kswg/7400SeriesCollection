@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1128" height="532" viewBox="0 0 1128 532" role="img" aria-labelledby="title desc">
 <title id="title">74x109　SN74HC109N　PDIP-16 のピン配置と配線例</title>
-<desc id="desc">1,5 番　CLR と PRE を非動作にする。2,3 番　J と反転 K をそれぞれ設定。4,6 番　CLK にパルスを加え Q を観測</desc>
+<desc id="desc">1,5 番　/CLR と /PRE を非動作にする。2,3 番　J と反転 K をそれぞれ設定。4,6 番　CLK にパルスを加え Q を観測</desc>
 <style>text{font-family:"BIZ UDPGothic","Yu Gothic UI","Noto Sans CJK JP",sans-serif;font-weight:600;font-variant-numeric:tabular-nums}</style>
 <rect x="0" y="0" width="1128" height="532" rx="18" fill="#104437"/>
 <circle cx="22" cy="22" r="8" fill="#10271e" stroke="#ffcd72" stroke-width="4"/>
@@ -24,7 +24,7 @@
 <text x="281" y="166" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M212 161h-33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M210 161l-10 -6v12Z" fill="#ffcd72"/>
-<text x="169" y="168" font-size="22" fill="#f6faf4" text-anchor="end">1CLR</text>
+<text x="169" y="168" font-size="22" fill="#f6faf4" text-anchor="end">/1CLR</text>
 <rect x="38" y="147" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="52" y="167" font-size="19" fill="#0a3028" text-anchor="middle">A</text>
 <text x="241" y="211" font-size="23" fill="#f6faf4" text-anchor="middle">2</text>
@@ -38,7 +38,7 @@
 <text x="281" y="250" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M212 245h-33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M210 245l-10 -6v12Z" fill="#ffcd72"/>
-<text x="169" y="252" font-size="22" fill="#f6faf4" text-anchor="end">1KN</text>
+<text x="169" y="252" font-size="22" fill="#f6faf4" text-anchor="end">/1K</text>
 <rect x="38" y="231" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="52" y="251" font-size="19" fill="#0a3028" text-anchor="middle">B</text>
 <text x="241" y="295" font-size="23" fill="#f6faf4" text-anchor="middle">4</text>
@@ -52,7 +52,7 @@
 <text x="281" y="334" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M212 329h-33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M210 329l-10 -6v12Z" fill="#ffcd72"/>
-<text x="169" y="336" font-size="22" fill="#f6faf4" text-anchor="end">1PRE</text>
+<text x="169" y="336" font-size="22" fill="#f6faf4" text-anchor="end">/1PRE</text>
 <rect x="38" y="315" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="52" y="335" font-size="19" fill="#0a3028" text-anchor="middle">A</text>
 <text x="241" y="379" font-size="23" fill="#f6faf4" text-anchor="middle">6</text>
@@ -66,7 +66,7 @@
 <text x="281" y="418" font-size="15" fill="#b7d5c7" text-anchor="middle">出力</text>
 <path d="M212 413h-33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M180 413l10 -6v12Z" fill="#a1c1b3"/>
-<text x="169" y="420" font-size="22" fill="#f6faf4" text-anchor="end">1QN</text>
+<text x="169" y="420" font-size="22" fill="#f6faf4" text-anchor="end">/1Q</text>
 <text x="241" y="463" font-size="23" fill="#87e4ed" text-anchor="middle">8</text>
 <text x="281" y="460" font-size="15" fill="#b7d5c7" text-anchor="middle">基準</text>
 <path d="M212 455h-33" stroke="#87e4ed" stroke-width="3"/>
@@ -76,7 +76,7 @@
 <text x="335" y="460" font-size="15" fill="#b7d5c7" text-anchor="middle">出力</text>
 <path d="M404 455h33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M436 455l-10 -6v12Z" fill="#a1c1b3"/>
-<text x="447" y="462" font-size="22" fill="#f6faf4" text-anchor="start">2QN</text>
+<text x="447" y="462" font-size="22" fill="#f6faf4" text-anchor="start">/2Q</text>
 <text x="375" y="421" font-size="23" fill="#f6faf4" text-anchor="middle">10</text>
 <text x="335" y="418" font-size="15" fill="#b7d5c7" text-anchor="middle">出力</text>
 <path d="M404 413h33" stroke="#a1c1b3" stroke-width="3"/>
@@ -86,7 +86,7 @@
 <text x="335" y="376" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 371h33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M406 371l10 -6v12Z" fill="#a1c1b3"/>
-<text x="447" y="378" font-size="22" fill="#f6faf4" text-anchor="start">2PRE</text>
+<text x="447" y="378" font-size="22" fill="#f6faf4" text-anchor="start">/2PRE</text>
 <text x="375" y="337" font-size="23" fill="#f6faf4" text-anchor="middle">12</text>
 <text x="335" y="334" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 329h33" stroke="#a1c1b3" stroke-width="3"/>
@@ -96,7 +96,7 @@
 <text x="335" y="292" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 287h33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M406 287l10 -6v12Z" fill="#a1c1b3"/>
-<text x="447" y="294" font-size="22" fill="#f6faf4" text-anchor="start">2KN</text>
+<text x="447" y="294" font-size="22" fill="#f6faf4" text-anchor="start">/2K</text>
 <text x="375" y="253" font-size="23" fill="#f6faf4" text-anchor="middle">14</text>
 <text x="335" y="250" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 245h33" stroke="#a1c1b3" stroke-width="3"/>
@@ -106,7 +106,7 @@
 <text x="335" y="208" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 203h33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M406 203l10 -6v12Z" fill="#a1c1b3"/>
-<text x="447" y="210" font-size="22" fill="#f6faf4" text-anchor="start">2CLR</text>
+<text x="447" y="210" font-size="22" fill="#f6faf4" text-anchor="start">/2CLR</text>
 <text x="375" y="169" font-size="23" fill="#87e4ed" text-anchor="middle">16</text>
 <text x="335" y="166" font-size="15" fill="#b7d5c7" text-anchor="middle">電源</text>
 <path d="M404 161h33" stroke="#87e4ed" stroke-width="3"/>
@@ -115,7 +115,7 @@
 <rect x="632" y="161" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="646" y="181" font-size="19" fill="#0a3028" text-anchor="middle">A</text>
 <text x="677" y="182" font-size="20" fill="#ffcd72" text-anchor="start">1 · 5</text>
-<text x="677" y="210" font-size="21" fill="#f6faf4" text-anchor="start">CLR と PRE を非動作にする</text>
+<text x="677" y="210" font-size="21" fill="#f6faf4" text-anchor="start">/CLR と /PRE を非動作にする</text>
 <rect x="632" y="238" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="646" y="258" font-size="19" fill="#0a3028" text-anchor="middle">B</text>
 <text x="677" y="259" font-size="20" fill="#ffcd72" text-anchor="start">2 · 3</text>

@@ -70,7 +70,7 @@
 <text x="335" y="376" font-size="15" fill="#b7d5c7" text-anchor="middle">出力</text>
 <path d="M404 371h33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M436 371l-10 -6v12Z" fill="#a1c1b3"/>
-<text x="447" y="378" font-size="22" fill="#f6faf4" text-anchor="start">2XN</text>
+<text x="447" y="378" font-size="22" fill="#f6faf4" text-anchor="start">/2X</text>
 <text x="375" y="337" font-size="23" fill="#f6faf4" text-anchor="middle">10</text>
 <text x="335" y="334" font-size="15" fill="#b7d5c7" text-anchor="middle">出力</text>
 <path d="M404 329h33" stroke="#a1c1b3" stroke-width="3"/>
@@ -87,7 +87,7 @@
 <text x="335" y="250" font-size="15" fill="#b7d5c7" text-anchor="middle">出力</text>
 <path d="M404 245h33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M436 245l-10 -6v12Z" fill="#ffcd72"/>
-<text x="447" y="252" font-size="22" fill="#f6faf4" text-anchor="start">1XN</text>
+<text x="447" y="252" font-size="22" fill="#f6faf4" text-anchor="start">/1X</text>
 <rect x="550" y="231" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="564" y="251" font-size="19" fill="#0a3028" text-anchor="middle">B</text>
 <text x="375" y="211" font-size="23" fill="#f6faf4" text-anchor="middle">13</text>

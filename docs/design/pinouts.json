@@ -58,11 +58,11 @@
     "package": "PDIP-14",
     "document": "REJ03D0390-0200 Rev.2.00, 2005-02-18",
     "pages": "PDF p.3",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 92,
     "url": "https://www.renesas.com/en/document/dst/hd74ls03-datasheet",
     "page": 3,
-    "pins": "1:1A:input 2:1B:input 3:1Y:output 4:2A:input 5:2B:input 6:2Y:output 7:GND:ground 8:3Y:output 9:3A:input 10:3B:input 11:4Y:output 12:4A:input 13:4B:input 14:VCC:power",
+    "pins": "1:1A:input 2:1B:input 3:1Y:open_collector 4:2A:input 5:2B:input 6:2Y:open_collector 7:GND:ground 8:3Y:open_collector 9:3A:input 10:3B:input 11:4Y:open_collector 12:4A:input 13:4B:input 14:VCC:power",
     "wires": [
       "1,2|1A と 1B にそれぞれ信号を入れる",
       "3|抵抗でプルアップし NAND 出力を観測"
@@ -110,11 +110,11 @@
     "package": "PDIP-14",
     "document": "SDLS020F, 2016-07",
     "pages": "PDF pp.3, 8",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74ls06.pdf",
     "page": 3,
-    "pins": "1:1A:input 2:1Y:output 3:2A:input 4:2Y:output 5:3A:input 6:3Y:output 7:GND:ground 8:4Y:output 9:4A:input 10:5Y:output 11:5A:input 12:6Y:output 13:6A:input 14:VCC:power",
+    "pins": "1:1A:input 2:1Y:open_collector 3:2A:input 4:2Y:open_collector 5:3A:input 6:3Y:open_collector 7:GND:ground 8:4Y:open_collector 9:4A:input 10:5Y:open_collector 11:5A:input 12:6Y:open_collector 13:6A:input 14:VCC:power",
     "wires": [
       "1|信号源から 1A に入力",
       "2|抵抗でプルアップして反転出力を観測"
@@ -162,11 +162,11 @@
     "package": "PDIP-14",
     "document": "SDLS034, 1988-03",
     "pages": "PDF p.1",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74ls09.pdf",
     "page": 1,
-    "pins": "1:1A:input 2:1B:input 3:1Y:output 4:2A:input 5:2B:input 6:2Y:output 7:GND:ground 8:3Y:output 9:3A:input 10:3B:input 11:4Y:output 12:4A:input 13:4B:input 14:VCC:power",
+    "pins": "1:1A:input 2:1B:input 3:1Y:open_collector 4:2A:input 5:2B:input 6:2Y:open_collector 7:GND:ground 8:3Y:open_collector 9:3A:input 10:3B:input 11:4Y:open_collector 12:4A:input 13:4B:input 14:VCC:power",
     "wires": [
       "1,2|1A と 1B を別々に駆動",
       "3|抵抗でプルアップして AND 出力を読む"
@@ -213,11 +213,11 @@
     "package": "PDIP-14",
     "document": "SDLS040, 1988-03",
     "pages": "PDF p.3",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 92,
     "url": "https://media.onzuu.com/static/datasheets/rochester-electronics-74ls12n.pdf",
     "page": 3,
-    "pins": "1:1A:input 2:1B:input 3:2A:input 4:2B:input 5:2C:input 6:2Y:output 7:GND:ground 8:3Y:output 9:3A:input 10:3B:input 11:3C:input 12:1Y:output 13:1C:input 14:VCC:power",
+    "pins": "1:1A:input 2:1B:input 3:2A:input 4:2B:input 5:2C:input 6:2Y:open_collector 7:GND:ground 8:3Y:open_collector 9:3A:input 10:3B:input 11:3C:input 12:1Y:open_collector 13:1C:input 14:VCC:power",
     "wires": [
       "1,2,13|1A・1B・1C に独立した信号を入れる",
       "12|抵抗でプルアップし第 1 回路を観測"
@@ -264,11 +264,11 @@
     "package": "PDIP-14",
     "document": "1986 ALS/AS Logic Data Book, 1986-05 改訂",
     "pages": "印刷 p.2-37 / PDF p.76",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 92,
     "url": "https://ftpmirror.your.org/pub/misc/bitsavers/components/ti/_dataBooks/1986_TI_ALS_AS_Logic_Data_Book.pdf",
     "page": 76,
-    "pins": "1:1A:input 2:1B:input 3:2A:input 4:2B:input 5:2C:input 6:2Y:output 7:GND:ground 8:3Y:output 9:3A:input 10:3B:input 11:3C:input 12:1Y:output 13:1C:input 14:VCC:power",
+    "pins": "1:1A:input 2:1B:input 3:2A:input 4:2B:input 5:2C:input 6:2Y:open_collector 7:GND:ground 8:3Y:open_collector 9:3A:input 10:3B:input 11:3C:input 12:1Y:open_collector 13:1C:input 14:VCC:power",
     "wires": [
       "1,2,13|1A・1B・1C に独立した信号を入れる",
       "12|抵抗でプルアップし第 1 回路を観測"
@@ -385,11 +385,11 @@
     "package": "PDIP-16",
     "document": "SDLS082, 1988-03",
     "pages": "PDF p.1",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn5423.pdf",
     "page": 1,
-    "pins": "1:1X:input 2:1A:input 3:1B:input 4:1G:input 5:1C:input 6:1D:input 7:1Y:output 8:GND:ground 9:2Y:output 10:2A:input 11:2B:input 12:2G:input 13:2C:input 14:2D:input 15:1XN:input 16:VCC:power",
+    "pins": "1:1X:input 2:1A:input 3:1B:input 4:1G:input 5:1C:input 6:1D:input 7:1Y:output 8:GND:ground 9:2Y:output 10:2A:input 11:2B:input 12:2G:input 13:2C:input 14:2D:input 15:/1X:input 16:VCC:power",
     "wires": [
       "10,11,13,14|拡張端子のない第 2 回路に入力",
       "12|2G にストローブ信号を入れる",
@@ -421,11 +421,11 @@
     "package": "PDIP-14",
     "document": "SDLS087, 1988-03",
     "pages": "PDF p.1",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74ls26.pdf",
     "page": 1,
-    "pins": "1:1A:input 2:1B:input 3:1Y:output 4:2A:input 5:2B:input 6:2Y:output 7:GND:ground 8:3Y:output 9:3A:input 10:3B:input 11:4Y:output 12:4A:input 13:4B:input 14:VCC:power",
+    "pins": "1:1A:input 2:1B:input 3:1Y:open_collector 4:2A:input 5:2B:input 6:2Y:open_collector 7:GND:ground 8:3Y:open_collector 9:3A:input 10:3B:input 11:4Y:open_collector 12:4A:input 13:4B:input 14:VCC:power",
     "wires": [
       "1,2|1A と 1B にそれぞれ信号を入れる",
       "3|抵抗でプルアップし NAND 出力を観測"
@@ -542,11 +542,11 @@
     "package": "PDIP-14",
     "document": "SDLS105, 1988-03",
     "pages": "PDF p.1",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74ls38.pdf",
     "page": 1,
-    "pins": "1:1A:input 2:1B:input 3:1Y:output 4:2A:input 5:2B:input 6:2Y:output 7:GND:ground 8:3Y:output 9:3A:input 10:3B:input 11:4Y:output 12:4A:input 13:4B:input 14:VCC:power",
+    "pins": "1:1A:input 2:1B:input 3:1Y:open_collector 4:2A:input 5:2B:input 6:2Y:open_collector 7:GND:ground 8:3Y:open_collector 9:3A:input 10:3B:input 11:4Y:open_collector 12:4A:input 13:4B:input 14:VCC:power",
     "wires": [
       "1,2|1A と 1B にそれぞれ信号を入れる",
       "3|抵抗でプルアップし NAND 出力を観測"
@@ -594,11 +594,11 @@
     "package": "PDIP-16",
     "document": "TC74HC42AP/AF, 2014-03-01",
     "pages": "PDF pp.1–2",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://resources.ampheo.com/static/datasheets/toshiba-electronic-devices-and-storage-corporation/tc74hc42af-el-f.pdf",
     "page": 1,
-    "pins": "1:Y0:output 2:Y1:output 3:Y2:output 4:Y3:output 5:Y4:output 6:Y5:output 7:Y6:output 8:GND:ground 9:Y7:output 10:Y8:output 11:Y9:output 12:D:input 13:C:input 14:B:input 15:A:input 16:VCC:power",
+    "pins": "1:/Y0:output 2:/Y1:output 3:/Y2:output 4:/Y3:output 5:/Y4:output 6:/Y5:output 7:/Y6:output 8:GND:ground 9:/Y7:output 10:/Y8:output 11:/Y9:output 12:D:input 13:C:input 14:B:input 15:A:input 16:VCC:power",
     "wires": [
       "15,14,13,12|A を下位桁として BCD を入力",
       "1,2|0 と 1 の選択出力を別々に観測"
@@ -664,11 +664,11 @@
     "package": "PDIP-16",
     "document": "SDLS111, 1988-03",
     "pages": "PDF pp.1–3",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74ls47.pdf",
     "page": 1,
-    "pins": "1:B:input 2:C:input 3:LT:input 4:BI_RBO:inout 5:RBI:input 6:D:input 7:A:input 8:GND:ground 9:e:output 10:d:output 11:c:output 12:b:output 13:a:output 14:g:output 15:f:output 16:VCC:power",
+    "pins": "1:B:input 2:C:input 3:/LT:input 4:/BI_RBO:inout 5:/RBI:input 6:D:input 7:A:input 8:GND:ground 9:e:open_collector 10:d:open_collector 11:c:open_collector 12:b:open_collector 13:a:open_collector 14:g:open_collector 15:f:open_collector 16:VCC:power",
     "wires": [
       "7,1,2,6|A を下位桁として BCD を入力",
       "3,4,5|試験と消灯の条件を設定",
@@ -719,11 +719,11 @@
     "package": "PDIP-14",
     "document": "1981 TTL Data Book, 2nd ed.",
     "pages": "印刷 p.5-16 / PDF p.89",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 92,
     "url": "https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1981_TI_The_TTL_Data_Book_For_Design_Engineers_2ed.pdf",
     "page": 89,
-    "pins": "1:1A:input 2:2A:input 3:2B:input 4:2C:input 5:2D:input 6:2Y:output 7:GND:ground 8:1Y:output 9:1C:input 10:1D:input 11:X:input 12:XN:input 13:1B:input 14:VCC:power",
+    "pins": "1:1A:input 2:2A:input 3:2B:input 4:2C:input 5:2D:input 6:2Y:output 7:GND:ground 8:1Y:output 9:1C:input 10:1D:input 11:X:input 12:/X:input 13:1B:input 14:VCC:power",
     "wires": [
       "2,3,4,5|第 2 回路の積項へ信号を配る",
       "6|積和を反転した 2Y を観測"
@@ -773,11 +773,11 @@
     "package": "PDIP-14",
     "document": "1981 TTL Data Book, 2nd ed.",
     "pages": "印刷 p.5-17 / PDF p.90",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 92,
     "url": "https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1981_TI_The_TTL_Data_Book_For_Design_Engineers_2ed.pdf",
     "page": 90,
-    "pins": "1:A:input 2:C:input 3:D:input 4:E:input 5:F:input 6:NC:nc 7:GND:ground 8:Y:output 9:G:input 10:H:input 11:X:input 12:XN:input 13:B:input 14:VCC:power",
+    "pins": "1:A:input 2:C:input 3:D:input 4:E:input 5:F:input 6:NC:nc 7:GND:ground 8:Y:output 9:G:input 10:H:input 11:X:input 12:/X:input 13:B:input 14:VCC:power",
     "wires": [
       "1,13,2,3|A から D の各入力を駆動",
       "4,5,9,10|E から H の各入力を駆動",
@@ -886,11 +886,11 @@
     "package": "PDIP-14",
     "document": "SN5460/SN54H60/SN7460/SN74H60, 1983-12 改訂",
     "pages": "PDF pp.1–2",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.pulsar-cad.com/datasheets/33/02/00000000233.pdf",
     "page": 1,
-    "pins": "1:1A:input 2:1B:input 3:1C:input 4:2A:input 5:2B:input 6:2C:input 7:GND:ground 8:2D:input 9:2XN:output 10:2X:output 11:1X:output 12:1XN:output 13:1D:input 14:VCC:power",
+    "pins": "1:1A:input 2:1B:input 3:1C:input 4:2A:input 5:2B:input 6:2C:input 7:GND:ground 8:2D:input 9:/2X:output 10:2X:output 11:1X:output 12:/1X:output 13:1D:input 14:VCC:power",
     "wires": [
       "1,2,3,13|第 1 回路の 4 入力を駆動",
       "11,12|対応するゲートの拡張端子へ別々に配線"
@@ -1086,11 +1086,11 @@
     "package": "PDIP-14",
     "document": "SCHS134G, 2022-10",
     "pages": "PDF pp.3, 9",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/cd74hc73.pdf",
     "page": 3,
-    "pins": "1:1CLK:input 2:1CLR:input 3:1K:input 4:VCC:power 5:2CLK:input 6:2CLR:input 7:2J:input 8:2QN:output 9:2Q:output 10:2K:input 11:GND:ground 12:1Q:output 13:1QN:output 14:1J:input",
+    "pins": "1:1CLK:input 2:/1CLR:input 3:1K:input 4:VCC:power 5:2CLK:input 6:/2CLR:input 7:2J:input 8:/2Q:output 9:2Q:output 10:2K:input 11:GND:ground 12:1Q:output 13:/1Q:output 14:1J:input",
     "wires": [
       "2|クリア信号を接続",
       "14,3|J と K を個別に設定",
@@ -1104,13 +1104,13 @@
     "package": "PDIP-14",
     "document": "Version 2.0",
     "pages": "PDF p.4",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://datasheet.lcsc.com/datasheet/pdf/e0bfda0b7e524b411623fd5c0eb5bd99.pdf?productCode=C18723532",
     "page": 4,
-    "pins": "1:1CLR:input 2:1D:input 3:1CLK:input 4:1PRE:input 5:1Q:output 6:/1Q:output 7:GND:ground 8:/2Q:output 9:2Q:output 10:2PRE:input 11:2CLK:input 12:2D:input 13:2CLR:input 14:VCC:power",
+    "pins": "1:/1CLR:input 2:1D:input 3:1CLK:input 4:/1PRE:input 5:1Q:output 6:/1Q:output 7:GND:ground 8:/2Q:output 9:2Q:output 10:/2PRE:input 11:2CLK:input 12:2D:input 13:/2CLR:input 14:VCC:power",
     "wires": [
-      "1,4|CLR と PRE をともに非動作にする",
+      "1,4|/CLR と /PRE をともに非動作にする",
       "2,3|D を確定して CLK に立上がりを与える",
       "5,6|Q と反転出力を別々に読む"
     ]
@@ -1122,16 +1122,17 @@
     "package": "PDIP-16",
     "document": "SCHS135F, 2003-10",
     "pages": "PDF pp.1–2",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/cd74hc75.pdf",
     "page": 1,
-    "pins": "1:1Q0N:output 2:1D0:input 3:1D1:input 4:2E:input 5:VCC:power 6:2D0:input 7:2D1:input 8:2Q1N:output 9:2Q1:output 10:2Q0:output 11:2Q0N:output 12:GND:ground 13:1E:input 14:1Q1N:output 15:1Q1:output 16:1Q0:output",
+    "pins": "1:/1Q0:output 2:1D0:input 3:1D1:input 4:2E:input 5:VCC:power 6:2D0:input 7:2D1:input 8:/2Q1:output 9:2Q1:output 10:2Q0:output 11:/2Q0:output 12:GND:ground 13:1E:input 14:/1Q1:output 15:1Q1:output 16:1Q0:output",
     "wires": [
       "2,3|第 1 組の 2 ビットを入力",
       "13|1E で取込みと保持を切り替える",
       "16,15|対応する 2 出力を観測"
-    ]
+    ],
+    "note": "E の極性は PDF 2 頁の真理値表を参照。H で入力が出力に伝わり、L で保持する。"
   },
   {
     "part": "74x76",
@@ -1140,13 +1141,13 @@
     "package": "PDIP-16",
     "document": "SDLS121, 1988-03",
     "pages": "PDF p.1",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn54ls76a.pdf",
     "page": 1,
-    "pins": "1:1CLK:input 2:1PRE:input 3:1CLR:input 4:1J:input 5:VCC:power 6:2CLK:input 7:2PRE:input 8:2CLR:input 9:2J:input 10:2QN:output 11:2Q:output 12:2K:input 13:GND:ground 14:1QN:output 15:1Q:output 16:1K:input",
+    "pins": "1:1CLK:input 2:/1PRE:input 3:/1CLR:input 4:1J:input 5:VCC:power 6:2CLK:input 7:/2PRE:input 8:/2CLR:input 9:2J:input 10:/2Q:output 11:2Q:output 12:2K:input 13:GND:ground 14:/1Q:output 15:1Q:output 16:1K:input",
     "wires": [
-      "2,3|PRE と CLR を非動作にする",
+      "2,3|/PRE と /CLR を非動作にする",
       "4,16|J と K を個別に設定",
       "1,15|CLK にパルスを加え Q を観測"
     ]
@@ -1385,15 +1386,16 @@
     "package": "PDIP-16",
     "document": "D1416, 1984-02",
     "pages": "PDF p.1 (print p.5-3)",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 96,
     "url": "https://doctor-pasquale.com/wp-content/uploads/2017/05/7489-64-BIT-RAM.pdf",
     "page": 1,
-    "pins": "1:A0:input 2:ME:input 3:WE:input 4:D1:input 5:Q1:open_collector 6:D2:input 7:Q2:open_collector 8:GND:ground 9:Q3:open_collector 10:D3:input 11:Q4:open_collector 12:D4:input 13:A3:input 14:A2:input 15:A1:input 16:VCC:power",
+    "pins": "1:A0:input 2:/ME:input 3:/WE:input 4:D1:input 5:/Q1:open_collector 6:D2:input 7:/Q2:open_collector 8:GND:ground 9:/Q3:open_collector 10:D3:input 11:/Q4:open_collector 12:D4:input 13:A3:input 14:A2:input 15:A1:input 16:VCC:power",
     "wires": [
       "1,15,14,13|4 本のアドレスを設定",
-      "2,3|選択と書込みの制御線を分ける",
-      "4,5|D1 に書き込み、読出し時は Q1 を観測"
+      "2,3|/ME と /WE を個別に制御",
+      "4|D1 に書込データを入力",
+      "5|/Q1 をプルアップして読む"
     ]
   },
   {
@@ -1723,11 +1725,11 @@
     "package": "PDIP-14",
     "document": "SCHS139D, 2003-10",
     "pages": "PDF pp.1–2",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/cd74hc107.pdf",
     "page": 1,
-    "pins": "1:1J:input 2:1QN:output 3:1Q:output 4:1K:input 5:2Q:output 6:2QN:output 7:GND:ground 8:2J:input 9:2CLK:input 10:2CLR:input 11:2K:input 12:1CLK:input 13:1CLR:input 14:VCC:power",
+    "pins": "1:1J:input 2:/1Q:output 3:1Q:output 4:1K:input 5:2Q:output 6:/2Q:output 7:GND:ground 8:2J:input 9:2CLK:input 10:/2CLR:input 11:2K:input 12:1CLK:input 13:/1CLR:input 14:VCC:power",
     "wires": [
       "13|クリア信号を接続",
       "1,4|J と K を個別に設定",
@@ -1761,13 +1763,13 @@
     "package": "PDIP-16",
     "document": "SCLS470C, 2022-06",
     "pages": "PDF pp.3, 8",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc109.pdf",
     "page": 3,
-    "pins": "1:1CLR:input 2:1J:input 3:1KN:input 4:1CLK:input 5:1PRE:input 6:1Q:output 7:1QN:output 8:GND:ground 9:2QN:output 10:2Q:output 11:2PRE:input 12:2CLK:input 13:2KN:input 14:2J:input 15:2CLR:input 16:VCC:power",
+    "pins": "1:/1CLR:input 2:1J:input 3:/1K:input 4:1CLK:input 5:/1PRE:input 6:1Q:output 7:/1Q:output 8:GND:ground 9:/2Q:output 10:2Q:output 11:/2PRE:input 12:2CLK:input 13:/2K:input 14:2J:input 15:/2CLR:input 16:VCC:power",
     "wires": [
-      "1,5|CLR と PRE を非動作にする",
+      "1,5|/CLR と /PRE を非動作にする",
       "2,3|J と反転 K をそれぞれ設定",
       "4,6|CLK にパルスを加え Q を観測"
     ],
@@ -1818,13 +1820,13 @@
     "package": "PDIP-16",
     "document": "SCLS099I, 2024-09",
     "pages": "PDF pp.2, 7",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc112.pdf",
     "page": 2,
-    "pins": "1:1CLK:input 2:1K:input 3:1J:input 4:1PRE:input 5:1Q:output 6:1QN:output 7:2QN:output 8:GND:ground 9:2Q:output 10:2PRE:input 11:2J:input 12:2K:input 13:2CLK:input 14:2CLR:input 15:1CLR:input 16:VCC:power",
+    "pins": "1:1CLK:input 2:1K:input 3:1J:input 4:/1PRE:input 5:1Q:output 6:/1Q:output 7:/2Q:output 8:GND:ground 9:2Q:output 10:/2PRE:input 11:2J:input 12:2K:input 13:2CLK:input 14:/2CLR:input 15:/1CLR:input 16:VCC:power",
     "wires": [
-      "4,15|PRE と CLR を非動作にする",
+      "4,15|/PRE と /CLR を非動作にする",
       "3,2|J と K を個別に設定",
       "1,5|CLK にパルスを加え Q を観測"
     ]
@@ -1836,13 +1838,13 @@
     "package": "PDIP-14",
     "document": "1981 TTL Data Book, 2nd ed.",
     "pages": "印刷 p.5-34 / PDF p.107",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 92,
     "url": "https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1981_TI_The_TTL_Data_Book_For_Design_Engineers_2ed.pdf",
     "page": 107,
-    "pins": "1:1CLK:input 2:1K:input 3:1J:input 4:1PRE:input 5:1Q:output 6:1QN:output 7:GND:ground 8:2QN:output 9:2Q:output 10:2PRE:input 11:2J:input 12:2K:input 13:2CLK:input 14:VCC:power",
+    "pins": "1:1CLK:input 2:1K:input 3:1J:input 4:/1PRE:input 5:1Q:output 6:/1Q:output 7:GND:ground 8:/2Q:output 9:2Q:output 10:/2PRE:input 11:2J:input 12:2K:input 13:2CLK:input 14:VCC:power",
     "wires": [
-      "4|PRE を非動作にする",
+      "4|/PRE を非動作にする",
       "3,2|J と K を個別に設定",
       "1,5|CLK にパルスを加え Q を観測"
     ]
@@ -1854,13 +1856,13 @@
     "package": "PDIP-14",
     "document": "SDLS010, 1988-03",
     "pages": "PDF p.1",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://unicornelectronics.com/ftp/Data%20Sheets/74ls114.pdf",
     "page": 1,
-    "pins": "1:CLR:input 2:1K:input 3:1J:input 4:1PRE:input 5:1Q:output 6:1QN:output 7:GND:ground 8:2QN:output 9:2Q:output 10:2PRE:input 11:2J:input 12:2K:input 13:CLK:input 14:VCC:power",
+    "pins": "1:/CLR:input 2:1K:input 3:1J:input 4:/1PRE:input 5:1Q:output 6:/1Q:output 7:GND:ground 8:/2Q:output 9:2Q:output 10:/2PRE:input 11:2J:input 12:2K:input 13:CLK:input 14:VCC:power",
     "wires": [
-      "1,4|共通 CLR と 1PRE の条件を設定",
+      "1,4|共通 /CLR と /1PRE の条件を設定",
       "3,2|J と K を個別に設定",
       "13,5|共通 CLK を駆動して 1Q を観測"
     ]
@@ -1946,11 +1948,11 @@
     "package": "PDIP-16",
     "document": "SDLS201A, 2004-04",
     "pages": "PDF pp.1–2",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn54s124.pdf",
     "page": 1,
-    "pins": "1:2FC:analog 2:1FC:analog 3:1RNG:analog 4:1CX1:analog 5:1CX2:analog 6:1EN:input 7:1Y:output 8:OSC_GND:ground 9:GND:ground 10:2Y:output 11:2EN:input 12:2CX1:analog 13:2CX2:analog 14:2RNG:analog 15:OSC_VCC:power 16:VCC:power",
+    "pins": "1:2FC:analog 2:1FC:analog 3:1RNG:analog 4:1CX1:analog 5:1CX2:analog 6:/1EN:input 7:1Y:output 8:OSC_GND:ground 9:GND:ground 10:2Y:output 11:/2EN:input 12:2CX1:analog 13:2CX2:analog 14:2RNG:analog 15:OSC_VCC:power 16:VCC:power",
     "wires": [
       "4,5|第 1 発振器の外付け容量を接続",
       "2,3,6|制御電圧・範囲・許可を設定",
@@ -1964,13 +1966,13 @@
     "package": "PDIP-14",
     "document": "SCLS104F, 2021-04",
     "pages": "PDF pp.3, 11",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 96,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc125.pdf",
     "page": 3,
-    "pins": "1:1OE:input 2:1A:input 3:1Y:tri_state 4:2OE:input 5:2A:input 6:2Y:tri_state 7:GND:ground 8:3Y:tri_state 9:3A:input 10:3OE:input 11:4Y:tri_state 12:4A:input 13:4OE:input 14:VCC:power",
+    "pins": "1:/1OE:input 2:1A:input 3:1Y:tri_state 4:/2OE:input 5:2A:input 6:2Y:tri_state 7:GND:ground 8:3Y:tri_state 9:3A:input 10:/3OE:input 11:4Y:tri_state 12:4A:input 13:/4OE:input 14:VCC:power",
     "wires": [
-      "1|1OE を L にして出力を許可",
+      "1|/1OE を L にして出力を許可",
       "2,3|1A を駆動し 1Y を観測"
     ],
     "note": "本文の動作例は TI SN74F125N。この図の対象品とは別に照合する。"
@@ -1982,11 +1984,11 @@
     "package": "PDIP-14",
     "document": "SCLS103F, 2021-04",
     "pages": "PDF pp.3, 11",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc126.pdf",
     "page": 3,
-    "pins": "1:1OE:input 2:1A:input 3:1Y:output 4:2OE:input 5:2A:input 6:2Y:output 7:GND:ground 8:3Y:output 9:3A:input 10:3OE:input 11:4Y:output 12:4A:input 13:4OE:input 14:VCC:power",
+    "pins": "1:1OE:input 2:1A:input 3:1Y:tri_state 4:2OE:input 5:2A:input 6:2Y:tri_state 7:GND:ground 8:3Y:tri_state 9:3A:input 10:3OE:input 11:4Y:tri_state 12:4A:input 13:4OE:input 14:VCC:power",
     "wires": [
       "1|1OE を H にして出力を許可",
       "2,3|1A を駆動し 1Y を観測"
@@ -2128,11 +2130,11 @@
     "package": "PDIP-14",
     "document": "SDLS048, 1988-03",
     "pages": "PDF p.1",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74ls136.pdf",
     "page": 1,
-    "pins": "1:1A:input 2:1B:input 3:1Y:output 4:2A:input 5:2B:input 6:2Y:output 7:GND:ground 8:3Y:output 9:3A:input 10:3B:input 11:4Y:output 12:4A:input 13:4B:input 14:VCC:power",
+    "pins": "1:1A:input 2:1B:input 3:1Y:open_collector 4:2A:input 5:2B:input 6:2Y:open_collector 7:GND:ground 8:3Y:open_collector 9:3A:input 10:3B:input 11:4Y:open_collector 12:4A:input 13:4B:input 14:VCC:power",
     "wires": [
       "1,2|同じ値と異なる値を交互に入力",
       "3|抵抗でプルアップして XOR 出力を観測"
@@ -2145,11 +2147,11 @@
     "package": "PDIP-16",
     "document": "SCHS146F, 2003-10",
     "pages": "PDF pp.1–2",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/cd74hc137.pdf",
     "page": 1,
-    "pins": "1:A0:input 2:A1:input 3:A2:input 4:LE:input 5:OE1:input 6:OE0:input 7:Y7:output 8:GND:ground 9:Y6:output 10:Y5:output 11:Y4:output 12:Y3:output 13:Y2:output 14:Y1:output 15:Y0:output 16:VCC:power",
+    "pins": "1:A0:input 2:A1:input 3:A2:input 4:LE:input 5:/OE1:input 6:OE0:input 7:/Y7:output 8:GND:ground 9:/Y6:output 10:/Y5:output 11:/Y4:output 12:/Y3:output 13:/Y2:output 14:/Y1:output 15:/Y0:output 16:VCC:power",
     "wires": [
       "1,2,3|3 ビットの選択線を接続",
       "4,5,6|ラッチと出力許可を制御",
@@ -2201,11 +2203,11 @@
     "package": "PDIP-16",
     "document": "DL-S 7211801, 1972-12",
     "pages": "印刷 p.7-138 / PDF p.395",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 92,
     "url": "https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1981_TI_The_TTL_Data_Book_For_Design_Engineers_2ed.pdf",
     "page": 395,
-    "pins": "1:Y8:output 2:Y9:output 3:A:input 4:D:input 5:VCC:power 6:B:input 7:C:input 8:Y2:output 9:Y3:output 10:Y7:output 11:Y6:output 12:GND:ground 13:Y4:output 14:Y5:output 15:Y1:output 16:Y0:output",
+    "pins": "1:Y8:open_collector 2:Y9:open_collector 3:A:input 4:D:input 5:VCC:power 6:B:input 7:C:input 8:Y2:open_collector 9:Y3:open_collector 10:Y7:open_collector 11:Y6:open_collector 12:GND:ground 13:Y4:open_collector 14:Y5:open_collector 15:Y1:open_collector 16:Y0:open_collector",
     "wires": [
       "3,6,7,4|A を下位桁として BCD を入力",
       "16,15|0 と 1 の選択先を確認。負荷定格に注意"
@@ -2258,14 +2260,14 @@
     "package": "PDIP-16",
     "document": "SDLS051, 1988-03",
     "pages": "PDF p.1",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74ls145.pdf",
     "page": 1,
-    "pins": "1:Y0:output 2:Y1:output 3:Y2:output 4:Y3:output 5:Y4:output 6:Y5:output 7:Y6:output 8:GND:ground 9:Y7:output 10:Y8:output 11:Y9:output 12:D:input 13:C:input 14:B:input 15:A:input 16:VCC:power",
+    "pins": "1:/Y0:open_collector 2:/Y1:open_collector 3:/Y2:open_collector 4:/Y3:open_collector 5:/Y4:open_collector 6:/Y5:open_collector 7:/Y6:open_collector 8:GND:ground 9:/Y7:open_collector 10:/Y8:open_collector 11:/Y9:open_collector 12:D:input 13:C:input 14:B:input 15:A:input 16:VCC:power",
     "wires": [
       "15,14,13,12|A を下位桁として BCD を入力",
-      "1,2|0 と 1 の選択出力を別々に観測"
+      "1,2|各出力を個別にプルアップして観測"
     ]
   },
   {
@@ -2275,15 +2277,16 @@
     "package": "PDIP-16",
     "document": "SCHS149G, 2025-01",
     "pages": "PDF pp.3, 8",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/cd74hc147.pdf",
     "page": 3,
-    "pins": "1:I4:input 2:I5:input 3:I6:input 4:I7:input 5:I8:input 6:Y2:output 7:Y1:output 8:GND:ground 9:Y0:output 10:I9:input 11:I1:input 12:I2:input 13:I3:input 14:Y3:output 15:NC:nc 16:VCC:power",
+    "pins": "1:/I4:input 2:/I5:input 3:/I6:input 4:/I7:input 5:/I8:input 6:/Y2:output 7:/Y1:output 8:GND:ground 9:/Y0:output 10:/I9:input 11:/I1:input 12:/I2:input 13:/I3:input 14:/Y3:output 15:NC:nc 16:VCC:power",
     "wires": [
       "11,12|入力 1 と 2 に別々の要求を与える",
       "9,7,6,14|優先された番号の符号を読む"
-    ]
+    ],
+    "note": "9 番は PDF 3 頁の端子表と端子図の表記が一致しない。端子図と 8 頁の機能図・真理値表に従い /Y0 出力とした。"
   },
   {
     "part": "74x148",
@@ -2292,16 +2295,17 @@
     "package": "PDIP-16",
     "document": "SCLS109H, 2022-03",
     "pages": "PDF pp.3, 9",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc148.pdf",
     "page": 3,
-    "pins": "1:I4:input 2:I5:input 3:I6:input 4:I7:input 5:EI:input 6:A2:output 7:A1:output 8:GND:ground 9:A0:output 10:I0:input 11:I1:input 12:I2:input 13:I3:input 14:GS:output 15:EO:output 16:VCC:power",
+    "pins": "1:/I4:input 2:/I5:input 3:/I6:input 4:/I7:input 5:/EI:input 6:/A2:output 7:/A1:output 8:GND:ground 9:/A0:output 10:/I0:input 11:/I1:input 12:/I2:input 13:/I3:input 14:/GS:output 15:/EO:output 16:VCC:power",
     "wires": [
-      "5|優先エンコーダを許可",
-      "10,11|入力 0 と 1 に別々の要求を与える",
-      "9,7,6|優先された番号の符号を読む"
-    ]
+      "5|/EI を L にして許可",
+      "10,11|入力 0 と 1 に別々の L 要求",
+      "9,7,6|優先された番号の反転符号を読む"
+    ],
+    "note": "端子図に上線のない信号も、PDF 9 頁の表 8-1 で L が有効な入出力には / を付けた。"
   },
   {
     "part": "74x151",
@@ -2347,11 +2351,11 @@
     "package": "PDIP-24",
     "document": "SCHS152D, 2004-06",
     "pages": "PDF pp.1–2",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/cd74hc154.pdf",
     "page": 1,
-    "pins": "1:Y0:output 2:Y1:output 3:Y2:output 4:Y3:output 5:Y4:output 6:Y5:output 7:Y6:output 8:Y7:output 9:Y8:output 10:Y9:output 11:Y10:output 12:GND:ground 13:Y11:output 14:Y12:output 15:Y13:output 16:Y14:output 17:Y15:output 18:E1:input 19:E2:input 20:A3:input 21:A2:input 22:A1:input 23:A0:input 24:VCC:power",
+    "pins": "1:/Y0:output 2:/Y1:output 3:/Y2:output 4:/Y3:output 5:/Y4:output 6:/Y5:output 7:/Y6:output 8:/Y7:output 9:/Y8:output 10:/Y9:output 11:/Y10:output 12:GND:ground 13:/Y11:output 14:/Y12:output 15:/Y13:output 16:/Y14:output 17:/Y15:output 18:/E1:input 19:/E2:input 20:A3:input 21:A2:input 22:A1:input 23:A0:input 24:VCC:power",
     "wires": [
       "18,19|2 本の許可入力を設定",
       "23,22,21,20|4 ビットのアドレスを接続",
@@ -2476,11 +2480,11 @@
     "package": "PDIP-16",
     "document": "SCLS297D, 2003-09",
     "pages": "PDF pp.1–2",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc161.pdf",
     "page": 1,
-    "pins": "1:CLR:input 2:CLK:input 3:A:input 4:B:input 5:C:input 6:D:input 7:ENP:input 8:GND:ground 9:LOAD:input 10:ENT:input 11:QD:output 12:QC:output 13:QB:output 14:QA:output 15:RCO:output 16:VCC:power",
+    "pins": "1:/CLR:input 2:CLK:input 3:A:input 4:B:input 5:C:input 6:D:input 7:ENP:input 8:GND:ground 9:/LOAD:input 10:ENT:input 11:QD:output 12:QC:output 13:QB:output 14:QA:output 15:RCO:output 16:VCC:power",
     "wires": [
       "1,9|クリアとロードの条件を設定",
       "7,10|両方の計数許可を設定",
@@ -2495,11 +2499,11 @@
     "package": "PDIP-16",
     "document": "SDLS060, 1988-03",
     "pages": "PDF pp.1–3",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74ls163a.pdf",
     "page": 1,
-    "pins": "1:CLR:input 2:CLK:input 3:A:input 4:B:input 5:C:input 6:D:input 7:ENP:input 8:GND:ground 9:LOAD:input 10:ENT:input 11:QD:output 12:QC:output 13:QB:output 14:QA:output 15:RCO:output 16:VCC:power",
+    "pins": "1:/CLR:input 2:CLK:input 3:A:input 4:B:input 5:C:input 6:D:input 7:ENP:input 8:GND:ground 9:/LOAD:input 10:ENT:input 11:QD:output 12:QC:output 13:QB:output 14:QA:output 15:RCO:output 16:VCC:power",
     "wires": [
       "1,9|クリアとロードの条件を設定",
       "7,10|両方の計数許可を設定",
@@ -2513,11 +2517,11 @@
     "package": "PDIP-16",
     "document": "SCLS298D, 2003-10",
     "pages": "PDF pp.1–2",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc163.pdf",
     "page": 1,
-    "pins": "1:CLR:input 2:CLK:input 3:A:input 4:B:input 5:C:input 6:D:input 7:ENP:input 8:GND:ground 9:LOAD:input 10:ENT:input 11:QD:output 12:QC:output 13:QB:output 14:QA:output 15:RCO:output 16:VCC:power",
+    "pins": "1:/CLR:input 2:CLK:input 3:A:input 4:B:input 5:C:input 6:D:input 7:ENP:input 8:GND:ground 9:/LOAD:input 10:ENT:input 11:QD:output 12:QC:output 13:QB:output 14:QA:output 15:RCO:output 16:VCC:power",
     "wires": [
       "1,9|クリアとロードの条件を設定",
       "7,10|両方の計数許可を設定",
@@ -2532,11 +2536,11 @@
     "package": "PDIP-14",
     "document": "SCLS115G, 2015-09",
     "pages": "PDF pp.4, 14",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc164.pdf",
     "page": 4,
-    "pins": "1:A:input 2:B:input 3:QA:output 4:QB:output 5:QC:output 6:QD:output 7:GND:ground 8:CLK:input 9:CLR:input 10:QE:output 11:QF:output 12:QG:output 13:QH:output 14:VCC:power",
+    "pins": "1:A:input 2:B:input 3:QA:output 4:QB:output 5:QC:output 6:QD:output 7:GND:ground 8:CLK:input 9:/CLR:input 10:QE:output 11:QF:output 12:QG:output 13:QH:output 14:VCC:power",
     "wires": [
       "1,2|片方を H にして他方に直列データを入力",
       "8,9|クロックとクリアを接続",
@@ -2551,11 +2555,11 @@
     "package": "PDIP-16",
     "document": "SCLS116H, 2015-12",
     "pages": "PDF pp.3, 13",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc165.pdf",
     "page": 3,
-    "pins": "1:LOAD:input 2:CLK:input 3:E:input 4:F:input 5:G:input 6:H:input 7:QHN:output 8:GND:ground 9:QH:output 10:SER:input 11:A:input 12:B:input 13:C:input 14:D:input 15:INH:input 16:VCC:power",
+    "pins": "1:/LOAD:input 2:CLK:input 3:E:input 4:F:input 5:G:input 6:H:input 7:/QH:output 8:GND:ground 9:QH:output 10:SER:input 11:A:input 12:B:input 13:C:input 14:D:input 15:INH:input 16:VCC:power",
     "wires": [
       "11,15,1|A にデータを入れ、禁止と読込を設定",
       "2,10|クロックと直列入力を接続",
@@ -2647,15 +2651,15 @@
     "package": "PDIP-16",
     "document": "SDLS065, 1988-03",
     "pages": "PDF pp.1, 3",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://unicornelectronics.com/ftp/Data%20Sheets/74170.pdf",
     "page": 1,
-    "pins": "1:D1:input 2:D2:input 3:D3:input 4:RA1:input 5:RA0:input 6:Q3:output 7:Q2:output 8:GND:ground 9:Q1:output 10:Q0:output 11:RE:input 12:WE:input 13:WA1:input 14:WA0:input 15:D0:input 16:VCC:power",
+    "pins": "1:D1:input 2:D2:input 3:D3:input 4:RA1:input 5:RA0:input 6:Q3:open_collector 7:Q2:open_collector 8:GND:ground 9:Q1:open_collector 10:Q0:open_collector 11:/RE:input 12:/WE:input 13:WA1:input 14:WA0:input 15:D0:input 16:VCC:power",
     "wires": [
-      "13,14,12|書込み番地と書込み許可を設定",
-      "4,5,11|読出し番地と読出し許可を設定",
-      "15,10|D0 の格納結果を Q0 で確認"
+      "13,14,12|書込み番地と /WE を設定",
+      "4,5,11|読出し番地と /RE を設定",
+      "15,10|Q0 をプルアップし D0 の格納値を確認"
     ]
   },
   {
@@ -2703,14 +2707,15 @@
     "package": "PDIP-16",
     "document": "SDLS067A, 1999-06",
     "pages": "PDF pp.1–2",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74ls173a.pdf",
     "page": 1,
-    "pins": "1:M:input 2:N:input 3:1Q:output 4:2Q:output 5:3Q:output 6:4Q:output 7:CLK:input 8:GND:ground 9:G1:input 10:G2:input 11:4D:input 12:3D:input 13:2D:input 14:1D:input 15:CLR:input 16:VCC:power",
+    "pins": "1:M:input 2:N:input 3:1Q:tri_state 4:2Q:tri_state 5:3Q:tri_state 6:4Q:tri_state 7:CLK:input 8:GND:ground 9:/G1:input 10:/G2:input 11:4D:input 12:3D:input 13:2D:input 14:1D:input 15:CLR:input 16:VCC:power",
     "wires": [
-      "1,2,9,10|出力と取込みの許可を別々に設定",
-      "14,7|1D を確定して CLK を駆動",
+      "1,2|M と N を L にして出力を許可",
+      "9,10|/G1 と /G2 を L にして取込み許可",
+      "14,7|1D を確定し CLK を立ち上げる",
       "3|1Q で記憶した値を観測"
     ]
   },
@@ -2721,11 +2726,11 @@
     "package": "PDIP-16",
     "document": "SCLS119E, 2022-02",
     "pages": "PDF pp.3, 8",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc174.pdf",
     "page": 3,
-    "pins": "1:CLR:input 2:1Q:output 3:1D:input 4:2D:input 5:2Q:output 6:3D:input 7:3Q:output 8:GND:ground 9:CLK:input 10:4Q:output 11:4D:input 12:5Q:output 13:5D:input 14:6D:input 15:6Q:output 16:VCC:power",
+    "pins": "1:/CLR:input 2:1Q:output 3:1D:input 4:2D:input 5:2Q:output 6:3D:input 7:3Q:output 8:GND:ground 9:CLK:input 10:4Q:output 11:4D:input 12:5Q:output 13:5D:input 14:6D:input 15:6Q:output 16:VCC:power",
     "wires": [
       "1|クリア信号を接続",
       "3|1D にデータを入れる",
@@ -2740,11 +2745,11 @@
     "package": "PDIP-16",
     "document": "TC74HC175AP/AF, 2014-03-01",
     "pages": "PDF pp.1–2",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://toshiba.semicon-storage.com/info/docget.jsp?did=12022&prodName=TC74HC175AF",
     "page": 1,
-    "pins": "1:CLR:input 2:1Q:output 3:1QN:output 4:1D:input 5:2D:input 6:2QN:output 7:2Q:output 8:GND:ground 9:CLK:input 10:3Q:output 11:3QN:output 12:3D:input 13:4D:input 14:4QN:output 15:4Q:output 16:VCC:power",
+    "pins": "1:/CLR:input 2:1Q:output 3:/1Q:output 4:1D:input 5:2D:input 6:/2Q:output 7:2Q:output 8:GND:ground 9:CLK:input 10:3Q:output 11:/3Q:output 12:3D:input 13:4D:input 14:/4Q:output 15:4Q:output 16:VCC:power",
     "wires": [
       "1,9|クリアとクロックを接続",
       "4|1D にデータを入れる",
@@ -2852,11 +2857,11 @@
     "package": "PDIP-24",
     "document": "SDLS136, 1988-03",
     "pages": "PDF pp.1–5",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn54ls181.pdf",
     "page": 1,
-    "pins": "1:B0:input 2:A0:input 3:S3:input 4:S2:input 5:S1:input 6:S0:input 7:CN:input 8:M:input 9:F0:output 10:F1:output 11:F2:output 12:GND:ground 13:F3:output 14:EQ:output 15:P:output 16:CN4:output 17:G:output 18:B3:input 19:A3:input 20:B2:input 21:A2:input 22:B1:input 23:A1:input 24:VCC:power",
+    "pins": "1:B0:input 2:A0:input 3:S3:input 4:S2:input 5:S1:input 6:S0:input 7:CN:input 8:M:input 9:F0:output 10:F1:output 11:F2:output 12:GND:ground 13:F3:output 14:EQ:open_collector 15:P:output 16:CN4:output 17:G:output 18:B3:input 19:A3:input 20:B2:input 21:A2:input 22:B1:input 23:A1:input 24:VCC:power",
     "wires": [
       "3,4,5,6,7,8|演算選択とキャリー、モードを設定",
       "2,1|最下位の 2 入力に演算データを配る",
@@ -3002,15 +3007,16 @@
     "package": "PDIP-16",
     "document": "D2417, 1985-02",
     "pages": "PDF p.1 (print p.5-19)",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 96,
     "url": "https://datasheet.datasheetarchive.com/originals/scans/Scans-000/Scans-008451.pdf",
     "page": 1,
-    "pins": "1:A0:input 2:S:input 3:RW:input 4:D1:input 5:Q1:tri_state 6:D2:input 7:Q2:tri_state 8:GND:ground 9:Q3:tri_state 10:D3:input 11:Q4:tri_state 12:D4:input 13:A3:input 14:A2:input 15:A1:input 16:VCC:power",
+    "pins": "1:A0:input 2:/S:input 3:RW:input 4:D1:input 5:/Q1:tri_state 6:D2:input 7:/Q2:tri_state 8:GND:ground 9:/Q3:tri_state 10:D3:input 11:/Q4:tri_state 12:D4:input 13:A3:input 14:A2:input 15:A1:input 16:VCC:power",
     "wires": [
       "1,15,14,13|4 本のアドレスを設定",
-      "2,3|選択と書込みの制御線を分ける",
-      "4,5|D1 に書き込み、読出し時は Q1 を観測"
+      "2|/S を L にして選択",
+      "3|L で書込み、H で読出し",
+      "4,5|D1 の格納値の反転を /Q1 で観測"
     ]
   },
   {
@@ -3020,11 +3026,11 @@
     "package": "PDIP-16",
     "document": "SCHS275E, 2003-10",
     "pages": "PDF pp.1–2, 10",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/cd74hc190.pdf",
     "page": 1,
-    "pins": "1:B:input 2:QB:output 3:QA:output 4:CTEN:input 5:DOWN:input 6:QC:output 7:QD:output 8:GND:ground 9:D:input 10:C:input 11:LOAD:input 12:MAXMIN:output 13:RCO:output 14:CLK:input 15:A:input 16:VCC:power",
+    "pins": "1:B:input 2:QB:output 3:QA:output 4:/CTEN:input 5:DOWN:input 6:QC:output 7:QD:output 8:GND:ground 9:D:input 10:C:input 11:/LOAD:input 12:MAXMIN:output 13:/RCO:output 14:CLK:input 15:A:input 16:VCC:power",
     "wires": [
       "4,5,11|計数許可・方向・ロードを設定",
       "14|クロック源を接続",
@@ -3038,11 +3044,11 @@
     "package": "PDIP-16",
     "document": "SCLS121D, 2003-10",
     "pages": "PDF pp.1–2",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc191.pdf",
     "page": 1,
-    "pins": "1:B:input 2:QB:output 3:QA:output 4:CTEN:input 5:DOWN:input 6:QC:output 7:QD:output 8:GND:ground 9:D:input 10:C:input 11:LOAD:input 12:MAXMIN:output 13:RCO:output 14:CLK:input 15:A:input 16:VCC:power",
+    "pins": "1:B:input 2:QB:output 3:QA:output 4:/CTEN:input 5:DOWN:input 6:QC:output 7:QD:output 8:GND:ground 9:D:input 10:C:input 11:/LOAD:input 12:MAXMIN:output 13:/RCO:output 14:CLK:input 15:A:input 16:VCC:power",
     "wires": [
       "4,5,11|計数許可・方向・ロードを設定",
       "14|クロック源を接続",
@@ -3056,11 +3062,11 @@
     "package": "PDIP-16",
     "document": "SCHS163F, 2003-10",
     "pages": "PDF pp.1–2, 10",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/cd74hc192.pdf",
     "page": 1,
-    "pins": "1:B:input 2:QB:output 3:QA:output 4:DOWN:input 5:UP:input 6:QC:output 7:QD:output 8:GND:ground 9:D:input 10:C:input 11:LOAD:input 12:CO:output 13:BO:output 14:CLR:input 15:A:input 16:VCC:power",
+    "pins": "1:B:input 2:QB:output 3:QA:output 4:DOWN:input 5:UP:input 6:QC:output 7:QD:output 8:GND:ground 9:D:input 10:C:input 11:/LOAD:input 12:/CO:output 13:/BO:output 14:CLR:input 15:A:input 16:VCC:power",
     "wires": [
       "11,14|ロードとクリアを設定",
       "4,5|増減の一方にだけパルスを加える",
@@ -3074,11 +3080,11 @@
     "package": "PDIP-16",
     "document": "SCLS122D, 2003-10",
     "pages": "PDF pp.1–2",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/sn74hc193.pdf",
     "page": 1,
-    "pins": "1:B:input 2:QB:output 3:QA:output 4:DOWN:input 5:UP:input 6:QC:output 7:QD:output 8:GND:ground 9:D:input 10:C:input 11:LOAD:input 12:CO:output 13:BO:output 14:CLR:input 15:A:input 16:VCC:power",
+    "pins": "1:B:input 2:QB:output 3:QA:output 4:DOWN:input 5:UP:input 6:QC:output 7:QD:output 8:GND:ground 9:D:input 10:C:input 11:/LOAD:input 12:/CO:output 13:/BO:output 14:CLR:input 15:A:input 16:VCC:power",
     "wires": [
       "11,14|ロードとクリアを設定",
       "4,5|増減の一方にだけパルスを加える",
@@ -3092,11 +3098,11 @@
     "package": "PDIP-16",
     "document": "SCHS164G, 2006-05",
     "pages": "PDF pp.1–2",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 95,
     "url": "https://www.ti.com/lit/ds/symlink/cd74hc194.pdf",
     "page": 1,
-    "pins": "1:MR:input 2:DSR:input 3:D0:input 4:D1:input 5:D2:input 6:D3:input 7:DSL:input 8:GND:ground 9:S0:input 10:S1:input 11:CP:input 12:Q3:output 13:Q2:output 14:Q1:output 15:Q0:output 16:VCC:power",
+    "pins": "1:/MR:input 2:DSR:input 3:D0:input 4:D1:input 5:D2:input 6:D3:input 7:DSL:input 8:GND:ground 9:S0:input 10:S1:input 11:CP:input 12:Q3:output 13:Q2:output 14:Q1:output 15:Q0:output 16:VCC:power",
     "wires": [
       "9,10|2 本のモード信号を設定",
       "2,7|左右の直列入力を個別に接続",
@@ -3110,11 +3116,11 @@
     "package": "PDIP-16",
     "document": "DL-S 7611820, 1976-10 改訂",
     "pages": "印刷 p.7-324 / PDF p.581",
-    "checked": "2026-12-10",
+    "checked": "2026-12-15",
     "confidence": 92,
     "url": "https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1981_TI_The_TTL_Data_Book_For_Design_Engineers_2ed.pdf",
     "page": 581,
-    "pins": "1:CLR:input 2:J:input 3:KN:input 4:A:input 5:B:input 6:C:input 7:D:input 8:GND:ground 9:LOAD:input 10:CLK:input 11:QDN:output 12:QD:output 13:QC:output 14:QB:output 15:QA:output 16:VCC:power",
+    "pins": "1:/CLR:input 2:J:input 3:/K:input 4:A:input 5:B:input 6:C:input 7:D:input 8:GND:ground 9:/LOAD:input 10:CLK:input 11:/QD:output 12:QD:output 13:QC:output 14:QB:output 15:QA:output 16:VCC:power",
     "wires": [
       "1,9|クリアとロードを設定",
       "2,3|J と反転 K を個別に設定",
