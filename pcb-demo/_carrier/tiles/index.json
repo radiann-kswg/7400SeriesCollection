@@ -2289,6 +2289,232 @@
       ]
     },
     {
+      "tile": "74x27",
+      "parts": [
+        "74x27"
+      ],
+      "package_pins": 14,
+      "category": "03_nor_or_gates",
+      "description": "Triple 3-input NOR gate",
+      "description_jp": "3回路3入力NORゲート",
+      "board": "pcb-demo/_carrier/tiles/74x27/74x27_tile.kicad_pcb",
+      "schematic": "pcb-demo/_carrier/tiles/74x27/74x27_tile.kicad_sch",
+      "pinspec": [
+        "pcb-demo/_carrier/pinspec/74x27.json"
+      ],
+      "power": {
+        "vcc_contact": 20,
+        "gnd_contact": 7
+      },
+      "assembled_refs": [
+        "C1",
+        "D6",
+        "D14",
+        "D18",
+        "R6",
+        "R14",
+        "R18",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R35",
+        "R36",
+        "R37",
+        "R39",
+        "SW1",
+        "SW2",
+        "SW3",
+        "SW4",
+        "SW5",
+        "SW15",
+        "SW16",
+        "SW17",
+        "SW19"
+      ],
+      "contacts": [
+        {
+          "contact": 1,
+          "pin": 1,
+          "name": "1A",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW1",
+          "series_resistor": "R21"
+        },
+        {
+          "contact": 2,
+          "pin": 2,
+          "name": "1B",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW2",
+          "series_resistor": "R22"
+        },
+        {
+          "contact": 3,
+          "pin": 3,
+          "name": "2A",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW3",
+          "series_resistor": "R23"
+        },
+        {
+          "contact": 4,
+          "pin": 4,
+          "name": "2B",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW4",
+          "series_resistor": "R24"
+        },
+        {
+          "contact": 5,
+          "pin": 5,
+          "name": "2C",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW5",
+          "series_resistor": "R25"
+        },
+        {
+          "contact": 6,
+          "pin": 6,
+          "name": "2Y",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D6",
+            "resistor": "R6",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 7,
+          "pin": 7,
+          "name": "GND",
+          "dir": "ground",
+          "attr": [],
+          "cell": "ground"
+        },
+        {
+          "contact": 8,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 9,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 10,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 11,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 12,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 13,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 14,
+          "pin": 8,
+          "name": "3Y",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D14",
+            "resistor": "R14",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 15,
+          "pin": 9,
+          "name": "3A",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW15",
+          "series_resistor": "R35"
+        },
+        {
+          "contact": 16,
+          "pin": 10,
+          "name": "3B",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW16",
+          "series_resistor": "R36"
+        },
+        {
+          "contact": 17,
+          "pin": 11,
+          "name": "3C",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW17",
+          "series_resistor": "R37"
+        },
+        {
+          "contact": 18,
+          "pin": 12,
+          "name": "1Y",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D18",
+            "resistor": "R18",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 19,
+          "pin": 13,
+          "name": "1C",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW19",
+          "series_resistor": "R39"
+        },
+        {
+          "contact": 20,
+          "pin": 14,
+          "name": "VCC",
+          "dir": "power",
+          "attr": [],
+          "cell": "power"
+        }
+      ]
+    },
+    {
       "tile": "74x30",
       "parts": [
         "74x30"
@@ -3005,6 +3231,278 @@
         {
           "contact": 20,
           "pin": 16,
+          "name": "VCC",
+          "dir": "power",
+          "attr": [],
+          "cell": "power"
+        }
+      ]
+    },
+    {
+      "tile": "74x74",
+      "parts": [
+        "74x74"
+      ],
+      "package_pins": 14,
+      "category": "05_flipflops_latches",
+      "description": "Dual D flip-flop, positive-edge-triggered, set and reset",
+      "description_jp": "2回路D型フリップフロップ（正論理エッジトリガ、セット・リセット付き）",
+      "board": "pcb-demo/_carrier/tiles/74x74/74x74_tile.kicad_pcb",
+      "schematic": "pcb-demo/_carrier/tiles/74x74/74x74_tile.kicad_sch",
+      "pinspec": [
+        "pcb-demo/_carrier/pinspec/74x74.json"
+      ],
+      "power": {
+        "vcc_contact": 20,
+        "gnd_contact": 7
+      },
+      "assembled_refs": [
+        "C1",
+        "CK3",
+        "CK17",
+        "D3",
+        "D5",
+        "D6",
+        "D14",
+        "D15",
+        "D17",
+        "R3",
+        "R5",
+        "R6",
+        "R14",
+        "R15",
+        "R17",
+        "R21",
+        "R22",
+        "R24",
+        "R36",
+        "R38",
+        "R39",
+        "RC3",
+        "RC17",
+        "SW1",
+        "SW2",
+        "SW4",
+        "SW16",
+        "SW18",
+        "SW19",
+        "SWT3",
+        "SWT17",
+        "UG3",
+        "UG17"
+      ],
+      "contacts": [
+        {
+          "contact": 1,
+          "pin": 1,
+          "name": "~{1CLR}",
+          "dir": "input",
+          "attr": [
+            "active_low",
+            "clear"
+          ],
+          "cell": "switch",
+          "switch": "SW1",
+          "series_resistor": "R21"
+        },
+        {
+          "contact": 2,
+          "pin": 2,
+          "name": "1D",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW2",
+          "series_resistor": "R22"
+        },
+        {
+          "contact": 3,
+          "pin": 3,
+          "name": "1CLK",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT3",
+          "pullup_resistor": "RC3",
+          "capacitor": "CK3",
+          "schmitt_inverter": "UG3",
+          "led": {
+            "ref": "D3",
+            "resistor": "R3",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 4,
+          "pin": 4,
+          "name": "~{1PRE}",
+          "dir": "input",
+          "attr": [
+            "active_low"
+          ],
+          "cell": "switch",
+          "switch": "SW4",
+          "series_resistor": "R24"
+        },
+        {
+          "contact": 5,
+          "pin": 5,
+          "name": "1Q",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D5",
+            "resistor": "R5",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 6,
+          "pin": 6,
+          "name": "~{1Q}",
+          "dir": "output",
+          "attr": [
+            "complement"
+          ],
+          "cell": "led",
+          "led": {
+            "ref": "D6",
+            "resistor": "R6",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 7,
+          "pin": 7,
+          "name": "GND",
+          "dir": "ground",
+          "attr": [],
+          "cell": "ground"
+        },
+        {
+          "contact": 8,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 9,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 10,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 11,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 12,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 13,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 14,
+          "pin": 8,
+          "name": "~{2Q}",
+          "dir": "output",
+          "attr": [
+            "complement"
+          ],
+          "cell": "led",
+          "led": {
+            "ref": "D14",
+            "resistor": "R14",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 15,
+          "pin": 9,
+          "name": "2Q",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D15",
+            "resistor": "R15",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 16,
+          "pin": 10,
+          "name": "~{2PRE}",
+          "dir": "input",
+          "attr": [
+            "active_low"
+          ],
+          "cell": "switch",
+          "switch": "SW16",
+          "series_resistor": "R36"
+        },
+        {
+          "contact": 17,
+          "pin": 11,
+          "name": "2CLK",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT17",
+          "pullup_resistor": "RC17",
+          "capacitor": "CK17",
+          "schmitt_inverter": "UG17",
+          "led": {
+            "ref": "D17",
+            "resistor": "R17",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 18,
+          "pin": 12,
+          "name": "2D",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW18",
+          "series_resistor": "R38"
+        },
+        {
+          "contact": 19,
+          "pin": 13,
+          "name": "~{2CLR}",
+          "dir": "input",
+          "attr": [
+            "active_low",
+            "clear"
+          ],
+          "cell": "switch",
+          "switch": "SW19",
+          "series_resistor": "R39"
+        },
+        {
+          "contact": 20,
+          "pin": 14,
           "name": "VCC",
           "dir": "power",
           "attr": [],
@@ -3739,6 +4237,582 @@
       ]
     },
     {
+      "tile": "74x109",
+      "parts": [
+        "74x109"
+      ],
+      "package_pins": 16,
+      "category": "05_flipflops_latches",
+      "description": "Dual JK flip-flop, positive-edge-triggered, set and reset",
+      "description_jp": "2回路JKフリップフロップ（正論理エッジトリガ、セット・リセット付き）",
+      "board": "pcb-demo/_carrier/tiles/74x109/74x109_tile.kicad_pcb",
+      "schematic": "pcb-demo/_carrier/tiles/74x109/74x109_tile.kicad_sch",
+      "pinspec": [
+        "pcb-demo/_carrier/pinspec/74x109.json"
+      ],
+      "power": {
+        "vcc_contact": 20,
+        "gnd_contact": 8
+      },
+      "assembled_refs": [
+        "C1",
+        "CK4",
+        "CK16",
+        "D4",
+        "D6",
+        "D7",
+        "D13",
+        "D14",
+        "D16",
+        "R4",
+        "R6",
+        "R7",
+        "R13",
+        "R14",
+        "R16",
+        "R21",
+        "R22",
+        "R23",
+        "R25",
+        "R35",
+        "R37",
+        "R38",
+        "R39",
+        "RC4",
+        "RC16",
+        "SW1",
+        "SW2",
+        "SW3",
+        "SW5",
+        "SW15",
+        "SW17",
+        "SW18",
+        "SW19",
+        "SWT4",
+        "SWT16",
+        "UG4",
+        "UG16"
+      ],
+      "contacts": [
+        {
+          "contact": 1,
+          "pin": 1,
+          "name": "~{1CLR}",
+          "dir": "input",
+          "attr": [
+            "active_low",
+            "clear"
+          ],
+          "cell": "switch",
+          "switch": "SW1",
+          "series_resistor": "R21"
+        },
+        {
+          "contact": 2,
+          "pin": 2,
+          "name": "1J",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW2",
+          "series_resistor": "R22"
+        },
+        {
+          "contact": 3,
+          "pin": 3,
+          "name": "~{1K}",
+          "dir": "input",
+          "attr": [
+            "active_low"
+          ],
+          "cell": "switch",
+          "switch": "SW3",
+          "series_resistor": "R23"
+        },
+        {
+          "contact": 4,
+          "pin": 4,
+          "name": "1CLK",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT4",
+          "pullup_resistor": "RC4",
+          "capacitor": "CK4",
+          "schmitt_inverter": "UG4",
+          "led": {
+            "ref": "D4",
+            "resistor": "R4",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 5,
+          "pin": 5,
+          "name": "~{1PRE}",
+          "dir": "input",
+          "attr": [
+            "active_low"
+          ],
+          "cell": "switch",
+          "switch": "SW5",
+          "series_resistor": "R25"
+        },
+        {
+          "contact": 6,
+          "pin": 6,
+          "name": "1Q",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D6",
+            "resistor": "R6",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 7,
+          "pin": 7,
+          "name": "~{1Q}",
+          "dir": "output",
+          "attr": [
+            "complement"
+          ],
+          "cell": "led",
+          "led": {
+            "ref": "D7",
+            "resistor": "R7",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 8,
+          "pin": 8,
+          "name": "GND",
+          "dir": "ground",
+          "attr": [],
+          "cell": "ground"
+        },
+        {
+          "contact": 9,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 10,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 11,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 12,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 13,
+          "pin": 9,
+          "name": "~{2Q}",
+          "dir": "output",
+          "attr": [
+            "complement"
+          ],
+          "cell": "led",
+          "led": {
+            "ref": "D13",
+            "resistor": "R13",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 14,
+          "pin": 10,
+          "name": "2Q",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D14",
+            "resistor": "R14",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 15,
+          "pin": 11,
+          "name": "~{2PRE}",
+          "dir": "input",
+          "attr": [
+            "active_low"
+          ],
+          "cell": "switch",
+          "switch": "SW15",
+          "series_resistor": "R35"
+        },
+        {
+          "contact": 16,
+          "pin": 12,
+          "name": "2CLK",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT16",
+          "pullup_resistor": "RC16",
+          "capacitor": "CK16",
+          "schmitt_inverter": "UG16",
+          "led": {
+            "ref": "D16",
+            "resistor": "R16",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 17,
+          "pin": 13,
+          "name": "~{2K}",
+          "dir": "input",
+          "attr": [
+            "active_low"
+          ],
+          "cell": "switch",
+          "switch": "SW17",
+          "series_resistor": "R37"
+        },
+        {
+          "contact": 18,
+          "pin": 14,
+          "name": "2J",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW18",
+          "series_resistor": "R38"
+        },
+        {
+          "contact": 19,
+          "pin": 15,
+          "name": "~{2CLR}",
+          "dir": "input",
+          "attr": [
+            "active_low",
+            "clear"
+          ],
+          "cell": "switch",
+          "switch": "SW19",
+          "series_resistor": "R39"
+        },
+        {
+          "contact": 20,
+          "pin": 16,
+          "name": "VCC",
+          "dir": "power",
+          "attr": [],
+          "cell": "power"
+        }
+      ]
+    },
+    {
+      "tile": "74x112",
+      "parts": [
+        "74x112"
+      ],
+      "package_pins": 16,
+      "category": "05_flipflops_latches",
+      "description": "Dual JK flip-flop, negative-edge-triggered, preset and clear",
+      "description_jp": "2回路JKフリップフロップ（負論理エッジトリガ、プリセット・クリア付き）",
+      "board": "pcb-demo/_carrier/tiles/74x112/74x112_tile.kicad_pcb",
+      "schematic": "pcb-demo/_carrier/tiles/74x112/74x112_tile.kicad_sch",
+      "pinspec": [
+        "pcb-demo/_carrier/pinspec/74x112.json"
+      ],
+      "power": {
+        "vcc_contact": 20,
+        "gnd_contact": 8
+      },
+      "assembled_refs": [
+        "C1",
+        "CK1",
+        "CK17",
+        "D1",
+        "D5",
+        "D6",
+        "D7",
+        "D13",
+        "D17",
+        "R1",
+        "R5",
+        "R6",
+        "R7",
+        "R13",
+        "R17",
+        "R22",
+        "R23",
+        "R24",
+        "R34",
+        "R35",
+        "R36",
+        "R38",
+        "R39",
+        "RC1",
+        "RC17",
+        "SW2",
+        "SW3",
+        "SW4",
+        "SW14",
+        "SW15",
+        "SW16",
+        "SW18",
+        "SW19",
+        "SWT1",
+        "SWT17",
+        "UG1",
+        "UG17"
+      ],
+      "contacts": [
+        {
+          "contact": 1,
+          "pin": 1,
+          "name": "1CLK",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT1",
+          "pullup_resistor": "RC1",
+          "capacitor": "CK1",
+          "schmitt_inverter": "UG1",
+          "led": {
+            "ref": "D1",
+            "resistor": "R1",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 2,
+          "pin": 2,
+          "name": "1K",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW2",
+          "series_resistor": "R22"
+        },
+        {
+          "contact": 3,
+          "pin": 3,
+          "name": "1J",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW3",
+          "series_resistor": "R23"
+        },
+        {
+          "contact": 4,
+          "pin": 4,
+          "name": "~{1PRE}",
+          "dir": "input",
+          "attr": [
+            "active_low"
+          ],
+          "cell": "switch",
+          "switch": "SW4",
+          "series_resistor": "R24"
+        },
+        {
+          "contact": 5,
+          "pin": 5,
+          "name": "1Q",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D5",
+            "resistor": "R5",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 6,
+          "pin": 6,
+          "name": "~{1Q}",
+          "dir": "output",
+          "attr": [
+            "complement"
+          ],
+          "cell": "led",
+          "led": {
+            "ref": "D6",
+            "resistor": "R6",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 7,
+          "pin": 7,
+          "name": "~{2Q}",
+          "dir": "output",
+          "attr": [
+            "complement"
+          ],
+          "cell": "led",
+          "led": {
+            "ref": "D7",
+            "resistor": "R7",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 8,
+          "pin": 8,
+          "name": "GND",
+          "dir": "ground",
+          "attr": [],
+          "cell": "ground"
+        },
+        {
+          "contact": 9,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 10,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 11,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 12,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 13,
+          "pin": 9,
+          "name": "2Q",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D13",
+            "resistor": "R13",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 14,
+          "pin": 10,
+          "name": "~{2PRE}",
+          "dir": "input",
+          "attr": [
+            "active_low"
+          ],
+          "cell": "switch",
+          "switch": "SW14",
+          "series_resistor": "R34"
+        },
+        {
+          "contact": 15,
+          "pin": 11,
+          "name": "2J",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW15",
+          "series_resistor": "R35"
+        },
+        {
+          "contact": 16,
+          "pin": 12,
+          "name": "2K",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW16",
+          "series_resistor": "R36"
+        },
+        {
+          "contact": 17,
+          "pin": 13,
+          "name": "2CLK",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT17",
+          "pullup_resistor": "RC17",
+          "capacitor": "CK17",
+          "schmitt_inverter": "UG17",
+          "led": {
+            "ref": "D17",
+            "resistor": "R17",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 18,
+          "pin": 14,
+          "name": "~{2CLR}",
+          "dir": "input",
+          "attr": [
+            "active_low",
+            "clear"
+          ],
+          "cell": "switch",
+          "switch": "SW18",
+          "series_resistor": "R38"
+        },
+        {
+          "contact": 19,
+          "pin": 15,
+          "name": "~{1CLR}",
+          "dir": "input",
+          "attr": [
+            "active_low",
+            "clear"
+          ],
+          "cell": "switch",
+          "switch": "SW19",
+          "series_resistor": "R39"
+        },
+        {
+          "contact": 20,
+          "pin": 16,
+          "name": "VCC",
+          "dir": "power",
+          "attr": [],
+          "cell": "power"
+        }
+      ]
+    },
+    {
       "tile": "74x125",
       "parts": [
         "74x125"
@@ -3962,6 +5036,236 @@
           "attr": [
             "active_low"
           ],
+          "cell": "switch",
+          "switch": "SW19",
+          "series_resistor": "R39"
+        },
+        {
+          "contact": 20,
+          "pin": 14,
+          "name": "VCC",
+          "dir": "power",
+          "attr": [],
+          "cell": "power"
+        }
+      ]
+    },
+    {
+      "tile": "74x126",
+      "parts": [
+        "74x126"
+      ],
+      "package_pins": 14,
+      "category": "01_buffers_inverters",
+      "description": "Quad bus buffer, tri-state outputs",
+      "description_jp": "4回路バスバッファ（3状態出力）",
+      "board": "pcb-demo/_carrier/tiles/74x126/74x126_tile.kicad_pcb",
+      "schematic": "pcb-demo/_carrier/tiles/74x126/74x126_tile.kicad_sch",
+      "pinspec": [
+        "pcb-demo/_carrier/pinspec/74x126.json"
+      ],
+      "power": {
+        "vcc_contact": 20,
+        "gnd_contact": 7
+      },
+      "assembled_refs": [
+        "C1",
+        "D3",
+        "D6",
+        "D14",
+        "D17",
+        "R3",
+        "R6",
+        "R14",
+        "R17",
+        "R21",
+        "R22",
+        "R24",
+        "R25",
+        "R35",
+        "R36",
+        "R38",
+        "R39",
+        "SW1",
+        "SW2",
+        "SW4",
+        "SW5",
+        "SW15",
+        "SW16",
+        "SW18",
+        "SW19"
+      ],
+      "contacts": [
+        {
+          "contact": 1,
+          "pin": 1,
+          "name": "1OE",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW1",
+          "series_resistor": "R21"
+        },
+        {
+          "contact": 2,
+          "pin": 2,
+          "name": "1A",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW2",
+          "series_resistor": "R22"
+        },
+        {
+          "contact": 3,
+          "pin": 3,
+          "name": "1Y",
+          "dir": "tri_state",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D3",
+            "resistor": "R3",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 4,
+          "pin": 4,
+          "name": "2OE",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW4",
+          "series_resistor": "R24"
+        },
+        {
+          "contact": 5,
+          "pin": 5,
+          "name": "2A",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW5",
+          "series_resistor": "R25"
+        },
+        {
+          "contact": 6,
+          "pin": 6,
+          "name": "2Y",
+          "dir": "tri_state",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D6",
+            "resistor": "R6",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 7,
+          "pin": 7,
+          "name": "GND",
+          "dir": "ground",
+          "attr": [],
+          "cell": "ground"
+        },
+        {
+          "contact": 8,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 9,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 10,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 11,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 12,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 13,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 14,
+          "pin": 8,
+          "name": "3Y",
+          "dir": "tri_state",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D14",
+            "resistor": "R14",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 15,
+          "pin": 9,
+          "name": "3A",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW15",
+          "series_resistor": "R35"
+        },
+        {
+          "contact": 16,
+          "pin": 10,
+          "name": "3OE",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW16",
+          "series_resistor": "R36"
+        },
+        {
+          "contact": 17,
+          "pin": 11,
+          "name": "4Y",
+          "dir": "tri_state",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D17",
+            "resistor": "R17",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 18,
+          "pin": 12,
+          "name": "4A",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW18",
+          "series_resistor": "R38"
+        },
+        {
+          "contact": 19,
+          "pin": 13,
+          "name": "4OE",
+          "dir": "input",
+          "attr": [],
           "cell": "switch",
           "switch": "SW19",
           "series_resistor": "R39"
@@ -7112,6 +8416,1346 @@
       ]
     },
     {
+      "tile": "74x163",
+      "parts": [
+        "74x163"
+      ],
+      "package_pins": 16,
+      "category": "14_system_controllers_timing",
+      "description": "4-bit binary counter, synchronous, with clear and load",
+      "description_jp": "4ビットバイナリカウンタ（同期式、クリア・ロード付き）",
+      "board": "pcb-demo/_carrier/tiles/74x163/74x163_tile.kicad_pcb",
+      "schematic": "pcb-demo/_carrier/tiles/74x163/74x163_tile.kicad_sch",
+      "pinspec": [
+        "pcb-demo/_carrier/pinspec/74x163.json"
+      ],
+      "power": {
+        "vcc_contact": 20,
+        "gnd_contact": 8
+      },
+      "assembled_refs": [
+        "C1",
+        "CK2",
+        "D2",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D19",
+        "R2",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R21",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R33",
+        "R34",
+        "RC2",
+        "SW1",
+        "SW3",
+        "SW4",
+        "SW5",
+        "SW6",
+        "SW7",
+        "SW13",
+        "SW14",
+        "SWT2",
+        "UG2"
+      ],
+      "contacts": [
+        {
+          "contact": 1,
+          "pin": 1,
+          "name": "~{MR}",
+          "dir": "input",
+          "attr": [
+            "active_low",
+            "clear"
+          ],
+          "cell": "switch",
+          "switch": "SW1",
+          "series_resistor": "R21"
+        },
+        {
+          "contact": 2,
+          "pin": 2,
+          "name": "CP",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT2",
+          "pullup_resistor": "RC2",
+          "capacitor": "CK2",
+          "schmitt_inverter": "UG2",
+          "led": {
+            "ref": "D2",
+            "resistor": "R2",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 3,
+          "pin": 3,
+          "name": "D0",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW3",
+          "series_resistor": "R23"
+        },
+        {
+          "contact": 4,
+          "pin": 4,
+          "name": "D1",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW4",
+          "series_resistor": "R24"
+        },
+        {
+          "contact": 5,
+          "pin": 5,
+          "name": "D2",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW5",
+          "series_resistor": "R25"
+        },
+        {
+          "contact": 6,
+          "pin": 6,
+          "name": "D3",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW6",
+          "series_resistor": "R26"
+        },
+        {
+          "contact": 7,
+          "pin": 7,
+          "name": "CEP",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW7",
+          "series_resistor": "R27"
+        },
+        {
+          "contact": 8,
+          "pin": 8,
+          "name": "GND",
+          "dir": "ground",
+          "attr": [],
+          "cell": "ground"
+        },
+        {
+          "contact": 9,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 10,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 11,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 12,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 13,
+          "pin": 9,
+          "name": "~{PE}",
+          "dir": "input",
+          "attr": [
+            "active_low"
+          ],
+          "cell": "switch",
+          "switch": "SW13",
+          "series_resistor": "R33"
+        },
+        {
+          "contact": 14,
+          "pin": 10,
+          "name": "CET",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW14",
+          "series_resistor": "R34"
+        },
+        {
+          "contact": 15,
+          "pin": 11,
+          "name": "Q3",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D15",
+            "resistor": "R15",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 16,
+          "pin": 12,
+          "name": "Q2",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D16",
+            "resistor": "R16",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 17,
+          "pin": 13,
+          "name": "Q1",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D17",
+            "resistor": "R17",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 18,
+          "pin": 14,
+          "name": "Q0",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D18",
+            "resistor": "R18",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 19,
+          "pin": 15,
+          "name": "TC",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D19",
+            "resistor": "R19",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 20,
+          "pin": 16,
+          "name": "VCC",
+          "dir": "power",
+          "attr": [],
+          "cell": "power"
+        }
+      ]
+    },
+    {
+      "tile": "74x164",
+      "parts": [
+        "74x164"
+      ],
+      "package_pins": 14,
+      "category": "09_registers",
+      "description": "8-bit serial-in/parallel-out shift register",
+      "description_jp": "8ビットシリアル入力/パラレル出力シフトレジスタ",
+      "board": "pcb-demo/_carrier/tiles/74x164/74x164_tile.kicad_pcb",
+      "schematic": "pcb-demo/_carrier/tiles/74x164/74x164_tile.kicad_sch",
+      "pinspec": [
+        "pcb-demo/_carrier/pinspec/74x164.json"
+      ],
+      "power": {
+        "vcc_contact": 20,
+        "gnd_contact": 7
+      },
+      "assembled_refs": [
+        "C1",
+        "CK14",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D14",
+        "D16",
+        "D17",
+        "D18",
+        "D19",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R14",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R21",
+        "R22",
+        "R35",
+        "RC14",
+        "SW1",
+        "SW2",
+        "SW15",
+        "SWT14",
+        "UG14"
+      ],
+      "contacts": [
+        {
+          "contact": 1,
+          "pin": 1,
+          "name": "DSA",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW1",
+          "series_resistor": "R21"
+        },
+        {
+          "contact": 2,
+          "pin": 2,
+          "name": "DSB",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW2",
+          "series_resistor": "R22"
+        },
+        {
+          "contact": 3,
+          "pin": 3,
+          "name": "Q0",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D3",
+            "resistor": "R3",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 4,
+          "pin": 4,
+          "name": "Q1",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D4",
+            "resistor": "R4",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 5,
+          "pin": 5,
+          "name": "Q2",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D5",
+            "resistor": "R5",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 6,
+          "pin": 6,
+          "name": "Q3",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D6",
+            "resistor": "R6",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 7,
+          "pin": 7,
+          "name": "GND",
+          "dir": "ground",
+          "attr": [],
+          "cell": "ground"
+        },
+        {
+          "contact": 8,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 9,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 10,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 11,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 12,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 13,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 14,
+          "pin": 8,
+          "name": "CP",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT14",
+          "pullup_resistor": "RC14",
+          "capacitor": "CK14",
+          "schmitt_inverter": "UG14",
+          "led": {
+            "ref": "D14",
+            "resistor": "R14",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 15,
+          "pin": 9,
+          "name": "~{MR}",
+          "dir": "input",
+          "attr": [
+            "active_low",
+            "clear"
+          ],
+          "cell": "switch",
+          "switch": "SW15",
+          "series_resistor": "R35"
+        },
+        {
+          "contact": 16,
+          "pin": 10,
+          "name": "Q4",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D16",
+            "resistor": "R16",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 17,
+          "pin": 11,
+          "name": "Q5",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D17",
+            "resistor": "R17",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 18,
+          "pin": 12,
+          "name": "Q6",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D18",
+            "resistor": "R18",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 19,
+          "pin": 13,
+          "name": "Q7",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D19",
+            "resistor": "R19",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 20,
+          "pin": 14,
+          "name": "VCC",
+          "dir": "power",
+          "attr": [],
+          "cell": "power"
+        }
+      ]
+    },
+    {
+      "tile": "74x165",
+      "parts": [
+        "74x165"
+      ],
+      "package_pins": 16,
+      "category": "09_registers",
+      "description": "8-bit parallel-in/serial-out shift register",
+      "description_jp": "8ビットパラレル入力/シリアル出力シフトレジスタ",
+      "board": "pcb-demo/_carrier/tiles/74x165/74x165_tile.kicad_pcb",
+      "schematic": "pcb-demo/_carrier/tiles/74x165/74x165_tile.kicad_sch",
+      "pinspec": [
+        "pcb-demo/_carrier/pinspec/74x165.json"
+      ],
+      "power": {
+        "vcc_contact": 20,
+        "gnd_contact": 8
+      },
+      "assembled_refs": [
+        "C1",
+        "CK2",
+        "D2",
+        "D7",
+        "D13",
+        "R2",
+        "R7",
+        "R13",
+        "R21",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R34",
+        "R35",
+        "R36",
+        "R37",
+        "R38",
+        "R39",
+        "RC2",
+        "SW1",
+        "SW3",
+        "SW4",
+        "SW5",
+        "SW6",
+        "SW14",
+        "SW15",
+        "SW16",
+        "SW17",
+        "SW18",
+        "SW19",
+        "SWT2",
+        "UG2"
+      ],
+      "contacts": [
+        {
+          "contact": 1,
+          "pin": 1,
+          "name": "~{PL}",
+          "dir": "input",
+          "attr": [
+            "active_low"
+          ],
+          "cell": "switch",
+          "switch": "SW1",
+          "series_resistor": "R21"
+        },
+        {
+          "contact": 2,
+          "pin": 2,
+          "name": "CP",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT2",
+          "pullup_resistor": "RC2",
+          "capacitor": "CK2",
+          "schmitt_inverter": "UG2",
+          "led": {
+            "ref": "D2",
+            "resistor": "R2",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 3,
+          "pin": 3,
+          "name": "D4",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW3",
+          "series_resistor": "R23"
+        },
+        {
+          "contact": 4,
+          "pin": 4,
+          "name": "D5",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW4",
+          "series_resistor": "R24"
+        },
+        {
+          "contact": 5,
+          "pin": 5,
+          "name": "D6",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW5",
+          "series_resistor": "R25"
+        },
+        {
+          "contact": 6,
+          "pin": 6,
+          "name": "D7",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW6",
+          "series_resistor": "R26"
+        },
+        {
+          "contact": 7,
+          "pin": 7,
+          "name": "~{Q7}",
+          "dir": "output",
+          "attr": [
+            "complement"
+          ],
+          "cell": "led",
+          "led": {
+            "ref": "D7",
+            "resistor": "R7",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 8,
+          "pin": 8,
+          "name": "GND",
+          "dir": "ground",
+          "attr": [],
+          "cell": "ground"
+        },
+        {
+          "contact": 9,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 10,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 11,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 12,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 13,
+          "pin": 9,
+          "name": "Q7",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D13",
+            "resistor": "R13",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 14,
+          "pin": 10,
+          "name": "DS",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW14",
+          "series_resistor": "R34"
+        },
+        {
+          "contact": 15,
+          "pin": 11,
+          "name": "D0",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW15",
+          "series_resistor": "R35"
+        },
+        {
+          "contact": 16,
+          "pin": 12,
+          "name": "D1",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW16",
+          "series_resistor": "R36"
+        },
+        {
+          "contact": 17,
+          "pin": 13,
+          "name": "D2",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW17",
+          "series_resistor": "R37"
+        },
+        {
+          "contact": 18,
+          "pin": 14,
+          "name": "D3",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW18",
+          "series_resistor": "R38"
+        },
+        {
+          "contact": 19,
+          "pin": 15,
+          "name": "~{CE}",
+          "dir": "input",
+          "attr": [
+            "active_low"
+          ],
+          "cell": "switch",
+          "switch": "SW19",
+          "series_resistor": "R39"
+        },
+        {
+          "contact": 20,
+          "pin": 16,
+          "name": "VCC",
+          "dir": "power",
+          "attr": [],
+          "cell": "power"
+        }
+      ]
+    },
+    {
+      "tile": "74x174",
+      "parts": [
+        "74x174"
+      ],
+      "package_pins": 16,
+      "category": "05_flipflops_latches",
+      "description": "Hex D-type flip-flop",
+      "description_jp": "6回路D型フリップフロップ",
+      "board": "pcb-demo/_carrier/tiles/74x174/74x174_tile.kicad_pcb",
+      "schematic": "pcb-demo/_carrier/tiles/74x174/74x174_tile.kicad_sch",
+      "pinspec": [
+        "pcb-demo/_carrier/pinspec/74x174.json"
+      ],
+      "power": {
+        "vcc_contact": 20,
+        "gnd_contact": 8
+      },
+      "assembled_refs": [
+        "C1",
+        "CK13",
+        "D2",
+        "D5",
+        "D7",
+        "D13",
+        "D14",
+        "D16",
+        "D19",
+        "R2",
+        "R5",
+        "R7",
+        "R13",
+        "R14",
+        "R16",
+        "R19",
+        "R21",
+        "R23",
+        "R24",
+        "R26",
+        "R35",
+        "R37",
+        "R38",
+        "RC13",
+        "SW1",
+        "SW3",
+        "SW4",
+        "SW6",
+        "SW15",
+        "SW17",
+        "SW18",
+        "SWT13",
+        "UG13"
+      ],
+      "contacts": [
+        {
+          "contact": 1,
+          "pin": 1,
+          "name": "~{CLR}",
+          "dir": "input",
+          "attr": [
+            "active_low",
+            "clear"
+          ],
+          "cell": "switch",
+          "switch": "SW1",
+          "series_resistor": "R21"
+        },
+        {
+          "contact": 2,
+          "pin": 2,
+          "name": "1Q",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D2",
+            "resistor": "R2",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 3,
+          "pin": 3,
+          "name": "1D",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW3",
+          "series_resistor": "R23"
+        },
+        {
+          "contact": 4,
+          "pin": 4,
+          "name": "2D",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW4",
+          "series_resistor": "R24"
+        },
+        {
+          "contact": 5,
+          "pin": 5,
+          "name": "2Q",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D5",
+            "resistor": "R5",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 6,
+          "pin": 6,
+          "name": "3D",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW6",
+          "series_resistor": "R26"
+        },
+        {
+          "contact": 7,
+          "pin": 7,
+          "name": "3Q",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D7",
+            "resistor": "R7",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 8,
+          "pin": 8,
+          "name": "GND",
+          "dir": "ground",
+          "attr": [],
+          "cell": "ground"
+        },
+        {
+          "contact": 9,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 10,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 11,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 12,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 13,
+          "pin": 9,
+          "name": "CLK",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT13",
+          "pullup_resistor": "RC13",
+          "capacitor": "CK13",
+          "schmitt_inverter": "UG13",
+          "led": {
+            "ref": "D13",
+            "resistor": "R13",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 14,
+          "pin": 10,
+          "name": "4Q",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D14",
+            "resistor": "R14",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 15,
+          "pin": 11,
+          "name": "4D",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW15",
+          "series_resistor": "R35"
+        },
+        {
+          "contact": 16,
+          "pin": 12,
+          "name": "5Q",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D16",
+            "resistor": "R16",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 17,
+          "pin": 13,
+          "name": "5D",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW17",
+          "series_resistor": "R37"
+        },
+        {
+          "contact": 18,
+          "pin": 14,
+          "name": "6D",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW18",
+          "series_resistor": "R38"
+        },
+        {
+          "contact": 19,
+          "pin": 15,
+          "name": "6Q",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D19",
+            "resistor": "R19",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 20,
+          "pin": 16,
+          "name": "VCC",
+          "dir": "power",
+          "attr": [],
+          "cell": "power"
+        }
+      ]
+    },
+    {
+      "tile": "74x175",
+      "parts": [
+        "74x175"
+      ],
+      "package_pins": 16,
+      "category": "05_flipflops_latches",
+      "description": "Quad D-type flip-flop",
+      "description_jp": "4回路D型フリップフロップ",
+      "board": "pcb-demo/_carrier/tiles/74x175/74x175_tile.kicad_pcb",
+      "schematic": "pcb-demo/_carrier/tiles/74x175/74x175_tile.kicad_sch",
+      "pinspec": [
+        "pcb-demo/_carrier/pinspec/74x175.json"
+      ],
+      "power": {
+        "vcc_contact": 20,
+        "gnd_contact": 8
+      },
+      "assembled_refs": [
+        "C1",
+        "CK13",
+        "D2",
+        "D3",
+        "D6",
+        "D7",
+        "D13",
+        "D14",
+        "D15",
+        "D18",
+        "D19",
+        "R2",
+        "R3",
+        "R6",
+        "R7",
+        "R13",
+        "R14",
+        "R15",
+        "R18",
+        "R19",
+        "R21",
+        "R24",
+        "R25",
+        "R36",
+        "R37",
+        "RC13",
+        "SW1",
+        "SW4",
+        "SW5",
+        "SW16",
+        "SW17",
+        "SWT13",
+        "UG13"
+      ],
+      "contacts": [
+        {
+          "contact": 1,
+          "pin": 1,
+          "name": "~{CLR}",
+          "dir": "input",
+          "attr": [
+            "active_low",
+            "clear"
+          ],
+          "cell": "switch",
+          "switch": "SW1",
+          "series_resistor": "R21"
+        },
+        {
+          "contact": 2,
+          "pin": 2,
+          "name": "1Q",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D2",
+            "resistor": "R2",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 3,
+          "pin": 3,
+          "name": "~{1Q}",
+          "dir": "output",
+          "attr": [
+            "complement"
+          ],
+          "cell": "led",
+          "led": {
+            "ref": "D3",
+            "resistor": "R3",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 4,
+          "pin": 4,
+          "name": "1D",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW4",
+          "series_resistor": "R24"
+        },
+        {
+          "contact": 5,
+          "pin": 5,
+          "name": "2D",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW5",
+          "series_resistor": "R25"
+        },
+        {
+          "contact": 6,
+          "pin": 6,
+          "name": "~{2Q}",
+          "dir": "output",
+          "attr": [
+            "complement"
+          ],
+          "cell": "led",
+          "led": {
+            "ref": "D6",
+            "resistor": "R6",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 7,
+          "pin": 7,
+          "name": "2Q",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D7",
+            "resistor": "R7",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 8,
+          "pin": 8,
+          "name": "GND",
+          "dir": "ground",
+          "attr": [],
+          "cell": "ground"
+        },
+        {
+          "contact": 9,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 10,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 11,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 12,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 13,
+          "pin": 9,
+          "name": "CK",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT13",
+          "pullup_resistor": "RC13",
+          "capacitor": "CK13",
+          "schmitt_inverter": "UG13",
+          "led": {
+            "ref": "D13",
+            "resistor": "R13",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 14,
+          "pin": 10,
+          "name": "3Q",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D14",
+            "resistor": "R14",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 15,
+          "pin": 11,
+          "name": "~{3Q}",
+          "dir": "output",
+          "attr": [
+            "complement"
+          ],
+          "cell": "led",
+          "led": {
+            "ref": "D15",
+            "resistor": "R15",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 16,
+          "pin": 12,
+          "name": "3D",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW16",
+          "series_resistor": "R36"
+        },
+        {
+          "contact": 17,
+          "pin": 13,
+          "name": "4D",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW17",
+          "series_resistor": "R37"
+        },
+        {
+          "contact": 18,
+          "pin": 14,
+          "name": "~{4Q}",
+          "dir": "output",
+          "attr": [
+            "complement"
+          ],
+          "cell": "led",
+          "led": {
+            "ref": "D18",
+            "resistor": "R18",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 19,
+          "pin": 15,
+          "name": "4Q",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D19",
+            "resistor": "R19",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 20,
+          "pin": 16,
+          "name": "VCC",
+          "dir": "power",
+          "attr": [],
+          "cell": "power"
+        }
+      ]
+    },
+    {
       "tile": "74x182",
       "parts": [
         "74x182"
@@ -7628,6 +10272,309 @@
         {
           "contact": 20,
           "pin": 16,
+          "name": "VCC",
+          "dir": "power",
+          "attr": [],
+          "cell": "power"
+        }
+      ]
+    },
+    {
+      "tile": "74x227",
+      "parts": [
+        "74x227"
+      ],
+      "package_pins": 20,
+      "category": "12_memory_storage",
+      "description": "64-bit FIFO memory (16x4), sync, I/O ready (open-collector)",
+      "description_jp": "64ビットFIFO（16×4、同期、I/Oレディ、オープンコレクタ）",
+      "board": "pcb-demo/_carrier/tiles/74x227/74x227_tile.kicad_pcb",
+      "schematic": "pcb-demo/_carrier/tiles/74x227/74x227_tile.kicad_sch",
+      "pinspec": [
+        "pcb-demo/_carrier/pinspec/74x227.json"
+      ],
+      "power": {
+        "vcc_contact": 20,
+        "gnd_contact": 10
+      },
+      "assembled_refs": [
+        "C1",
+        "CK4",
+        "CK19",
+        "D3",
+        "D4",
+        "D12",
+        "D13",
+        "D14",
+        "D16",
+        "D17",
+        "D19",
+        "R3",
+        "R4",
+        "R12",
+        "R13",
+        "R14",
+        "R16",
+        "R17",
+        "R19",
+        "R21",
+        "R22",
+        "R25",
+        "R27",
+        "R28",
+        "R29",
+        "R31",
+        "R38",
+        "RC4",
+        "RC19",
+        "SW1",
+        "SW2",
+        "SW5",
+        "SW7",
+        "SW8",
+        "SW9",
+        "SW11",
+        "SW18",
+        "SWT4",
+        "SWT19",
+        "UG4",
+        "UG19"
+      ],
+      "contacts": [
+        {
+          "contact": 1,
+          "pin": 1,
+          "name": "OE",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW1",
+          "series_resistor": "R21"
+        },
+        {
+          "contact": 2,
+          "pin": 2,
+          "name": "IRE",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW2",
+          "series_resistor": "R22"
+        },
+        {
+          "contact": 3,
+          "pin": 3,
+          "name": "IR",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D3",
+            "resistor": "R3",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 4,
+          "pin": 4,
+          "name": "LDCK",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT4",
+          "pullup_resistor": "RC4",
+          "capacitor": "CK4",
+          "schmitt_inverter": "UG4",
+          "led": {
+            "ref": "D4",
+            "resistor": "R4",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 5,
+          "pin": 5,
+          "name": "D0",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW5",
+          "series_resistor": "R25"
+        },
+        {
+          "contact": 6,
+          "pin": 6,
+          "name": "NC",
+          "dir": "nc",
+          "attr": [],
+          "cell": "unused"
+        },
+        {
+          "contact": 7,
+          "pin": 7,
+          "name": "D1",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW7",
+          "series_resistor": "R27"
+        },
+        {
+          "contact": 8,
+          "pin": 8,
+          "name": "D2",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW8",
+          "series_resistor": "R28"
+        },
+        {
+          "contact": 9,
+          "pin": 9,
+          "name": "D3",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW9",
+          "series_resistor": "R29"
+        },
+        {
+          "contact": 10,
+          "pin": 10,
+          "name": "GND",
+          "dir": "ground",
+          "attr": [],
+          "cell": "ground"
+        },
+        {
+          "contact": 11,
+          "pin": 11,
+          "name": "~{CLR}",
+          "dir": "input",
+          "attr": [
+            "active_low",
+            "clear"
+          ],
+          "cell": "switch",
+          "switch": "SW11",
+          "series_resistor": "R31"
+        },
+        {
+          "contact": 12,
+          "pin": 12,
+          "name": "Q3",
+          "dir": "open_collector",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D12",
+            "resistor": "R12",
+            "color": "red",
+            "lit_when": "L"
+          }
+        },
+        {
+          "contact": 13,
+          "pin": 13,
+          "name": "Q2",
+          "dir": "open_collector",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D13",
+            "resistor": "R13",
+            "color": "red",
+            "lit_when": "L"
+          }
+        },
+        {
+          "contact": 14,
+          "pin": 14,
+          "name": "Q1",
+          "dir": "open_collector",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D14",
+            "resistor": "R14",
+            "color": "red",
+            "lit_when": "L"
+          }
+        },
+        {
+          "contact": 15,
+          "pin": 15,
+          "name": "NC",
+          "dir": "nc",
+          "attr": [],
+          "cell": "unused"
+        },
+        {
+          "contact": 16,
+          "pin": 16,
+          "name": "Q0",
+          "dir": "open_collector",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D16",
+            "resistor": "R16",
+            "color": "red",
+            "lit_when": "L"
+          }
+        },
+        {
+          "contact": 17,
+          "pin": 17,
+          "name": "OR",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D17",
+            "resistor": "R17",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 18,
+          "pin": 18,
+          "name": "ORE",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW18",
+          "series_resistor": "R38"
+        },
+        {
+          "contact": 19,
+          "pin": 19,
+          "name": "UNCK",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT19",
+          "pullup_resistor": "RC19",
+          "capacitor": "CK19",
+          "schmitt_inverter": "UG19",
+          "led": {
+            "ref": "D19",
+            "resistor": "R19",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 20,
+          "pin": 20,
           "name": "VCC",
           "dir": "power",
           "attr": [],
@@ -11051,6 +13998,250 @@
       ]
     },
     {
+      "tile": "74x295",
+      "parts": [
+        "74x295"
+      ],
+      "package_pins": 14,
+      "category": "09_registers",
+      "description": "4-bit falling-edge-triggered shift register with parallel load and three-state outputs (e.g., SN74LS295BN)",
+      "description_jp": "立ち下がりで動作する4ビットシフトレジスタ（並列ロード、3状態出力、例 SN74LS295BN）",
+      "board": "pcb-demo/_carrier/tiles/74x295/74x295_tile.kicad_pcb",
+      "schematic": "pcb-demo/_carrier/tiles/74x295/74x295_tile.kicad_sch",
+      "pinspec": [
+        "pcb-demo/_carrier/pinspec/74x295.json"
+      ],
+      "power": {
+        "vcc_contact": 20,
+        "gnd_contact": 7
+      },
+      "assembled_refs": [
+        "C1",
+        "CK15",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D19",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R34",
+        "RC15",
+        "SW1",
+        "SW2",
+        "SW3",
+        "SW4",
+        "SW5",
+        "SW6",
+        "SW14",
+        "SWT15",
+        "UG15"
+      ],
+      "contacts": [
+        {
+          "contact": 1,
+          "pin": 1,
+          "name": "SER",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW1",
+          "series_resistor": "R21"
+        },
+        {
+          "contact": 2,
+          "pin": 2,
+          "name": "A",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW2",
+          "series_resistor": "R22"
+        },
+        {
+          "contact": 3,
+          "pin": 3,
+          "name": "B",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW3",
+          "series_resistor": "R23"
+        },
+        {
+          "contact": 4,
+          "pin": 4,
+          "name": "C",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW4",
+          "series_resistor": "R24"
+        },
+        {
+          "contact": 5,
+          "pin": 5,
+          "name": "D",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW5",
+          "series_resistor": "R25"
+        },
+        {
+          "contact": 6,
+          "pin": 6,
+          "name": "LD/SH",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW6",
+          "series_resistor": "R26"
+        },
+        {
+          "contact": 7,
+          "pin": 7,
+          "name": "GND",
+          "dir": "ground",
+          "attr": [],
+          "cell": "ground"
+        },
+        {
+          "contact": 8,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 9,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 10,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 11,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 12,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 13,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 14,
+          "pin": 8,
+          "name": "OC",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW14",
+          "series_resistor": "R34"
+        },
+        {
+          "contact": 15,
+          "pin": 9,
+          "name": "CLK",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT15",
+          "pullup_resistor": "RC15",
+          "capacitor": "CK15",
+          "schmitt_inverter": "UG15",
+          "led": {
+            "ref": "D15",
+            "resistor": "R15",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 16,
+          "pin": 10,
+          "name": "QD",
+          "dir": "tri_state",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D16",
+            "resistor": "R16",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 17,
+          "pin": 11,
+          "name": "QC",
+          "dir": "tri_state",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D17",
+            "resistor": "R17",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 18,
+          "pin": 12,
+          "name": "QB",
+          "dir": "tri_state",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D18",
+            "resistor": "R18",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 19,
+          "pin": 13,
+          "name": "QA",
+          "dir": "tri_state",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D19",
+            "resistor": "R19",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 20,
+          "pin": 14,
+          "name": "VCC",
+          "dir": "power",
+          "attr": [],
+          "cell": "power"
+        }
+      ]
+    },
+    {
       "tile": "74x354",
       "parts": [
         "74x354"
@@ -12788,6 +15979,284 @@
       ]
     },
     {
+      "tile": "74x393",
+      "parts": [
+        "74x393"
+      ],
+      "package_pins": 14,
+      "category": "08_counters",
+      "description": "Dual 4-bit binary counter",
+      "description_jp": "2回路4ビットバイナリカウンタ",
+      "board": "pcb-demo/_carrier/tiles/74x393/74x393_tile.kicad_pcb",
+      "schematic": "pcb-demo/_carrier/tiles/74x393/74x393_tile.kicad_sch",
+      "pinspec": [
+        "pcb-demo/_carrier/pinspec/74x393.json"
+      ],
+      "power": {
+        "vcc_contact": 20,
+        "gnd_contact": 7
+      },
+      "assembled_refs": [
+        "C1",
+        "CK1",
+        "CK19",
+        "D1",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D19",
+        "R1",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R19",
+        "R22",
+        "R38",
+        "RC1",
+        "RC19",
+        "SW2",
+        "SW18",
+        "SWT1",
+        "SWT19",
+        "UG1",
+        "UG19"
+      ],
+      "contacts": [
+        {
+          "contact": 1,
+          "pin": 1,
+          "name": "1CLK",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT1",
+          "pullup_resistor": "RC1",
+          "capacitor": "CK1",
+          "schmitt_inverter": "UG1",
+          "led": {
+            "ref": "D1",
+            "resistor": "R1",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 2,
+          "pin": 2,
+          "name": "1CLR",
+          "dir": "input",
+          "attr": [
+            "clear"
+          ],
+          "cell": "switch",
+          "switch": "SW2",
+          "series_resistor": "R22"
+        },
+        {
+          "contact": 3,
+          "pin": 3,
+          "name": "1QA",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D3",
+            "resistor": "R3",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 4,
+          "pin": 4,
+          "name": "1QB",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D4",
+            "resistor": "R4",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 5,
+          "pin": 5,
+          "name": "1QC",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D5",
+            "resistor": "R5",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 6,
+          "pin": 6,
+          "name": "1QD",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D6",
+            "resistor": "R6",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 7,
+          "pin": 7,
+          "name": "GND",
+          "dir": "ground",
+          "attr": [],
+          "cell": "ground"
+        },
+        {
+          "contact": 8,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 9,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 10,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 11,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 12,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 13,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 14,
+          "pin": 8,
+          "name": "2QD",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D14",
+            "resistor": "R14",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 15,
+          "pin": 9,
+          "name": "2QC",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D15",
+            "resistor": "R15",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 16,
+          "pin": 10,
+          "name": "2QB",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D16",
+            "resistor": "R16",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 17,
+          "pin": 11,
+          "name": "2QA",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D17",
+            "resistor": "R17",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 18,
+          "pin": 12,
+          "name": "2CLR",
+          "dir": "input",
+          "attr": [
+            "clear"
+          ],
+          "cell": "switch",
+          "switch": "SW18",
+          "series_resistor": "R38"
+        },
+        {
+          "contact": 19,
+          "pin": 13,
+          "name": "2CLK",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT19",
+          "pullup_resistor": "RC19",
+          "capacitor": "CK19",
+          "schmitt_inverter": "UG19",
+          "led": {
+            "ref": "D19",
+            "resistor": "R19",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 20,
+          "pin": 14,
+          "name": "VCC",
+          "dir": "power",
+          "attr": [],
+          "cell": "power"
+        }
+      ]
+    },
+    {
       "tile": "74x540",
       "parts": [
         "74x540"
@@ -13958,6 +17427,303 @@
         {
           "contact": 20,
           "pin": 20,
+          "name": "VCC",
+          "dir": "power",
+          "attr": [],
+          "cell": "power"
+        }
+      ]
+    },
+    {
+      "tile": "74x595",
+      "parts": [
+        "74x595"
+      ],
+      "package_pins": 16,
+      "category": "05_flipflops_latches",
+      "description": "8-bit serial-in shift register with serial output and a separately clocked three-state parallel output register (e.g., SN74HC595N)",
+      "description_jp": "8ビット直列入力シフトレジスタ（直列出力と独立クロックの3状態並列出力レジスタ、例 SN74HC595N）",
+      "board": "pcb-demo/_carrier/tiles/74x595/74x595_tile.kicad_pcb",
+      "schematic": "pcb-demo/_carrier/tiles/74x595/74x595_tile.kicad_sch",
+      "pinspec": [
+        "pcb-demo/_carrier/pinspec/74x595.json"
+      ],
+      "power": {
+        "vcc_contact": 20,
+        "gnd_contact": 8
+      },
+      "assembled_refs": [
+        "C1",
+        "CK15",
+        "CK16",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D13",
+        "D15",
+        "D16",
+        "D19",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R13",
+        "R15",
+        "R16",
+        "R19",
+        "R34",
+        "R37",
+        "R38",
+        "RC15",
+        "RC16",
+        "SW14",
+        "SW17",
+        "SW18",
+        "SWT15",
+        "SWT16",
+        "UG15",
+        "UG16"
+      ],
+      "contacts": [
+        {
+          "contact": 1,
+          "pin": 1,
+          "name": "QB",
+          "dir": "tri_state",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D1",
+            "resistor": "R1",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 2,
+          "pin": 2,
+          "name": "QC",
+          "dir": "tri_state",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D2",
+            "resistor": "R2",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 3,
+          "pin": 3,
+          "name": "QD",
+          "dir": "tri_state",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D3",
+            "resistor": "R3",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 4,
+          "pin": 4,
+          "name": "QE",
+          "dir": "tri_state",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D4",
+            "resistor": "R4",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 5,
+          "pin": 5,
+          "name": "QF",
+          "dir": "tri_state",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D5",
+            "resistor": "R5",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 6,
+          "pin": 6,
+          "name": "QG",
+          "dir": "tri_state",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D6",
+            "resistor": "R6",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 7,
+          "pin": 7,
+          "name": "QH",
+          "dir": "tri_state",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D7",
+            "resistor": "R7",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 8,
+          "pin": 8,
+          "name": "GND",
+          "dir": "ground",
+          "attr": [],
+          "cell": "ground"
+        },
+        {
+          "contact": 9,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 10,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 11,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 12,
+          "pin": null,
+          "cell": "unused"
+        },
+        {
+          "contact": 13,
+          "pin": 9,
+          "name": "QH'",
+          "dir": "output",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D13",
+            "resistor": "R13",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 14,
+          "pin": 10,
+          "name": "~{SRCLR}",
+          "dir": "input",
+          "attr": [
+            "active_low",
+            "clear"
+          ],
+          "cell": "switch",
+          "switch": "SW14",
+          "series_resistor": "R34"
+        },
+        {
+          "contact": 15,
+          "pin": 11,
+          "name": "SRCLK",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT15",
+          "pullup_resistor": "RC15",
+          "capacitor": "CK15",
+          "schmitt_inverter": "UG15",
+          "led": {
+            "ref": "D15",
+            "resistor": "R15",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 16,
+          "pin": 12,
+          "name": "RCLK",
+          "dir": "input",
+          "attr": [
+            "clock"
+          ],
+          "cell": "clock",
+          "push_switch": "SWT16",
+          "pullup_resistor": "RC16",
+          "capacitor": "CK16",
+          "schmitt_inverter": "UG16",
+          "led": {
+            "ref": "D16",
+            "resistor": "R16",
+            "color": "red",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 17,
+          "pin": 13,
+          "name": "~{OE}",
+          "dir": "input",
+          "attr": [
+            "active_low"
+          ],
+          "cell": "switch",
+          "switch": "SW17",
+          "series_resistor": "R37"
+        },
+        {
+          "contact": 18,
+          "pin": 14,
+          "name": "SER",
+          "dir": "input",
+          "attr": [],
+          "cell": "switch",
+          "switch": "SW18",
+          "series_resistor": "R38"
+        },
+        {
+          "contact": 19,
+          "pin": 15,
+          "name": "QA",
+          "dir": "tri_state",
+          "attr": [],
+          "cell": "led",
+          "led": {
+            "ref": "D19",
+            "resistor": "R19",
+            "color": "white",
+            "lit_when": "H"
+          }
+        },
+        {
+          "contact": 20,
+          "pin": 16,
           "name": "VCC",
           "dir": "power",
           "attr": [],
