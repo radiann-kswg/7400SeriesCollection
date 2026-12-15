@@ -262,7 +262,7 @@ def check_package(item, record):
     raise ValueError(f"isDIP={flag} と {record['variant']} {record['package']} の出典を照合")
 
 
-def outputs(base):
+def pin_records(base):
     records = load(base / "docs/design/pinouts.json")
     indexed = {r["part"]: r for r in records}
     if len(indexed) != len(records):
@@ -276,6 +276,11 @@ def outputs(base):
                             package=s["Package"], document=s["DocumentId"], checked=s["AccessedOn"],
                             url=s["Url"].split("#")[0])
             indexed[pn] = defaults | record
+    return cmos, indexed
+
+
+def outputs(base):
+    cmos, indexed = pin_records(base)
     pending = load(base / "docs/design/pinout_pending.json")
     if pending.keys() & indexed.keys() or not all(pending.values()):
         raise ValueError("保留と作図済みの重複または理由なし")

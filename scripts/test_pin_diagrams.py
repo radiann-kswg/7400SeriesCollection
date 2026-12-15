@@ -2,6 +2,7 @@
 import unittest
 from xml.etree import ElementTree
 
+from check_pin_figures import figure_errors
 from make_pin_diagrams import ROOT, check_package, draw, load, parse, update
 
 
@@ -45,6 +46,19 @@ class PinDiagramsTest(unittest.TestCase):
             pins, _, _ = parse(self.rows[pn])
             outputs = [r for name, r in pins.values() if name.endswith("Y") or name.startswith("Q")]
             self.assertEqual(outputs, [role] * (8 if pn == "74x469" else 6))
+
+    def test_structure_figure_matches_pins_wires_and_source(self):
+        sample = self.gate | {"part": "X", "variant": "Example", "package": "DIP-14",
+                              "pins": "1:/OE:input 7:GND:ground 14:VCC:power",
+                              "wires": ["1|出力許可"], "page": 3}
+        alt = "Example（DIP-14）の上面から見た端子配置。1 番 /OE、7 番 GND、14 番 VCC。配線例: A（1 番）出力許可。"
+        text = (f"![{alt}](../docs/design/images/parts/X/pins.png)\n\n"
+                f"端子図: [資料]({sample['url']}#page=3) PDF 3 頁")
+        self.assertEqual(list(figure_errors(sample, text)), [])
+        for old, new in (("/OE", "OE"), ("A（1 番）", "A（14 番）"), ("#page=3", "#page=5"),
+                         ("PDF 3", "PDF 2"), ("DIP-14", "DIP-16"), ("/X/", "/Y/")):
+            with self.subTest(old=old):
+                self.assertTrue(list(figure_errors(sample, text.replace(old, new))))
 
     def test_is_dip(self):
         check_package({}, self.gate)
