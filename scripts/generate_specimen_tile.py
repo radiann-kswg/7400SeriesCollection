@@ -113,18 +113,18 @@ P_START = (0, 10.025)   # 通常セルの P ネット最終区間（ソケット
 # プルアップ LED セル用（active_low 出力 D18 / open_collector 出力 D29）: D(LED)の向きはそのままで
 # A(pin2)=+5V、K(pin1)=LA にする。SW_SPDT のパッド（u -2.6〜-1.0、R8 の拡大後寸法）と隣接セルの SH パッドの間は
 # 0.55mm しかなく F.Cu では +5V を通せないため、外周レール手前(v=-4.8、SH パッドの外側)でビアを打ち、
-# 裏面(B.Cu)を u=-1.0 で縦断して D の A 側へ戻る（CELL_PULLUP_VIAS）。LA は D の外側 u=-2.6 を回って R へ。
+# 裏面(B.Cu)を u=-1.0 から -0.80 へ縦断して D の A 側へ戻る（CELL_PULLUP_VIAS）。LA は D の外側 u=-2.6 を回って R へ。
 # SW/R(20+k) は DNP のまま(パッド自体は存在するが未実装)。2026-11-22 に内側の列を含め DRC で検証（R10 の作業）。
 CELL_TRACKS_ACTIVE_LOW = [
     ("+5V", PWR, [(SW_PAD_U, -2.25), (-2.1, -2.25), (-2.1, -5.0)]),
     ("GND", GNDW, [(SW_PAD_U, 2.25), (-2.1, 3.3)]),
     ("SWC", SIG, [(SW_PAD_U, 0.75), (-0.82, 0.75), (-0.82, 0.65), (0.9, 0.65), (0.9, 2.6), (0, 2.82), (0, 8.375)]),
     ("+5V", PWR, [(-2.1, -4.8), (-1.0, -4.8)]),                       # レール際からビアへ
-    ("+5V", SIG, [(-1.0, 6.887), (-1.6, 6.887)]),                      # ビアから D pin2(A)へ
+    ("+5V", SIG, [(-0.80, 6.887), (-1.6, 6.887)]),                      # ビアから D pin2(A)へ
     ("LA", SIG, [(-1.6, 5.313), (-2.6, 5.313), (-2.6, 8.375), (-1.6, 8.375)]),  # D pin1(K)から D の外側を回って R pin1 へ
     ("P", SIG, [(-1.6, 10.025), (0, 10.025)]),
 ]
-CELL_PULLUP_VIAS = ((-1.0, -4.8), (-1.0, 6.887))  # この 2 点間を B.Cu の +5V で結ぶ
+CELL_PULLUP_VIAS = ((-1.0, -4.8), (-0.80, 6.887))  # この 2 点間を B.Cu の +5V で結ぶ
 
 
 def mm(v):
@@ -552,7 +552,7 @@ def write_pcb(p, comps, path, *, parts=PARTS, mpns=MPN, spec_lib=SPEC_LIB):
             if k in DEEP_CLOCK_CONTACTS:
                 place_clock_cell(k, f, fps, track, via)
             else:
-                place_compact_clock_cell(k, f, fps, track, via, adjacent=cell_kind.get(k + 1) == "clk")
+                place_compact_clock_cell(k, f, fps, track, via)
             continue
         pulldown = kind == "io" and p.get("input_pulldown")
         refs = [f"SW{k}", f"R{20 + k}", f"R{k}"]
@@ -789,7 +789,7 @@ def place_clock_cell(k, f, fps, track, via):
     track([rc1, (x_by, rc1[1]), (x_by, ug5[1]), ug5], "+5V", PWR)
 
     # GND: 各所に個別 via（裏面 GND ベタへ）。スタブ先は局所座標で与え、下段（180度回転）でも同じ形にする(R10)
-    for src, du, dv in ((swt1, 0, 0.6), (ck2, -0.4, 0), (ug3, 0, 0.55), (d1, 0, 0.55)):
+    for src, du, dv in ((swt1, 0, 1.5), (ck2, 0.9, 0), (ug3, 0.9, 0), (d1, 0.9, 0)):
         stub = nudge(src, du, dv)
         track([src, stub], "GND", GNDW)
         via(*stub, "GND")
@@ -807,7 +807,7 @@ def place_clock_cell(k, f, fps, track, via):
     # 裏面(B.Cu、GND ベタとは別ネットにつき自動でクリアランス確保)を経由する(D24)
     la1 = nudge(rl2, -1.1, 0)
     if abs(la1[0] - RAIL) < 1.2:  # R10: 接点1では左外周レール(+5V)に近すぎるので RL 寄りに置く
-        la1 = nudge(rl2, -0.65, 0)
+        la1 = nudge(rl2, 0.9, 0)
     la2 = (nudge(d1, 1.1, 0)[0], d2[1])
     track([rl2, la1], f"LA{k}", SIG)
     via(*la1, f"LA{k}")
@@ -821,7 +821,7 @@ def clock_rail_u(k):
     return CLK_BYPASS_U if k in DEEP_CLOCK_CONTACTS else CLKS_VIA_U
 
 
-def place_compact_clock_cell(k, f, fps, track, via, adjacent=False):
+def place_compact_clock_cell(k, f, fps, track, via):
     """小型クロックセル（D37）。回路は D17 と同じ（SWTk + RCk/CKk + UGk 74LVC1G14 -> 接点 k、Rk/Dk で表示）。
     通常セルと同じ列幅・奥行き（銅箔は v <= 10.7）に収め、列の途中の接点にも置けるようにした。
     v 方向に SWT、RCk と CKk（0402 を横並び）、UGk（横向き）、Rk と Dk の順に積む。
@@ -863,10 +863,10 @@ def place_compact_clock_cell(k, f, fps, track, via, adjacent=False):
     via(*g(CLKS_VIA_U, 3.9), "+5V")
     line("+5V", SIG, [(-2.01, 3.1), (CLKS_VIA_U, 3.9), (CLKS_VIA_U, 4.65), (-1.6375, 4.65)])
     # GND: CK(2)、UG(3) と D のカソード
-    # 隣の小型セルの裏面電源線との間隔を 0.175 → 0.295 mm に広げる。
-    ground_u = 1.38 if adjacent else 1.5
-    line("GND", GNDW, [(1.08, 3.1), (ground_u, 3.1)])
-    via(*g(ground_u, 3.1), "GND")
+    # CK のパッドと隣接セルの裏面電源線を避け、列内でソケット方向に逃がす。
+    ground = (1.08, 3.75)
+    line("GND", GNDW, [(1.08, 3.1), ground])
+    via(*g(*ground), "GND")
     line("GND", GNDW, [(0.6375, 6.55), (1.25, 6.55), (1.25, 8.0125), (0.3, 8.0125)])
     via(*g(1.25, 7.3), "GND")
     # P: UG の出力(4) -> R(1)。R と D の外側を回って通常セルと同じレーンでソケットへ
