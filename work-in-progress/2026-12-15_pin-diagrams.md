@@ -29,6 +29,15 @@ python ../7400SeriesStructures/scripts/check_part_references.py --collection .
 
 掲載を見送った 31 件は、外形の対象外 14 件、DIP 品の番号未確認 2 件、外形未確定 15 件。後者のうち 7 件はメーカーの接続図・論理記号の番号を [番号索引](../usage/datasheets.md#端子図の読み方) に分けた。74x311 の 17 番、312 の 7・14 番を NC と推定しない。74x59 と 119 の二次資料は調査の手がかりにとどめた。
 
+### 清書の照合
+
+[照合スクリプト](../scripts/check_pin_figures.py) は PNG の有無、型番別 Markdown の代替テキストと資料リンクの行を検査する。原稿が先に変わったときは再書き出しが必要な型番を表示する。PNG 内の端子記号、方向や色は別途目視で確認する。独立した作業コピーを指定する。
+
+~~~sh
+python scripts/check_pin_figures.py --structure ../7400SeriesStructures
+python scripts/check_pin_figures.py --root ../4000SeriesCollection --structure ../4000SeriesStructure
+~~~
+
 ## 残課題
 
 74x694・695 は選択表で DIP を確認できたが、各端子の役割は未確認。74x334・336 は端子表と接続図の入力名が食い違う 10 本ずつを IN* と表示し、配線例には使用していない。74x933 は予備仕様とシリーズ共通の注文表に基づき、個別の発注記号は未確認。Collection の SVG は下書き。実機試験は行っていない。
