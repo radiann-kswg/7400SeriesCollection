@@ -433,7 +433,7 @@ python3 scripts/generate_usage_cheatsheets.py
 
 タイルの一覧 [`pcb-demo/_carrier/tiles/index.json`](pcb-demo/_carrier/tiles/index.json) は、型番ごとの接点の構成（接点の名前・向き・部品）を機械で読める形にしたものです。VRChat のショールームなど、現物以外の展示もこの一覧を読みます。書式は [`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md) にあります。
 
-図7 は 12 月 15 日の追加前の状態です。追加分は [検証記録](work-in-progress/2026-12-15_sample_pcba.md)、残りは [未設計型番の一覧](pcb-demo/_carrier/remaining.md) を参照してください。
+図7 は 12 月 15 日に追加した 14 型番（[検証記録](work-in-progress/2026-12-15_sample_pcba.md)）を含みます。残りは [未設計型番の一覧](pcb-demo/_carrier/remaining.md) を参照してください。
 
 ![図7　仮想 IC の型番のうち、タイルがあるもの・今の規則で作れるもの・規則の追加が要るもの](docs/design/images/tile_coverage.png)
 

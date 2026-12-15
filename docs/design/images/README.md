@@ -21,6 +21,8 @@
 
 `tile_*.png` の 4 枚は `scripts/make_tile_diagrams.py` がアートボード（`.temp/diagrams/*.dc.html`）を作り、`scripts/shoot_tile_diagrams.py` が `scripts/pcb_style.py` で基板の見た目に変えてから PNG に書き出します（ブラウザを環境変数 `CHROME_PATH` に指定します。フォントは `third_party/fonts/` から読みます）。タイル一覧と仮想 IC の一覧から描くので、タイルが増えたら作り直してキャンバスにも送ります。`tile_coverage.png` の「作れる・規則の追加が要る」は仮想 IC のピン一覧からの機械的な見立てで、一次資料の確認に代わるものではありません。
 
+`tile_coverage.png` は 2026-12-15 に、タイル一覧が 72 設計・71 型番になった変更（74x27・74x74・74x109・74x112・74x126・74x163・74x164・74x165・74x174・74x175・74x227・74x295・74x393・74x595 の 14 型番を追加）に合わせて書き出し直し、キャンバスの TileCoverage にも送りました。ほかの 3 枚は作り直しても変わりませんでした。
+
 `usage_bus_turnaround.png` は `scripts/make_usage_comparisons.py` が基板の見た目で直接描き、PNG まで書き出す（2026-12-13）。同じスクリプトが 4000SeriesCollection の比較図3枚も描く。
 
 ## 図の約束
