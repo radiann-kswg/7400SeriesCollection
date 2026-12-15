@@ -135,7 +135,6 @@ def _render_part_page(part: Part) -> str:
 
 - overview: [overview/7400_series_ic_overview.json](../../../overview/7400_series_ic_overview.json)
 - datasheet収集状況: [datasheets/7400_series_ic_datasheet_collection_status.json](../../../datasheets/7400_series_ic_datasheet_collection_status.json)
-- 入手履歴: [getstarting/7400_series_ic_collection_acquisition_history.json](../../../getstarting/7400_series_ic_collection_acquisition_history.json)
 
 ## 参考リンク（外部）
 

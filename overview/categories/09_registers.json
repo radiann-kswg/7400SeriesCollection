@@ -13,8 +13,8 @@
   },
   {
     "PartNumber": "74x99",
-    "Description": "4-bit bidirectional universal shift register",
-    "Description_JP": "4ビット双方向ユニバーサルシフトレジスタ",
+    "Description": "4-bit shift register with parallel load, external connections required for left shift (e.g., SN74L99N)",
+    "Description_JP": "並列ロード付き4ビットシフトレジスタ（左シフトには外部結線が必要、例 SN74L99N）",
     "Rarity": "Rare"
   },
   {
@@ -91,8 +91,8 @@
   },
   {
     "PartNumber": "74x246",
-    "Description": "Octal bus transceiver, inverting, 3-state outputs",
-    "Description_JP": "8ビットバストランシーバ（反転、3状態出力）",
+    "Description": "BCD-to-seven-segment decoder/driver with active-low open-collector outputs (e.g., SN74246N)",
+    "Description_JP": "BCD→7セグメントデコーダ／ドライバ（負論理オープンコレクタ出力、例 SN74246N）",
     "Rarity": "Normal+"
   },
   {
@@ -103,8 +103,8 @@
   },
   {
     "PartNumber": "74x295",
-    "Description": "Quad 2-bit bidirectional universal shift register",
-    "Description_JP": "4回路2ビット双方向ユニバーサルシフトレジスタ",
+    "Description": "4-bit falling-edge-triggered shift register with parallel load and three-state outputs (e.g., SN74LS295BN)",
+    "Description_JP": "立ち下がりで動作する4ビットシフトレジスタ（並列ロード、3状態出力、例 SN74LS295BN）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
@@ -145,8 +145,8 @@
   },
   {
     "PartNumber": "74x383",
-    "Description": "8-bit register, open-collector outputs",
-    "Description_JP": "8ビットレジスタ、オープンコレクタ出力",
+    "Description": "8-bit register with clock enable, non-inverting open-collector outputs",
+    "Description_JP": "クロック許可付き8ビットレジスタ（非反転、オープンコレクタ出力）",
     "Rarity": "Rare"
   },
   {
@@ -463,26 +463,26 @@
   },
   {
     "PartNumber": "74x658",
-    "Description": "Octal bus transceiver with parity, inverting, three-state",
-    "Description_JP": "8ビット・バス・トランシーバ（パリティ付、反転、3状態）",
+    "Description": "Inverting 8-bit bus transceiver with parity and separate enables for each direction, three-state outputs",
+    "Description_JP": "8ビット・バス・トランシーバ（パリティ付き、方向別の許可入力、反転、3状態出力）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x659",
-    "Description": "Octal bus transceiver with parity, non-inverting, three-state",
-    "Description_JP": "8ビット・バス・トランシーバ（パリティ付、非反転、3状態）",
+    "Description": "Non-inverting 8-bit bus transceiver with parity and separate enables for each direction, three-state outputs",
+    "Description_JP": "8ビット・バス・トランシーバ（パリティ付き、方向別の許可入力、非反転、3状態出力）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x664",
-    "Description": "Octal bus transceiver with parity, inverting, three-state",
-    "Description_JP": "8ビット・バス・トランシーバ（パリティ付、反転、3状態）",
+    "Description": "Inverting 8-bit bus transceiver with parity, direction and output-enable inputs, three-state outputs",
+    "Description_JP": "8ビット・バス・トランシーバ（パリティ付き、方向指定と出力許可、反転、3状態出力）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x665",
-    "Description": "Octal bus transceiver with parity, non-inverting, three-state",
-    "Description_JP": "8ビット・バス・トランシーバ（パリティ付、非反転、3状態）",
+    "Description": "Non-inverting 8-bit bus transceiver with parity, direction and output-enable inputs, three-state outputs",
+    "Description_JP": "8ビット・バス・トランシーバ（パリティ付き、方向指定と出力許可、非反転、3状態出力）",
     "Rarity": "Rare"
   },
   {
@@ -517,8 +517,8 @@
   },
   {
     "PartNumber": "74x702",
-    "Description": "8-bit registered read-back transceiver",
-    "Description_JP": "8ビット 登録型リードバック トランシーバ",
+    "Description": "8-bit bidirectional transceiver with latches and readback",
+    "Description_JP": "8ビット双方向トランシーバ（ラッチ付き、リードバック対応）",
     "Rarity": "SuperRare"
   },
   {
@@ -535,8 +535,8 @@
   },
   {
     "PartNumber": "74x808",
-    "Description": "Bidirectional 8-bit bus driver, 3-state outputs",
-    "Description_JP": "双方向8ビットバスドライバ（3状態出力）",
+    "Description": "Six independent 2-input AND drivers (e.g., SN74ALS808AN)",
+    "Description_JP": "2入力ANDドライバ6回路（例 SN74ALS808AN）",
     "Rarity": "Normal+"
   },
   {
@@ -553,8 +553,8 @@
   },
   {
     "PartNumber": "74x832",
-    "Description": "Octal bus driver, 3-state outputs",
-    "Description_JP": "8ビットバスドライバ（3状態出力）",
+    "Description": "Six independent 2-input OR drivers (SN74ALS832AN product preview)",
+    "Description_JP": "2入力ORドライバ6回路（例 SN74ALS832AN 製品予告版）",
     "Rarity": "Normal+"
   },
   {

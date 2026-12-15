@@ -103,8 +103,8 @@
   },
   {
     "PartNumber": "74x414",
-    "Description": "Interrupt priority controller for Intel 8080 (8214 equivalent)",
-    "Description_JP": "Intel 8080用割込み優先度コントローラ（8214相当）",
+    "Description": "Eight-level interrupt priority controller (UCY74S414N)",
+    "Description_JP": "8段階の割込み優先度コントローラ（UCY74S414N）",
     "Rarity": "VeryNerd(UR)"
   },
   {

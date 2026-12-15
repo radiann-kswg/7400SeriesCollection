@@ -25,20 +25,20 @@
 - [74x4052](./74x4052/74x4052.md) — dual 4-channel bidirectional analog multiplexer/demultiplexer
 - [74x4053](./74x4053/74x4053.md) — triple 2-channel bidirectional analog multiplexer/demultiplexer
 - [74x4067](./74x4067/74x4067.md) — 16-channel bidirectional analog multiplexer/demultiplexer
-- [74x604](./74x604/74x604.md) — Octal 2-input multiplexer with latch, high-speed, three-state
-- [74x605](./74x605/74x605.md) — Octal 2-input multiplexer with latch, high-speed, open-collector
-- [74x606](./74x606/74x606.md) — Octal 2-input multiplexer with latch, glitch-free, three-state
-- [74x607](./74x607/74x607.md) — Octal 2-input multiplexer with latch, glitch-free, open-collector
-- [74x646](./74x646/74x646.md) — Octal bus transceiver/latch/multiplexer, non-inverting, three-state
-- [74x647](./74x647/74x647.md) — Octal bus transceiver/latch/multiplexer, non-inverting, open-collector
-- [74x648](./74x648/74x648.md) — Octal bus transceiver/latch/multiplexer, inverting, three-state
-- [74x649](./74x649/74x649.md) — Octal bus transceiver/latch/multiplexer, inverting, open-collector
-- [74x671](./74x671/74x671.md) — 4-bit bidirectional shift register/latch/multiplexer, direct clear, three-state
-- [74x672](./74x672/74x672.md) — 4-bit bidirectional shift register/latch/multiplexer, synchronous clear, three-state
-- [74x690](./74x690/74x690.md) — 4-bit decimal counter/latch/multiplexer, asynchronous clear, three-state
-- [74x691](./74x691/74x691.md) — 4-bit binary counter/latch/multiplexer, asynchronous clear, three-state
-- [74x692](./74x692/74x692.md) — 4-bit decimal counter/latch/multiplexer, synchronous clear, three-state
-- [74x693](./74x693/74x693.md) — 4-bit binary counter/latch/multiplexer, synchronous clear, three-state
+- [74x604](./74x604/74x604.md) — High-speed 8-bit 2-to-1 multiplexer with two rising-edge input registers and three-state outputs (e.g., SN74LS604N)
+- [74x605](./74x605/74x605.md) — High-speed 8-bit 2-to-1 multiplexer with two rising-edge input registers and open-collector outputs (e.g., SN74LS605N)
+- [74x606](./74x606/74x606.md) — Glitch-suppressed 8-bit 2-to-1 multiplexer with two rising-edge input registers and three-state outputs (e.g., SN74LS606N)
+- [74x607](./74x607/74x607.md) — Glitch-suppressed 8-bit 2-to-1 multiplexer with two rising-edge input registers and open-collector outputs (e.g., SN74LS607N)
+- [74x646](./74x646/74x646.md) — Non-inverting 8-bit bus transceiver, direct path or rising-edge register, three-state outputs (e.g., TC74HC646P)
+- [74x647](./74x647/74x647.md) — Non-inverting 8-bit bus transceiver, direct path or rising-edge register, open-collector outputs (e.g., SN74ALS647NT)
+- [74x648](./74x648/74x648.md) — Inverting 8-bit bus transceiver, direct path or rising-edge register, three-state outputs (e.g., SN74ALS648ANT)
+- [74x649](./74x649/74x649.md) — Inverting 8-bit bus transceiver, direct path or rising-edge register, open-collector outputs (e.g., SN74ALS649NT)
+- [74x671](./74x671/74x671.md) — 4-bit universal shift register with asynchronous shift clear, storage register and multiplexed three-state outputs (e.g., SN74LS671N)
+- [74x672](./74x672/74x672.md) — 4-bit universal shift register with synchronous shift clear, storage register and multiplexed three-state outputs (e.g., SN74LS672N)
+- [74x690](./74x690/74x690.md) — 4-bit synchronous decade counter with asynchronous clear, rising-edge storage register and multiplexed three-state outputs (e.g., SN74LS690N)
+- [74x691](./74x691/74x691.md) — 4-bit synchronous binary counter with asynchronous clear, rising-edge storage register and multiplexed three-state outputs (e.g., SN74LS691N)
+- [74x692](./74x692/74x692.md) — 4-bit synchronous decade counter with synchronous clear, rising-edge storage register and multiplexed three-state outputs (e.g., SN74LS692N)
+- [74x693](./74x693/74x693.md) — 4-bit synchronous binary counter with synchronous clear, rising-edge storage register and multiplexed three-state outputs (e.g., SN74LS693N)
 - [74x694](./74x694/74x694.md) — 4-bit decimal counter/latch/multiplexer, sync & async clears, three-state
 - [74x695](./74x695/74x695.md) — 4-bit binary counter/latch/multiplexer, sync & async clears, three-state
 - [74x696](./74x696/74x696.md) — 4-bit decimal counter/register/multiplexer, asynchronous clear, three-state

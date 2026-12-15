@@ -3,9 +3,9 @@
 このカテゴリ配下の汎用型番チートシート一覧です。
 
 - [74x04](./74x04/74x04.md) — Hex inverter
-- [74x05](./74x05/74x05.md) — Hex inverter with open-collector outputs
+- [74x05](./74x05/74x05.md) — Hex inverter, open-collector (TTL) or open-drain (HC) outputs
 - [74x06](./74x06/74x06.md) — Hex inverter buffer/driver with open-collector outputs
-- [74x07](./74x07/74x07.md) — Hex buffer/drivers with open-collector outputs
+- [74x07](./74x07/74x07.md) — Hex buffer, open-collector (TTL) or open-drain (HC) outputs
 - [74x1000](./74x1000/74x1000.md) — quad 2-input NAND gate (driver series)
 - [74x1002](./74x1002/74x1002.md) — quad 2-input NOR gate (driver series)
 - [74x1003](./74x1003/74x1003.md) — quad 2-input NAND gate, open-collector driver
@@ -39,10 +39,10 @@
 - [74x366](./74x366/74x366.md) — Hex buffer/line driver, inverting, 3-state outputs
 - [74x367](./74x367/74x367.md) — Hex buffer/line driver, non-inverting, 3-state outputs
 - [74x368](./74x368/74x368.md) — Hex buffer/line driver, inverting, 3-state outputs
-- [74x37](./74x37/74x37.md) — Quad 2-input NAND buffer/driver with open-collector outputs
+- [74x37](./74x37/74x37.md) — Quad 2-input NAND buffer
 - [74x38](./74x38/74x38.md) — Quad 2-input NAND buffer/driver with open-collector outputs
-- [74x39](./74x39/74x39.md) — Quad 2-input AND buffer/driver with open-collector outputs
-- [74x40](./74x40/74x40.md) — Hex inverter buffer/driver with open-collector outputs
+- [74x39](./74x39/74x39.md) — Quad 2-input NAND buffer with open-collector outputs
+- [74x40](./74x40/74x40.md) — Dual 4-input NAND buffer
 - [74x4049](./74x4049/74x4049.md) — hex inverting buffer with high-to-low level shifting
 - [74x4050](./74x4050/74x4050.md) — hex non-inverting buffer with high-to-low level shifting
 - [74x425](./74x425/74x425.md) — Quad bus buffers, active-low enables
@@ -63,7 +63,7 @@
 - [74x798](./74x798/74x798.md) — Octal buffer, inverting, grouped enables
 - [74x800](./74x800/74x800.md) — Triple 4-input AND/NAND drivers
 - [74x802](./74x802/74x802.md) — Triple 4-input OR/NOR drivers
-- [74x804](./74x804/74x804.md) — Octal buffer/line driver, 3-state outputs
+- [74x804](./74x804/74x804.md) — Hex 2-input NAND driver (AS804B, ALS804A)
 - [74x827](./74x827/74x827.md) — 10-bit buffer, non-inverting
 - [74x828](./74x828/74x828.md) — 10-bit buffer, inverting
 - [74x906](./74x906/74x906.md) — hex open drain n-channel buffers

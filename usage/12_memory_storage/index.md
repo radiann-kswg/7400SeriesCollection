@@ -4,7 +4,7 @@
 
 - [74x170](./74x170/74x170.md) — 16-bit register file (4x4)
 - [74x172](./74x172/74x172.md) — 16-bit multiple-port register file (8x2), tri-state outputs
-- [74x186](./74x186/74x186.md) — 512-bit ROM (64x8), open-collector outputs
+- [74x186](./74x186/74x186.md) — 512-bit PROM (64x8) with two active-high chip selects and open-collector outputs (e.g., SN74186N)
 - [74x187](./74x187/74x187.md) — 1024-bit ROM (256x4), open-collector outputs
 - [74x188](./74x188/74x188.md) — 256-bit PROM (32x8), open-collector outputs
 - [74x189](./74x189/74x189.md) — 64-bit random access memory (RAM)
@@ -31,9 +31,9 @@
 - [74x229](./74x229/74x229.md) — 80-bit FIFO memory (16x5), asynchronous
 - [74x232](./74x232/74x232.md) — 64-bit FIFO memory (16x4), asynchronous
 - [74x233](./74x233/74x233.md) — 80-bit FIFO memory (16x5), asynchronous
-- [74x234](./74x234/74x234.md) — 256-bit FIFO memory (64x4), asynchronous
+- [74x234](./74x234/74x234.md) — 256-bit asynchronous FIFO (64x4) with output enable
 - [74x235](./74x235/74x235.md) — 320-bit FIFO memory (64x5), asynchronous
-- [74x236](./74x236/74x236.md) — 256-bit FIFO memory (64x4), asynchronous
+- [74x236](./74x236/74x236.md) — 256-bit asynchronous FIFO (64x4) without an output-enable pin
 - [74x262](./74x262/74x262.md) — 5760-bit ROM (Teletext charset)
 - [74x289](./74x289/74x289.md) — 64-bit RAM (16x4), inverted outputs (open-collector)
 - [74x292](./74x292/74x292.md) — Programmable frequency divider/digital timer
@@ -90,17 +90,17 @@
 - [74x612](./74x612/74x612.md) — Memory mapper, three-state
 - [74x613](./74x613/74x613.md) — Memory mapper, open-collector
 - [74x670](./74x670/74x670.md) — 4 x 4 register file
-- [74x700](./74x700/74x700.md) — Octal dRAM driver, inverting
+- [74x700](./74x700/74x700.md) — Inverting octal DRAM driver, complementary enables, three-state outputs
 - [74x708](./74x708/74x708.md) — 576-bit FIFO memory (64×9)
 - [74x715](./74x715/74x715.md) — Programmable video sync generator
 - [74x716](./74x716/74x716.md) — Programmable decade counter
 - [74x718](./74x718/74x718.md) — Programmable binary counter
-- [74x723](./74x723/74x723.md) — 576-bit FIFO memory (64×9)
-- [74x725](./74x725/74x725.md) — 4608-bit FIFO memory (512×9)
-- [74x730](./74x730/74x730.md) — Octal dRAM driver, inverting
-- [74x731](./74x731/74x731.md) — Octal dRAM driver, non-inverting
-- [74x734](./74x734/74x734.md) — Octal dRAM driver, non-inverting
-- [74x764](./74x764/74x764.md) — Dual-port dRAM controller
+- [74x723](./74x723/74x723.md) — Quad 3-to-1 multiplexer with selectable polarity and three-state outputs (e.g., Signetics N74F723N)
+- [74x725](./74x725/74x725.md) — Quad non-inverting 4-to-1 multiplexer with common select inputs (e.g., Signetics N74F725N)
+- [74x730](./74x730/74x730.md) — Inverting octal DRAM driver, two active-low enables, three-state outputs
+- [74x731](./74x731/74x731.md) — Non-inverting octal DRAM driver, complementary enables, three-state outputs
+- [74x734](./74x734/74x734.md) — Non-inverting octal DRAM driver, two active-low enables, three-state outputs
+- [74x764](./74x764/74x764.md) — Dual-port DRAM controller with an 18-bit address input latch
 - [74x81](./74x81/74x81.md) — 16-bit RAM
 - [74x839](./74x839/74x839.md) — field-programmable logic array 14x32x6
 - [74x84](./74x84/74x84.md) — 16-bit RAM

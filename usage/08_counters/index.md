@@ -4,7 +4,7 @@
 
 - [74x269](./74x269/74x269.md) — 8-bit bidirectional binary counter
 - [74x290](./74x290/74x290.md) — Decade counter (divide-by-2 and divide-by-5)
-- [74x293](./74x293/74x293.md) — 4-bit binary counter, up/down, separate clocks
+- [74x293](./74x293/74x293.md) — 4-bit binary ripple counter with divide-by-2 and divide-by-8 sections (e.g., SN74LS293N)
 - [74x321](./74x321/74x321.md) — crystal-controlled oscillators with F/2 and F/4 count-down outputs
 - [74x390](./74x390/74x390.md) — Dual 4-bit decade counter
 - [74x393](./74x393/74x393.md) — Dual 4-bit binary counter

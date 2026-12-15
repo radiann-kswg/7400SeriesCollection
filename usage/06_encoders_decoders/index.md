@@ -14,7 +14,7 @@
 - [74x148](./74x148/74x148.md) — 8-to-3 line priority encoder
 - [74x154](./74x154/74x154.md) — 4-to-16 line decoder/demultiplexer
 - [74x155](./74x155/74x155.md) — dual 2-to-4 line decoder/demultiplexer, inverting outputs
-- [74x156](./74x156/74x156.md) — BCD to decimal decoder with open-collector outputs
+- [74x156](./74x156/74x156.md) — Dual 2-to-4 decoder/demultiplexer, active-low open-collector outputs
 - [74x159](./74x159/74x159.md) — 4-to-16 line decoder/demultiplexer, open-collector outputs
 - [74x237](./74x237/74x237.md) — 3-to-8 line decoder/demultiplexer with address latches
 - [74x238](./74x238/74x238.md) — 3-to-8 line decoder/demultiplexer
@@ -25,7 +25,7 @@
 - [74x347](./74x347/74x347.md) — BCD to 7-segment decoders/drivers, low voltage version of 7447, open-collector
 - [74x348](./74x348/74x348.md) — 8 to 3-line priority encoder, three-state
 - [74x4028](./74x4028/74x4028.md) — BCD-to-decimal decoder with 10 outputs
-- [74x405](./74x405/74x405.md) — 3-to-8 line decoder (equivalent to Intel 8205)
+- [74x405](./74x405/74x405.md) — 3-to-8 line binary decoder (UCY74S405N)
 - [74x42](./74x42/74x42.md) — BCD to decimal decoder
 - [74x44](./74x44/74x44.md) — Gray code to decimal decoder
 - [74x445](./74x445/74x445.md) — BCD to decimal decoders/drivers (80 mA driver)

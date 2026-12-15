@@ -9,12 +9,12 @@
 - [74x104](./74x104/74x104.md) — JK master-slave flip-flop
 - [74x105](./74x105/74x105.md) — JK master-slave flip-flop, J2 and K2 inverted
 - [74x106](./74x106/74x106.md) — Dual JK negative-edge-triggered flip-flop, preset and clear
-- [74x107](./74x107/74x107.md) — Dual JK flip-flop, negative-edge-triggered, set and reset
+- [74x107](./74x107/74x107.md) — Dual J-K flip-flop with asynchronous clear (SN74107N positive-pulse-triggered, SN74LS107AN falling-edge-triggered)
 - [74x108](./74x108/74x108.md) — Dual JK negative-edge-triggered flip-flop, preset, shared clock and clear
 - [74x109](./74x109/74x109.md) — Dual JK flip-flop, positive-edge-triggered, set and reset
 - [74x111](./74x111/74x111.md) — Dual JK master-slave flip-flop, data lockout, reset and set
 - [74x112](./74x112/74x112.md) — Dual JK flip-flop, negative-edge-triggered, preset and clear
-- [74x113](./74x113/74x113.md) — Dual JK flip-flop, negative-edge-triggered, set and reset
+- [74x113](./74x113/74x113.md) — Dual J-K flip-flop with preset
 - [74x114](./74x114/74x114.md) — Dual JK negative-edge-triggered flip-flop, preset, shared clock and clear
 - [74x115](./74x115/74x115.md) — Dual JK master-slave flip-flop, data lockout, reset
 - [74x116](./74x116/74x116.md) — Dual 4-bit latch, clear
@@ -34,7 +34,7 @@
 - [74x259](./74x259/74x259.md) — 8-bit addressable latch
 - [74x268](./74x268/74x268.md) — Hex D-type latches, shared enable and output control
 - [74x273](./74x273/74x273.md) — Octal D-type flip-flop with clear
-- [74x274](./74x274/74x274.md) — Octal D-type flip-flop
+- [74x274](./74x274/74x274.md) — 4x4-bit parallel binary multiplier with an 8-bit three-state product output (e.g., SN74S274N)
 - [74x279](./74x279/74x279.md) — Quad SR latch
 - [74x311](./74x311/74x311.md) — 144-bit RAM (16x9) with output latch, open-collector outputs
 - [74x363](./74x363/74x363.md) — octal transparent latch, three-state
@@ -48,9 +48,9 @@
 - [74x5074](./74x5074/74x5074.md) — dual positive-edge-triggered D-type flip-flop (metastable immune)
 - [74x531](./74x531/74x531.md) — Octal transparent latch, three-state outputs
 - [74x533](./74x533/74x533.md) — Octal D-type transparent latch, inverting, 3-state outputs
-- [74x534](./74x534/74x534.md) — Octal D-type transparent latch, 3-state outputs
+- [74x534](./74x534/74x534.md) — Octal rising-edge-triggered D flip-flop with inverting three-state outputs (e.g., CD74HC534E)
 - [74x535](./74x535/74x535.md) — Octal transparent latch, inverting outputs, three-state
-- [74x54](./74x54/74x54.md) — Octal D-type flip-flop
+- [74x54](./74x54/74x54.md) — 4-wide AND-OR-invert gate
 - [74x547](./74x547/74x547.md) — 8-bit bidirectional latched transceiver, non-inverting, three-state
 - [74x549](./74x549/74x549.md) — 8-bit two-stage pipelined latch, three-state
 - [74x563](./74x563/74x563.md) — octal D-type transparent latch, inverting outputs
@@ -62,19 +62,19 @@
 - [74x576](./74x576/74x576.md) — Octal D-type edge-triggered flip-flop, inverting outputs, three-state
 - [74x577](./74x577/74x577.md) — Octal D-type edge-triggered flip-flop, synchronous clear, inverting outputs, three-state
 - [74x580](./74x580/74x580.md) — Octal D-type transparent latch, inverting outputs, three-state
-- [74x589](./74x589/74x589.md) — 8-bit shift register with input latch, three-state
-- [74x594](./74x594/74x594.md) — 8-bit shift registers, serial-in, parallel-out, output latches, buffered
-- [74x595](./74x595/74x595.md) — 8-bit serial-in/serial or parallel-out shift register with output latches
-- [74x596](./74x596/74x596.md) — 8-bit shift registers, serial-in, parallel-out, output latches, open-collector
-- [74x598](./74x598/74x598.md) — 8-bit shift register, selectable parallel-in/out, input latches, three-state
-- [74x599](./74x599/74x599.md) — 8-bit shift registers, serial-in, parallel-out, output latches, open-collector
+- [74x589](./74x589/74x589.md) — 8-bit parallel-in, serial-out shift register with a rising-edge input register and three-state output (e.g., SN74LS589N)
+- [74x594](./74x594/74x594.md) — 8-bit serial-in shift register with buffered parallel outputs and separate clears for shift and storage registers (e.g., SN74LS594N)
+- [74x595](./74x595/74x595.md) — 8-bit serial-in shift register with serial output and a separately clocked three-state parallel output register (e.g., SN74HC595N)
+- [74x596](./74x596/74x596.md) — 8-bit serial-in shift register with an output register, open-collector parallel outputs and output enable (e.g., SN74LS596N)
+- [74x598](./74x598/74x598.md) — 8-bit shift register with a rising-edge input register, selectable serial inputs and three-state parallel I/O (e.g., SN74LS598N)
+- [74x599](./74x599/74x599.md) — 8-bit serial-in shift register with open-collector parallel outputs and separate clears for shift and storage registers (e.g., SN74LS599N)
 - [74x610](./74x610/74x610.md) — Latched memory mapper, three-state
 - [74x611](./74x611/74x611.md) — Latched memory mapper, open-collector
 - [74x666](./74x666/74x666.md) — 8-bit D-type transparent read-back latch, non-inverting, three-state
 - [74x667](./74x667/74x667.md) — 8-bit D-type transparent read-back latch, inverting, three-state
-- [74x67](./74x67/74x67.md) — AND-gated J-K master-slave flip-flop, asynchronous preset and clear
+- [74x67](./74x67/74x67.md) — AND-gated negative-edge-triggered J-K flip-flop, asynchronous preset and clear (BL74L67Y)
 - [74x678](./74x678/74x678.md) — 16-bit address comparator with latch
-- [74x679](./74x679/74x679.md) — 12-bit address comparator with latch
+- [74x679](./74x679/74x679.md) — 12-bit address comparator with active-low enable (SN74ALS679N product preview)
 - [74x70](./74x70/74x70.md) — AND-gated positive-edge-triggered J-K flip-flop, asynchronous preset and clear
 - [74x71](./74x71/74x71.md) — AND-OR-gated J-K master-slave flip-flop, preset
 - [74x72](./74x72/74x72.md) — AND-gated J-K master-slave flip-flop, asynchronous preset and clear
@@ -82,7 +82,7 @@
 - [74x74](./74x74/74x74.md) — Dual D flip-flop, positive-edge-triggered, set and reset
 - [74x75](./74x75/74x75.md) — 4-bit bistable latch
 - [74x76](./74x76/74x76.md) — Dual J-K flip-flop, asynchronous preset and clear
-- [74x765](./74x765/74x765.md) — Dual-port dRAM controller with address latch
+- [74x765](./74x765/74x765.md) — Dual-port DRAM controller without an address input latch
 - [74x77](./74x77/74x77.md) — 4-bit bistable latch
 - [74x776](./74x776/74x776.md) — 8-bit latched transceiver for FutureBus
 - [74x777](./74x777/74x777.md) — Triple latched transceiver
@@ -96,21 +96,21 @@
 - [74x824](./74x824/74x824.md) — 9-bit D-type flip-flops with clear and clock enable, inverting inputs
 - [74x825](./74x825/74x825.md) — 8-bit D-type flip-flops with clear and clock enable
 - [74x826](./74x826/74x826.md) — 8-bit D-type flip-flops with clear and clock enable, inverting inputs
-- [74x841](./74x841/74x841.md) — 10-bit D-type flip-flop
-- [74x842](./74x842/74x842.md) — 10-bit D-type flip-flop, inverting inputs
-- [74x843](./74x843/74x843.md) — 9-bit D flip-flops, clear and set inputs
-- [74x844](./74x844/74x844.md) — 9-bit D flip-flops, clear and set inputs, inverting inputs
-- [74x845](./74x845/74x845.md) — 8-bit D flip-flops, clear and set inputs
-- [74x846](./74x846/74x846.md) — 8-bit D flip-flops, clear and set inputs, inverting inputs
+- [74x841](./74x841/74x841.md) — 10-bit transparent D latch with non-inverting inputs and three-state outputs (e.g., SN74ALS841NT)
+- [74x842](./74x842/74x842.md) — 10-bit transparent D latch with inverting inputs and three-state outputs (e.g., SN74ALS842NT)
+- [74x843](./74x843/74x843.md) — 9-bit transparent D latch with non-inverting inputs, preset, clear and three-state outputs (e.g., SN74ALS843NT)
+- [74x844](./74x844/74x844.md) — 9-bit transparent D latch with inverting inputs, preset, clear and three-state outputs (e.g., SN74ALS844NT)
+- [74x845](./74x845/74x845.md) — 8-bit transparent D latch with non-inverting inputs, preset, clear and three-state outputs (e.g., SN74ALS845NT)
+- [74x846](./74x846/74x846.md) — 8-bit transparent D latch with inverting inputs, preset, clear and three-state outputs (e.g., SN74ALS846NT)
 - [74x853](./74x853/74x853.md) — 8-bit to 9-bit bus transceiver with parity latch, non-inverting
 - [74x854](./74x854/74x854.md) — 8-bit to 9-bit bus transceiver with parity latch, inverting
 - [74x866](./74x866/74x866.md) — 8-bit magnitude comparator with latches
 - [74x873](./74x873/74x873.md) — dual 4-bit transparent latch with clear
-- [74x874](./74x874/74x874.md) — dual 4-bit edge-triggered D flip-flops with clear
-- [74x876](./74x876/74x876.md) — dual 4-bit edge-triggered D flip-flops with set, inverting outputs
-- [74x878](./74x878/74x878.md) — dual 4-bit D-type flip-flop, synchronous clear, non-inverting outputs
-- [74x879](./74x879/74x879.md) — dual 4-bit D-type flip-flop, synchronous clear, inverting outputs
-- [74x880](./74x880/74x880.md) — dual 4-bit transparent latch with clear, inverting outputs
+- [74x874](./74x874/74x874.md) — Dual 4-bit rising-edge-triggered D register with asynchronous clear and non-inverting three-state outputs (e.g., SN74AS874NT)
+- [74x876](./74x876/74x876.md) — Dual 4-bit rising-edge-triggered D register with asynchronous preset and inverting three-state outputs (e.g., SN74AS876NT)
+- [74x878](./74x878/74x878.md) — Dual 4-bit rising-edge-triggered D register with synchronous clear and non-inverting three-state outputs (e.g., SN74AS878NT)
+- [74x879](./74x879/74x879.md) — Dual 4-bit rising-edge-triggered D register with synchronous clear and inverting three-state outputs (e.g., SN74AS879NT)
+- [74x880](./74x880/74x880.md) — Dual 4-bit transparent D latch with asynchronous preset and inverting three-state outputs (e.g., SN74AS880NT)
 - [74x899](./74x899/74x899.md) — 9-bit latchable transceiver with parity generator/checker
 - [74x978](./74x978/74x978.md) — octal flip-flop with serial scanner
 - [74x990](./74x990/74x990.md) — 8-bit D-type transparent read-back latch, non-inverting

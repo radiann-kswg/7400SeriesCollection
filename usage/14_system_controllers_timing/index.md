@@ -16,7 +16,7 @@
 - [74x193](./74x193/74x193.md) — Synchronous up/down binary counter
 - [74x323](./74x323/74x323.md) — 8-bit bidirectional universal shift/storage register, synchronous clear, three-state
 - [74x362](./74x362/74x362.md) — four-phase clock generator/driver for Texas Instruments TMS9900
-- [74x414](./74x414/74x414.md) — Interrupt priority controller for Intel 8080 (8214 equivalent)
+- [74x414](./74x414/74x414.md) — Eight-level interrupt priority controller (UCY74S414N)
 - [74x428](./74x428/74x428.md) — System controller for Intel 8080A (8228 equivalent)
 - [74x438](./74x438/74x438.md) — System controller for Intel 8080A (8238 equivalent)
 - [74x469](./74x469/74x469.md) — 8-bit synchronous up/down counter, with parallel load and hold

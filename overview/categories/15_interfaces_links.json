@@ -1,8 +1,8 @@
 [
   {
     "PartNumber": "74x306",
-    "Description": "8-bit LV-TTL to GTL+ bus transceiver, three-state and open-collector",
-    "Description_JP": "8ビットLV-TTL⇔GTL+バストランシーバ、3状態/オープンコレクタ",
+    "Description": "8-bit LVTTL/GTLP bus transceiver, push-pull LVTTL and open-drain GTLP outputs",
+    "Description_JP": "8ビットLVTTL⇔GTLPバストランシーバ（LVTTL側プッシュプル、GTLP側オープンドレイン）",
     "Rarity": "VeryNerd(UR)"
   },
   {
@@ -43,8 +43,8 @@
   },
   {
     "PartNumber": "74x979",
-    "Description": "9-bit registered transceiver with parity generator/checker for FutureBus",
-    "Description_JP": "FutureBus向け 9ビット 登録型トランシーバ（パリティ生成/検出器付）",
+    "Description": "9-bit BTL transceiver with transparent latches and parity generation/checking for Futurebus+",
+    "Description_JP": "Futurebus+向け9ビットBTLトランシーバ（透過ラッチ、パリティ生成・検査機能付き）",
     "Rarity": "VeryNerd(UR)"
   },
   {
