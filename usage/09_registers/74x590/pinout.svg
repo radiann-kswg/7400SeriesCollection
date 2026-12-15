@@ -64,12 +64,12 @@
 <text x="335" y="460" font-size="15" fill="#b7d5c7" text-anchor="middle">出力</text>
 <path d="M404 455h33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M436 455l-10 -6v12Z" fill="#a1c1b3"/>
-<text x="447" y="462" font-size="22" fill="#f6faf4" text-anchor="start">RCO</text>
+<text x="447" y="462" font-size="22" fill="#f6faf4" text-anchor="start">/RCO</text>
 <text x="375" y="421" font-size="23" fill="#f6faf4" text-anchor="middle">10</text>
 <text x="335" y="418" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 413h33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M406 413l10 -6v12Z" fill="#ffcd72"/>
-<text x="447" y="420" font-size="22" fill="#f6faf4" text-anchor="start">CCLR</text>
+<text x="447" y="420" font-size="22" fill="#f6faf4" text-anchor="start">/CCLR</text>
 <rect x="550" y="399" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="564" y="419" font-size="19" fill="#0a3028" text-anchor="middle">A</text>
 <text x="375" y="379" font-size="23" fill="#f6faf4" text-anchor="middle">11</text>
@@ -83,7 +83,7 @@
 <text x="335" y="334" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 329h33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M406 329l10 -6v12Z" fill="#ffcd72"/>
-<text x="447" y="336" font-size="22" fill="#f6faf4" text-anchor="start">CCKEN</text>
+<text x="447" y="336" font-size="22" fill="#f6faf4" text-anchor="start">/CCKEN</text>
 <rect x="550" y="315" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="564" y="335" font-size="19" fill="#0a3028" text-anchor="middle">A</text>
 <text x="375" y="295" font-size="23" fill="#f6faf4" text-anchor="middle">13</text>
@@ -97,7 +97,7 @@
 <text x="335" y="250" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 245h33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M406 245l10 -6v12Z" fill="#ffcd72"/>
-<text x="447" y="252" font-size="22" fill="#f6faf4" text-anchor="start">G</text>
+<text x="447" y="252" font-size="22" fill="#f6faf4" text-anchor="start">/G</text>
 <rect x="550" y="231" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="564" y="251" font-size="19" fill="#0a3028" text-anchor="middle">C</text>
 <text x="375" y="211" font-size="23" fill="#f6faf4" text-anchor="middle">15</text>
