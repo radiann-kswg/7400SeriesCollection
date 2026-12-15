@@ -140,22 +140,22 @@ def load_fp(lib_path, name):
     return pcbnew.PCB_IO_KICAD_SEXPR().FootprintLoad(str(lib_path), name)
 
 
-def fields(kind):
+def fields(kind, parts=PARTS, mpns=MPN):
     """BOM 用の追加フィールド（手はんだ部品は無し）"""
-    if not PARTS[kind][3]:
+    if not parts[kind][3]:
         return []
-    maker, mpn = MPN[kind]
-    return [("LCSC Part #", PARTS[kind][3]), ("MPN", mpn), ("Manufacturer", maker)]
+    maker, mpn = mpns[kind]
+    return [("LCSC Part #", parts[kind][3]), ("MPN", mpn), ("Manufacturer", maker)]
 
 
 def uid(part, ref):
     return str(uuid.uuid5(uuid.NAMESPACE_URL, f"specimen-tile/{part}/{ref}"))
 
 
-def load_part(part):
-    f = CARRIER / "pinspec" / f"{part}.json"
+def load_part(part, *, root=ROOT, series="7400"):
+    f = root / "pcb-demo" / "_carrier" / "pinspec" / f"{part}.json"
     if not f.exists():
-        sys.exit(f"{part}: {f.relative_to(ROOT)} が無い（データシートで各ピンの方向を確認してから作る）")
+        sys.exit(f"{part}: {f.relative_to(root)} が無い（データシートで各ピンの方向を確認してから作る）")
     spec = json.loads(f.read_text(encoding="utf-8"))
     if spec["part"] != part:
         sys.exit(f"{part}: pinspec の型番が一致しない")
@@ -178,14 +178,15 @@ def load_part(part):
     def contact(i):  # ピン 1 側へ端寄せして挿す（REQUIREMENTS §2.4）
         return i if i <= n // 2 else i + 20 - n
 
-    ov = json.loads((ROOT / "overview" / "7400_series_ic_overview.json").read_text(encoding="utf-8"))
+    ov = json.loads((root / "overview" / f"{series}_series_ic_overview.json").read_text(encoding="utf-8"))
     o = next(x for x in ov if x["PartNumber"] == part)
-    return dict(part=part, n=n, vcc=contact(vcc[0]), gnd=contact(gnd[0]),
+    return dict(part=part, series=series, n=n, vcc=contact(vcc[0]), gnd=contact(gnd[0]),
                 names={contact(i): v["name"] for i, v in pins.items()},
                 dirs={contact(i): v["dir"] for i, v in pins.items()},
                 attrs={contact(i): v.get("attr", []) for i, v in pins.items()},
                 desc=o["Description"], desc_jp=o.get("Description_JP", ""), cat=o["Category"],
                 # シルク用の短い説明（pinspec の任意項目）。overview の説明が横帯に収まらない・不正確な型番だけ書く
+                silk_reset=spec.get("silk_reset"),
                 silk_desc=spec.get("silk_desc", o["Description"]),
                 silk_desc_jp=spec.get("silk_desc_jp", o.get("Description_JP", "")))
 
@@ -259,6 +260,12 @@ def components(p):
                     (f"R{k}", "RL", {"1": f"P{k}", "2": f"LA{k}"}, False),
                     (f"D{k}", "D", {"1": "GND", "2": f"LA{k}"}, False)]
             continue
+        if kind == "io" and p.get("input_pulldown"):
+            # 入力専用。Dk を置かず Rk の 1 番を GND に直結する。
+            out += [(f"SW{k}", "SW", {"1": "+5V", "2": f"SWC{k}", "3": "GND"}, False),
+                    (f"R{20 + k}", "RD", {"1": f"SWC{k}", "2": f"P{k}"}, False),
+                    (f"R{k}", "RL", {"1": "GND", "2": f"P{k}"}, False)]
+            continue
         active_low = "active_low" in p["attrs"].get(k, [])
         open_collector = p["dirs"].get(k) == "open_collector"
         d_kind, d_nets = "D", {"1": "GND", "2": f"LA{k}"}
@@ -303,9 +310,9 @@ def sym_text(lib_id, x, y, ref, value, fp, u, sheet, project, pins, extra=(), dn
     return "\n".join(s) + "\n"
 
 
-def write_sch(p, comps, path):
+def write_sch(p, comps, path, *, parts=PARTS, mpns=MPN):
     G = 1.27
-    lib_ids = sorted({v[0] for v in PARTS.values()} | {"power:+5V", "power:GND", "power:PWR_FLAG"})
+    lib_ids = sorted({v[0] for v in parts.values()} | {"power:+5V", "power:GND", "power:PWR_FLAG"})
     embeds, pins = {}, {}
     for lib_id in lib_ids:
         lib, name = lib_id.split(":")
@@ -324,9 +331,9 @@ def write_sch(p, comps, path):
         body.append(sym_text(lib_id, x, y, ref, "PWR_FLAG" if flag else net, "", str(uuid.uuid4()), sheet, project, ["1"]))
 
     def place(ref, kind, x, y, nets, dnp):
-        lib_id, fp, value, lcsc = PARTS[kind]
+        lib_id, fp, value, lcsc = parts[kind]
         body.append(sym_text(lib_id, x, y, ref, value, fp, uid(part, ref), sheet, project, list(pins[lib_id]),
-                             extra=fields(kind), dnp=dnp, in_bom=bool(lcsc)))
+                             extra=fields(kind, parts, mpns), dnp=dnp, in_bom=bool(lcsc)))
         for num, (px, py) in pins[lib_id].items():
             if num not in nets:
                 continue  # 未接続ピン（例: 74LVC1G14 の NC）にはネットラベルを付けない
@@ -362,13 +369,14 @@ def write_sch(p, comps, path):
             "Output contacts (per pinspec): SWk and R(20+k) are DNP, Rk 4.7k + LED (white H, active_low / OC red L)\\n"
             "Clock contacts (attr=clock): tact SWTk + RCk/CKk RC + UGk 74LVC1G14 Schmitt trigger -> contact k\\n"
             "Spec: pcb-demo/_carrier/README.md")
+    note = p.get("schematic_note", note)
     body.append(f'  (text "{note}" (exclude_from_sim no) (at 25.4 20.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "{uuid.uuid4()}"))\n')
 
     esc = lambda s: s.replace('"', '\\"')  # noqa: E731
     head = (f'(kicad_sch\n  (version 20231120)\n  (generator "generate_specimen_tile")\n  (generator_version "1.0")\n'
             f'  (uuid "{sheet}")\n  (paper "A3")\n'
             f'  (title_block (title "{part} Specimen Tile") (date "{datetime.date.today()}") (rev "0.1")'
-            f' (company "7400 Series Collection") (comment 1 "{esc(p["desc"])}") (comment 2 "{esc(p["desc_jp"])}")'
+            f' (company "{p["series"]} Series Collection") (comment 1 "{esc(p["desc"])}") (comment 2 "{esc(p["desc_jp"])}")'
             f' (comment 3 "Category: {p["cat"]}") (comment 4 "pcb-demo/_carrier/README.md"))\n')
     libs = "  (lib_symbols\n" + "".join(textwrap.indent(embeds[i], "    ") + "\n" for i in lib_ids) + "  )\n"
     tail = '  (sheet_instances (path "/" (page "1")))\n)\n'
@@ -377,7 +385,7 @@ def write_sch(p, comps, path):
 
 # ---------------------------------------------------------------- 基板
 
-def make_switch_fp():
+def make_switch_fp(spec_lib=SPEC_LIB):
     """MSK12C02（横レバー）を土台に、SHOU HAN純正図面(C3008585)で確認済みの端子パッド・穴寸法に置き換える。
     4隅SHパッド・外形/courtyardは未照合のためMSK12C02のランドをそのまま流用（2026-09-16、REQUIREMENTS R8）。"""
     # ponytail: SHパッド・外形はMSK12C02と同一と仮定。現物サンプルで最終照合するまで発注不可（ORDER_CHECKLIST A）
@@ -418,8 +426,8 @@ def make_switch_fp():
         for layer, (x0, y0, x1, y1), w in [("F.CrtYd", (-4.5, -2.85, 4.5, 1.7), 0.05),
                                             ("F.Fab", (-3.35, -1.4, 3.35, 1.4), 0.1)])
     body = re.sub(r"\n+\)\s*$", "\n" + rects + ")\n", body)
-    SPEC_LIB.mkdir(parents=True, exist_ok=True)
-    (SPEC_LIB / f"{SW_FP}.kicad_mod").write_text(body, encoding="utf-8")
+    spec_lib.mkdir(parents=True, exist_ok=True)
+    (spec_lib / f"{SW_FP}.kicad_mod").write_text(body, encoding="utf-8")
 
 
 def wrap_cjk(text, width):
@@ -453,7 +461,7 @@ def add_shared_mux_silkscreen(board):
         board.Add(shape)
 
 
-def write_pcb(p, comps, path):
+def write_pcb(p, comps, path, *, parts=PARTS, mpns=MPN, spec_lib=SPEC_LIB):
     board = pcbnew.NewBoard(str(path))
     nets = {}
 
@@ -505,14 +513,14 @@ def write_pcb(p, comps, path):
 
     fps = {}
     for ref, kind, pad_nets, dnp in comps:
-        lib_id, fpid, value, lcsc = PARTS[kind]
+        lib_id, fpid, value, lcsc = parts[kind]
         lib, name = fpid.split(":")
-        fp = load_fp(str(SPEC_LIB if lib == "Specimen" else KICAD_FP / f"{lib}.pretty"), name)
+        fp = load_fp(str(spec_lib if lib == "Specimen" else KICAD_FP / f"{lib}.pretty"), name)
         fp.SetFPID(pcbnew.LIB_ID(lib, name))
         fp.SetReference(ref)
         fp.SetValue(value)
         fp.Reference().SetVisible(False)
-        for key, val in fields(kind):
+        for key, val in fields(kind, parts, mpns):
             fp.SetField(key, val)
             fp.GetField(key).SetVisible(False)
         if not lcsc:
@@ -546,17 +554,25 @@ def write_pcb(p, comps, path):
             else:
                 place_compact_clock_cell(k, f, fps, track, via, adjacent=cell_kind.get(k + 1) == "clk")
             continue
-        for ref in (f"SW{k}", f"R{20 + k}", f"R{k}", f"D{k}"):
+        pulldown = kind == "io" and p.get("input_pulldown")
+        refs = [f"SW{k}", f"R{20 + k}", f"R{k}"]
+        if not pulldown:
+            refs.append(f"D{k}")
+        for ref in refs:
             fp, comp_kind = fps[ref]
             fp.SetOrientationDegrees(f["rot"])
             fp.SetPosition(V(*g(*CELL_POS[comp_kind])))
         expect(fps[f"SW{k}"][0], "1", g(SW_PAD_U, -2.25))
-        expect(fps[f"D{k}"][0], "1", g(-1.6, 6.1 - 0.787))
+        if not pulldown:
+            expect(fps[f"D{k}"][0], "1", g(-1.6, 6.1 - 0.787))
         # D18/D29: active_low 出力と open_collector 出力は LED をプルアップ配線にする（components() と同じ条件）
         active_low = kind == "out" and ("active_low" in p["attrs"].get(k, []) or p["dirs"].get(k) == "open_collector")
         name = {"+5V": "+5V", "GND": "GND", "SWC": f"SWC{k}", "LA": f"LA{k}", "P": f"P{k}"}
         for tkind, w, pts in (CELL_TRACKS_ACTIVE_LOW if active_low else CELL_TRACKS):
-            track([g(*q) for q in pts], name[tkind], w)
+            if pulldown and tkind == "LA":
+                track([g(-1.6, 5.313), g(-1.6, 8.375)], "GND", GNDW)
+            else:
+                track([g(*q) for q in pts], name[tkind], w)
         if active_low:
             for q in CELL_PULLUP_VIAS:
                 via(*g(*q), "+5V")
@@ -594,6 +610,7 @@ def write_pcb(p, comps, path):
     zone = pcbnew.ZONE(board)
     zone.SetLayer(pcbnew.B_Cu)
     zone.SetNet(net("GND"))
+    zone.SetLocalClearance(mm(0.25))
     zone.SetMinThickness(mm(0.25))
     outline = zone.Outline()
     outline.NewOutline()
@@ -636,7 +653,9 @@ def write_pcb(p, comps, path):
 
     # シルク: 各列のピン名、型番・機能名、給電表示。裏面にカテゴリ・版・ライセンス
     for k in range(1, 21):
-        label = {p["vcc"]: "VCC", p["gnd"]: "GND"}.get(k, p["names"].get(k, ""))
+        label = p["names"].get(k, "")
+        if p["series"] == "7400":
+            label = {p["vcc"]: "VCC", p["gnd"]: "GND"}.get(k, label)
         if label:
             text(label, frame(k)["xc"], RAIL if k > 10 else H - RAIL, 0.8)
     # 接点 11 のクロックセルでは D11/R11 が型番ラベルの定位置に掛かる。
@@ -663,10 +682,12 @@ def write_pcb(p, comps, path):
         text(line, XC, 17.2 + 1.45 * i, 0.8)  # 和文グリフは公称より高いので 1.45mm ピッチ
     text("+5V", 5.5, 22.0, 0.8)
     text("GND", 5.5, 28.9, 0.8)
-    back = [f"7400 Specimen Tile v0.1  {' / '.join(silk_parts)}", p["cat"], "MIT License"]
+    back = [f"{p['series']} Specimen Tile v0.1  {' / '.join(silk_parts)}", p["cat"], "MIT License"]
     clr = clear_pins(p)
+    if "clk" in cell_kind.values():
+        back[2] = "MIT | CLK: RC + Schmitt"
     if clr:
-        back.append(f"Power-on: clear via {'/'.join(clr)}")  # D24: 長すぎて J1 に達するため短縮(詳細は D21)
+        back.append(p.get("silk_reset") or f"Power-on: clear via {'/'.join(clr)}")  # D24: 長すぎて J1 に達するため短縮(詳細は D21)
     for i, s in enumerate(back):
         text(s, XC, 22.9 + 1.4 * i, 0.9, layer=pcbnew.B_SilkS)  # 裏面はソケットのパッド行の間に(D24: 4行時も収まる寸法に調整)
 
@@ -674,7 +695,7 @@ def write_pcb(p, comps, path):
     tb.SetTitle(f"{p['part']} Specimen Tile")
     tb.SetRevision("0.1")
     tb.SetDate(str(datetime.date.today()))
-    tb.SetCompany("7400 Series Collection")
+    tb.SetCompany(f"{p['series']} Series Collection")
     tb.SetComment(0, p["desc"])
     tb.SetComment(1, p["desc_jp"])
 
@@ -854,14 +875,14 @@ def place_compact_clock_cell(k, f, fps, track, via, adjacent=False):
     line(la, SIG, [(-1.6375, 9.625), (0.3, 9.625)])
 
 
-def write_pro(path):
-    src = path if path.exists() else ROOT / "pcb-demo" / "_templates" / "template.kicad_pro"
+def write_pro(path, template=ROOT / "pcb-demo" / "_templates" / "template.kicad_pro"):
+    src = path if path.exists() else template
     pro = json.loads(src.read_text(encoding="utf-8"))
     pro.setdefault("board", {}).setdefault("design_settings", {}).setdefault("rules", {}).update(
-        min_clearance=0.2, min_track_width=0.25, min_via_diameter=0.6, min_through_hole_diameter=0.3,
+        min_clearance=0.25, min_track_width=0.25, min_via_diameter=0.6, min_through_hole_diameter=0.3,
         min_hole_clearance=0.25, min_hole_to_hole=0.5, min_copper_edge_clearance=0.5)
     classes = pro.setdefault("net_settings", {}).setdefault("classes", [{"name": "Default"}])
-    classes[0].update(clearance=0.2, track_width=0.25, via_diameter=0.6, via_drill=0.3)
+    classes[0].update(clearance=0.25, track_width=0.25, via_diameter=0.6, via_drill=0.3)
     pro.setdefault("meta", {})["filename"] = path.name
     path.write_text(json.dumps(pro, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -896,8 +917,8 @@ def main():
         stem = out / f"{part}_tile"
         comps = components(p)
         write_sch(p, comps, stem.with_suffix(".kicad_sch"))
-        write_pcb(p, comps, stem.with_suffix(".kicad_pcb"))
         write_pro(stem.with_suffix(".kicad_pro"))
+        write_pcb(p, comps, stem.with_suffix(".kicad_pcb"))
         (out / "fp-lib-table").write_text(FP_TABLE, encoding="utf-8")
         c = list(cells(p).values())
         print(f"{part}: DIP-{p['n']} VCC=接点{p['vcc']} GND=接点{p['gnd']} "

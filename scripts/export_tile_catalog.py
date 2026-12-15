@@ -40,6 +40,13 @@ def tile_entry(tile):
     for other in loaded[1:]:
         if (other["n"], other["names"], gt.components(other)) != (p["n"], p["names"], gt.components(p)):
             sys.exit(f"{tile}: 共通基板の型番どうしでピン表示または実装指定が一致しない")
+    return describe_tile(tile, parts, p, TILES, ROOT)
+
+
+def describe_tile(tile, parts, p, tiles, root):
+    def rel(path):
+        return path.relative_to(root).as_posix()
+
     comps = {ref: (kind, nets, dnp) for ref, kind, nets, dnp in gt.components(p)}
     kinds = gt.cells(p)
     n = p["n"]
@@ -62,6 +69,8 @@ def tile_entry(tile):
             c["cell"] = "ground"
         elif kinds[k] == "io":
             c.update(cell="switch", switch=f"SW{k}", series_resistor=f"R{20 + k}")
+            if p.get("input_pulldown"):
+                c["pulldown_resistor"] = f"R{k}"
         elif kinds[k] == "out":
             c.update(cell="led", led=led(k))
         elif kinds[k] == "clk":
@@ -79,9 +88,9 @@ def tile_entry(tile):
         "category": p["cat"],
         "description": p["desc"] if len(parts) == 1 else "Quad 2-to-1 multiplexer",
         "description_jp": p["desc_jp"] if len(parts) == 1 else "4回路 2対1マルチプレクサ",
-        "board": rel(TILES / tile / f"{tile}_tile.kicad_pcb"),
-        "schematic": rel(TILES / tile / f"{tile}_tile.kicad_sch"),
-        "pinspec": [rel(gt.CARRIER / "pinspec" / f"{part}.json") for part in parts],
+        "board": rel(tiles / tile / f"{tile}_tile.kicad_pcb"),
+        "schematic": rel(tiles / tile / f"{tile}_tile.kicad_sch"),
+        "pinspec": [rel(tiles.parent / "pinspec" / f"{part}.json") for part in parts],
         "power": {"vcc_contact": p["vcc"], "gnd_contact": p["gnd"]},
         "assembled_refs": populated,
         "contacts": contacts,
