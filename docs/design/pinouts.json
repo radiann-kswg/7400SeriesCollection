@@ -3232,6 +3232,25 @@
     "package": "DIP-16（J・N）"
   },
   {
+    "part": "74x206",
+    "manufacturer": "National",
+    "variant": "DM74S206N",
+    "url": "https://archive.org/download/bitsavers_nationaldaTTLDatabook_42712617/1976_National_TTL_Databook.pdf",
+    "document": "1976 National TTL Databook",
+    "pages": "PDF p.303（印刷 2-157）",
+    "checked": "2026-12-15",
+    "pins": "1:A:input 2:B:input 3:/ME1:input 4:/ME2:input 5:/ME3:input 6:/Y:open_collector 7:D:input 8:GND:ground 9:E:input 10:F:input 11:G:input 12:/WE:input 13:DI:input 14:H:input 15:C:input 16:VCC:power",
+    "wires": [
+      "3,4,5|選択条件を個別に設定",
+      "13,12|データと書込み許可を接続",
+      "6|抵抗でプルアップし Y を観測"
+    ],
+    "page": 303,
+    "confidence": 90,
+    "package": "PDIP-16（N）",
+    "note": "PDF p.303（印刷2-157）のJ・N・W共通端子図とPDF pp.41–42（印刷xli–xlii）の樹脂製16ピンDIP外形を照合。3〜5番をすべてLにして選択する。"
+  },
+  {
     "part": "74x207",
     "manufacturer": "TI",
     "variant": "SN74LS207",
@@ -4005,6 +4024,25 @@
       "14,2|共通の 2 本の選択線を接続",
       "6,7|入力 0 の選択時に第 1 出力を観測"
     ]
+  },
+  {
+    "part": "74x255",
+    "manufacturer": "Raytheon",
+    "variant": "74LS255J",
+    "url": "https://ftpmirror.your.org/pub/misc/bitsavers/components/raytheon/1977_Raytheon_Digital_Low-Power_Schottky.pdf",
+    "document": "1977 Raytheon Digital Low-Power Schottky",
+    "pages": "PDF p.183（印刷 p.2-148）",
+    "checked": "2026-12-15",
+    "pins": "1:1C:input 2:1G:input 3:B:input 4:1Y3:tri_state 5:1Y2:tri_state 6:1Y1:tri_state 7:1Y0:tri_state 8:GND:ground 9:2Y0:tri_state 10:2Y1:tri_state 11:2Y2:tri_state 12:2Y3:tri_state 13:A:input 14:2G:input 15:2C:input 16:VCC:power",
+    "wires": [
+      "13,3|共通の選択入力に A・B を配る",
+      "1,2|第 1 回路のデータと出力制御を接続",
+      "7,6,5,4|各出力の選択と解放を確認"
+    ],
+    "page": 183,
+    "confidence": 90,
+    "package": "CDIP-16（J）",
+    "note": "Raytheon の LS255 に限定。別メーカー品との置換は未確認。RaytheonのPDF pp.8–9, 23（印刷vii–viii, 1-4）でJはセラミック製16ピンDIP。PDF p.183（印刷2-148）の端子図と照合。"
   },
   {
     "part": "74x256",
@@ -5707,6 +5745,25 @@
     ]
   },
   {
+    "part": "74x383",
+    "manufacturer": "MMI",
+    "variant": "SN74S383N",
+    "url": "https://archive.org/download/MonolithicMemories-MMI-BipolarLSI1984DatabookOCR/MonolithicMemories-MMI-BipolarLSI1984DatabookOCR.pdf",
+    "document": "Bipolar LSI Databook（1984）",
+    "pages": "PDF p.434（印刷 13-43）",
+    "checked": "2026-12-15",
+    "pins": "1:/CKEN:input 2:1Q:open_collector 3:1D:input 4:2D:input 5:2Q:open_collector 6:3Q:open_collector 7:3D:input 8:4D:input 9:4Q:open_collector 10:GND:ground 11:CK:input 12:5Q:open_collector 13:5D:input 14:6D:input 15:6Q:open_collector 16:7Q:open_collector 17:7D:input 18:8D:input 19:8Q:open_collector 20:VCC:power",
+    "wires": [
+      "1,11|クロック許可とクロックを接続",
+      "3|1D を設定",
+      "2|抵抗でプルアップし 1Q を観測"
+    ],
+    "page": 434,
+    "confidence": 90,
+    "package": "PDIP-20（N）",
+    "note": "PDF p.434（印刷13-43）のN品発注欄と端子番号を、PDF p.489（印刷15-24）のN20樹脂製DIP外形と照合。1番のクロック許可はLで有効。"
+  },
+  {
     "part": "74x384",
     "manufacturer": "Texas Instruments",
     "variant": "SN74LS384N",
@@ -5964,6 +6021,25 @@
     ],
     "page": 413,
     "confidence": 91
+  },
+  {
+    "part": "74x409",
+    "manufacturer": "MMI",
+    "variant": "SN74S409",
+    "url": "https://archive.org/download/MonolithicMemories-MMI-BipolarLSI1984DatabookOCR/MonolithicMemories-MMI-BipolarLSI1984DatabookOCR.pdf",
+    "document": "Bipolar LSI Databook（1984）",
+    "pages": "PDF p.292（印刷 10-27）",
+    "checked": "2026-12-15",
+    "pins": "1:R/C:input 2:/CASIN:input 3:M0:input 4:M1:input 5:M2:input 6:ADS:input 7:R0:input 8:C0:input 9:R1:input 10:C1:input 11:R2:input 12:C2:input 13:GND:ground 14:R3:input 15:C3:input 16:R4:input 17:C4:input 18:R5:input 19:C5:input 20:R6:input 21:C6:input 22:R7:input 23:C7:input 24:R8:input 25:C8:input 26:B1:input 27:B0:input 28:/RAS0:output 29:/RAS1:output 30:/RAS2:output 31:/RAS3:output 32:/CAS:output 33:Q8:output 34:Q7:output 35:Q6:output 36:VCC:power 37:Q5:output 38:GND:ground 39:Q4:output 40:Q3:output 41:Q2:output 42:Q1:output 43:Q0:output 44:/WE:output 45:/WIN:input 46:RF:inout 47:/CS:input 48:/RASIN:input",
+    "wires": [
+      "7,8|行と列の最下位の線を分ける",
+      "3,4,5|モードを設定",
+      "43,28,32|Q0 と行・列ストローブを観測"
+    ],
+    "page": 292,
+    "confidence": 90,
+    "package": "PDIP-48（N48）",
+    "note": "PDF p.292（印刷10-27）のSN74S409の発注欄と端子図を、PDF p.492（印刷15-27）の樹脂製48ピンDIP外形と照合。"
   },
   {
     "part": "74x410",
@@ -6589,6 +6665,25 @@
     ],
     "page": 412,
     "confidence": 91
+  },
+  {
+    "part": "74x469",
+    "manufacturer": "MMI",
+    "variant": "SN74LS469NS",
+    "url": "https://archive.org/download/MonolithicMemories-MMI-BipolarLSI1984DatabookOCR/MonolithicMemories-MMI-BipolarLSI1984DatabookOCR.pdf",
+    "document": "Bipolar LSI Databook（1984）",
+    "pages": "PDF p.193（印刷 8-8）",
+    "checked": "2026-12-15",
+    "pins": "1:CK:input 2:/LD:input 3:D0:input 4:D1:input 5:D2:input 6:D3:input 7:D4:input 8:D5:input 9:D6:input 10:D7:input 11:/UD:input 12:GND:ground 13:/OE:input 14:/CBO:output 15:Q7:output 16:Q6:output 17:Q5:output 18:Q4:output 19:Q3:output 20:Q2:output 21:Q1:output 22:Q0:output 23:/CBI:input 24:VCC:power",
+    "wires": [
+      "2,23|/LD を H、/CBI を L に固定",
+      "11,1|立上りで /UD が L なら加算、H なら減算",
+      "13,22|/OE を L にして Q0 を観測"
+    ],
+    "page": 193,
+    "confidence": 90,
+    "package": "PDIP-24（NS）",
+    "note": "PDF p.193（印刷8-8）のNS品発注欄・端子番号とPDF pp.5, 490（印刷1-4, 15-25）の外形記号・寸法図を照合。幅の狭いN24S外形で列間7.62 mm。"
   },
   {
     "part": "74x470",
