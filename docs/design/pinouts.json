@@ -11067,6 +11067,26 @@
     "confidence": 93
   },
   {
+    "part": "74x819",
+    "manufacturer": "TI",
+    "variant": "SN74ALS819JT",
+    "package": "CDIP-24（JT）",
+    "url": "https://datasheet.datasheetarchive.com/originals/distributors/Datasheets-19/DSA-376773.pdf",
+    "document": "SDAS105A · 1986-10",
+    "pages": "PDF pp.1, 3–5, 7–8",
+    "page": 1,
+    "checked": "2026-12-15",
+    "confidence": 95,
+    "pins": "1:PE:output 2:SRCLK:input 3:DQ0:inout 4:DQ1:inout 5:DQ2:inout 6:DQ3:inout 7:DQ4:inout 8:DQ5:inout 9:DQ6:inout 10:DQ7:inout 11:SDI:input 12:GND:ground 13:ORCLK:input 14:SDO:output 15:Y7:output 16:Y6:output 17:Y5:output 18:Y4:output 19:Y3:output 20:Y2:output 21:Y1:output 22:Y0:output 23:MODE:input 24:VCC:power",
+    "wires": [
+      "23,11|MODE と SDI を L にして DQ 出力を禁止",
+      "3,4,5,6,7,8,9,10|DQ0〜DQ7 に並列データを入力",
+      "13|ORCLK を立ち上げて取り込む",
+      "22,15,1|Y0、Y7 と偶数パリティ出力 PE を観測"
+    ],
+    "note": "1 頁右上の DW・JT 共通図を使用。下段の SN74ALS29818 は 1 番の機能が異なる。外部から DQ を駆動する前に出力を禁止する。[JT の外形区分](https://ftpmirror.your.org/pub/misc/bitsavers/components/ti/_dataBooks/1986_TI_ALS_AS_Logic_Data_Book.pdf#page=1206)も参照。"
+  },
+  {
     "part": "74x821",
     "manufacturer": "Texas Instruments",
     "variant": "SN74AS821NT",
