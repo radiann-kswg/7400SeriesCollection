@@ -182,15 +182,13 @@ IC pin i  (i >  n/2)  ->  ソケット接点 i + (20 - n)
 
 ## 9. 生成
 
+新規設計・改版と保存済みタイルの検査は [サンプル PCBA の設計手順](../SAMPLE_PCBA.md) に従う。生成器は指定した型番のファイルを書き換える。
+
 ![ピン仕様からタイルの設計データとタイル一覧ができ、現物とショールームが使う流れ](../../docs/design/images/tile_pipeline.png)
 
 仮想 IC（`structures/`）の型番のうちどれにタイルがあるかは [`tile_coverage.png`](../../docs/design/images/tile_coverage.png) にまとめています。図は 12 月 15 日の追加前の版です。[一覧](tiles/index.json) と [未設計型番](remaining.md) で現在の収録範囲を確認できます。
 
-```powershell
-& 'C:\Program Files\KiCad\10.0\bin\python.exe' scripts\generate_specimen_tile.py 74x00 74x244 74x273
-```
-
-- 出力: `tiles/{型番}/{型番}_tile.kicad_{sch,pcb,pro}`、専用フットプリント `Specimen.pretty/`
+- [生成器](../../scripts/generate_specimen_tile.py) の出力は `tiles/{型番}/{型番}_tile.kicad_{sch,pcb,pro,dru}`、`fp-lib-table`、専用フットプリント `Specimen.pretty/`
 - ピン数・VCC/GND・各ピンの方向は `pinspec/{型番}.json` から読む（作り方は REQUIREMENTS §4.1）。無い型番はエラーで止まる
 - 仕様を変えるときはスクリプトを直して再生成する。生成物を手で編集しない
 - 検証: `kicad-cli sch erc --severity-all` と `kicad-cli pcb drc --severity-all --schematic-parity`
@@ -198,16 +196,15 @@ IC pin i  (i >  n/2)  ->  ソケット接点 i + (20 - n)
 
 `--legend` は新版のプロジェクト設定、パッドとシルクの間隔を指定する `.kicad_dru` の有無と両列の端子名を調べる。制約の適用結果は KiCad の DRC で確認する。既存の発注版は生成コマンドの対象から外す。
 
-新規単体の検証例（KiCad 同梱 Python と kicad-cli を PATH に設定）。発注済みの版は上書きしない。
+保存済み単体の検証例（KiCad 同梱 Python と kicad-cli を PATH に設定）。設計・BOM・一覧は変更しない。
 
 ```powershell
-python scripts/check_specimen_tiles.py --write-bom 74x595
-python scripts/export_tile_catalog.py
+python scripts/check_specimen_tiles.py 74x595
 python scripts/export_tile_catalog.py --check
 python scripts/audit_tile_assembly.py --via-gap --legend 74x595
 ```
 
-ERC・DRC・未配線・等価性の全項目が 0 件のときだけ BOM を出力する。ORDER.md があれば一時出力に留める。一覧更新後、保存済み基板の実装面、部品、接点のネットを照合する。`--via-gap` は同一ネットも含め、実装 SMD のパッド外接矩形からビア穴の縁まで公称 0.10 mm 以上あるかを調べる追加検査。製造公差・マスク開口は別途確認する。2026-12-15 より前の版には近接箇所があるため、再製作前に対象ごとに検査する。
+BOM を更新する場合は `--write-bom` を指定し、ERC・DRC・未配線・等価性の全項目が 0 件のときだけ出力する。ORDER.md があれば一時出力に留める。一覧更新後、保存済み基板の実装面、部品、接点のネットを照合する。`--via-gap` は同一ネットも含め、実装 SMD のパッド外接矩形からビア穴の縁まで公称 0.10 mm 以上あるかを調べる追加検査。製造公差・マスク開口は別途確認する。2026-12-15 より前の版には近接箇所があるため、再製作前に対象ごとに検査する。
 
 ### 9.1 タイル一覧 JSON
 

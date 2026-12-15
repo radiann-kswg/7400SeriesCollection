@@ -15,7 +15,7 @@
 | 資料の出典をたどる | 型番ページから PDF の該当頁へ進める。動作図のない 136 件は、機能・選択表を読める 132 件と機能が未照合の 4 件に分けた。出典 JSON には図鑑外の既存 4 件を含む 617 型番を登録 | [資料の読み方と確認範囲](usage/datasheets.md)、[TI 35 品種の端子と測定条件](usage/datasheet-notes.md)、 [`datasheets/datasheet_sources.json`](datasheets/datasheet_sources.json)、[収集状況](datasheets/7400_series_ic_datasheet_collection_status.json) |
 | 回路の中身を読む | 図鑑の全 743 型番から、資料で分かる範囲を確認できる。ゲートレベルの構造の型と、ロジックファミリ別のトランジスタレベルの構造（KiCAD の回路図と SVG） | [`structures/`](https://github.com/radiann-kswg/7400SeriesStructures)（サブモジュール） |
 | 仮想 IC で動かす | Unity・.NET・JavaScript で同じ動きをする仮想 IC 180 型番 | [仮想 IC の使い方](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/unity/Documentation~/usage.md) |
-| 現物を動かして見せる | 展示基板 Specimen Tile の KiCad 設計 71 型番（共通基板を含む 72 設計）。ソケットに挿した現物の IC を、スイッチと LED で動かす | [`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md)、[`pcb-demo/index.md`](pcb-demo/index.md) |
+| 現物を動かして見せる | 展示基板 Specimen Tile の KiCad 設計 71 型番（共通基板を含む 72 設計）。ソケットに挿した現物の IC を、スイッチと LED で動かす | [設計・再開・検査手順](pcb-demo/SAMPLE_PCBA.md)、[キャリア仕様](pcb-demo/_carrier/README.md)、[目次](pcb-demo/index.md) |
 | 仮想の展示に使う | タイルの接点の構成（名前・向き・部品）を機械で読める一覧。VRChat のショールーム（別のリポジトリ）がこれを読む | [`pcb-demo/_carrier/tiles/index.json`](pcb-demo/_carrier/tiles/index.json) |
 
 使用例・資料案内・展示基板は 2026 年 12 月 15 日時点、仮想 IC の件数は 2026 年 12 月 12 日時点です。PDF 本体は Git に含めません。展示基板は、試作した 3 型番（74x00・74x244・74x273）の外観とスイッチの切り替えまで確かめてあり、電気的な動作確認はこれからです。ほかのタイルは設計データまでで、次の発注はその確認のあとに見積もります（[Issue #5](https://github.com/radiann-kswg/7400SeriesCollection/issues/5)）。
