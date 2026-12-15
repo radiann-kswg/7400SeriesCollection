@@ -6075,8 +6075,8 @@
       ],
       "package_pins": 16,
       "category": "06_encoders_decoders",
-      "description": "BCD to decimal decoder with open-collector outputs",
-      "description_jp": "BCD-10進デコーダ（オープンコレクタ出力）",
+      "description": "Dual 2-to-4 decoder/demultiplexer, active-low open-collector outputs",
+      "description_jp": "2回路2入力4出力デコーダ／デマルチプレクサ（負論理オープンコレクタ出力）",
       "board": "pcb-demo/_carrier/tiles/74x156/74x156_tile.kicad_pcb",
       "schematic": "pcb-demo/_carrier/tiles/74x156/74x156_tile.kicad_sch",
       "pinspec": [
@@ -9266,8 +9266,8 @@
       ],
       "package_pins": 16,
       "category": "04_xor_xnor_gates",
-      "description": "Quad 2-input exclusive-NOR gate",
-      "description_jp": "4回路2入力XNORゲート",
+      "description": "Dual buffer/inverter and dual 2-input AND/NAND pairs",
+      "description_jp": "バッファ／インバータ2組と2入力AND／NAND 2組（相補出力）",
       "board": "pcb-demo/_carrier/tiles/74x265/74x265_tile.kicad_pcb",
       "schematic": "pcb-demo/_carrier/tiles/74x265/74x265_tile.kicad_sch",
       "pinspec": [
@@ -13972,8 +13972,8 @@
       ],
       "package_pins": 20,
       "category": "16_analog_mixed_signal",
-      "description": "8-bit magnitude comparator, equality",
-      "description_jp": "8ビットマグニチュードコンパレータ（等価判定）",
+      "description": "8-bit equality comparator, enable and active-low match",
+      "description_jp": "8ビット一致比較器（許可入力付き、一致でL）",
       "board": "pcb-demo/_carrier/tiles/74x688/74x688_tile.kicad_pcb",
       "schematic": "pcb-demo/_carrier/tiles/74x688/74x688_tile.kicad_sch",
       "pinspec": [

@@ -91,32 +91,32 @@
   },
   {
     "PartNumber": "74x518",
-    "Description": "8-bit comparator, inverting output, 20 kΩ pull-up, open-collector",
-    "Description_JP": "8ビットコンパレータ（反転出力、20kΩプルアップ、オープンコレクタ）",
+    "Description": "8-bit equality comparator, active-high open-collector match output, 20 kohm pull-ups on Q inputs (e.g., SN74ALS518N)",
+    "Description_JP": "8ビット一致比較器（一致で出力を解放し外付けプルアップでH、オープンコレクタ出力、Q入力に20 kΩプルアップ内蔵、例 SN74ALS518N）",
     "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x519",
-    "Description": "8-bit comparator, open-collector",
-    "Description_JP": "8ビットコンパレータ（オープンコレクタ）",
+    "Description": "8-bit equality comparator, active-high open-collector match output, no Q-input pull-ups (e.g., SN74ALS519N)",
+    "Description_JP": "8ビット一致比較器（一致で出力を解放し外付けプルアップでH、オープンコレクタ出力、Q入力にプルアップなし、例 SN74ALS519N）",
     "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x520",
-    "Description": "8-bit comparator, inverting output, 20 kΩ pull-up",
-    "Description_JP": "8ビットコンパレータ（反転出力、20kΩプルアップ）",
+    "Description": "8-bit equality comparator, active-low totem-pole match output, 20 kohm pull-ups on Q inputs (e.g., SN74ALS520N)",
+    "Description_JP": "8ビット一致比較器（一致でL、トーテムポール出力、Q入力に20 kΩプルアップ内蔵、例 SN74ALS520N）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x521",
-    "Description": "8-bit comparator, inverting output",
-    "Description_JP": "8ビットコンパレータ（反転出力）",
+    "Description": "8-bit equality comparator, active-low totem-pole match output, no Q-input pull-ups (e.g., SN74ALS521N)",
+    "Description_JP": "8ビット一致比較器（一致でL、トーテムポール出力、Q入力にプルアップなし、例 SN74ALS521N）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x522",
-    "Description": "8-bit comparator, inverting output, 20 kΩ pull-up, open-collector",
-    "Description_JP": "8ビットコンパレータ（反転出力、20kΩプルアップ、オープンコレクタ）",
+    "Description": "8-bit equality comparator, active-low open-collector match output, 20 kohm pull-ups on Q inputs (e.g., SN74ALS522N)",
+    "Description_JP": "8ビット一致比較器（一致でL、オープンコレクタ出力、Q入力に20 kΩプルアップ内蔵、例 SN74ALS522N）",
     "Rarity": "SuperRare"
   },
   {
@@ -145,8 +145,8 @@
   },
   {
     "PartNumber": "74x680",
-    "Description": "12-bit address comparator with enable",
-    "Description_JP": "12ビット・アドレス・コンパレータ（イネーブル付）",
+    "Description": "12-bit address comparator with a transparent output latch (SN74ALS680N product preview)",
+    "Description_JP": "12ビットアドレス比較器（比較結果を保持する透過ラッチ付き、例 SN74ALS680N 製品予告版）",
     "Rarity": "Rare"
   },
   {
@@ -187,14 +187,14 @@
   },
   {
     "PartNumber": "74x688",
-    "Description": "8-bit magnitude comparator, equality",
-    "Description_JP": "8ビットマグニチュードコンパレータ（等価判定）",
+    "Description": "8-bit equality comparator, enable and active-low match",
+    "Description_JP": "8ビット一致比較器（許可入力付き、一致でL）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x689",
-    "Description": "8-bit magnitude comparator, enable, open-collector",
-    "Description_JP": "8ビット大小比較器（イネーブル付、オープンコレクタ）",
+    "Description": "8-bit equality comparator with enable and active-low open-collector match output (e.g., SN74ALS689N)",
+    "Description_JP": "8ビット一致比較器（許可入力付き、一致でLのオープンコレクタ出力、例 SN74ALS689N）",
     "Rarity": "Rare"
   },
   {

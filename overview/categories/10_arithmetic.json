@@ -7,8 +7,8 @@
   },
   {
     "PartNumber": "74x82",
-    "Description": "4-bit parallel adder",
-    "Description_JP": "4ビットパラレル加算器",
+    "Description": "2-bit binary full adder",
+    "Description_JP": "2ビット並列全加算器",
     "Rarity": "ManiacRare(SSR)"
   },
   {
@@ -49,8 +49,8 @@
   },
   {
     "PartNumber": "74x261",
-    "Description": "2-bit by 4-bit parallel binary multiplier",
-    "Description_JP": "2ビット×4ビット並列バイナリ乗算器",
+    "Description": "2x4-bit parallel binary multiplier with latched partial-product outputs and inverted MSB (e.g., SN74LS261N)",
+    "Description_JP": "2×4ビット並列2進乗算器（部分積をラッチし最上位ビットを反転出力、例 SN74LS261N）",
     "Rarity": "VeryNerd(UR)"
   },
   {
@@ -133,14 +133,14 @@
   },
   {
     "PartNumber": "74x557",
-    "Description": "8-bit by 8-bit multiplier, three-state",
-    "Description_JP": "8×8ビット乗算器（3状態）",
+    "Description": "8x8-bit multiplier with a 16-bit transparent latch, three-state outputs",
+    "Description_JP": "8×8ビット乗算器（16ビット透過ラッチ付き、3状態出力）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x558",
-    "Description": "8-bit by 8-bit multiplier, three-state",
-    "Description_JP": "8×8ビット乗算器（3状態）",
+    "Description": "8x8-bit multiplier with separate signed and unsigned rounding inputs, three-state outputs",
+    "Description_JP": "8×8ビット乗算器（符号付き・符号なしの丸め入力を分離、3状態出力）",
     "Rarity": "ManiacRare(SSR)"
   },
   {

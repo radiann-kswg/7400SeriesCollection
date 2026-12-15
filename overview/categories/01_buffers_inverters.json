@@ -7,8 +7,8 @@
   },
   {
     "PartNumber": "74x05",
-    "Description": "Hex inverter with open-collector outputs",
-    "Description_JP": "6回路NOTゲート（オープンコレクタ出力） / 6回路インバータ（オープンコレクタ出力）",
+    "Description": "Hex inverter, open-collector (TTL) or open-drain (HC) outputs",
+    "Description_JP": "6回路インバータ（TTLはオープンコレクタ、HCはオープンドレイン）",
     "Rarity": "Normal"
   },
   {
@@ -19,8 +19,8 @@
   },
   {
     "PartNumber": "74x07",
-    "Description": "Hex buffer/drivers with open-collector outputs",
-    "Description_JP": "6回路バッファ/ドライバ（オープンコレクタ出力）",
+    "Description": "Hex buffer, open-collector (TTL) or open-drain (HC) outputs",
+    "Description_JP": "6回路非反転バッファ（TTLはオープンコレクタ、HCはオープンドレイン）",
     "Rarity": "Abolition(R+)"
   },
   {
@@ -56,8 +56,8 @@
   },
   {
     "PartNumber": "74x37",
-    "Description": "Quad 2-input NAND buffer/driver with open-collector outputs",
-    "Description_JP": "4回路2入力NANDバッファ/ドライバ（オープンコレクタ出力）",
+    "Description": "Quad 2-input NAND buffer",
+    "Description_JP": "4回路2入力NANDバッファ",
     "Rarity": "Normal+"
   },
   {
@@ -68,14 +68,14 @@
   },
   {
     "PartNumber": "74x39",
-    "Description": "Quad 2-input AND buffer/driver with open-collector outputs",
-    "Description_JP": "4回路2入力ANDバッファ/ドライバ（オープンコレクタ出力）",
+    "Description": "Quad 2-input NAND buffer with open-collector outputs",
+    "Description_JP": "4回路2入力NANDバッファ（オープンコレクタ出力）",
     "Rarity": "Normal+"
   },
   {
     "PartNumber": "74x40",
-    "Description": "Hex inverter buffer/driver with open-collector outputs",
-    "Description_JP": "6回路インバータバッファ/ドライバ（オープンコレクタ出力）",
+    "Description": "Dual 4-input NAND buffer",
+    "Description_JP": "2回路4入力NANDバッファ",
     "Rarity": "Normal+"
   },
   {
@@ -314,8 +314,8 @@
   },
   {
     "PartNumber": "74x804",
-    "Description": "Octal buffer/line driver, 3-state outputs",
-    "Description_JP": "8ビットバッファ/ラインドライバ（3状態出力）",
+    "Description": "Hex 2-input NAND driver (AS804B, ALS804A)",
+    "Description_JP": "6回路2入力NANDドライバ（AS804B・ALS804A）",
     "Rarity": "Normal+"
   },
   {

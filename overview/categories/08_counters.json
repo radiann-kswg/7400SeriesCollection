@@ -55,8 +55,8 @@
   },
   {
     "PartNumber": "74x293",
-    "Description": "4-bit binary counter, up/down, separate clocks",
-    "Description_JP": "4ビットバイナリカウンタ（アップ/ダウン、独立クロック）",
+    "Description": "4-bit binary ripple counter with divide-by-2 and divide-by-8 sections (e.g., SN74LS293N)",
+    "Description_JP": "4ビット2進リップルカウンタ（2分周段と8分周段、例 SN74LS293N）",
     "Rarity": "Rare"
   },
   {

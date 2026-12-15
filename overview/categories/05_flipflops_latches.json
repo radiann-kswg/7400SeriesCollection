@@ -1,14 +1,14 @@
 [
   {
     "PartNumber": "74x54",
-    "Description": "Octal D-type flip-flop",
-    "Description_JP": "8ビットD型フリップフロップ",
+    "Description": "4-wide AND-OR-invert gate",
+    "Description_JP": "4組の積をまとめて反転するAND-OR-INVERTゲート",
     "Rarity": "Normal+"
   },
   {
     "PartNumber": "74x67",
-    "Description": "AND-gated J-K master-slave flip-flop, asynchronous preset and clear",
-    "Description_JP": "ANDゲート入力付きJKマスタスレーブ・フリップフロップ（非同期プリセット・クリア）",
+    "Description": "AND-gated negative-edge-triggered J-K flip-flop, asynchronous preset and clear (BL74L67Y)",
+    "Description_JP": "ANDゲート入力付き負エッジトリガJKフリップフロップ（非同期プリセット・クリア、BL74L67Y）",
     "Rarity": "Maniac(SR+)"
   },
   {
@@ -115,8 +115,8 @@
   },
   {
     "PartNumber": "74x107",
-    "Description": "Dual JK flip-flop, negative-edge-triggered, set and reset",
-    "Description_JP": "2回路JKフリップフロップ（負論理エッジトリガ、セット・リセット付き）",
+    "Description": "Dual J-K flip-flop with asynchronous clear (SN74107N positive-pulse-triggered, SN74LS107AN falling-edge-triggered)",
+    "Description_JP": "非同期クリア付きJKフリップフロップ2回路（SN74107N は正パルストリガ、SN74LS107AN は立ち下がりエッジトリガ）",
     "Rarity": "Rare"
   },
   {
@@ -145,8 +145,8 @@
   },
   {
     "PartNumber": "74x113",
-    "Description": "Dual JK flip-flop, negative-edge-triggered, set and reset",
-    "Description_JP": "2回路JKフリップフロップ（負論理エッジトリガ、セット・リセット付き）",
+    "Description": "Dual J-K flip-flop with preset",
+    "Description_JP": "2回路JKフリップフロップ（プリセット付き）",
     "Rarity": "Maniac(SR+)"
   },
   {
@@ -265,8 +265,8 @@
   },
   {
     "PartNumber": "74x274",
-    "Description": "Octal D-type flip-flop",
-    "Description_JP": "8ビットD型フリップフロップ",
+    "Description": "4x4-bit parallel binary multiplier with an 8-bit three-state product output (e.g., SN74S274N)",
+    "Description_JP": "4×4ビット並列2進乗算器（積は8ビット3状態出力、例 SN74S274N）",
     "Rarity": "Maniac(SR+)"
   },
   {
@@ -343,8 +343,8 @@
   },
   {
     "PartNumber": "74x534",
-    "Description": "Octal D-type transparent latch, 3-state outputs",
-    "Description_JP": "8ビットD型トランスペアレントラッチ（3状態出力）",
+    "Description": "Octal rising-edge-triggered D flip-flop with inverting three-state outputs (e.g., CD74HC534E)",
+    "Description_JP": "立ち上がりエッジトリガD型フリップフロップ8回路（反転3状態出力、例 CD74HC534E）",
     "Rarity": "Rare"
   },
   {
@@ -421,38 +421,38 @@
   },
   {
     "PartNumber": "74x589",
-    "Description": "8-bit shift register with input latch, three-state",
-    "Description_JP": "8ビットシフトレジスタ（入力ラッチ付き、3状態）",
+    "Description": "8-bit parallel-in, serial-out shift register with a rising-edge input register and three-state output (e.g., SN74LS589N)",
+    "Description_JP": "8ビット並列入力・直列出力シフトレジスタ（立ち上がりで入力を記録、3状態出力、例 SN74LS589N）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x594",
-    "Description": "8-bit shift registers, serial-in, parallel-out, output latches, buffered",
-    "Description_JP": "8ビットシフトレジスタ（シリアル入力/パラレル出力、出力ラッチ、バッファ付き）",
+    "Description": "8-bit serial-in shift register with buffered parallel outputs and separate clears for shift and storage registers (e.g., SN74LS594N)",
+    "Description_JP": "8ビット直列入力シフトレジスタ（バッファ付き並列出力、シフト部と出力レジスタを個別にクリア、例 SN74LS594N）",
     "Rarity": "Normal+"
   },
   {
     "PartNumber": "74x595",
-    "Description": "8-bit serial-in/serial or parallel-out shift register with output latches",
-    "Description_JP": "8ビット出力ラッチ付きシフトレジスタ / 8ビットシリアル入力/シリアルまたはパラレル出力シフトレジスタ（出力ラッチ付き）",
+    "Description": "8-bit serial-in shift register with serial output and a separately clocked three-state parallel output register (e.g., SN74HC595N)",
+    "Description_JP": "8ビット直列入力シフトレジスタ（直列出力と独立クロックの3状態並列出力レジスタ、例 SN74HC595N）",
     "Rarity": "Commons"
   },
   {
     "PartNumber": "74x596",
-    "Description": "8-bit shift registers, serial-in, parallel-out, output latches, open-collector",
-    "Description_JP": "8ビットシフトレジスタ（シリアル入力/パラレル出力、出力ラッチ、オープンコレクタ）",
+    "Description": "8-bit serial-in shift register with an output register, open-collector parallel outputs and output enable (e.g., SN74LS596N)",
+    "Description_JP": "8ビット直列入力シフトレジスタ（出力レジスタ、オープンコレクタ並列出力、出力許可付き、例 SN74LS596N）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x598",
-    "Description": "8-bit shift register, selectable parallel-in/out, input latches, three-state",
-    "Description_JP": "8ビットシフトレジスタ（選択可能な並列入出力、入力ラッチ、3状態）",
+    "Description": "8-bit shift register with a rising-edge input register, selectable serial inputs and three-state parallel I/O (e.g., SN74LS598N)",
+    "Description_JP": "8ビットシフトレジスタ（立ち上がりで入力を記録、直列入力の選択と3状態並列入出力、例 SN74LS598N）",
     "Rarity": "Normal+"
   },
   {
     "PartNumber": "74x599",
-    "Description": "8-bit shift registers, serial-in, parallel-out, output latches, open-collector",
-    "Description_JP": "8ビットシフトレジスタ（シリアル入力/パラレル出力、出力ラッチ、オープンコレクタ）",
+    "Description": "8-bit serial-in shift register with open-collector parallel outputs and separate clears for shift and storage registers (e.g., SN74LS599N)",
+    "Description_JP": "8ビット直列入力シフトレジスタ（オープンコレクタ並列出力、シフト部と出力レジスタを個別にクリア、例 SN74LS599N）",
     "Rarity": "Rare"
   },
   {
@@ -487,14 +487,14 @@
   },
   {
     "PartNumber": "74x679",
-    "Description": "12-bit address comparator with latch",
-    "Description_JP": "12ビット・アドレス・コンパレータ（ラッチ付）",
+    "Description": "12-bit address comparator with active-low enable (SN74ALS679N product preview)",
+    "Description_JP": "12ビットアドレス比較器（Lで有効な許可入力、例 SN74ALS679N 製品予告版）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x765",
-    "Description": "Dual-port dRAM controller with address latch",
-    "Description_JP": "デュアルポートDRAMコントローラ（アドレスラッチ付）",
+    "Description": "Dual-port DRAM controller without an address input latch",
+    "Description_JP": "デュアルポートDRAMコントローラ（アドレス入力ラッチなし）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
@@ -559,38 +559,38 @@
   },
   {
     "PartNumber": "74x841",
-    "Description": "10-bit D-type flip-flop",
-    "Description_JP": "10ビットD型フリップフロップ",
+    "Description": "10-bit transparent D latch with non-inverting inputs and three-state outputs (e.g., SN74ALS841NT)",
+    "Description_JP": "10ビット透過Dラッチ（非反転入力、3状態出力、例 SN74ALS841NT）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x842",
-    "Description": "10-bit D-type flip-flop, inverting inputs",
-    "Description_JP": "10ビットD型フリップフロップ（反転入力）",
+    "Description": "10-bit transparent D latch with inverting inputs and three-state outputs (e.g., SN74ALS842NT)",
+    "Description_JP": "10ビット透過Dラッチ（反転入力、3状態出力、例 SN74ALS842NT）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x843",
-    "Description": "9-bit D flip-flops, clear and set inputs",
-    "Description_JP": "9ビットD型フリップフロップ（CLR/SET入力付）",
+    "Description": "9-bit transparent D latch with non-inverting inputs, preset, clear and three-state outputs (e.g., SN74ALS843NT)",
+    "Description_JP": "9ビット透過Dラッチ（非反転入力、プリセット・クリア付き、3状態出力、例 SN74ALS843NT）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x844",
-    "Description": "9-bit D flip-flops, clear and set inputs, inverting inputs",
-    "Description_JP": "9ビットD型フリップフロップ（CLR/SET入力、反転入力）",
+    "Description": "9-bit transparent D latch with inverting inputs, preset, clear and three-state outputs (e.g., SN74ALS844NT)",
+    "Description_JP": "9ビット透過Dラッチ（反転入力、プリセット・クリア付き、3状態出力、例 SN74ALS844NT）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x845",
-    "Description": "8-bit D flip-flops, clear and set inputs",
-    "Description_JP": "8ビットD型フリップフロップ（CLR/SET入力付）",
+    "Description": "8-bit transparent D latch with non-inverting inputs, preset, clear and three-state outputs (e.g., SN74ALS845NT)",
+    "Description_JP": "8ビット透過Dラッチ（非反転入力、プリセット・クリア付き、3状態出力、例 SN74ALS845NT）",
     "Rarity": "Maniac(SR+)"
   },
   {
     "PartNumber": "74x846",
-    "Description": "8-bit D flip-flops, clear and set inputs, inverting inputs",
-    "Description_JP": "8ビットD型フリップフロップ（CLR/SET入力、反転入力）",
+    "Description": "8-bit transparent D latch with inverting inputs, preset, clear and three-state outputs (e.g., SN74ALS846NT)",
+    "Description_JP": "8ビット透過Dラッチ（反転入力、プリセット・クリア付き、3状態出力、例 SN74ALS846NT）",
     "Rarity": "Maniac(SR+)"
   },
   {
@@ -619,32 +619,32 @@
   },
   {
     "PartNumber": "74x874",
-    "Description": "dual 4-bit edge-triggered D flip-flops with clear",
-    "Description_JP": "エッジトリガD-FF×2（クリア付）",
+    "Description": "Dual 4-bit rising-edge-triggered D register with asynchronous clear and non-inverting three-state outputs (e.g., SN74AS874NT)",
+    "Description_JP": "4ビットD型レジスタ2組（立ち上がりエッジトリガ、非同期クリア、非反転3状態出力、例 SN74AS874NT）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x876",
-    "Description": "dual 4-bit edge-triggered D flip-flops with set, inverting outputs",
-    "Description_JP": "エッジトリガD-FF×2（セット付、反転出力）",
+    "Description": "Dual 4-bit rising-edge-triggered D register with asynchronous preset and inverting three-state outputs (e.g., SN74AS876NT)",
+    "Description_JP": "4ビットD型レジスタ2組（立ち上がりエッジトリガ、非同期プリセット、反転3状態出力、例 SN74AS876NT）",
     "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x878",
-    "Description": "dual 4-bit D-type flip-flop, synchronous clear, non-inverting outputs",
-    "Description_JP": "D型FF×2（同期クリア、非反転出力）",
+    "Description": "Dual 4-bit rising-edge-triggered D register with synchronous clear and non-inverting three-state outputs (e.g., SN74AS878NT)",
+    "Description_JP": "4ビットD型レジスタ2組（立ち上がりエッジトリガ、同期クリア、非反転3状態出力、例 SN74AS878NT）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x879",
-    "Description": "dual 4-bit D-type flip-flop, synchronous clear, inverting outputs",
-    "Description_JP": "D型FF×2（同期クリア、反転出力）",
+    "Description": "Dual 4-bit rising-edge-triggered D register with synchronous clear and inverting three-state outputs (e.g., SN74AS879NT)",
+    "Description_JP": "4ビットD型レジスタ2組（立ち上がりエッジトリガ、同期クリア、反転3状態出力、例 SN74AS879NT）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x880",
-    "Description": "dual 4-bit transparent latch with clear, inverting outputs",
-    "Description_JP": "透過ラッチ×2（クリア付、反転出力）",
+    "Description": "Dual 4-bit transparent D latch with asynchronous preset and inverting three-state outputs (e.g., SN74AS880NT)",
+    "Description_JP": "4ビット透過Dラッチ2組（非同期プリセット付き、反転3状態出力、例 SN74AS880NT）",
     "Rarity": "SuperRare"
   },
   {

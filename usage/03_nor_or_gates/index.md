@@ -4,8 +4,8 @@
 
 - [74x02](./74x02/74x02.md) — Quad 2-input NOR gate
 - [74x23](./74x23/74x23.md) — dual 4-input NOR gate with strobe, one gate expandable with 74x60
-- [74x25](./74x25/74x25.md) — Dual 4-input NOR gate
-- [74x26](./74x26/74x26.md) — Quad 2-input NOR gate with open-collector outputs
+- [74x25](./74x25/74x25.md) — Dual 4-input NOR gate with separate strobes (e.g., SN7425N)
+- [74x26](./74x26/74x26.md) — Quad 2-input NAND gate with open-collector outputs
 - [74x260](./74x260/74x260.md) — Dual 5-input NOR gate
 - [74x27](./74x27/74x27.md) — Triple 3-input NOR gate
 - [74x32](./74x32/74x32.md) — Quad 2-input OR gate

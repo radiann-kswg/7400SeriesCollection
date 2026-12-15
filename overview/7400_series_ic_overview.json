@@ -37,8 +37,8 @@
   {
     "PartNumber": "74x05",
     "Category": "01_buffers_inverters",
-    "Description": "Hex inverter with open-collector outputs",
-    "Description_JP": "6回路NOTゲート（オープンコレクタ出力） / 6回路インバータ（オープンコレクタ出力）",
+    "Description": "Hex inverter, open-collector (TTL) or open-drain (HC) outputs",
+    "Description_JP": "6回路インバータ（TTLはオープンコレクタ、HCはオープンドレイン）",
     "Rarity": "Normal"
   },
   {
@@ -51,8 +51,8 @@
   {
     "PartNumber": "74x07",
     "Category": "01_buffers_inverters",
-    "Description": "Hex buffer/drivers with open-collector outputs",
-    "Description_JP": "6回路バッファ/ドライバ（オープンコレクタ出力）",
+    "Description": "Hex buffer, open-collector (TTL) or open-drain (HC) outputs",
+    "Description_JP": "6回路非反転バッファ（TTLはオープンコレクタ、HCはオープンドレイン）",
     "Rarity": "Abolition(R+)"
   },
   {
@@ -163,15 +163,15 @@
   {
     "PartNumber": "74x25",
     "Category": "03_nor_or_gates",
-    "Description": "Dual 4-input NOR gate",
-    "Description_JP": "2回路4入力NORゲート",
+    "Description": "Dual 4-input NOR gate with separate strobes (e.g., SN7425N)",
+    "Description_JP": "4入力NORゲート2回路（各回路にストローブ入力、例 SN7425N）",
     "Rarity": "Normal+"
   },
   {
     "PartNumber": "74x26",
     "Category": "03_nor_or_gates",
-    "Description": "Quad 2-input NOR gate with open-collector outputs",
-    "Description_JP": "4回路2入力NORゲート（オープンコレクタ出力）",
+    "Description": "Quad 2-input NAND gate with open-collector outputs",
+    "Description_JP": "4回路2入力NANDゲート（オープンコレクタ出力）",
     "Rarity": "Normal+"
   },
   {
@@ -214,8 +214,8 @@
   {
     "PartNumber": "74x37",
     "Category": "01_buffers_inverters",
-    "Description": "Quad 2-input NAND buffer/driver with open-collector outputs",
-    "Description_JP": "4回路2入力NANDバッファ/ドライバ（オープンコレクタ出力）",
+    "Description": "Quad 2-input NAND buffer",
+    "Description_JP": "4回路2入力NANDバッファ",
     "Rarity": "Normal+"
   },
   {
@@ -228,15 +228,15 @@
   {
     "PartNumber": "74x39",
     "Category": "01_buffers_inverters",
-    "Description": "Quad 2-input AND buffer/driver with open-collector outputs",
-    "Description_JP": "4回路2入力ANDバッファ/ドライバ（オープンコレクタ出力）",
+    "Description": "Quad 2-input NAND buffer with open-collector outputs",
+    "Description_JP": "4回路2入力NANDバッファ（オープンコレクタ出力）",
     "Rarity": "Normal+"
   },
   {
     "PartNumber": "74x40",
     "Category": "01_buffers_inverters",
-    "Description": "Hex inverter buffer/driver with open-collector outputs",
-    "Description_JP": "6回路インバータバッファ/ドライバ（オープンコレクタ出力）",
+    "Description": "Dual 4-input NAND buffer",
+    "Description_JP": "2回路4入力NANDバッファ",
     "Rarity": "Normal+"
   },
   {
@@ -292,44 +292,44 @@
     "PartNumber": "74x50",
     "Category": "02_nand_and_gates",
     "CompatiblePartNumbers": ["K1x55LR1"],
-    "Description": "Dual 2-2-input AND-OR-Invert gate, one gate expandable",
-    "Description_JP": "2回路2入力AND-OR-インバートゲート（1つのゲートは拡張可能）",
+    "Description": "Dual AND-OR-invert gate, two 2-input terms per gate, one gate expandable (e.g., SN7450N)",
+    "Description_JP": "積和反転ゲート2回路（各回路は2入力の積項2組、片方のみ拡張可能、例 SN7450N）",
     "Rarity": "Maniac(SR+)"
   },
   {
     "PartNumber": "74x51",
     "Category": "02_nand_and_gates",
-    "Description": "Dual AND-OR-Invert gate (configuration depends on logic family)",
-    "Description_JP": "2回路AND-OR-インバートゲート（構成はロジックファミリに依存）",
+    "Description": "Dual AND-OR-invert gate (SN74S51N has 2-2 and 2-2 inputs, SN74LS51N has 3-3 and 2-2)",
+    "Description_JP": "積和反転ゲート2回路（SN74S51N は両回路とも2-2入力、SN74LS51N は3-3入力と2-2入力）",
     "Rarity": "Maniac(SR+)"
   },
   {
     "PartNumber": "74x52",
     "Category": "02_nand_and_gates",
-    "Description": "3-2-2-2-input AND-OR gate, expandable with 74x61",
-    "Description_JP": "3-2-2-2入力AND-ORゲート（74x61で拡張可能）",
+    "Description": "2-3-2-2-input AND-OR gate expandable with SN74H61 (e.g., SN74H52N)",
+    "Description_JP": "2-3-2-2入力の積和ゲート1回路（SN74H61で拡張可能、例 SN74H52N）",
     "Rarity": "Maniac(SR+)"
   },
   {
     "PartNumber": "74x53",
     "Category": "02_nand_and_gates",
     "CompatiblePartNumbers": ["K1x31LR3"],
-    "Description": "2-2-2-2-input AND-OR-Invert gate, expandable",
-    "Description_JP": "2回路2入力AND-OR-インバートゲート（拡張可能）",
+    "Description": "Expandable AND-OR-invert gate (SN7453N has 2-2-2-2 inputs, SN74H53N has 2-2-3-2)",
+    "Description_JP": "拡張可能な積和反転ゲート1回路（SN7453N は2-2-2-2入力、SN74H53N は2-2-3-2入力）",
     "Rarity": "Maniac(SR+)"
   },
   {
     "PartNumber": "74x54",
     "Category": "05_flipflops_latches",
-    "Description": "Octal D-type flip-flop",
-    "Description_JP": "8ビットD型フリップフロップ",
+    "Description": "4-wide AND-OR-invert gate",
+    "Description_JP": "4組の積をまとめて反転するAND-OR-INVERTゲート",
     "Rarity": "Normal+"
   },
   {
     "PartNumber": "74x55",
     "Category": "02_nand_and_gates",
-    "Description": "4-4-input AND-OR-Invert gate, 74H55 is expandable",
-    "Description_JP": "4回路4入力AND-OR-インバートゲート（74H55は拡張可能）",
+    "Description": "AND-OR-invert gate with two 4-input terms (SN74LS55N is fixed, SN74H55N is expandable)",
+    "Description_JP": "積和反転ゲート1回路（4入力の積項2組、SN74LS55N は拡張端子なし、SN74H55N は拡張可能）",
     "Rarity": "Maniac(SR+)"
   },
   {
@@ -363,22 +363,22 @@
   {
     "PartNumber": "74x60",
     "Category": "17_expanders",
-    "Description": "dual 4-input expander for 74x23, 74x50, 74x53, 74x55",
-    "Description_JP": "2回路4入力拡張器（74x23、74x50、74x53、74x55用）",
+    "Description": "Dual 4-input expander (SN7460N for SN7423, SN7450 and SN7453, SN74H60N for SN74H50, SN74H53 and SN74H55)",
+    "Description_JP": "4入力エキスパンダ2回路（SN7460N はSN7423・SN7450・SN7453用、SN74H60N はSN74H50・SN74H53・SN74H55用）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x61",
     "Category": "17_expanders",
-    "Description": "Triple 3-input expander for 74x52",
-    "Description_JP": "74x52用3入力エキスパンダ（3回路）",
+    "Description": "Triple 3-input AND expander for SN74H52 (e.g., SN74H61N)",
+    "Description_JP": "SN74H52用3入力ANDエキスパンダ3回路（例 SN74H61N）",
     "Rarity": "Maniac(SR+)"
   },
   {
     "PartNumber": "74x62",
     "Category": "17_expanders",
-    "Description": "3-3-2-2-input AND-OR expander for 74x50/74x53/74x55",
-    "Description_JP": "74x50/74x53/74x55用 3-3-2-2入力AND-ORエキスパンダ",
+    "Description": "2-3-3-2-input AND-OR expander for SN74H50, SN74H53 and SN74H55 (e.g., SN74H62N)",
+    "Description_JP": "SN74H50・SN74H53・SN74H55用の2-3-3-2入力積和エキスパンダ（例 SN74H62N）",
     "Rarity": "Maniac(SR+)"
   },
   {
@@ -391,22 +391,22 @@
   {
     "PartNumber": "74x64",
     "Category": "02_nand_and_gates",
-    "Description": "4-3-2-2-input AND-OR-Invert gate",
-    "Description_JP": "4-3-2-2入力AND-OR-インバートゲート",
+    "Description": "4-2-3-2-input AND-OR-invert gate with totem-pole output (e.g., SN74S64N)",
+    "Description_JP": "4-2-3-2入力の積和反転ゲート（トーテムポール出力、例 SN74S64N）",
     "Rarity": "Maniac(SR+)"
   },
   {
     "PartNumber": "74x65",
     "Category": "02_nand_and_gates",
-    "Description": "4-3-2-2-input AND-OR-Invert gate, open-collector outputs",
-    "Description_JP": "4-3-2-2入力AND-OR-インバートゲート（オープンコレクタ出力）",
+    "Description": "4-2-3-2-input AND-OR-invert gate with open-collector output (e.g., SN74S65N)",
+    "Description_JP": "4-2-3-2入力の積和反転ゲート（オープンコレクタ出力、例 SN74S65N）",
     "Rarity": "Maniac(SR+)"
   },
   {
     "PartNumber": "74x67",
     "Category": "05_flipflops_latches",
-    "Description": "AND-gated J-K master-slave flip-flop, asynchronous preset and clear",
-    "Description_JP": "ANDゲート入力付きJKマスタスレーブ・フリップフロップ（非同期プリセット・クリア）",
+    "Description": "AND-gated negative-edge-triggered J-K flip-flop, asynchronous preset and clear (BL74L67Y)",
+    "Description_JP": "ANDゲート入力付き負エッジトリガJKフリップフロップ（非同期プリセット・クリア、BL74L67Y）",
     "Rarity": "Maniac(SR+)"
   },
   {
@@ -510,8 +510,8 @@
   {
     "PartNumber": "74x82",
     "Category": "10_arithmetic",
-    "Description": "4-bit parallel adder",
-    "Description_JP": "4ビットパラレル加算器",
+    "Description": "2-bit binary full adder",
+    "Description_JP": "2ビット並列全加算器",
     "Rarity": "ManiacRare(SSR)"
   },
   {
@@ -629,8 +629,8 @@
   {
     "PartNumber": "74x99",
     "Category": "09_registers",
-    "Description": "4-bit bidirectional universal shift register",
-    "Description_JP": "4ビット双方向ユニバーサルシフトレジスタ",
+    "Description": "4-bit shift register with parallel load, external connections required for left shift (e.g., SN74L99N)",
+    "Description_JP": "並列ロード付き4ビットシフトレジスタ（左シフトには外部結線が必要、例 SN74L99N）",
     "Rarity": "Rare"
   },
   {
@@ -685,8 +685,8 @@
   {
     "PartNumber": "74x107",
     "Category": "05_flipflops_latches",
-    "Description": "Dual JK flip-flop, negative-edge-triggered, set and reset",
-    "Description_JP": "2回路JKフリップフロップ（負論理エッジトリガ、セット・リセット付き）",
+    "Description": "Dual J-K flip-flop with asynchronous clear (SN74107N positive-pulse-triggered, SN74LS107AN falling-edge-triggered)",
+    "Description_JP": "非同期クリア付きJKフリップフロップ2回路（SN74107N は正パルストリガ、SN74LS107AN は立ち下がりエッジトリガ）",
     "Rarity": "Rare"
   },
   {
@@ -706,8 +706,8 @@
   {
     "PartNumber": "74x110",
     "Category": "02_nand_and_gates",
-    "Description": "Dual 4-input NAND gate",
-    "Description_JP": "2回路4入力NANDゲート",
+    "Description": "Gated J-K flip-flop with data lockout",
+    "Description_JP": "ゲート入力付きJKフリップフロップ（データロックアウト）",
     "Rarity": "Normal+"
   },
   {
@@ -727,8 +727,8 @@
   {
     "PartNumber": "74x113",
     "Category": "05_flipflops_latches",
-    "Description": "Dual JK flip-flop, negative-edge-triggered, set and reset",
-    "Description_JP": "2回路JKフリップフロップ（負論理エッジトリガ、セット・リセット付き）",
+    "Description": "Dual J-K flip-flop with preset",
+    "Description_JP": "2回路JKフリップフロップ（プリセット付き）",
     "Rarity": "Maniac(SR+)"
   },
   {
@@ -818,8 +818,8 @@
   {
     "PartNumber": "74x131",
     "Category": "02_nand_and_gates",
-    "Description": "Quad 2-input AND gate, open-collector 15V",
-    "Description_JP": "4回路2入力ANDゲート（オープンコレクタ15V）",
+    "Description": "3-line to 8-line decoder with address register",
+    "Description_JP": "アドレスレジスタ付き3入力8出力デコーダ",
     "Rarity": "Maniac(SR+)"
   },
   {
@@ -959,8 +959,8 @@
   {
     "PartNumber": "74x156",
     "Category": "06_encoders_decoders",
-    "Description": "BCD to decimal decoder with open-collector outputs",
-    "Description_JP": "BCD-10進デコーダ（オープンコレクタ出力）",
+    "Description": "Dual 2-to-4 decoder/demultiplexer, active-low open-collector outputs",
+    "Description_JP": "2回路2入力4出力デコーダ／デマルチプレクサ（負論理オープンコレクタ出力）",
     "Rarity": "Normal+"
   },
   {
@@ -1169,8 +1169,8 @@
   {
     "PartNumber": "74x186",
     "Category": "12_memory_storage",
-    "Description": "512-bit ROM (64x8), open-collector outputs",
-    "Description_JP": "512ビットROM（64×8、オープンコレクタ出力）",
+    "Description": "512-bit PROM (64x8) with two active-high chip selects and open-collector outputs (e.g., SN74186N)",
+    "Description_JP": "512ビットPROM（64語×8ビット、2本のチップ選択はともにHで有効、オープンコレクタ出力、例 SN74186N）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
@@ -1470,8 +1470,8 @@
   {
     "PartNumber": "74x234",
     "Category": "12_memory_storage",
-    "Description": "256-bit FIFO memory (64x4), asynchronous",
-    "Description_JP": "256ビットFIFO（64×4、非同期）",
+    "Description": "256-bit asynchronous FIFO (64x4) with output enable",
+    "Description_JP": "256ビット非同期FIFO（64×4、出力許可入力あり）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
@@ -1484,8 +1484,8 @@
   {
     "PartNumber": "74x236",
     "Category": "12_memory_storage",
-    "Description": "256-bit FIFO memory (64x4), asynchronous",
-    "Description_JP": "256ビットFIFO（64×4、非同期）",
+    "Description": "256-bit asynchronous FIFO (64x4) without an output-enable pin",
+    "Description_JP": "256ビット非同期FIFO（64×4、出力許可端子なし）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
@@ -1554,8 +1554,8 @@
   {
     "PartNumber": "74x246",
     "Category": "09_registers",
-    "Description": "Octal bus transceiver, inverting, 3-state outputs",
-    "Description_JP": "8ビットバストランシーバ（反転、3状態出力）",
+    "Description": "BCD-to-seven-segment decoder/driver with active-low open-collector outputs (e.g., SN74246N)",
+    "Description_JP": "BCD→7セグメントデコーダ／ドライバ（負論理オープンコレクタ出力、例 SN74246N）",
     "Rarity": "Normal+"
   },
   {
@@ -1638,8 +1638,8 @@
   {
     "PartNumber": "74x261",
     "Category": "10_arithmetic",
-    "Description": "2-bit by 4-bit parallel binary multiplier",
-    "Description_JP": "2ビット×4ビット並列バイナリ乗算器",
+    "Description": "2x4-bit parallel binary multiplier with latched partial-product outputs and inverted MSB (e.g., SN74LS261N)",
+    "Description_JP": "2×4ビット並列2進乗算器（部分積をラッチし最上位ビットを反転出力、例 SN74LS261N）",
     "Rarity": "VeryNerd(UR)"
   },
   {
@@ -1659,8 +1659,8 @@
   {
     "PartNumber": "74x265",
     "Category": "04_xor_xnor_gates",
-    "Description": "Quad 2-input exclusive-NOR gate",
-    "Description_JP": "4回路2入力XNORゲート",
+    "Description": "Dual buffer/inverter and dual 2-input AND/NAND pairs",
+    "Description_JP": "バッファ／インバータ2組と2入力AND／NAND 2組（相補出力）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
@@ -1694,8 +1694,8 @@
   {
     "PartNumber": "74x274",
     "Category": "05_flipflops_latches",
-    "Description": "Octal D-type flip-flop",
-    "Description_JP": "8ビットD型フリップフロップ",
+    "Description": "4x4-bit parallel binary multiplier with an 8-bit three-state product output (e.g., SN74S274N)",
+    "Description_JP": "4×4ビット並列2進乗算器（積は8ビット3状態出力、例 SN74S274N）",
     "Rarity": "Maniac(SR+)"
   },
   {
@@ -1778,8 +1778,8 @@
   {
     "PartNumber": "74x293",
     "Category": "08_counters",
-    "Description": "4-bit binary counter, up/down, separate clocks",
-    "Description_JP": "4ビットバイナリカウンタ（アップ/ダウン、独立クロック）",
+    "Description": "4-bit binary ripple counter with divide-by-2 and divide-by-8 sections (e.g., SN74LS293N)",
+    "Description_JP": "4ビット2進リップルカウンタ（2分周段と8分周段、例 SN74LS293N）",
     "Rarity": "Rare"
   },
   {
@@ -1792,8 +1792,8 @@
   {
     "PartNumber": "74x295",
     "Category": "09_registers",
-    "Description": "Quad 2-bit bidirectional universal shift register",
-    "Description_JP": "4回路2ビット双方向ユニバーサルシフトレジスタ",
+    "Description": "4-bit falling-edge-triggered shift register with parallel load and three-state outputs (e.g., SN74LS295BN)",
+    "Description_JP": "立ち下がりで動作する4ビットシフトレジスタ（並列ロード、3状態出力、例 SN74LS295BN）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
@@ -1862,8 +1862,8 @@
   {
     "PartNumber": "74x306",
     "Category": "15_interfaces_links",
-    "Description": "8-bit LV-TTL to GTL+ bus transceiver, three-state and open-collector",
-    "Description_JP": "8ビットLV-TTL⇔GTL+バストランシーバ、3状態/オープンコレクタ",
+    "Description": "8-bit LVTTL/GTLP bus transceiver, push-pull LVTTL and open-drain GTLP outputs",
+    "Description_JP": "8ビットLVTTL⇔GTLPバストランシーバ（LVTTL側プッシュプル、GTLP側オープンドレイン）",
     "Rarity": "VeryNerd(UR)"
   },
   {
@@ -2023,8 +2023,8 @@
   {
     "PartNumber": "74x334",
     "Category": "13_programmable_logic",
-    "Description": "PLA (12 inputs, 32 terms, 6 outputs), three-state",
-    "Description_JP": "PLA（12入力・32項・6出力）、3状態",
+    "Description": "Combinational PLA (12 inputs, 32 product terms, 6 outputs), selectable polarity, three-state outputs",
+    "Description_JP": "組合せ型PLA（12入力・32積項・6出力、出力極性選択、3状態出力）",
     "Rarity": "VeryNerd(UR)"
   },
   {
@@ -2037,8 +2037,8 @@
   {
     "PartNumber": "74x336",
     "Category": "13_programmable_logic",
-    "Description": "PLA (12 inputs, 32 terms, 6 outputs), open-collector",
-    "Description_JP": "PLA（12入力・32項・6出力）、オープンコレクタ",
+    "Description": "Combinational PLA (12 inputs, 32 product terms, 6 outputs), selectable polarity, open-collector outputs",
+    "Description_JP": "組合せ型PLA（12入力・32積項・6出力、出力極性選択、オープンコレクタ出力）",
     "Rarity": "VeryNerd(UR)"
   },
   {
@@ -2282,8 +2282,8 @@
   {
     "PartNumber": "74x383",
     "Category": "09_registers",
-    "Description": "8-bit register, open-collector outputs",
-    "Description_JP": "8ビットレジスタ、オープンコレクタ出力",
+    "Description": "8-bit register with clock enable, non-inverting open-collector outputs",
+    "Description_JP": "クロック許可付き8ビットレジスタ（非反転、オープンコレクタ出力）",
     "Rarity": "Rare"
   },
   {
@@ -2387,8 +2387,8 @@
   {
     "PartNumber": "74x405",
     "Category": "06_encoders_decoders",
-    "Description": "3-to-8 line decoder (equivalent to Intel 8205)",
-    "Description_JP": "3入力8出力デコーダ（Intel 8205相当）",
+    "Description": "3-to-8 line binary decoder (UCY74S405N)",
+    "Description_JP": "3入力8出力バイナリデコーダ（UCY74S405N）",
     "Rarity": "Rare"
   },
   {
@@ -2436,8 +2436,8 @@
   {
     "PartNumber": "74x414",
     "Category": "14_system_controllers_timing",
-    "Description": "Interrupt priority controller for Intel 8080 (8214 equivalent)",
-    "Description_JP": "Intel 8080用割込み優先度コントローラ（8214相当）",
+    "Description": "Eight-level interrupt priority controller (UCY74S414N)",
+    "Description_JP": "8段階の割込み優先度コントローラ（UCY74S414N）",
     "Rarity": "VeryNerd(UR)"
   },
   {
@@ -2856,36 +2856,36 @@
   {
     "PartNumber": "74x518",
     "Category": "16_analog_mixed_signal",
-    "Description": "8-bit comparator, inverting output, 20 kΩ pull-up, open-collector",
-    "Description_JP": "8ビットコンパレータ（反転出力、20kΩプルアップ、オープンコレクタ）",
+    "Description": "8-bit equality comparator, active-high open-collector match output, 20 kohm pull-ups on Q inputs (e.g., SN74ALS518N)",
+    "Description_JP": "8ビット一致比較器（一致で出力を解放し外付けプルアップでH、オープンコレクタ出力、Q入力に20 kΩプルアップ内蔵、例 SN74ALS518N）",
     "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x519",
     "Category": "16_analog_mixed_signal",
-    "Description": "8-bit comparator, open-collector",
-    "Description_JP": "8ビットコンパレータ（オープンコレクタ）",
+    "Description": "8-bit equality comparator, active-high open-collector match output, no Q-input pull-ups (e.g., SN74ALS519N)",
+    "Description_JP": "8ビット一致比較器（一致で出力を解放し外付けプルアップでH、オープンコレクタ出力、Q入力にプルアップなし、例 SN74ALS519N）",
     "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x520",
     "Category": "16_analog_mixed_signal",
-    "Description": "8-bit comparator, inverting output, 20 kΩ pull-up",
-    "Description_JP": "8ビットコンパレータ（反転出力、20kΩプルアップ）",
+    "Description": "8-bit equality comparator, active-low totem-pole match output, 20 kohm pull-ups on Q inputs (e.g., SN74ALS520N)",
+    "Description_JP": "8ビット一致比較器（一致でL、トーテムポール出力、Q入力に20 kΩプルアップ内蔵、例 SN74ALS520N）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x521",
     "Category": "16_analog_mixed_signal",
-    "Description": "8-bit comparator, inverting output",
-    "Description_JP": "8ビットコンパレータ（反転出力）",
+    "Description": "8-bit equality comparator, active-low totem-pole match output, no Q-input pull-ups (e.g., SN74ALS521N)",
+    "Description_JP": "8ビット一致比較器（一致でL、トーテムポール出力、Q入力にプルアップなし、例 SN74ALS521N）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x522",
     "Category": "16_analog_mixed_signal",
-    "Description": "8-bit comparator, inverting output, 20 kΩ pull-up, open-collector",
-    "Description_JP": "8ビットコンパレータ（反転出力、20kΩプルアップ、オープンコレクタ）",
+    "Description": "8-bit equality comparator, active-low open-collector match output, 20 kohm pull-ups on Q inputs (e.g., SN74ALS522N)",
+    "Description_JP": "8ビット一致比較器（一致でL、オープンコレクタ出力、Q入力に20 kΩプルアップ内蔵、例 SN74ALS522N）",
     "Rarity": "SuperRare"
   },
   {
@@ -2947,8 +2947,8 @@
   {
     "PartNumber": "74x534",
     "Category": "05_flipflops_latches",
-    "Description": "Octal D-type transparent latch, 3-state outputs",
-    "Description_JP": "8ビットD型トランスペアレントラッチ（3状態出力）",
+    "Description": "Octal rising-edge-triggered D flip-flop with inverting three-state outputs (e.g., CD74HC534E)",
+    "Description_JP": "立ち上がりエッジトリガD型フリップフロップ8回路（反転3状態出力、例 CD74HC534E）",
     "Rarity": "Rare"
   },
   {
@@ -3080,15 +3080,15 @@
   {
     "PartNumber": "74x557",
     "Category": "10_arithmetic",
-    "Description": "8-bit by 8-bit multiplier, three-state",
-    "Description_JP": "8×8ビット乗算器（3状態）",
+    "Description": "8x8-bit multiplier with a 16-bit transparent latch, three-state outputs",
+    "Description_JP": "8×8ビット乗算器（16ビット透過ラッチ付き、3状態出力）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x558",
     "Category": "10_arithmetic",
-    "Description": "8-bit by 8-bit multiplier, three-state",
-    "Description_JP": "8×8ビット乗算器（3状態）",
+    "Description": "8x8-bit multiplier with separate signed and unsigned rounding inputs, three-state outputs",
+    "Description_JP": "8×8ビット乗算器（符号付き・符号なしの丸め入力を分離、3状態出力）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
@@ -3248,8 +3248,8 @@
   {
     "PartNumber": "74x589",
     "Category": "05_flipflops_latches",
-    "Description": "8-bit shift register with input latch, three-state",
-    "Description_JP": "8ビットシフトレジスタ（入力ラッチ付き、3状態）",
+    "Description": "8-bit parallel-in, serial-out shift register with a rising-edge input register and three-state output (e.g., SN74LS589N)",
+    "Description_JP": "8ビット並列入力・直列出力シフトレジスタ（立ち上がりで入力を記録、3状態出力、例 SN74LS589N）",
     "Rarity": "Rare"
   },
   {
@@ -3283,22 +3283,22 @@
   {
     "PartNumber": "74x594",
     "Category": "05_flipflops_latches",
-    "Description": "8-bit shift registers, serial-in, parallel-out, output latches, buffered",
-    "Description_JP": "8ビットシフトレジスタ（シリアル入力/パラレル出力、出力ラッチ、バッファ付き）",
+    "Description": "8-bit serial-in shift register with buffered parallel outputs and separate clears for shift and storage registers (e.g., SN74LS594N)",
+    "Description_JP": "8ビット直列入力シフトレジスタ（バッファ付き並列出力、シフト部と出力レジスタを個別にクリア、例 SN74LS594N）",
     "Rarity": "Normal+"
   },
   {
     "PartNumber": "74x595",
     "Category": "05_flipflops_latches",
-    "Description": "8-bit serial-in/serial or parallel-out shift register with output latches",
-    "Description_JP": "8ビット出力ラッチ付きシフトレジスタ / 8ビットシリアル入力/シリアルまたはパラレル出力シフトレジスタ（出力ラッチ付き）",
+    "Description": "8-bit serial-in shift register with serial output and a separately clocked three-state parallel output register (e.g., SN74HC595N)",
+    "Description_JP": "8ビット直列入力シフトレジスタ（直列出力と独立クロックの3状態並列出力レジスタ、例 SN74HC595N）",
     "Rarity": "Commons"
   },
   {
     "PartNumber": "74x596",
     "Category": "05_flipflops_latches",
-    "Description": "8-bit shift registers, serial-in, parallel-out, output latches, open-collector",
-    "Description_JP": "8ビットシフトレジスタ（シリアル入力/パラレル出力、出力ラッチ、オープンコレクタ）",
+    "Description": "8-bit serial-in shift register with an output register, open-collector parallel outputs and output enable (e.g., SN74LS596N)",
+    "Description_JP": "8ビット直列入力シフトレジスタ（出力レジスタ、オープンコレクタ並列出力、出力許可付き、例 SN74LS596N）",
     "Rarity": "Rare"
   },
   {
@@ -3311,15 +3311,15 @@
   {
     "PartNumber": "74x598",
     "Category": "05_flipflops_latches",
-    "Description": "8-bit shift register, selectable parallel-in/out, input latches, three-state",
-    "Description_JP": "8ビットシフトレジスタ（選択可能な並列入出力、入力ラッチ、3状態）",
+    "Description": "8-bit shift register with a rising-edge input register, selectable serial inputs and three-state parallel I/O (e.g., SN74LS598N)",
+    "Description_JP": "8ビットシフトレジスタ（立ち上がりで入力を記録、直列入力の選択と3状態並列入出力、例 SN74LS598N）",
     "Rarity": "Normal+"
   },
   {
     "PartNumber": "74x599",
     "Category": "05_flipflops_latches",
-    "Description": "8-bit shift registers, serial-in, parallel-out, output latches, open-collector",
-    "Description_JP": "8ビットシフトレジスタ（シリアル入力/パラレル出力、出力ラッチ、オープンコレクタ）",
+    "Description": "8-bit serial-in shift register with open-collector parallel outputs and separate clears for shift and storage registers (e.g., SN74LS599N)",
+    "Description_JP": "8ビット直列入力シフトレジスタ（オープンコレクタ並列出力、シフト部と出力レジスタを個別にクリア、例 SN74LS599N）",
     "Rarity": "Rare"
   },
   {
@@ -3353,29 +3353,29 @@
   {
     "PartNumber": "74x604",
     "Category": "07_data_selectors_mux_demux",
-    "Description": "Octal 2-input multiplexer with latch, high-speed, three-state",
-    "Description_JP": "8ビット2入力MUX＋ラッチ（高速、3状態）",
+    "Description": "High-speed 8-bit 2-to-1 multiplexer with two rising-edge input registers and three-state outputs (e.g., SN74LS604N)",
+    "Description_JP": "8ビット2入力マルチプレクサ（立ち上がりで記録する入力レジスタ2組、高速型、3状態出力、例 SN74LS604N）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x605",
     "Category": "07_data_selectors_mux_demux",
-    "Description": "Octal 2-input multiplexer with latch, high-speed, open-collector",
-    "Description_JP": "8ビット2入力MUX＋ラッチ（高速、オープンコレクタ）",
+    "Description": "High-speed 8-bit 2-to-1 multiplexer with two rising-edge input registers and open-collector outputs (e.g., SN74LS605N)",
+    "Description_JP": "8ビット2入力マルチプレクサ（立ち上がりで記録する入力レジスタ2組、高速型、オープンコレクタ出力、例 SN74LS605N）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x606",
     "Category": "07_data_selectors_mux_demux",
-    "Description": "Octal 2-input multiplexer with latch, glitch-free, three-state",
-    "Description_JP": "8ビット2入力MUX＋ラッチ（グリッチ低減、3状態）",
+    "Description": "Glitch-suppressed 8-bit 2-to-1 multiplexer with two rising-edge input registers and three-state outputs (e.g., SN74LS606N)",
+    "Description_JP": "8ビット2入力マルチプレクサ（立ち上がりで記録する入力レジスタ2組、グリッチ抑制型、3状態出力、例 SN74LS606N）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x607",
     "Category": "07_data_selectors_mux_demux",
-    "Description": "Octal 2-input multiplexer with latch, glitch-free, open-collector",
-    "Description_JP": "8ビット2入力MUX＋ラッチ（グリッチ低減、オープンコレクタ）",
+    "Description": "Glitch-suppressed 8-bit 2-to-1 multiplexer with two rising-edge input registers and open-collector outputs (e.g., SN74LS607N)",
+    "Description_JP": "8ビット2入力マルチプレクサ（立ち上がりで記録する入力レジスタ2組、グリッチ抑制型、オープンコレクタ出力、例 SN74LS607N）",
     "Rarity": "Rare"
   },
   {
@@ -3626,29 +3626,29 @@
   {
     "PartNumber": "74x646",
     "Category": "07_data_selectors_mux_demux",
-    "Description": "Octal bus transceiver/latch/multiplexer, non-inverting, three-state",
-    "Description_JP": "8ビット・バス・トランシーバ/ラッチ/MUX（非反転、3状態）",
+    "Description": "Non-inverting 8-bit bus transceiver, direct path or rising-edge register, three-state outputs (e.g., TC74HC646P)",
+    "Description_JP": "8ビットバストランシーバ（入力値と立ち上がりで記録した値を選択、非反転、3状態出力、例 TC74HC646P）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x647",
     "Category": "07_data_selectors_mux_demux",
-    "Description": "Octal bus transceiver/latch/multiplexer, non-inverting, open-collector",
-    "Description_JP": "8ビット・バス・トランシーバ/ラッチ/MUX（非反転、オープンコレクタ）",
+    "Description": "Non-inverting 8-bit bus transceiver, direct path or rising-edge register, open-collector outputs (e.g., SN74ALS647NT)",
+    "Description_JP": "8ビットバストランシーバ（入力値と立ち上がりで記録した値を選択、非反転、オープンコレクタ出力、例 SN74ALS647NT）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x648",
     "Category": "07_data_selectors_mux_demux",
-    "Description": "Octal bus transceiver/latch/multiplexer, inverting, three-state",
-    "Description_JP": "8ビット・バス・トランシーバ/ラッチ/MUX（反転、3状態）",
+    "Description": "Inverting 8-bit bus transceiver, direct path or rising-edge register, three-state outputs (e.g., SN74ALS648ANT)",
+    "Description_JP": "8ビットバストランシーバ（入力値と立ち上がりで記録した値を選択、反転、3状態出力、例 SN74ALS648ANT）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x649",
     "Category": "07_data_selectors_mux_demux",
-    "Description": "Octal bus transceiver/latch/multiplexer, inverting, open-collector",
-    "Description_JP": "8ビット・バス・トランシーバ/ラッチ/MUX（反転、オープンコレクタ）",
+    "Description": "Inverting 8-bit bus transceiver, direct path or rising-edge register, open-collector outputs (e.g., SN74ALS649NT)",
+    "Description_JP": "8ビットバストランシーバ（入力値と立ち上がりで記録した値を選択、反転、オープンコレクタ出力、例 SN74ALS649NT）",
     "Rarity": "Rare"
   },
   {
@@ -3703,29 +3703,29 @@
   {
     "PartNumber": "74x658",
     "Category": "09_registers",
-    "Description": "Octal bus transceiver with parity, inverting, three-state",
-    "Description_JP": "8ビット・バス・トランシーバ（パリティ付、反転、3状態）",
+    "Description": "Inverting 8-bit bus transceiver with parity and separate enables for each direction, three-state outputs",
+    "Description_JP": "8ビット・バス・トランシーバ（パリティ付き、方向別の許可入力、反転、3状態出力）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x659",
     "Category": "09_registers",
-    "Description": "Octal bus transceiver with parity, non-inverting, three-state",
-    "Description_JP": "8ビット・バス・トランシーバ（パリティ付、非反転、3状態）",
+    "Description": "Non-inverting 8-bit bus transceiver with parity and separate enables for each direction, three-state outputs",
+    "Description_JP": "8ビット・バス・トランシーバ（パリティ付き、方向別の許可入力、非反転、3状態出力）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x664",
     "Category": "09_registers",
-    "Description": "Octal bus transceiver with parity, inverting, three-state",
-    "Description_JP": "8ビット・バス・トランシーバ（パリティ付、反転、3状態）",
+    "Description": "Inverting 8-bit bus transceiver with parity, direction and output-enable inputs, three-state outputs",
+    "Description_JP": "8ビット・バス・トランシーバ（パリティ付き、方向指定と出力許可、反転、3状態出力）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x665",
     "Category": "09_registers",
-    "Description": "Octal bus transceiver with parity, non-inverting, three-state",
-    "Description_JP": "8ビット・バス・トランシーバ（パリティ付、非反転、3状態）",
+    "Description": "Non-inverting 8-bit bus transceiver with parity, direction and output-enable inputs, three-state outputs",
+    "Description_JP": "8ビット・バス・トランシーバ（パリティ付き、方向指定と出力許可、非反転、3状態出力）",
     "Rarity": "Rare"
   },
   {
@@ -3766,15 +3766,15 @@
   {
     "PartNumber": "74x671",
     "Category": "07_data_selectors_mux_demux",
-    "Description": "4-bit bidirectional shift register/latch/multiplexer, direct clear, three-state",
-    "Description_JP": "4ビット双方向シフトレジスタ/ラッチ/MUX（直接クリア、3状態）",
+    "Description": "4-bit universal shift register with asynchronous shift clear, storage register and multiplexed three-state outputs (e.g., SN74LS671N)",
+    "Description_JP": "4ビット双方向シフトレジスタ（シフト部は非同期クリア、保存レジスタと出力切替付き、3状態出力、例 SN74LS671N）",
     "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x672",
     "Category": "07_data_selectors_mux_demux",
-    "Description": "4-bit bidirectional shift register/latch/multiplexer, synchronous clear, three-state",
-    "Description_JP": "4ビット双方向シフトレジスタ/ラッチ/MUX（同期クリア、3状態）",
+    "Description": "4-bit universal shift register with synchronous shift clear, storage register and multiplexed three-state outputs (e.g., SN74LS672N)",
+    "Description_JP": "4ビット双方向シフトレジスタ（シフト部は同期クリア、保存レジスタと出力切替付き、3状態出力、例 SN74LS672N）",
     "Rarity": "SuperRare"
   },
   {
@@ -3822,15 +3822,15 @@
   {
     "PartNumber": "74x679",
     "Category": "05_flipflops_latches",
-    "Description": "12-bit address comparator with latch",
-    "Description_JP": "12ビット・アドレス・コンパレータ（ラッチ付）",
+    "Description": "12-bit address comparator with active-low enable (SN74ALS679N product preview)",
+    "Description_JP": "12ビットアドレス比較器（Lで有効な許可入力、例 SN74ALS679N 製品予告版）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x680",
     "Category": "16_analog_mixed_signal",
-    "Description": "12-bit address comparator with enable",
-    "Description_JP": "12ビット・アドレス・コンパレータ（イネーブル付）",
+    "Description": "12-bit address comparator with a transparent output latch (SN74ALS680N product preview)",
+    "Description_JP": "12ビットアドレス比較器（比較結果を保持する透過ラッチ付き、例 SN74ALS680N 製品予告版）",
     "Rarity": "Rare"
   },
   {
@@ -3885,43 +3885,43 @@
   {
     "PartNumber": "74x688",
     "Category": "16_analog_mixed_signal",
-    "Description": "8-bit magnitude comparator, equality",
-    "Description_JP": "8ビットマグニチュードコンパレータ（等価判定）",
+    "Description": "8-bit equality comparator, enable and active-low match",
+    "Description_JP": "8ビット一致比較器（許可入力付き、一致でL）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x689",
     "Category": "16_analog_mixed_signal",
-    "Description": "8-bit magnitude comparator, enable, open-collector",
-    "Description_JP": "8ビット大小比較器（イネーブル付、オープンコレクタ）",
+    "Description": "8-bit equality comparator with enable and active-low open-collector match output (e.g., SN74ALS689N)",
+    "Description_JP": "8ビット一致比較器（許可入力付き、一致でLのオープンコレクタ出力、例 SN74ALS689N）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x690",
     "Category": "07_data_selectors_mux_demux",
-    "Description": "4-bit decimal counter/latch/multiplexer, asynchronous clear, three-state",
-    "Description_JP": "4ビット10進カウンタ/ラッチ/MUX（非同期クリア、3状態）",
+    "Description": "4-bit synchronous decade counter with asynchronous clear, rising-edge storage register and multiplexed three-state outputs (e.g., SN74LS690N)",
+    "Description_JP": "4ビット同期式10進カウンタ（非同期クリア、立ち上がりで記録する保存レジスタ付き、計数値と保存値を切替、3状態出力、例 SN74LS690N）",
     "Rarity": "Normal+"
   },
   {
     "PartNumber": "74x691",
     "Category": "07_data_selectors_mux_demux",
-    "Description": "4-bit binary counter/latch/multiplexer, asynchronous clear, three-state",
-    "Description_JP": "4ビットバイナリ・カウンタ/ラッチ/MUX（非同期クリア、3状態）",
+    "Description": "4-bit synchronous binary counter with asynchronous clear, rising-edge storage register and multiplexed three-state outputs (e.g., SN74LS691N)",
+    "Description_JP": "4ビット同期式2進カウンタ（非同期クリア、立ち上がりで記録する保存レジスタ付き、計数値と保存値を切替、3状態出力、例 SN74LS691N）",
     "Rarity": "Normal+"
   },
   {
     "PartNumber": "74x692",
     "Category": "07_data_selectors_mux_demux",
-    "Description": "4-bit decimal counter/latch/multiplexer, synchronous clear, three-state",
-    "Description_JP": "4ビット10進カウンタ/ラッチ/MUX（同期クリア、3状態）",
+    "Description": "4-bit synchronous decade counter with synchronous clear, rising-edge storage register and multiplexed three-state outputs (e.g., SN74LS692N)",
+    "Description_JP": "4ビット同期式10進カウンタ（同期クリア、立ち上がりで記録する保存レジスタ付き、計数値と保存値を切替、3状態出力、例 SN74LS692N）",
     "Rarity": "Normal+"
   },
   {
     "PartNumber": "74x693",
     "Category": "07_data_selectors_mux_demux",
-    "Description": "4-bit binary counter/latch/multiplexer, synchronous clear, three-state",
-    "Description_JP": "4ビットバイナリ・カウンタ/ラッチ/MUX（同期クリア、3状態）",
+    "Description": "4-bit synchronous binary counter with synchronous clear, rising-edge storage register and multiplexed three-state outputs (e.g., SN74LS693N)",
+    "Description_JP": "4ビット同期式2進カウンタ（同期クリア、立ち上がりで記録する保存レジスタ付き、計数値と保存値を切替、3状態出力、例 SN74LS693N）",
     "Rarity": "Normal+"
   },
   {
@@ -3969,8 +3969,8 @@
   {
     "PartNumber": "74x700",
     "Category": "12_memory_storage",
-    "Description": "Octal dRAM driver, inverting",
-    "Description_JP": "8ビットDRAMドライバ（反転）",
+    "Description": "Inverting octal DRAM driver, complementary enables, three-state outputs",
+    "Description_JP": "8ビットDRAMドライバ（反転、許可入力は相補極性、3状態出力）",
     "Rarity": "Rare"
   },
   {
@@ -3983,8 +3983,8 @@
   {
     "PartNumber": "74x702",
     "Category": "09_registers",
-    "Description": "8-bit registered read-back transceiver",
-    "Description_JP": "8ビット 登録型リードバック トランシーバ",
+    "Description": "8-bit bidirectional transceiver with latches and readback",
+    "Description_JP": "8ビット双方向トランシーバ（ラッチ付き、リードバック対応）",
     "Rarity": "SuperRare"
   },
   {
@@ -4053,8 +4053,8 @@
   {
     "PartNumber": "74x723",
     "Category": "12_memory_storage",
-    "Description": "576-bit FIFO memory (64×9)",
-    "Description_JP": "576ビットFIFOメモリ（64×9）",
+    "Description": "Quad 3-to-1 multiplexer with selectable polarity and three-state outputs (e.g., Signetics N74F723N)",
+    "Description_JP": "3入力マルチプレクサ4回路（極性選択、3状態出力、例 Signetics N74F723N）",
     "Rarity": "SuperRare"
   },
   {
@@ -4067,22 +4067,22 @@
   {
     "PartNumber": "74x725",
     "Category": "12_memory_storage",
-    "Description": "4608-bit FIFO memory (512×9)",
-    "Description_JP": "4608ビットFIFOメモリ（512×9）",
+    "Description": "Quad non-inverting 4-to-1 multiplexer with common select inputs (e.g., Signetics N74F725N)",
+    "Description_JP": "非反転4入力マルチプレクサ4回路（選択入力共通、例 Signetics N74F725N）",
     "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x730",
     "Category": "12_memory_storage",
-    "Description": "Octal dRAM driver, inverting",
-    "Description_JP": "8ビットDRAMドライバ（反転）",
+    "Description": "Inverting octal DRAM driver, two active-low enables, three-state outputs",
+    "Description_JP": "8ビットDRAMドライバ（反転、許可入力は両方ともLで有効、3状態出力）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x731",
     "Category": "12_memory_storage",
-    "Description": "Octal dRAM driver, non-inverting",
-    "Description_JP": "8ビットDRAMドライバ（非反転）",
+    "Description": "Non-inverting octal DRAM driver, complementary enables, three-state outputs",
+    "Description_JP": "8ビットDRAMドライバ（非反転、許可入力は相補極性、3状態出力）",
     "Rarity": "Rare"
   },
   {
@@ -4102,8 +4102,8 @@
   {
     "PartNumber": "74x734",
     "Category": "12_memory_storage",
-    "Description": "Octal dRAM driver, non-inverting",
-    "Description_JP": "8ビットDRAMドライバ（非反転）",
+    "Description": "Non-inverting octal DRAM driver, two active-low enables, three-state outputs",
+    "Description_JP": "8ビットDRAMドライバ（非反転、許可入力は両方ともLで有効、3状態出力）",
     "Rarity": "Rare"
   },
   {
@@ -4144,15 +4144,15 @@
   {
     "PartNumber": "74x764",
     "Category": "12_memory_storage",
-    "Description": "Dual-port dRAM controller",
-    "Description_JP": "デュアルポートDRAMコントローラ",
+    "Description": "Dual-port DRAM controller with an 18-bit address input latch",
+    "Description_JP": "デュアルポートDRAMコントローラ（18ビットアドレス入力ラッチ付き）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x765",
     "Category": "05_flipflops_latches",
-    "Description": "Dual-port dRAM controller with address latch",
-    "Description_JP": "デュアルポートDRAMコントローラ（アドレスラッチ付）",
+    "Description": "Dual-port DRAM controller without an address input latch",
+    "Description_JP": "デュアルポートDRAMコントローラ（アドレス入力ラッチなし）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
@@ -4277,15 +4277,15 @@
   {
     "PartNumber": "74x804",
     "Category": "01_buffers_inverters",
-    "Description": "Octal buffer/line driver, 3-state outputs",
-    "Description_JP": "8ビットバッファ/ラインドライバ（3状態出力）",
+    "Description": "Hex 2-input NAND driver (AS804B, ALS804A)",
+    "Description_JP": "6回路2入力NANDドライバ（AS804B・ALS804A）",
     "Rarity": "Normal+"
   },
   {
     "PartNumber": "74x808",
     "Category": "09_registers",
-    "Description": "Bidirectional 8-bit bus driver, 3-state outputs",
-    "Description_JP": "双方向8ビットバスドライバ（3状態出力）",
+    "Description": "Six independent 2-input AND drivers (e.g., SN74ALS808AN)",
+    "Description_JP": "2入力ANDドライバ6回路（例 SN74ALS808AN）",
     "Rarity": "Normal+"
   },
   {
@@ -4361,8 +4361,8 @@
   {
     "PartNumber": "74x832",
     "Category": "09_registers",
-    "Description": "Octal bus driver, 3-state outputs",
-    "Description_JP": "8ビットバスドライバ（3状態出力）",
+    "Description": "Six independent 2-input OR drivers (SN74ALS832AN product preview)",
+    "Description_JP": "2入力ORドライバ6回路（例 SN74ALS832AN 製品予告版）",
     "Rarity": "Normal+"
   },
   {
@@ -4403,43 +4403,43 @@
   {
     "PartNumber": "74x841",
     "Category": "05_flipflops_latches",
-    "Description": "10-bit D-type flip-flop",
-    "Description_JP": "10ビットD型フリップフロップ",
+    "Description": "10-bit transparent D latch with non-inverting inputs and three-state outputs (e.g., SN74ALS841NT)",
+    "Description_JP": "10ビット透過Dラッチ（非反転入力、3状態出力、例 SN74ALS841NT）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x842",
     "Category": "05_flipflops_latches",
-    "Description": "10-bit D-type flip-flop, inverting inputs",
-    "Description_JP": "10ビットD型フリップフロップ（反転入力）",
+    "Description": "10-bit transparent D latch with inverting inputs and three-state outputs (e.g., SN74ALS842NT)",
+    "Description_JP": "10ビット透過Dラッチ（反転入力、3状態出力、例 SN74ALS842NT）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x843",
     "Category": "05_flipflops_latches",
-    "Description": "9-bit D flip-flops, clear and set inputs",
-    "Description_JP": "9ビットD型フリップフロップ（CLR/SET入力付）",
+    "Description": "9-bit transparent D latch with non-inverting inputs, preset, clear and three-state outputs (e.g., SN74ALS843NT)",
+    "Description_JP": "9ビット透過Dラッチ（非反転入力、プリセット・クリア付き、3状態出力、例 SN74ALS843NT）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x844",
     "Category": "05_flipflops_latches",
-    "Description": "9-bit D flip-flops, clear and set inputs, inverting inputs",
-    "Description_JP": "9ビットD型フリップフロップ（CLR/SET入力、反転入力）",
+    "Description": "9-bit transparent D latch with inverting inputs, preset, clear and three-state outputs (e.g., SN74ALS844NT)",
+    "Description_JP": "9ビット透過Dラッチ（反転入力、プリセット・クリア付き、3状態出力、例 SN74ALS844NT）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x845",
     "Category": "05_flipflops_latches",
-    "Description": "8-bit D flip-flops, clear and set inputs",
-    "Description_JP": "8ビットD型フリップフロップ（CLR/SET入力付）",
+    "Description": "8-bit transparent D latch with non-inverting inputs, preset, clear and three-state outputs (e.g., SN74ALS845NT)",
+    "Description_JP": "8ビット透過Dラッチ（非反転入力、プリセット・クリア付き、3状態出力、例 SN74ALS845NT）",
     "Rarity": "Maniac(SR+)"
   },
   {
     "PartNumber": "74x846",
     "Category": "05_flipflops_latches",
-    "Description": "8-bit D flip-flops, clear and set inputs, inverting inputs",
-    "Description_JP": "8ビットD型フリップフロップ（CLR/SET入力、反転入力）",
+    "Description": "8-bit transparent D latch with inverting inputs, preset, clear and three-state outputs (e.g., SN74ALS846NT)",
+    "Description_JP": "8ビット透過Dラッチ（反転入力、プリセット・クリア付き、3状態出力、例 SN74ALS846NT）",
     "Rarity": "Maniac(SR+)"
   },
   {
@@ -4571,15 +4571,15 @@
   {
     "PartNumber": "74x874",
     "Category": "05_flipflops_latches",
-    "Description": "dual 4-bit edge-triggered D flip-flops with clear",
-    "Description_JP": "エッジトリガD-FF×2（クリア付）",
+    "Description": "Dual 4-bit rising-edge-triggered D register with asynchronous clear and non-inverting three-state outputs (e.g., SN74AS874NT)",
+    "Description_JP": "4ビットD型レジスタ2組（立ち上がりエッジトリガ、非同期クリア、非反転3状態出力、例 SN74AS874NT）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x876",
     "Category": "05_flipflops_latches",
-    "Description": "dual 4-bit edge-triggered D flip-flops with set, inverting outputs",
-    "Description_JP": "エッジトリガD-FF×2（セット付、反転出力）",
+    "Description": "Dual 4-bit rising-edge-triggered D register with asynchronous preset and inverting three-state outputs (e.g., SN74AS876NT)",
+    "Description_JP": "4ビットD型レジスタ2組（立ち上がりエッジトリガ、非同期プリセット、反転3状態出力、例 SN74AS876NT）",
     "Rarity": "SuperRare"
   },
   {
@@ -4592,22 +4592,22 @@
   {
     "PartNumber": "74x878",
     "Category": "05_flipflops_latches",
-    "Description": "dual 4-bit D-type flip-flop, synchronous clear, non-inverting outputs",
-    "Description_JP": "D型FF×2（同期クリア、非反転出力）",
+    "Description": "Dual 4-bit rising-edge-triggered D register with synchronous clear and non-inverting three-state outputs (e.g., SN74AS878NT)",
+    "Description_JP": "4ビットD型レジスタ2組（立ち上がりエッジトリガ、同期クリア、非反転3状態出力、例 SN74AS878NT）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x879",
     "Category": "05_flipflops_latches",
-    "Description": "dual 4-bit D-type flip-flop, synchronous clear, inverting outputs",
-    "Description_JP": "D型FF×2（同期クリア、反転出力）",
+    "Description": "Dual 4-bit rising-edge-triggered D register with synchronous clear and inverting three-state outputs (e.g., SN74AS879NT)",
+    "Description_JP": "4ビットD型レジスタ2組（立ち上がりエッジトリガ、同期クリア、反転3状態出力、例 SN74AS879NT）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x880",
     "Category": "05_flipflops_latches",
-    "Description": "dual 4-bit transparent latch with clear, inverting outputs",
-    "Description_JP": "透過ラッチ×2（クリア付、反転出力）",
+    "Description": "Dual 4-bit transparent D latch with asynchronous preset and inverting three-state outputs (e.g., SN74AS880NT)",
+    "Description_JP": "4ビット透過Dラッチ2組（非同期プリセット付き、反転3状態出力、例 SN74AS880NT）",
     "Rarity": "SuperRare"
   },
   {
@@ -4865,8 +4865,8 @@
   {
     "PartNumber": "74x979",
     "Category": "15_interfaces_links",
-    "Description": "9-bit registered transceiver with parity generator/checker for FutureBus",
-    "Description_JP": "FutureBus向け 9ビット 登録型トランシーバ（パリティ生成/検出器付）",
+    "Description": "9-bit BTL transceiver with transparent latches and parity generation/checking for Futurebus+",
+    "Description_JP": "Futurebus+向け9ビットBTLトランシーバ（透過ラッチ、パリティ生成・検査機能付き）",
     "Rarity": "VeryNerd(UR)"
   },
   {

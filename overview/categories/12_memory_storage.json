@@ -37,8 +37,8 @@
   },
   {
     "PartNumber": "74x186",
-    "Description": "512-bit ROM (64x8), open-collector outputs",
-    "Description_JP": "512ビットROM（64×8、オープンコレクタ出力）",
+    "Description": "512-bit PROM (64x8) with two active-high chip selects and open-collector outputs (e.g., SN74186N)",
+    "Description_JP": "512ビットPROM（64語×8ビット、2本のチップ選択はともにHで有効、オープンコレクタ出力、例 SN74186N）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
@@ -199,8 +199,8 @@
   },
   {
     "PartNumber": "74x234",
-    "Description": "256-bit FIFO memory (64x4), asynchronous",
-    "Description_JP": "256ビットFIFO（64×4、非同期）",
+    "Description": "256-bit asynchronous FIFO (64x4) with output enable",
+    "Description_JP": "256ビット非同期FIFO（64×4、出力許可入力あり）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
@@ -211,8 +211,8 @@
   },
   {
     "PartNumber": "74x236",
-    "Description": "256-bit FIFO memory (64x4), asynchronous",
-    "Description_JP": "256ビットFIFO（64×4、非同期）",
+    "Description": "256-bit asynchronous FIFO (64x4) without an output-enable pin",
+    "Description_JP": "256ビット非同期FIFO（64×4、出力許可端子なし）",
     "Rarity": "ManiacRare(SSR)"
   },
   {
@@ -547,8 +547,8 @@
   },
   {
     "PartNumber": "74x700",
-    "Description": "Octal dRAM driver, inverting",
-    "Description_JP": "8ビットDRAMドライバ（反転）",
+    "Description": "Inverting octal DRAM driver, complementary enables, three-state outputs",
+    "Description_JP": "8ビットDRAMドライバ（反転、許可入力は相補極性、3状態出力）",
     "Rarity": "Rare"
   },
   {
@@ -577,38 +577,38 @@
   },
   {
     "PartNumber": "74x723",
-    "Description": "576-bit FIFO memory (64×9)",
-    "Description_JP": "576ビットFIFOメモリ（64×9）",
+    "Description": "Quad 3-to-1 multiplexer with selectable polarity and three-state outputs (e.g., Signetics N74F723N)",
+    "Description_JP": "3入力マルチプレクサ4回路（極性選択、3状態出力、例 Signetics N74F723N）",
     "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x725",
-    "Description": "4608-bit FIFO memory (512×9)",
-    "Description_JP": "4608ビットFIFOメモリ（512×9）",
+    "Description": "Quad non-inverting 4-to-1 multiplexer with common select inputs (e.g., Signetics N74F725N)",
+    "Description_JP": "非反転4入力マルチプレクサ4回路（選択入力共通、例 Signetics N74F725N）",
     "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x730",
-    "Description": "Octal dRAM driver, inverting",
-    "Description_JP": "8ビットDRAMドライバ（反転）",
+    "Description": "Inverting octal DRAM driver, two active-low enables, three-state outputs",
+    "Description_JP": "8ビットDRAMドライバ（反転、許可入力は両方ともLで有効、3状態出力）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x731",
-    "Description": "Octal dRAM driver, non-inverting",
-    "Description_JP": "8ビットDRAMドライバ（非反転）",
+    "Description": "Non-inverting octal DRAM driver, complementary enables, three-state outputs",
+    "Description_JP": "8ビットDRAMドライバ（非反転、許可入力は相補極性、3状態出力）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x734",
-    "Description": "Octal dRAM driver, non-inverting",
-    "Description_JP": "8ビットDRAMドライバ（非反転）",
+    "Description": "Non-inverting octal DRAM driver, two active-low enables, three-state outputs",
+    "Description_JP": "8ビットDRAMドライバ（非反転、許可入力は両方ともLで有効、3状態出力）",
     "Rarity": "Rare"
   },
   {
     "PartNumber": "74x764",
-    "Description": "Dual-port dRAM controller",
-    "Description_JP": "デュアルポートDRAMコントローラ",
+    "Description": "Dual-port DRAM controller with an 18-bit address input latch",
+    "Description_JP": "デュアルポートDRAMコントローラ（18ビットアドレス入力ラッチ付き）",
     "Rarity": "ManiacRare(SSR)"
   },
   {

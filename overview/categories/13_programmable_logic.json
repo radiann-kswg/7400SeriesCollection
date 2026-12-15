@@ -19,8 +19,8 @@
   },
   {
     "PartNumber": "74x334",
-    "Description": "PLA (12 inputs, 32 terms, 6 outputs), three-state",
-    "Description_JP": "PLA（12入力・32項・6出力）、3状態",
+    "Description": "Combinational PLA (12 inputs, 32 product terms, 6 outputs), selectable polarity, three-state outputs",
+    "Description_JP": "組合せ型PLA（12入力・32積項・6出力、出力極性選択、3状態出力）",
     "Rarity": "VeryNerd(UR)"
   },
   {
@@ -31,8 +31,8 @@
   },
   {
     "PartNumber": "74x336",
-    "Description": "PLA (12 inputs, 32 terms, 6 outputs), open-collector",
-    "Description_JP": "PLA（12入力・32項・6出力）、オープンコレクタ",
+    "Description": "Combinational PLA (12 inputs, 32 product terms, 6 outputs), selectable polarity, open-collector outputs",
+    "Description_JP": "組合せ型PLA（12入力・32積項・6出力、出力極性選択、オープンコレクタ出力）",
     "Rarity": "VeryNerd(UR)"
   }
 ]

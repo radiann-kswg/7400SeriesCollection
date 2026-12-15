@@ -13,14 +13,14 @@
   },
   {
     "PartNumber": "74x25",
-    "Description": "Dual 4-input NOR gate",
-    "Description_JP": "2回路4入力NORゲート",
+    "Description": "Dual 4-input NOR gate with separate strobes (e.g., SN7425N)",
+    "Description_JP": "4入力NORゲート2回路（各回路にストローブ入力、例 SN7425N）",
     "Rarity": "Normal+"
   },
   {
     "PartNumber": "74x26",
-    "Description": "Quad 2-input NOR gate with open-collector outputs",
-    "Description_JP": "4回路2入力NORゲート（オープンコレクタ出力）",
+    "Description": "Quad 2-input NAND gate with open-collector outputs",
+    "Description_JP": "4回路2入力NANDゲート（オープンコレクタ出力）",
     "Rarity": "Normal+"
   },
   {

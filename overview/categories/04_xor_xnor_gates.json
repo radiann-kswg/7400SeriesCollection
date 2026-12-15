@@ -19,8 +19,8 @@
   },
   {
     "PartNumber": "74x265",
-    "Description": "Quad 2-input exclusive-NOR gate",
-    "Description_JP": "4回路2入力XNORゲート",
+    "Description": "Dual buffer/inverter and dual 2-input AND/NAND pairs",
+    "Description_JP": "バッファ／インバータ2組と2入力AND／NAND 2組（相補出力）",
     "Rarity": "ManiacRare(SSR)"
   },
   {

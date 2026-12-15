@@ -11,14 +11,14 @@
 | やりたいこと | ここにあるもの | 入口 |
 | --- | --- | --- |
 | 型番を調べる | 743 型番のマスター（機能の説明・レア度・互換型番）と、19 の分類別一覧 | [`overview/7400_series_ic_overview.json`](overview/7400_series_ic_overview.json)、[`overview/categories/`](overview/categories/) |
-| 配線の前に確かめる | 型番ごとのチートシート 715 件と、回路例 173 件。ピン配置や真理値表は、一次資料で照合した項目にだけ確認済みの印が付く | [`usage/index.md`](usage/index.md) |
-| 資料の出典をたどる | データシートの収集状況と、出典の記録（URL・文書番号・版・参照日）182 型番分。PDF 本体は Git に入れていない | [`datasheets/datasheet_sources.json`](datasheets/datasheet_sources.json)、[収集状況](datasheets/7400_series_ic_datasheet_collection_status.json) |
-| 回路の中身を読む | ゲートレベルの構造の型と、ロジックファミリ別のトランジスタレベルの構造（KiCAD の回路図と SVG） | [`structures/`](https://github.com/radiann-kswg/7400SeriesStructures)（サブモジュール） |
+| 配線の前に確かめる | 743 型番の使用例・資料案内と、回路例 173 件。607 型番には動作図がある。ピン配置や真理値表は、一次資料で照合した項目にだけ確認済みの印が付く | [`usage/index.md`](usage/index.md) |
+| 資料の出典をたどる | 型番ページから PDF の該当頁へ進める。動作図のない 136 件は、機能・選択表を読める 132 件と機能が未照合の 4 件に分けた。出典 JSON には図鑑外の既存 4 件を含む 617 型番を登録 | [資料の読み方と確認範囲](usage/datasheets.md)、[TI 35 品種の端子と測定条件](usage/datasheet-notes.md)、 [`datasheets/datasheet_sources.json`](datasheets/datasheet_sources.json)、[収集状況](datasheets/7400_series_ic_datasheet_collection_status.json) |
+| 回路の中身を読む | 図鑑の全 743 型番から、資料で分かる範囲を確認できる。ゲートレベルの構造の型と、ロジックファミリ別のトランジスタレベルの構造（KiCAD の回路図と SVG） | [`structures/`](https://github.com/radiann-kswg/7400SeriesStructures)（サブモジュール） |
 | 仮想 IC で動かす | Unity・.NET・JavaScript で同じ動きをする仮想 IC 180 型番 | [仮想 IC の使い方](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/unity/Documentation~/usage.md) |
 | 現物を動かして見せる | 展示基板 Specimen Tile の KiCAD 設計 57 型番。ソケットに挿した現物の IC を、スイッチと LED で動かす | [`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md)、[`pcb-demo/index.md`](pcb-demo/index.md) |
 | 仮想の展示に使う | タイルの接点の構成（名前・向き・部品）を機械で読める一覧。VRChat のショールーム（別のリポジトリ）がこれを読む | [`pcb-demo/_carrier/tiles/index.json`](pcb-demo/_carrier/tiles/index.json) |
 
-件数は 2026 年 12 月 12 日時点です。展示基板は、試作した 3 型番（74x00・74x244・74x273）の外観とスイッチの切り替えまで確かめてあり、電気的な動作確認はこれからです。ほかのタイルは設計データまでで、次の発注はその確認のあとに見積もります（[Issue #5](https://github.com/radiann-kswg/7400SeriesCollection/issues/5)）。
+使用例と資料案内は 2026 年 12 月 15 日時点、展示基板と仮想 IC の件数は 2026 年 12 月 12 日時点です。PDF 本体は Git に含めません。展示基板は、試作した 3 型番（74x00・74x244・74x273）の外観とスイッチの切り替えまで確かめてあり、電気的な動作確認はこれからです。ほかのタイルは設計データまでで、次の発注はその確認のあとに見積もります（[Issue #5](https://github.com/radiann-kswg/7400SeriesCollection/issues/5)）。
 
 ## どこから触るか
 
@@ -423,7 +423,7 @@ python3 scripts/generate_usage_cheatsheets.py
 <details>
 <summary><b>回路構造と仮想 IC（<code>structures/</code>）</b>　ゲートとトランジスタの構造、Unity・.NET・JavaScript の仮想 IC</summary>
 
-回路の中身（ゲートレベルの構造の型と、ロジックファミリ別のトランジスタレベルの構造）は、サブモジュール [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) にあります。Unity・.NET・JavaScript で動く仮想 IC も Structures 側で配布しています（導入方法は [`structures/unity/Documentation~/usage.md`](structures/unity/Documentation~/usage.md)）。収集済みの型番のうち仮想 IC にした範囲は [作業記録](work-in-progress/2026-12-10_expand_virtual_7400_catalog.md) にあります。
+回路の中身（図鑑の全 743 型番から、資料で分かる範囲を確認できる。ゲートレベルの構造の型と、ロジックファミリ別のトランジスタレベルの構造）は、サブモジュール [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) にあります。Unity・.NET・JavaScript で動く仮想 IC も Structures 側で配布しています（導入方法は [`structures/unity/Documentation~/usage.md`](structures/unity/Documentation~/usage.md)）。収集済みの型番のうち仮想 IC にした範囲は [作業記録](work-in-progress/2026-12-10_expand_virtual_7400_catalog.md) にあります。
 
 </details>
 
