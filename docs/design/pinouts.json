@@ -1150,6 +1150,26 @@
     ]
   },
   {
+    "part": "74x77",
+    "manufacturer": "TI",
+    "variant": "SN74HC77N",
+    "package": "PDIP-14（N）",
+    "url": "https://www.bitsavers.org/components/ti/_dataBooks/1989_TI_High-Speed_CMOS_Logic_Data_Book.pdf",
+    "document": "1989 TI High-Speed CMOS Logic Data Book · D2684, 1987-09",
+    "pages": "PDF p.148（印刷 p.2-117）",
+    "checked": "2026-12-15",
+    "pins": "1:1D:input 2:2D:input 3:3C/4C:input 4:VCC:power 5:3D:input 6:4D:input 7:NC:nc 8:4Q:output 9:3Q:output 10:NC:nc 11:GND:ground 12:1C/2C:input 13:2Q:output 14:1Q:output",
+    "wires": [
+      "12|1C/2C を H にして書込みを許可",
+      "1,14|1D を H にして 1Q を観測",
+      "12,1|許可を L にした後 1D を L に戻す",
+      "14|1Q が H を保持することを確認"
+    ],
+    "page": 148,
+    "confidence": 97,
+    "note": "本文の SN74L77T は平型。図は HC 品の DIP で、電源は 4 番、GND は 11 番。7・10 番は NC。"
+  },
+  {
     "part": "74x78",
     "manufacturer": "TI",
     "variant": "SN74LS78AN",
@@ -6004,6 +6024,25 @@
     "confidence": 91
   },
   {
+    "part": "74x405",
+    "manufacturer": "UNITRA CEMI",
+    "variant": "UCY74S405N",
+    "url": "https://web.archive.org/web/20180831035337id_/http://pdf.datasheetcatalog.com/datasheet/CEMI/mXyztyxt.pdf",
+    "document": "UCY 74S405N（CE 71、版記号未確認）",
+    "pages": "PDF p.1",
+    "checked": "2026-12-15",
+    "pins": "1:A0:input 2:A1:input 3:A2:input 4:/E1:input 5:/E2:input 6:E3:input 7:O7:output 8:GND:ground 9:O6:output 10:O5:output 11:O4:output 12:O3:output 13:O2:output 14:O1:output 15:O0:output 16:UCC:power",
+    "wires": [
+      "1,2,3|アドレスを選択",
+      "4,5,6|3 本の許可条件を設定",
+      "15,14|O0 と O1 を比較"
+    ],
+    "page": 1,
+    "confidence": 90,
+    "package": "DIP-16（CE 71）",
+    "note": "個別資料 1 頁の CE 71 と、[CEMI 1983/84 の外形図](https://elel.sklep.pl/GetFile.ashx?id=960#page=153)（PDF 153 頁、印刷 157 頁）の 2 列・16 端子の配置を照合。"
+  },
+  {
     "part": "74x407",
     "manufacturer": "National Semiconductor",
     "variant": "74F407",
@@ -6117,6 +6156,26 @@
     "page": 418,
     "confidence": 90,
     "package": "DIP-16"
+  },
+  {
+    "part": "74x414",
+    "manufacturer": "UNITRA CEMI",
+    "variant": "UCY74S414N",
+    "url": "https://web.archive.org/web/20180831035405id_/http://pdf.datasheetcatalog.com/datasheet/CEMI/mXyztyxr.pdf",
+    "document": "UCY 74S414N（CE 73、版記号未確認）",
+    "pages": "PDF pp.1–2",
+    "checked": "2026-12-15",
+    "pins": "1:/B0:input 2:/B1:input 3:/B2:input 4:/SGS:input 5:/INT:open_collector 6:/CLK:input 7:INTE:input 8:/A0:open_collector 9:/A1:open_collector 10:/A2:open_collector 11:/ELR:input 12:GND:ground 13:ETLG:input 14:ENLG:output 15:/R0:input 16:/R1:input 17:/R2:input 18:/R3:input 19:/R4:input 20:/R5:input 21:/R6:input 22:/R7:input 23:/ECS:input 24:UCC:power",
+    "wires": [
+      "15,16|要求線 R0・R1 を個別に入力",
+      "1,2,3|受付レベルを設定",
+      "6,11|クロックと読出しの許可を接続",
+      "8,9,10|各出力をプルアップして観測"
+    ],
+    "page": 1,
+    "confidence": 90,
+    "package": "DIP-24（CE 73）",
+    "note": "個別資料 1 頁の CE 73 と、[CEMI 1983/84 の外形図](https://elel.sklep.pl/GetFile.ashx?id=960#page=153)（PDF 153 頁、印刷 157 頁）の 2 列・24 端子の配置を照合。"
   },
   {
     "part": "74x420",
@@ -6886,7 +6945,7 @@
     ],
     "page": 69,
     "confidence": 94,
-    "note": "設計目標版の4列外形。OP8とOP9は命令とスライス位置によりオープンコレクタ出力も兼ねる。外部駆動との競合を避ける。1977年版PDF pp.20, 69（印刷1, 50）の千鳥4列。TI LCC5831 第3版（1981年）PDF pp.111, 113, 553（印刷3-7, 3-9, 9-9）でセラミック製JQの外形と番号を照合。内列間600 mil、外列間800 mil、各列100 milピッチ。 [1981 年版の外形図](https://ftpmirror.your.org/pub/misc/bitsavers/components/ti/_dataBooks/1981_TI_The_Bipolar_Microcomputer_Components_Data_Book_for_Design_Engineers_3ed.pdf#page=553)"
+    "note": "設計目標版の4列外形。OP8とOP9は命令とスライス位置によりオープンコレクタ出力も兼ねる。外部駆動との競合を避ける。1977年版PDF pp.20, 69（印刷1, 50）の千鳥4列。TI LCC5831 第3版（1981年）PDF pp.111, 113, 553（印刷3-7, 3-9, 9-9）でセラミック製JQの外形と番号を照合。内列間600 mil、外列間800 mil、各列100 milピッチ。 [1981 年版の外形図](https://ftpmirror.your.org/pub/misc/bitsavers/components/ti/_dataBooks/1981_TI_The_Bipolar_Microcomputer_Components_Data_Book_for_Design_Engineers_3ed.pdf#page=553) 同じ資料の 111 頁には樹脂製 DIP も記載。図は QUIP 品に限る。"
   },
   {
     "part": "74x482",
@@ -10606,6 +10665,26 @@
     "note": "アドレスの入力ラッチはないため、必要期間は外部でアドレスを維持する。"
   },
   {
+    "part": "74x776",
+    "manufacturer": "Philips",
+    "variant": "N74F776N",
+    "package": "PDIP-28",
+    "url": "https://www.bitsavers.org/components/philips/_dataBooks/1993_Philips_Master_Product_Catalog.pdf",
+    "page": 86,
+    "document": "1993 Philips Master Product Catalog · 1993-05",
+    "pages": "PDF p.86（印刷 p.2-65）",
+    "confidence": 94,
+    "checked": "2026-12-15",
+    "pins": "1:VCC:power 2:OEA:input 3:A0:inout 4:GND:ground 5:A1:inout 6:A2:inout 7:A3:inout 8:GND:ground 9:A4:inout 10:A5:inout 11:GND:ground 12:A6:inout 13:A7:inout 14:VX:input 15:/OEB0:input 16:/OEB1:input 17:B7:inout 18:GND:ground 19:B6:inout 20:B5:inout 21:B4:inout 22:GND:ground 23:B3:inout 24:B2:inout 25:GND:ground 26:B1:inout 27:B0:inout 28:/LE:input",
+    "wires": [
+      "2|OEA を L にして A 側出力を禁止",
+      "28|/LE を L にしてデータを通す",
+      "15,16|両方 L で B 側出力を許可",
+      "3,27|A0 を駆動し、プルアップした B0 を観測"
+    ],
+    "note": "[Signetics の注文表](https://bitsavers.trailing-edge.com/components/signetics/_dataBooks/1990_Signetics_FAST_Supplement.pdf#page=164)と [Philips の個別資料 3 頁](https://www.alldatasheet.com/html-pdf/15485/PHILIPS/74F776/745/3/74F776.html) の DIP 図を照合。B 側はオープンコレクタ、A 側は 3 状態。14 番 VX は A 側の出力電圧を制限する入力。"
+  },
+  {
     "part": "74x777",
     "manufacturer": "Signetics",
     "variant": "N74F777N",
@@ -11894,6 +11973,25 @@
     "checked": "2026-12-15"
   },
   {
+    "part": "74x905",
+    "manufacturer": "National Semiconductor",
+    "variant": "MM74C905",
+    "package": "PDIP-24（N24A）",
+    "url": "https://ftpmirror.your.org/pub/misc/bitsavers/components/national/_dataBooks/1977_National_CMOS_Databook.pdf",
+    "document": "1977 National CMOS Databook（MM74C905） · 1977年版",
+    "pages": "PDF p.116–119、印刷 p.1-101–1-104",
+    "checked": "2026-12-15",
+    "pins": "1:/E:input 2:DO:output 3:/CC:output 4:Q0:output 5:Q1:output 6:Q2:output 7:Q3:output 8:Q4:output 9:Q5:output 10:NC:nc 11:D:input 12:GND:ground 13:CP:input 14:/S:input 15:NC:nc 16:Q6:output 17:Q7:output 18:Q8:output 19:Q9:output 20:Q10:output 21:Q11:output 22:NC:nc 23:/Q11:output 24:VCC:power",
+    "wires": [
+      "1,14|許可と開始を個別に駆動",
+      "11,13|判定結果をクロックに合わせて入力",
+      "3|変換終了の L を確認"
+    ],
+    "page": 116,
+    "confidence": 90,
+    "note": "PDF p.116 と [1984 年版 National Logic Databook 第 1 巻 PDF p.1276](https://ftpmirror.your.org/pub/misc/bitsavers/components/national/_dataBooks/1984_National_Logic_Databook_Volume_1.pdf#page=1276) の MM74C905N の DIP 図で全 24 端子が一致。2 番は直列データ出力、4 番は Q0。"
+  },
+  {
     "part": "74x906",
     "manufacturer": "Fairchild Semiconductor",
     "variant": "MM74C906N",
@@ -11943,6 +12041,100 @@
     ],
     "page": 1,
     "confidence": 90
+  },
+  {
+    "part": "74x909",
+    "manufacturer": "National Semiconductor",
+    "variant": "MM74C909",
+    "package": "PDIP-14（N14A）",
+    "url": "https://ftpmirror.your.org/pub/misc/bitsavers/components/national/_dataBooks/1977_National_CMOS_Databook.pdf",
+    "document": "1977 National CMOS Databook（MM74C909） · 1977年版",
+    "pages": "PDF p.128–129、印刷 p.1-113–1-114",
+    "checked": "2026-12-15",
+    "pins": "1:OUT2:output 2:OUT1:output 3:V+:power 4:1-:analog 5:1+:analog 6:2-:analog 7:2+:analog 8:3-:analog 9:3+:analog 10:4-:analog 11:4+:analog 12:GND:ground 13:OUT4:output 14:OUT3:output",
+    "wires": [
+      "10|反転入力に基準電圧を与える",
+      "11|もう一方の電圧を変化させる",
+      "13|抵抗でプルアップして出力を観測"
+    ],
+    "page": 128,
+    "confidence": 90,
+    "note": "PDF p.128 と [1984 年版 National Logic Databook 第 1 巻 PDF p.1284](https://ftpmirror.your.org/pub/misc/bitsavers/components/national/_dataBooks/1984_National_Logic_Databook_Volume_1.pdf#page=1284) の全 14 端子が一致。後者の DIP 図に MM74C909N（N14A）と MM74C909J（J14A）を併記。"
+  },
+  {
+    "part": "74x910",
+    "manufacturer": "National Semiconductor",
+    "variant": "MM74C910",
+    "package": "DIP-18",
+    "url": "https://ftpmirror.your.org/pub/misc/bitsavers/components/national/_dataBooks/1977_National_CMOS_Databook.pdf",
+    "document": "1977 National CMOS Databook（MM74C910） · 1977年版",
+    "pages": "PDF p.133、印刷 p.1-118",
+    "checked": "2026-12-15",
+    "pins": "1:OUT2:tri_state 2:IN2:input 3:IN1:input 4:OUT1:tri_state 5:AB:input 6:AA:input 7:AF:input 8:AE:input 9:GND:ground 10:AD:input 11:AC:input 12:/ME:input 13:/WE:input 14:OUT4:tri_state 15:IN4:input 16:IN3:input 17:OUT3:tri_state 18:VCC:power",
+    "wires": [
+      "13|書込みを禁止",
+      "12|番地を設定してメモリを選択",
+      "4,1,17,14|4 本の出力を別々に観測"
+    ],
+    "page": 133,
+    "confidence": 90,
+    "note": "PDF p.133（印刷 p.1-118）右下の 18 ピン DIP 上面図を参照。12 番がメモリ選択、13 番が書込み許可。"
+  },
+  {
+    "part": "74x918",
+    "manufacturer": "National Semiconductor",
+    "variant": "MM74C918",
+    "package": "PDIP-14",
+    "url": "https://ftpmirror.your.org/pub/misc/bitsavers/components/national/_dataBooks/1977_National_CMOS_Databook.pdf",
+    "document": "1977 National CMOS Databook（MM74C918） · 1977年版",
+    "pages": "PDF p.124–125、印刷 p.1-109–1-110",
+    "checked": "2026-12-15",
+    "pins": "1:A1:input 2:OUT_A:output 3:VCC:power 4:VCC:power 5:VCC:power 6:OUT_B:output 7:B1:input 8:B2:input 9:GND:ground 10:VCC:power 11:VCC:power 12:VCC:power 13:NC:nc 14:A2:input",
+    "wires": [
+      "1,14|A 側の入力 2 本を個別に設定",
+      "2,9|出力 A と GND 間に定格内の抵抗負荷"
+    ],
+    "page": 124,
+    "confidence": 90,
+    "note": "PDF p.124 下段の端子図と、同書 p.537（AN-177）の MM74C918 の外形説明を照合。14 ピンのエポキシ樹脂製 DIP。"
+  },
+  {
+    "part": "74x920",
+    "manufacturer": "National Semiconductor",
+    "variant": "MM74C920",
+    "package": "DIP-22",
+    "url": "https://ftpmirror.your.org/pub/misc/bitsavers/components/national/_dataBooks/1977_National_CMOS_Databook.pdf",
+    "document": "1977 National CMOS Databook（MM74C920） · 1977年版",
+    "pages": "PDF p.147–149、印刷 p.1-132–1-134",
+    "checked": "2026-12-15",
+    "pins": "1:A3:input 2:A2:input 3:A1:input 4:A0:input 5:A5:input 6:A6:input 7:A7:input 8:GND:ground 9:DI1:input 10:DO1:tri_state 11:DI2:input 12:DO2:tri_state 13:DI3:input 14:DO3:tri_state 15:DI4:input 16:DO4:tri_state 17:/CES:input 18:/ST:input 19:/CEL:input 20:/WE:input 21:A4:input 22:VCC:power",
+    "wires": [
+      "20,17|書込み禁止で選択",
+      "18,19|ストローブとラッチ選択を制御",
+      "10,12,14,16|各データ出力を観測"
+    ],
+    "page": 147,
+    "confidence": 90,
+    "note": "PDF p.147（印刷 p.1-132）下段左の DIP 図を参照。入出力が別々の 22 ピン品。"
+  },
+  {
+    "part": "74x921",
+    "manufacturer": "National Semiconductor",
+    "variant": "MM74C921",
+    "package": "DIP-18",
+    "url": "https://ftpmirror.your.org/pub/misc/bitsavers/components/national/_dataBooks/1977_National_CMOS_Databook.pdf",
+    "document": "1977 National CMOS Databook（MM74C921） · 1977年版",
+    "pages": "PDF p.147–149、印刷 p.1-132–1-134",
+    "checked": "2026-12-15",
+    "pins": "1:A3:input 2:A2:input 3:A1:input 4:A0:input 5:A5:input 6:A6:input 7:A7:input 8:GND:ground 9:D1:inout 10:D2:inout 11:D3:inout 12:D4:inout 13:/CES:input 14:/ST:input 15:/CEL:input 16:/WE:input 17:A4:input 18:VCC:power",
+    "wires": [
+      "9,10,11,12|読出し前に外部駆動を停止",
+      "16,13|書込み禁止で選択",
+      "14,15|ストローブとラッチ選択を制御"
+    ],
+    "page": 147,
+    "confidence": 90,
+    "note": "PDF p.147（印刷 p.1-132）下段右の DIP 図を参照。データ入出力を共用する 18 ピン品。"
   },
   {
     "part": "74x922",
@@ -12018,6 +12210,45 @@
     "confidence": 90
   },
   {
+    "part": "74x933",
+    "manufacturer": "National",
+    "variant": "MM74C933",
+    "url": "https://archive.org/download/NationalSemiconductor-CMOSDatabook1981/NationalSemiconductor-CMOSDatabook1981.pdf",
+    "document": "CMOS Databook（1981）",
+    "pages": "PDF p.195（印刷 2-56）",
+    "checked": "2026-12-15",
+    "pins": "1:ALE:input 2:A0:input 3:B0:input 4:A1:input 5:B1:input 6:A2:input 7:B2:input 8:A3:input 9:B3:input 10:GND:ground 11:A4:input 12:B4:input 13:A5:input 14:B5:input 15:A6:input 16:B6:input 17:/EN1:input 18:/EN2:input 19:/OUT:output 20:VCC:power",
+    "wires": [
+      "2,3|比較するアドレスの最下位を接続",
+      "1|ALE でラッチを制御",
+      "17,18|両方 L で比較を許可",
+      "19|一致で L を確認"
+    ],
+    "page": 195,
+    "confidence": 90,
+    "package": "DIP-20",
+    "note": "予備仕様。PDF p.195 の 20 端子図と p.924 の MM74C 共通注文表を照合。N と J はいずれも DIP で、20 ピン外形は pp.926–927 に掲載。個別の発注記号は未確認。"
+  },
+  {
+    "part": "74x935",
+    "manufacturer": "National Semiconductor",
+    "variant": "MM74C935",
+    "package": "PDIP-28（N28B）",
+    "url": "https://ftpmirror.your.org/pub/misc/bitsavers/components/national/_dataBooks/1977_National_CMOS_Databook.pdf",
+    "document": "1977 National CMOS Databook（MM74C935） · 1977年版",
+    "pages": "PDF p.164–166、印刷 p.1-149–1-151",
+    "checked": "2026-12-15",
+    "pins": "1:VCC:power 2:AVCC:power 3:Sd:output 4:Sc:output 5:Sb:output 6:Sa:output 7:OFLO:output 8:CC:output 9:START:input 10:SIGN:output 11:VFILTER:analog 12:IN-:analog 13:IN+:analog 14:VFB:analog 15:AGND:ground 16:SW2:other 17:SW1:other 18:VREF:analog 19:fIN:other 20:fOUT:output 21:D0:output 22:D1:output 23:D2:output 24:D3:output 25:GND:ground 26:Sg:output 27:Sf:output 28:Se:output",
+    "wires": [
+      "12,13,18|差動入力と基準電圧を接続",
+      "9,8|開始信号を与えて変換終了を確認",
+      "21,22,23,24|各桁の選択信号を観測"
+    ],
+    "page": 164,
+    "confidence": 90,
+    "note": "PDF p.164 の端子図を参照。[1988 年版 CMOS Logic Databook の注文表](https://ftpmirror.your.org/pub/misc/bitsavers/components/national/_dataBooks/1988_400039_CMOS_Logic_Databook.pdf#page=1432)（PDF p.1432） で MM74C935 の外形は N28B。同版 p.1453 の寸法図と 1977 年版 p.560 の樹脂製 28 ピン DIP 外形を照合。"
+  },
+  {
     "part": "74x945",
     "manufacturer": "National Semiconductor",
     "variant": "MM74C945",
@@ -12070,6 +12301,44 @@
     ],
     "page": 1365,
     "confidence": 90
+  },
+  {
+    "part": "74x948",
+    "manufacturer": "National Semiconductor",
+    "variant": "MM74C948",
+    "package": "PDIP-40（N40A）",
+    "url": "https://ftpmirror.your.org/pub/misc/bitsavers/components/national/_dataBooks/1977_National_CMOS_Databook.pdf",
+    "document": "1977 National CMOS Databook（MM74C948） · 1977年版",
+    "pages": "PDF p.174–175、印刷 p.1-159–1-160",
+    "checked": "2026-12-15",
+    "pins": "1:IN3:analog 2:IN4:analog 3:IN5:analog 4:IN6:analog 5:IN7:analog 6:IN8:analog 7:IN9:analog 8:IN10:analog 9:IN11:analog 10:IN12:analog 11:IN13:analog 12:IN14:analog 13:EOC:output 14:IN15:analog 15:COMMON:analog 16:CLK:input 17:START:input 18:VCC:power 19:COMP:analog 20:+REF:analog 21:VSS:ground 22:TRI:input 23:-REF:analog 24:QA:tri_state 25:QB:tri_state 26:QC:tri_state 27:QD:tri_state 28:QE:tri_state 29:QF:tri_state 30:QG:tri_state 31:QH:tri_state 32:ALE:input 33:D:input 34:C:input 35:B:input 36:A:input 37:EXP:input 38:IN0:analog 39:IN1:analog 40:IN2:analog",
+    "wires": [
+      "36,35,34,33|チャネルを選択",
+      "15,19|共通端子から比較器までの経路を確認",
+      "32,17,13|選択を取り込み変換を開始して完了を確認"
+    ],
+    "page": 174,
+    "confidence": 90,
+    "note": "PDF p.174 の端子図を参照。[1988 年版 CMOS Logic Databook の注文表](https://ftpmirror.your.org/pub/misc/bitsavers/components/national/_dataBooks/1988_400039_CMOS_Logic_Databook.pdf#page=1432)（PDF p.1432） で MM74C948 の外形は N40A。同版 p.1453 の寸法図と 1977 年版 p.560 の樹脂製 40 ピン DIP 外形を照合。"
+  },
+  {
+    "part": "74x949",
+    "manufacturer": "National Semiconductor",
+    "variant": "MM74C949",
+    "package": "PDIP-28（N28B）",
+    "url": "https://ftpmirror.your.org/pub/misc/bitsavers/components/national/_dataBooks/1977_National_CMOS_Databook.pdf",
+    "document": "1977 National CMOS Databook（MM74C949） · 1977年版",
+    "pages": "PDF p.174–175、印刷 p.1-159–1-160",
+    "checked": "2026-12-15",
+    "pins": "1:IN3:analog 2:IN4:analog 3:IN5:analog 4:IN6:analog 5:IN7:analog 6:START:input 7:EOC:output 8:QD:tri_state 9:TRI:input 10:CLK:input 11:VCC:power 12:+REF:analog 13:VSS:ground 14:QC:tri_state 15:QB:tri_state 16:-REF:analog 17:QA:tri_state 18:QE:tri_state 19:QF:tri_state 20:QG:tri_state 21:QH:tri_state 22:ALE:input 23:C:input 24:B:input 25:A:input 26:IN0:analog 27:IN1:analog 28:IN2:analog",
+    "wires": [
+      "26,27|チャネル 0 と 1 に異なる信号を接続",
+      "25,24,23,22|選択線を設定して ALE で取り込む",
+      "6,7|変換開始後に完了信号を観測"
+    ],
+    "page": 174,
+    "confidence": 90,
+    "note": "PDF p.174 の端子図を参照。[1988 年版 CMOS Logic Databook の注文表](https://ftpmirror.your.org/pub/misc/bitsavers/components/national/_dataBooks/1988_400039_CMOS_Logic_Databook.pdf#page=1432)（PDF p.1432） で MM74C949 の外形は N28B。同版 p.1453 の寸法図と 1977 年版 p.560 の樹脂製 28 ピン DIP 外形を照合。"
   },
   {
     "part": "74x964",
