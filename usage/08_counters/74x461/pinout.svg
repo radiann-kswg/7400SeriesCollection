@@ -94,14 +94,14 @@
 <text x="335" y="628" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 623h33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M406 623l10 -6v12Z" fill="#ffcd72"/>
-<text x="447" y="630" font-size="22" fill="#f6faf4" text-anchor="start">OC</text>
+<text x="447" y="630" font-size="22" fill="#f6faf4" text-anchor="start">/OC</text>
 <rect x="550" y="609" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="564" y="629" font-size="19" fill="#0a3028" text-anchor="middle">C</text>
 <text x="375" y="589" font-size="23" fill="#f6faf4" text-anchor="middle">14</text>
 <text x="335" y="586" font-size="15" fill="#b7d5c7" text-anchor="middle">出力</text>
 <path d="M404 581h33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M436 581l-10 -6v12Z" fill="#ffcd72"/>
-<text x="447" y="588" font-size="22" fill="#f6faf4" text-anchor="start">CO</text>
+<text x="447" y="588" font-size="22" fill="#f6faf4" text-anchor="start">/CO</text>
 <rect x="550" y="567" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="564" y="587" font-size="19" fill="#0a3028" text-anchor="middle">D</text>
 <text x="375" y="547" font-size="23" fill="#f6faf4" text-anchor="middle">15</text>
@@ -150,7 +150,7 @@
 <text x="335" y="208" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 203h33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M406 203l10 -6v12Z" fill="#ffcd72"/>
-<text x="447" y="210" font-size="22" fill="#f6faf4" text-anchor="start">CI</text>
+<text x="447" y="210" font-size="22" fill="#f6faf4" text-anchor="start">/CI</text>
 <rect x="550" y="189" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="564" y="209" font-size="19" fill="#0a3028" text-anchor="middle">A</text>
 <text x="375" y="169" font-size="23" fill="#87e4ed" text-anchor="middle">24</text>

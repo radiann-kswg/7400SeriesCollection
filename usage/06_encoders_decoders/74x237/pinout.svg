@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1128" height="532" viewBox="0 0 1128 532" role="img" aria-labelledby="title desc">
 <title id="title">74x237　CD74HC237E　PDIP-16 のピン配置と配線例</title>
-<desc id="desc">1,2,3 番　3 ビットの選択線を接続。4,5,6 番　ラッチと出力許可を制御。15,14 番　選択値 0 と 1 の出力を比較</desc>
+<desc id="desc">1,2,3 番　3 ビットの選択線を接続。4,5,6 番　LE と /OE1 を L、OE0 を H。15,14 番　選択値 0 と 1 の出力を比較</desc>
 <style>text{font-family:"BIZ UDPGothic","Yu Gothic UI","Noto Sans CJK JP",sans-serif;font-weight:600;font-variant-numeric:tabular-nums}</style>
 <rect x="0" y="0" width="1128" height="532" rx="18" fill="#104437"/>
 <circle cx="22" cy="22" r="8" fill="#10271e" stroke="#ffcd72" stroke-width="4"/>
@@ -52,7 +52,7 @@
 <text x="281" y="334" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M212 329h-33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M210 329l-10 -6v12Z" fill="#ffcd72"/>
-<text x="169" y="336" font-size="22" fill="#f6faf4" text-anchor="end">OE1</text>
+<text x="169" y="336" font-size="22" fill="#f6faf4" text-anchor="end">/OE1</text>
 <rect x="38" y="315" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="52" y="335" font-size="19" fill="#0a3028" text-anchor="middle">B</text>
 <text x="241" y="379" font-size="23" fill="#f6faf4" text-anchor="middle">6</text>
@@ -123,7 +123,7 @@
 <rect x="632" y="238" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="646" y="258" font-size="19" fill="#0a3028" text-anchor="middle">B</text>
 <text x="677" y="259" font-size="20" fill="#ffcd72" text-anchor="start">4 · 5 · 6</text>
-<text x="677" y="287" font-size="21" fill="#f6faf4" text-anchor="start">ラッチと出力許可を制御</text>
+<text x="677" y="287" font-size="21" fill="#f6faf4" text-anchor="start">LE と /OE1 を L、OE0 を H</text>
 <rect x="632" y="315" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="646" y="335" font-size="19" fill="#0a3028" text-anchor="middle">C</text>
 <text x="677" y="336" font-size="20" fill="#ffcd72" text-anchor="start">15 · 14</text>
@@ -131,5 +131,5 @@
 <text x="677" y="413" font-size="20" fill="#87e4ed" text-anchor="start">電源・基準端子</text>
 <text x="677" y="441" font-size="21" fill="#f6faf4" text-anchor="start">8 GND   /   16 VCC</text>
 <text x="50" y="513" font-size="17" fill="#f6faf4" text-anchor="start">番号の列は参照先。端子同士の接続は配線例の記述に従う。</text>
-<text x="1078" y="513" font-size="17" fill="#b7d5c7" text-anchor="end">資料 1 頁   /   下書き</text>
+<text x="1078" y="513" font-size="17" fill="#b7d5c7" text-anchor="end">資料 2 頁   /   下書き</text>
 </svg>

@@ -31,14 +31,14 @@
 <text x="281" y="208" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M212 203h-33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M210 203l-10 -6v12Z" fill="#ffcd72"/>
-<text x="169" y="210" font-size="22" fill="#f6faf4" text-anchor="end">G1</text>
+<text x="169" y="210" font-size="22" fill="#f6faf4" text-anchor="end">/G1</text>
 <rect x="38" y="189" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="52" y="209" font-size="19" fill="#0a3028" text-anchor="middle">B</text>
 <text x="241" y="253" font-size="23" fill="#f6faf4" text-anchor="middle">3</text>
 <text x="281" y="250" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M212 245h-33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M210 245l-10 -6v12Z" fill="#ffcd72"/>
-<text x="169" y="252" font-size="22" fill="#f6faf4" text-anchor="end">G2</text>
+<text x="169" y="252" font-size="22" fill="#f6faf4" text-anchor="end">/G2</text>
 <rect x="38" y="231" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="52" y="251" font-size="19" fill="#0a3028" text-anchor="middle">B</text>
 <text x="241" y="295" font-size="23" fill="#f6faf4" text-anchor="middle">4</text>
@@ -72,7 +72,7 @@
 <text x="281" y="502" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M212 497h-33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M210 497l-10 -6v12Z" fill="#a1c1b3"/>
-<text x="169" y="504" font-size="22" fill="#f6faf4" text-anchor="end">CLR</text>
+<text x="169" y="504" font-size="22" fill="#f6faf4" text-anchor="end">/CLR</text>
 <text x="241" y="547" font-size="23" fill="#87e4ed" text-anchor="middle">10</text>
 <text x="281" y="544" font-size="15" fill="#b7d5c7" text-anchor="middle">基準</text>
 <path d="M212 539h-33" stroke="#87e4ed" stroke-width="3"/>

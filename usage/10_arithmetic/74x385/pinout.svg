@@ -84,7 +84,7 @@
 <text x="335" y="544" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 539h33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M406 539l10 -6v12Z" fill="#ffcd72"/>
-<text x="447" y="546" font-size="22" fill="#f6faf4" text-anchor="start">CLR</text>
+<text x="447" y="546" font-size="22" fill="#f6faf4" text-anchor="start">/CLR</text>
 <rect x="550" y="525" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="564" y="545" font-size="19" fill="#0a3028" text-anchor="middle">A</text>
 <text x="375" y="505" font-size="23" fill="#f6faf4" text-anchor="middle">12</text>
