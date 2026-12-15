@@ -5108,7 +5108,7 @@
     "page": 2,
     "confidence": 90,
     "package": "DIP-24",
-    "note": "PDF 2 頁の端子表と 5 頁の図では 1〜4、6〜9、22・23 番の入力記号の順序が異なる。記号を保留し、1〜4、6〜9 番は IN と略記。22・23 番の図示は保留。"
+    "note": "PDF 2 頁の端子表と 5 頁の図では 1〜4、6〜9、22・23 番の入力記号の順序が異なる。記号を保留し、1〜4、6〜9 番は IN と略記。22・23 番の図示は保留。 18 番は同じ資料の端子表で CS、図では OE と表記され、いずれも L で出力を許可する。"
   },
   {
     "part": "74x335",
@@ -5147,7 +5147,7 @@
     "page": 2,
     "confidence": 90,
     "package": "DIP-24",
-    "note": "PDF 2 頁の端子表と 5 頁の図では 1〜4、6〜9、22・23 番の入力記号の順序が異なる。記号を保留し、1〜4、6〜9 番は IN と略記。22・23 番の図示は保留。"
+    "note": "PDF 2 頁の端子表と 5 頁の図では 1〜4、6〜9、22・23 番の入力記号の順序が異なる。記号を保留し、1〜4、6〜9 番は IN と略記。22・23 番の図示は保留。 18 番は同じ資料の端子表で CS、図では OE と表記され、いずれも L で出力を許可する。"
   },
   {
     "part": "74x337",
@@ -6176,6 +6176,26 @@
     "confidence": 90,
     "package": "DIP-24（CE 73）",
     "note": "個別資料 1 頁の CE 73 と、[CEMI 1983/84 の外形図](https://elel.sklep.pl/GetFile.ashx?id=960#page=153)（PDF 153 頁、印刷 157 頁）の 2 列・24 端子の配置を照合。"
+  },
+  {
+    "part": "74x417",
+    "pins": "1:Q3:output 2:D3:input 3:/PE:input 4:GATE:input 5:D0:input 6:CLK1:input 7:Q0:output 8:GND:ground 9:Q1:output 10:/MR:input 11:D1:input 12:BUS:output 13:CLK2:input 14:D2:input 15:Q2:output 16:VCC:power",
+    "wires": [
+      "3,10|両方を L にしてカウンタをクリア",
+      "5,11,14,2|並列設定値を各入力へ個別に供給",
+      "6,7|2 進部のクロックと Q0 を観測",
+      "13,9,15,1|5 進部のクロックと Q1〜Q3 を観測"
+    ],
+    "page": 86,
+    "confidence": 96,
+    "package": "PDIP-16（Case 648）",
+    "note": "P 品の外形と端子を照合。6 番は 2 進部、13 番は 5 進部のクロック。3 番と 10 番は両方の計数部に共通。4000 系の 4017 と区別する。",
+    "variant": "MC74417P",
+    "manufacturer": "Motorola",
+    "document": "Phase-Locked Loop Systems Data Book · 第 2 版 1973-08",
+    "url": "https://www.bitsavers.org/components/motorola/_dataBooks/Motorola_Phase-Locked_Loop_Systems_Data_Book_2ed_Aug73.pdf",
+    "pages": "PDF pp.86–87（印刷 pp.79–80）",
+    "checked": "2026-12-15"
   },
   {
     "part": "74x420",
@@ -9816,7 +9836,7 @@
     "package": "PDIP-20",
     "url": "https://ftpmirror.your.org/pub/misc/bitsavers/components/ti/_dataBooks/1986_TI_ALS_AS_Logic_Data_Book.pdf",
     "document": "1986 ALS/AS Logic Data Book（D2661） · 1986-05",
-    "pages": "PDF p.614、印刷 p.2-575",
+    "pages": "PDF pp.614–615（印刷 pp.2-575–2-576）",
     "checked": "2026-12-15",
     "pins": "1:A1:input 2:A2:input 3:A3:input 4:A4:input 5:A5:input 6:A6:input 7:A7:input 8:A8:input 9:A9:input 10:GND:ground 11:A10:input 12:A11:input 13:A12:input 14:P0:input 15:P1:input 16:P2:input 17:P3:input 18:Y:output 19:/G:input 20:VCC:power",
     "wires": [
@@ -9826,7 +9846,8 @@
       "18|選択条件に合うとL"
     ],
     "page": 614,
-    "confidence": 93
+    "confidence": 93,
+    "note": "P3〜P0 が 0111 のとき、A1〜A7 を L、A8〜A12 を H とすると一致する。[比較条件表](https://ftpmirror.your.org/pub/misc/bitsavers/components/ti/_dataBooks/1986_TI_ALS_AS_Logic_Data_Book.pdf#page=615)の網掛けの 3 行を除いて読む。"
   },
   {
     "part": "74x680",
@@ -9835,7 +9856,7 @@
     "package": "PDIP-20",
     "url": "https://ftpmirror.your.org/pub/misc/bitsavers/components/ti/_dataBooks/1986_TI_ALS_AS_Logic_Data_Book.pdf",
     "document": "1986 ALS/AS Logic Data Book（D2661） · 1986-05",
-    "pages": "PDF p.614、印刷 p.2-575",
+    "pages": "PDF pp.614–615（印刷 pp.2-575–2-576）",
     "checked": "2026-12-15",
     "pins": "1:A1:input 2:A2:input 3:A3:input 4:A4:input 5:A5:input 6:A6:input 7:A7:input 8:A8:input 9:A9:input 10:GND:ground 11:A10:input 12:A11:input 13:A12:input 14:P0:input 15:P1:input 16:P2:input 17:P3:input 18:Y:output 19:C:input 20:VCC:power",
     "wires": [
@@ -9845,7 +9866,8 @@
       "18|選択条件に合うとL"
     ],
     "page": 614,
-    "confidence": 93
+    "confidence": 93,
+    "note": "P3〜P0 が 0111 のとき、A1〜A7 を L、A8〜A12 を H とすると一致する。[比較条件表](https://ftpmirror.your.org/pub/misc/bitsavers/components/ti/_dataBooks/1986_TI_ALS_AS_Logic_Data_Book.pdf#page=615)の網掛けの 3 行を除いて読む。"
   },
   {
     "part": "74x681",
