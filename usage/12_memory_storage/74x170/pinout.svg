@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1128" height="532" viewBox="0 0 1128 532" role="img" aria-labelledby="title desc">
 <title id="title">74x170　SN74LS170N　PDIP-16 のピン配置と配線例</title>
-<desc id="desc">13,14,12 番　書込み番地と書込み許可を設定。4,5,11 番　読出し番地と読出し許可を設定。15,10 番　D0 の格納結果を Q0 で確認</desc>
+<desc id="desc">13,14,12 番　書込み番地と /WE を設定。4,5,11 番　読出し番地と /RE を設定。15,10 番　Q0 をプルアップし D0 の格納値を確認</desc>
 <style>text{font-family:"BIZ UDPGothic","Yu Gothic UI","Noto Sans CJK JP",sans-serif;font-weight:600;font-variant-numeric:tabular-nums}</style>
 <rect x="0" y="0" width="1128" height="532" rx="18" fill="#104437"/>
 <circle cx="22" cy="22" r="8" fill="#10271e" stroke="#ffcd72" stroke-width="4"/>
@@ -80,14 +80,14 @@
 <text x="335" y="376" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 371h33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M406 371l10 -6v12Z" fill="#ffcd72"/>
-<text x="447" y="378" font-size="22" fill="#f6faf4" text-anchor="start">RE</text>
+<text x="447" y="378" font-size="22" fill="#f6faf4" text-anchor="start">/RE</text>
 <rect x="550" y="357" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="564" y="377" font-size="19" fill="#0a3028" text-anchor="middle">B</text>
 <text x="375" y="337" font-size="23" fill="#f6faf4" text-anchor="middle">12</text>
 <text x="335" y="334" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 329h33" stroke="#ffcd72" stroke-width="3"/>
 <path d="M406 329l10 -6v12Z" fill="#ffcd72"/>
-<text x="447" y="336" font-size="22" fill="#f6faf4" text-anchor="start">WE</text>
+<text x="447" y="336" font-size="22" fill="#f6faf4" text-anchor="start">/WE</text>
 <rect x="550" y="315" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="564" y="335" font-size="19" fill="#0a3028" text-anchor="middle">A</text>
 <text x="375" y="295" font-size="23" fill="#f6faf4" text-anchor="middle">13</text>
@@ -119,15 +119,15 @@
 <rect x="632" y="161" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="646" y="181" font-size="19" fill="#0a3028" text-anchor="middle">A</text>
 <text x="677" y="182" font-size="20" fill="#ffcd72" text-anchor="start">13 · 14 · 12</text>
-<text x="677" y="210" font-size="21" fill="#f6faf4" text-anchor="start">書込み番地と書込み許可を設定</text>
+<text x="677" y="210" font-size="21" fill="#f6faf4" text-anchor="start">書込み番地と /WE を設定</text>
 <rect x="632" y="238" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="646" y="258" font-size="19" fill="#0a3028" text-anchor="middle">B</text>
 <text x="677" y="259" font-size="20" fill="#ffcd72" text-anchor="start">4 · 5 · 11</text>
-<text x="677" y="287" font-size="21" fill="#f6faf4" text-anchor="start">読出し番地と読出し許可を設定</text>
+<text x="677" y="287" font-size="21" fill="#f6faf4" text-anchor="start">読出し番地と /RE を設定</text>
 <rect x="632" y="315" width="28" height="28" rx="7" fill="#ffcd72"/>
 <text x="646" y="335" font-size="19" fill="#0a3028" text-anchor="middle">C</text>
 <text x="677" y="336" font-size="20" fill="#ffcd72" text-anchor="start">15 · 10</text>
-<text x="677" y="364" font-size="21" fill="#f6faf4" text-anchor="start">D0 の格納結果を Q0 で確認</text>
+<text x="677" y="363" font-size="18" fill="#f6faf4" text-anchor="start">Q0 をプルアップし D0 の格納値を確認</text>
 <text x="677" y="413" font-size="20" fill="#87e4ed" text-anchor="start">電源・基準端子</text>
 <text x="677" y="441" font-size="21" fill="#f6faf4" text-anchor="start">8 GND   /   16 VCC</text>
 <text x="50" y="513" font-size="17" fill="#f6faf4" text-anchor="start">番号の列は参照先。端子同士の接続は配線例の記述に従う。</text>

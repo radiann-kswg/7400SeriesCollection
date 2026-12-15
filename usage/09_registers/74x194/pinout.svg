@@ -24,7 +24,7 @@
 <text x="281" y="166" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M212 161h-33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M210 161l-10 -6v12Z" fill="#a1c1b3"/>
-<text x="169" y="168" font-size="22" fill="#f6faf4" text-anchor="end">MR</text>
+<text x="169" y="168" font-size="22" fill="#f6faf4" text-anchor="end">/MR</text>
 <text x="241" y="211" font-size="23" fill="#f6faf4" text-anchor="middle">2</text>
 <text x="281" y="208" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M212 203h-33" stroke="#ffcd72" stroke-width="3"/>

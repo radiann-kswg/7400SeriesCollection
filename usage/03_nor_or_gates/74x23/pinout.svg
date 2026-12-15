@@ -106,7 +106,7 @@
 <text x="335" y="208" font-size="15" fill="#b7d5c7" text-anchor="middle">入力</text>
 <path d="M404 203h33" stroke="#a1c1b3" stroke-width="3"/>
 <path d="M406 203l10 -6v12Z" fill="#a1c1b3"/>
-<text x="447" y="210" font-size="22" fill="#f6faf4" text-anchor="start">1XN</text>
+<text x="447" y="210" font-size="22" fill="#f6faf4" text-anchor="start">/1X</text>
 <text x="375" y="169" font-size="23" fill="#87e4ed" text-anchor="middle">16</text>
 <text x="335" y="166" font-size="15" fill="#b7d5c7" text-anchor="middle">電源</text>
 <path d="M404 161h33" stroke="#87e4ed" stroke-width="3"/>
