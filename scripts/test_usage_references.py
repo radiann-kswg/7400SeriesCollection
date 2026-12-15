@@ -19,6 +19,15 @@ def records(name):
 
 
 class UsageReferenceTest(unittest.TestCase):
+    def test_dip(self):
+        parts = records("7400_series_ic_overview.json")
+        self.assertIs(parts["74x481"]["isDIP"], True)  # QUIP と DIP が併存
+        self.assertIs(parts["74x306"]["isDIP"], False)
+        pins = json.loads(read(ROOT / "docs/design/pinouts.json"))
+        for pin in pins:
+            if "DIP-" in pin["package"]:
+                self.assertIs(parts[pin["part"]]["isDIP"], True, pin["part"])
+
     def test_sources(self):
         rows = json.loads(read(ROOT / "datasheets" / "datasheet_sources.json"))
         self.assertEqual(len(rows), len({row["PartNumber"] for row in rows}))
@@ -39,9 +48,13 @@ class UsageReferenceTest(unittest.TestCase):
         anchors = set(re.findall(r"^## (74x\d+)$", notes, re.MULTILINE))
         linked = set()
         without_diagram = set()
+        missing = object()
         for number, row in parts.items():
             with self.subTest(part=number):
                 cat = row["Category"]
+                if row.get("isDIP") is not None:
+                    self.assertIsInstance(row["isDIP"], bool)
+                self.assertIs(indexes[cat][number].get("isDIP", missing), row.get("isDIP", missing))
                 entry = USAGE / cat / number / f"{number}.md"
                 text = read(entry)
                 for field in ("Description", "Description_JP"):

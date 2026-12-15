@@ -27,8 +27,19 @@ function updateItem(item) {
   item.isConfirmated = confirm(item);
 }
 
-export function updateHistory(rows) {
+export function updateHistory(rows, catalog = new Map()) {
   for (const row of rows) {
+    // null は QUIP 等のみ。外形未確認のキー省略と区別する。
+    if (Object.hasOwn(row, 'isDIP')) isFalse(row.isDIP);
+    const part = catalog.get(row.PartNumber);
+    if (part) {
+      if (Object.hasOwn(part, 'isDIP')) {
+        isFalse(part.isDIP);
+        row.isDIP = part.isDIP;
+      } else {
+        delete row.isDIP;
+      }
+    }
     const mpns = ['CMOS', 'TTL', 'Other'].flatMap(k => {
       const names = row['GottenItemsMN_' + k];
       if (!Array.isArray(names) || names.some(p => typeof p !== 'string' || !p.trim())) {
@@ -76,7 +87,9 @@ if (import.meta.main === undefined) throw new Error('Node.js 24.2 以降が必�
 if (import.meta.main) {
   const args = process.argv.slice(2);
   if (args.length && (args.length !== 1 || args[0] !== '--apply')) throw new Error('引数は --apply のみ指定できます');
-  const files = [prepare('acquisition', updateHistory), prepare('order', updateOrders)];
+  const master = new URL('../../overview/7400_series_ic_overview.json', import.meta.url);
+  const catalog = new Map(JSON.parse(readFileSync(master, 'utf8')).map(row => [row.PartNumber, row]));
+  const files = [prepare('acquisition', rows => updateHistory(rows, catalog)), prepare('order', updateOrders)];
   for (const { file, original, data, changed } of files) {
     if (!changed) continue;
     if (!args.length) {

@@ -93,6 +93,7 @@ single-context（リポジトリ直下の `CONTEXT.md` + `docs/adr/`、いずれ
 全 7400 シリーズ IC のマスター。JSON の例は [README.md](README.md#マスターデータ) を参照。
 
 - `PartNumber`: 汎用型番（`74x` 形式、`x` は任意のロジックファミリ）
+- `isDIP`（任意）: 同一ロジック番号に DIP 品があれば `true`、DIP がなく QUIP 等の類似品があれば `null`、どちらもなければ `false`。未確認はキーを省略する。旧版も含め外形表を確認し、端子図や現物 1 点だけで除外しない。分類別 JSON と入手履歴の汎用型番行に同期する。
 - `Description` / `Description_JP`: 英語／日本語の機能説明
 - `Rarity`: レア度（後述「レア度分類システム」）
 - `FakeCaution`（三値）: `true` は注意が必要、`null` は未判定、`false` は注意不要。公開データでは省略も未判定。レア度とは独立。入手履歴での判断はその入手分に限り、マスターへ転記しない。
