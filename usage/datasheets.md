@@ -23,12 +23,13 @@
 - [74x334](13_programmable_logic/74x334/74x334.md)・[74x336](13_programmable_logic/74x336/74x336.md) の IN\* は資料の表と図で記号の順序が違う。入力としての位置だけを示した。
 - [74x819](09_registers/74x819/74x819.md) のように同じ資料に別品種の図が載ることもある。ページ内の品種名を見てから配線例と比べる。
 
-端子図は DIP 711 件、QUIP 1 件。残り 31 型番は[未掲載の理由](../docs/design/pinout_pending.json)を記録した。外形の判定は 2026-12-15 の調査による。
+端子図は DIP 711 件、QUIP 1 件。残り 31 型番は[未掲載の理由](../docs/design/pinout_pending.json)を記録した。外形の判定は 2026-12-15 の調査による。外形が不明でも原図に番号のある 7 件は、信号を探せるように番号索引を付けた。実配線への適用は保留している。
 
 | 確認範囲 | 型番 |
 |---|---|
 | DIP 品の端子割当を調査中 | [74x694](07_data_selectors_mux_demux/74x694/74x694.md)・[74x695](07_data_selectors_mux_demux/74x695/74x695.md) |
-| 外形の判定を保留 | [74x59](02_nand_and_gates/74x59/74x59.md)・[74x117](05_flipflops_latches/74x117/74x117.md)・[74x119](05_flipflops_latches/74x119/74x119.md)・[74x216](12_memory_storage/74x216/74x216.md)・[74x311](05_flipflops_latches/74x311/74x311.md)・[74x312](12_memory_storage/74x312/74x312.md)・[74x313](12_memory_storage/74x313/74x313.md)・[74x316](12_memory_storage/74x316/74x316.md)・[74x388](09_registers/74x388/74x388.md)・[74x430](11_error_detection_correction/74x430/74x430.md)・[74x480](11_error_detection_correction/74x480/74x480.md)・[74x515](06_encoders_decoders/74x515/74x515.md)・[74x559](08_counters/74x559/74x559.md)・[74x936](06_encoders_decoders/74x936/74x936.md)・[74x937](16_analog_mixed_signal/74x937/74x937.md) |
+| 資料中の番号のみ確認、外形未確定 | [74x216](12_memory_storage/74x216/74x216.md)・[74x311](05_flipflops_latches/74x311/74x311.md)・[74x312](12_memory_storage/74x312/74x312.md)・[74x313](12_memory_storage/74x313/74x313.md)・[74x316](12_memory_storage/74x316/74x316.md)・[74x388](09_registers/74x388/74x388.md)・[74x559](08_counters/74x559/74x559.md) |
+| 外形と端子の照合待ち | [74x59](02_nand_and_gates/74x59/74x59.md)・[74x117](05_flipflops_latches/74x117/74x117.md)・[74x119](05_flipflops_latches/74x119/74x119.md)・[74x430](11_error_detection_correction/74x430/74x430.md)・[74x480](11_error_detection_correction/74x480/74x480.md)・[74x515](06_encoders_decoders/74x515/74x515.md)・[74x936](06_encoders_decoders/74x936/74x936.md)・[74x937](16_analog_mixed_signal/74x937/74x937.md) |
 | 確認した外形は対象外 | [74x67](05_flipflops_latches/74x67/74x67.md)・[74x146](06_encoders_decoders/74x146/74x146.md)・[74x306](15_interfaces_links/74x306/74x306.md)・[74x556](10_arithmetic/74x556/74x556.md)・[74x705](10_arithmetic/74x705/74x705.md)・[74x887](10_arithmetic/74x887/74x887.md)・[74x889](10_arithmetic/74x889/74x889.md)・[74x891](14_system_controllers_timing/74x891/74x891.md)・[74x895](12_memory_storage/74x895/74x895.md)・[74x897](10_arithmetic/74x897/74x897.md)・[74x899](05_flipflops_latches/74x899/74x899.md)・[74x968](12_memory_storage/74x968/74x968.md)・[74x979](15_interfaces_links/74x979/74x979.md)・[74x1018](15_interfaces_links/74x1018/74x1018.md) |
 
 ## 掲載範囲とページの読み方
