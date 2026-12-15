@@ -186,7 +186,7 @@ IC pin i  (i >  n/2)  ->  ソケット接点 i + (20 - n)
 
 ![ピン仕様からタイルの設計データとタイル一覧ができ、現物とショールームが使う流れ](../../docs/design/images/tile_pipeline.png)
 
-仮想 IC（`structures/`）の型番のうちどれにタイルがあるかは [`tile_coverage.png`](../../docs/design/images/tile_coverage.png) にまとめています。図は 12 月 15 日の追加前の版です。[一覧](tiles/index.json) と [未設計型番](remaining.md) で現在の収録範囲を確認できます。
+仮想 IC（`structures/`）の型番のうちどれにタイルがあるかは [`tile_coverage.png`](../../docs/design/images/tile_coverage.png) にまとめています。図は 12 月 15 日の追加分までを含みます。図と [一覧](tiles/index.json) が食い違うときは一覧を正とし、残りは [未設計型番](remaining.md) で確認できます。
 
 - [生成器](../../scripts/generate_specimen_tile.py) の出力は `tiles/{型番}/{型番}_tile.kicad_{sch,pcb,pro,dru}`、`fp-lib-table`、専用フットプリント `Specimen.pretty/`
 - ピン数・VCC/GND・各ピンの方向は `pinspec/{型番}.json` から読む（作り方は REQUIREMENTS §4.1）。無い型番はエラーで止まる
