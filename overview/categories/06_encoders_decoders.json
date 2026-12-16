@@ -32,7 +32,7 @@
     "isDIP": true,
     "Description": "BCD to 7-segment decoder/driver (open-collector outputs)",
     "Description_JP": "BCD-7セグメントデコーダ/ドライバ（オープンコレクタ出力）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x48",
@@ -98,7 +98,7 @@
     "isDIP": true,
     "Description": "BCD to decimal decoder",
     "Description_JP": "BCD-10進デコーダ",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x146",
@@ -140,7 +140,7 @@
     "isDIP": true,
     "Description": "Dual 2-to-4 decoder/demultiplexer, active-low open-collector outputs",
     "Description_JP": "2回路2入力4出力デコーダ／デマルチプレクサ（負論理オープンコレクタ出力）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x159",
@@ -175,7 +175,7 @@
     "isDIP": true,
     "Description": "BCD to 7-segment decoder/driver (open-collector outputs)",
     "Description_JP": "BCD-7セグメントデコーダ/ドライバ（オープンコレクタ出力）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x249",

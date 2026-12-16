@@ -428,7 +428,7 @@
     "isDIP": true,
     "Description": "octal D-type transparent latch, inverting outputs",
     "Description_JP": "8ビットD型トランスペアレントラッチ（反転出力）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x564",
@@ -519,7 +519,7 @@
     "isDIP": true,
     "Description": "8-bit shift register with a rising-edge input register, selectable serial inputs and three-state parallel I/O (e.g., SN74LS598N)",
     "Description_JP": "8ビットシフトレジスタ（立ち上がりで入力を記録、直列入力の選択と3状態並列入出力、例 SN74LS598N）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x599",

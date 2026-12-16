@@ -514,7 +514,7 @@
     "isDIP": true,
     "Description": "Octal bus transceiver/register, non-inverting, three-state",
     "Description_JP": "8ビット・バス・トランシーバ/レジスタ（非反転、3状態）",
-    "Rarity": "SuperRare"
+    "Rarity": "Maniac(SR+)"
   },
   {
     "PartNumber": "74x653",
@@ -626,7 +626,7 @@
     "isDIP": true,
     "Description": "Six independent 2-input AND drivers (e.g., SN74ALS808AN)",
     "Description_JP": "2入力ANDドライバ6回路（例 SN74ALS808AN）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x818",
@@ -647,7 +647,7 @@
     "isDIP": true,
     "Description": "Six independent 2-input OR drivers (SN74ALS832AN product preview)",
     "Description_JP": "2入力ORドライバ6回路（例 SN74ALS832AN 製品予告版）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x833",
