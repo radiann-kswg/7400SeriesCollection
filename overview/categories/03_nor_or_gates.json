@@ -25,7 +25,7 @@
     "isDIP": true,
     "Description": "Quad 2-input NAND gate with open-collector outputs",
     "Description_JP": "4回路2入力NANDゲート（オープンコレクタ出力）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x27",

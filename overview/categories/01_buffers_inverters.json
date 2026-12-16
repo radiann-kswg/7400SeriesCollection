@@ -25,7 +25,7 @@
     "isDIP": true,
     "Description": "Hex buffer, open-collector (TTL) or open-drain (HC) outputs",
     "Description_JP": "6回路非反転バッファ（TTLはオープンコレクタ、HCはオープンドレイン）",
-    "Rarity": "Abolition(R+)"
+    "Rarity": "Rare"
   },
   {
     "PartNumber": "74x14",
@@ -39,21 +39,21 @@
     "isDIP": true,
     "Description": "Hex inverter, open-collector (15 V / 40 mA)",
     "Description_JP": "6回路インバータ（オープンコレクタ、15V/40mA）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x17",
     "isDIP": true,
     "Description": "Hex buffer, open-collector (15 V / 40 mA)",
     "Description_JP": "6回路バッファ（オープンコレクタ、15V/40mA）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x19",
     "isDIP": true,
     "Description": "Hex inverter with Schmitt-trigger inputs",
     "Description_JP": "6回路インバータ（シュミットトリガ入力）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x34",
@@ -369,7 +369,7 @@
     "isDIP": true,
     "Description": "Hex 2-input NAND driver (AS804B, ALS804A)",
     "Description_JP": "6回路2入力NANDドライバ（AS804B・ALS804A）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x827",

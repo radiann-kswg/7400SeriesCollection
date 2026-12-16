@@ -172,7 +172,7 @@
     "isDIP": true,
     "Description": "Non-inverting 8-bit bus transceiver, direct path or rising-edge register, three-state outputs (e.g., TC74HC646P)",
     "Description_JP": "8ビットバストランシーバ（入力値と立ち上がりで記録した値を選択、非反転、3状態出力、例 TC74HC646P）",
-    "Rarity": "Rare"
+    "Rarity": "Abolition(R+)"
   },
   {
     "PartNumber": "74x647",
@@ -186,7 +186,7 @@
     "isDIP": true,
     "Description": "Inverting 8-bit bus transceiver, direct path or rising-edge register, three-state outputs (e.g., SN74ALS648ANT)",
     "Description_JP": "8ビットバストランシーバ（入力値と立ち上がりで記録した値を選択、反転、3状態出力、例 SN74ALS648ANT）",
-    "Rarity": "Rare"
+    "Rarity": "Abolition(R+)"
   },
   {
     "PartNumber": "74x649",

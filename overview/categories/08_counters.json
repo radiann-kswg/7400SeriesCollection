@@ -32,7 +32,7 @@
     "isDIP": true,
     "Description": "Decade counter (4-bit, divide-by-10 and divide-by-2 sections)",
     "Description_JP": "10進カウンタ（4ビット、10分周・2分周セクション）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x92",

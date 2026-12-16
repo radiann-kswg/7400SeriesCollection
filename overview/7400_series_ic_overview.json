@@ -61,7 +61,7 @@
     "isDIP": true,
     "Description": "Hex buffer, open-collector (TTL) or open-drain (HC) outputs",
     "Description_JP": "6回路非反転バッファ（TTLはオープンコレクタ、HCはオープンドレイン）",
-    "Rarity": "Abolition(R+)"
+    "Rarity": "Rare"
   },
   {
     "PartNumber": "74x08",
@@ -133,7 +133,7 @@
     "isDIP": true,
     "Description": "Hex inverter, open-collector (15 V / 40 mA)",
     "Description_JP": "6回路インバータ（オープンコレクタ、15V/40mA）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x17",
@@ -141,7 +141,7 @@
     "isDIP": true,
     "Description": "Hex buffer, open-collector (15 V / 40 mA)",
     "Description_JP": "6回路バッファ（オープンコレクタ、15V/40mA）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x18",
@@ -157,7 +157,7 @@
     "isDIP": true,
     "Description": "Hex inverter with Schmitt-trigger inputs",
     "Description_JP": "6回路インバータ（シュミットトリガ入力）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x20",
@@ -197,7 +197,7 @@
     "isDIP": true,
     "Description": "Quad 2-input NAND gate with open-collector outputs",
     "Description_JP": "4回路2入力NANDゲート（オープンコレクタ出力）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x27",
@@ -311,7 +311,7 @@
     "isDIP": true,
     "Description": "BCD to 7-segment decoder/driver (open-collector outputs)",
     "Description_JP": "BCD-7セグメントデコーダ/ドライバ（オープンコレクタ出力）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x48",
@@ -648,7 +648,7 @@
     "isDIP": true,
     "Description": "Decade counter (4-bit, divide-by-10 and divide-by-2 sections)",
     "Description_JP": "10進カウンタ（4ビット、10分周・2分周セクション）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x91",
@@ -704,7 +704,7 @@
     "isDIP": true,
     "Description": "Synchronous 6-bit binary rate multiplier",
     "Description_JP": "同期式6ビットバイナリ・レート・マルチプライヤ",
-    "Rarity": "Maniac(SR+)"
+    "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x98",
@@ -974,7 +974,7 @@
     "isDIP": true,
     "Description": "Quad 2-input XOR gate with open-collector outputs",
     "Description_JP": "4回路2入力XORゲート（オープンコレクタ出力）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x137",
@@ -1031,7 +1031,7 @@
     "isDIP": true,
     "Description": "BCD to decimal decoder",
     "Description_JP": "BCD-10進デコーダ",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x146",
@@ -1095,7 +1095,7 @@
     "isDIP": true,
     "Description": "Dual 2-to-4 decoder/demultiplexer, active-low open-collector outputs",
     "Description_JP": "2回路2入力4出力デコーダ／デマルチプレクサ（負論理オープンコレクタ出力）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x157",
@@ -1782,7 +1782,7 @@
     "isDIP": true,
     "Description": "BCD to 7-segment decoder/driver (open-collector outputs)",
     "Description_JP": "BCD-7セグメントデコーダ/ドライバ（オープンコレクタ出力）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x249",
@@ -2038,7 +2038,7 @@
     "isDIP": true,
     "Description": "Programmable frequency divider/digital timer",
     "Description_JP": "プログラマブル周波数分周器/デジタルタイマ",
-    "Rarity": "Maniac(SR+)"
+    "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x295",
@@ -3549,7 +3549,7 @@
     "isDIP": true,
     "Description": "octal D-type transparent latch, inverting outputs",
     "Description_JP": "8ビットD型トランスペアレントラッチ（反転出力）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x564",
@@ -3773,7 +3773,7 @@
     "isDIP": true,
     "Description": "8-bit shift register with a rising-edge input register, selectable serial inputs and three-state parallel I/O (e.g., SN74LS598N)",
     "Description_JP": "8ビットシフトレジスタ（立ち上がりで入力を記録、直列入力の選択と3状態並列入出力、例 SN74LS598N）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x599",
@@ -4133,7 +4133,7 @@
     "isDIP": true,
     "Description": "Non-inverting 8-bit bus transceiver, direct path or rising-edge register, three-state outputs (e.g., TC74HC646P)",
     "Description_JP": "8ビットバストランシーバ（入力値と立ち上がりで記録した値を選択、非反転、3状態出力、例 TC74HC646P）",
-    "Rarity": "Rare"
+    "Rarity": "Abolition(R+)"
   },
   {
     "PartNumber": "74x647",
@@ -4149,7 +4149,7 @@
     "isDIP": true,
     "Description": "Inverting 8-bit bus transceiver, direct path or rising-edge register, three-state outputs (e.g., SN74ALS648ANT)",
     "Description_JP": "8ビットバストランシーバ（入力値と立ち上がりで記録した値を選択、反転、3状態出力、例 SN74ALS648ANT）",
-    "Rarity": "Rare"
+    "Rarity": "Abolition(R+)"
   },
   {
     "PartNumber": "74x649",
@@ -4173,7 +4173,7 @@
     "isDIP": true,
     "Description": "Octal bus transceiver/register, non-inverting, three-state",
     "Description_JP": "8ビット・バス・トランシーバ/レジスタ（非反転、3状態）",
-    "Rarity": "SuperRare"
+    "Rarity": "Maniac(SR+)"
   },
   {
     "PartNumber": "74x653",
@@ -4877,7 +4877,7 @@
     "isDIP": true,
     "Description": "Hex 2-input NAND driver (AS804B, ALS804A)",
     "Description_JP": "6回路2入力NANDドライバ（AS804B・ALS804A）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x808",
@@ -4885,7 +4885,7 @@
     "isDIP": true,
     "Description": "Six independent 2-input AND drivers (e.g., SN74ALS808AN)",
     "Description_JP": "2入力ANDドライバ6回路（例 SN74ALS808AN）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x818",
@@ -4973,7 +4973,7 @@
     "isDIP": true,
     "Description": "Six independent 2-input OR drivers (SN74ALS832AN product preview)",
     "Description_JP": "2入力ORドライバ6回路（例 SN74ALS832AN 製品予告版）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x833",
