@@ -34,6 +34,7 @@ $missing | Select-Object PartNumber, isDIP, Category
 | mattpocock 系 | `writing-for-agents` で読み順と合格条件を明示。検査変更時は `tdd` で誤った端子名や旧 BOM を検出し、正しい例が通ることを試す。 |
 | ponytail 系 | `ponytail-review` で端子仕様から生成器、実パッド、BOM、一覧まで追う。既存処理で足りる箇所と意図しない差分を調べる。 |
 | kicad-happy 系 | `kicad`・`emc` で回路図と PCB を突き合わせ、給電、帰路、デカップリング、熱、実装と DNP を確認する。推定・解析対象外・実測を区別する。 |
+| `$kicad-engineering` | **対象基板の ERC・DRC を一時コピーで確認し、元ファイルは変更しない。** 報告先は実行ごとにプロジェクト外に新設する。検査だけなら §5 の実行例も元の作業ツリーでは実行しない。対応する保存済みの回路図と基板に限り `drc --schematic-parity` を使う。 |
 | emil-design-eng | 実寸の表裏、操作図、試験手順で型番 → 1 番 → 電源 → 極性 → 操作をたどる。Claude Design と連携する資料は元図・担当範囲と引き継ぎ記録を確認し、依頼・受領・反映を区別する。 |
 | jlcpcb | `kicad-happy` 配下も探す。部品選定時から公式の基板・組立条件、実装区分、提出データを照合し、参照日と未確認点を記録する。条件が食い違う場合は現行の公式資料を優先する。 |
 
