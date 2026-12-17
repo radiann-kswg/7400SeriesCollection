@@ -18,6 +18,14 @@
 
 金の塗りつぶしの矢印は IC の出力、白抜きの矢印は外部の駆動、破線は解放した出力。[74x244](../../usage/01_buffers_inverters/74x244/74x244.md) と [74x245](../../usage/09_registers/74x245/74x245.md) の動作例から描いた。4000 系の比較図（表示の保持と消灯、アナログスイッチの切替、並列入力の取込み）は [4000 系の図の読み方](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/docs/design/usage.md)にある。
 
+## 動作例と構造を読み比べる
+
+動作例は端子に出る変化、[7400SeriesStructures](../../structures/README.md) の構造は信号の通り道を書く。同じ動作を二つの入口から読むと、どの入力の組が出力を変えるのか、その組がどの経路を通るのかを結び付けられる。
+
+[![74x54 の読み比べ。左は使用例（AB が成立すると Y が H から L）、中央は機能モデル（積項 4 つを OR でまとめて反転）、右は Structures の parts/74x54.md と関連する構造の型。下に読む順と、LS 版と無印で出力の端子が違う注意](images/reading_compare_74x54.png)](../../usage/05_flipflops_latches/74x54/74x54.md)
+
+左の使用例で Y を変える入力の組を見て、右の構造（[parts/74x54.md](../../structures/parts/74x54.md)）でその組が OR を経て反転する経路をたどり、最後に資料で端子番号と系列の違いを確かめる。中央の機能モデルは論理の見取り図で、チップ内の配置や配線ではない。4000 系の例（4051）は [4000 系の図の読み方](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/docs/design/usage.md)にある。
+
 ## 記号の読み方
 
 | 表記 | 読み方 |
