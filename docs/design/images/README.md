@@ -16,6 +16,7 @@
 | `tile_coverage.png` | TileCoverage | 仮想 IC の型番のうち、タイルがあるもの・今の規則で作れるもの・規則の追加が要るもの | `pcb-demo/_carrier/tiles/index.json`、`structures/scripts/virtual_part_sources.json` |
 | `tile_pipeline.png` | TilePipeline | ピン仕様からタイルの設計データとタイル一覧ができ、現物とショールームがそれを使う流れ | `pcb-demo/REQUIREMENTS.md` D36〜D41、`pcb-demo/_carrier/README.md` |
 | `usage_bus_turnaround.png` | BusTurnaround | 74x244 と 74x245 で、IC が駆動する線・外部が駆動する線・解放した線を見分ける。方向変更の4段階 | `usage/01_buffers_inverters/74x244/74x244.md`、`usage/09_registers/74x245/74x245.md` の動作例、`docs/design/usage.md` |
+| `multiplier_categories.png` | MultiplierCategories | 積や商を数として出す乗算器・乗除算器は出力ラッチ・命令・クロックの有無にかかわらず演算（`10_arithmetic`）。レートマルチプライヤ 74x97・74x167 はタイミング（`14_system_controllers_timing`）。金の枠は 2026-12-17 にほかの分類から移した 4 型番 | `README.md`「マスターデータの論理分類分割」、`overview/categories/10_arithmetic.json`、`work-in-progress/2026-12-17_multiplier-categories.md` |
 
 書き出し: 2026-12-11（5 枚を基板の見た目に変えて書き出し直し、`data_flow.png` を新しく作りました）。2026-12-12 に `collection_features.png` を足しました。この 1 枚は初めから基板の見た目で描いてあり、`pcb_style.py` を通していません。
 
@@ -24,6 +25,8 @@
 `tile_coverage.png` は 2026-12-15 に、タイル一覧が 72 設計・71 型番になった変更（74x27・74x74・74x109・74x112・74x126・74x163・74x164・74x165・74x174・74x175・74x227・74x295・74x393・74x595 の 14 型番を追加）に合わせて書き出し直し、キャンバスの TileCoverage にも送りました。ほかの 3 枚は作り直しても変わりませんでした。
 
 `usage_bus_turnaround.png` は `scripts/make_usage_comparisons.py` が基板の見た目で直接描き、PNG まで書き出す（2026-12-13）。同じスクリプトが 4000SeriesCollection の比較図3枚も描く。
+
+`multiplier_categories.png` は 2026-12-17 に、乗算器・乗除算器を `10_arithmetic` にそろえた変更（74x274・74x508・74x516・74x559 の移動）に合わせて足した。キャンバス「7400SeriesCollection README 図解」の頁「論理分類」にあり、基板の見た目で直接描いている（`pcb_style.py` を通さない）。型番の並びはマスターの機能説明に「multiplier」を含む型番から、multiplexer を除いて取った。
 
 ## 図の約束
 
