@@ -92,7 +92,7 @@ sh scripts/setup-dev.sh
 │       │   └── SN74{ABT,AHC,ALS,AS,F,HC,LS,S}/
 │       ├── TOSHIBA/
 │       └── UTC(UnisonicTechnologies)/
-├── docs/design/images/                   # 概要の図（この README の図1〜7）
+├── docs/design/images/                   # 概要の図（この README の図1〜8）
 ├── getstarting/                          # 入手・購入管理【git 管理外】
 │   ├── 7400_series_ic_collection_acquisition_history.json
 │   ├── 7400_series_ic_purchase_plan_normal_or_lower.json
@@ -308,6 +308,8 @@ python3 scripts/merge_fp.py
 
 算術乗算器・乗除算器は出力ラッチの有無にかかわらず `10_arithmetic` に分類します。同期式レートマルチプライヤの 74x97・74x167 は `14_system_controllers_timing` です。
 
+![図5　積や商を数として出す乗算器・乗除算器は演算、パルスの数を間引くレートマルチプライヤはタイミングに分類する](docs/design/images/multiplier_categories.png)
+
 74x274・74x508・74x516・74x559 の旧分類を移行する場合は、`python scripts/unify_multiplier_categories.py` で対象を確認し、`--apply` を付けて実行します。[移行の記録](work-in-progress/2026-12-17_multiplier-categories.md)を参照してください。
 
 以下の一括分割は機能説明から全型番を再判定します。個別に調整した分類と食い違う場合があるため、実行後はマスターとの差分を確認してください。
@@ -433,15 +435,15 @@ python3 scripts/generate_usage_cheatsheets.py
 | [`pcb-demo/PCBA_REVIEW_PROCEDURE.md`](pcb-demo/PCBA_REVIEW_PROCEDURE.md) | PCBA のチェック結果の反映と再レビューの手順 |
 | [`pcb-demo/index.md`](pcb-demo/index.md) | 型番別 KiCAD プロジェクト一覧 |
 
-![図5　DIP-14・16・20 を 20 ピンソケットへ挿したときの、ピン番号と接点番号の対応](docs/design/images/tile_contacts.png)
+![図6　DIP-14・16・20 を 20 ピンソケットへ挿したときの、ピン番号と接点番号の対応](docs/design/images/tile_contacts.png)
 
-![図6　ピン仕様からタイルの設計データとタイル一覧ができ、現物とショールームがそれを使う流れ](docs/design/images/tile_pipeline.png)
+![図7　ピン仕様からタイルの設計データとタイル一覧ができ、現物とショールームがそれを使う流れ](docs/design/images/tile_pipeline.png)
 
 タイルの一覧 [`pcb-demo/_carrier/tiles/index.json`](pcb-demo/_carrier/tiles/index.json) は、型番ごとの接点の構成（接点の名前・向き・部品）を機械で読める形にしたものです。VRChat のショールームなど、現物以外の展示もこの一覧を読みます。書式は [`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md) にあります。
 
-図7 は 12 月 15 日に追加した 14 型番（[検証記録](work-in-progress/2026-12-15_sample_pcba.md)）を含みます。残りは [未設計型番の一覧](pcb-demo/_carrier/remaining.md) を参照してください。
+図8 は 12 月 15 日に追加した 14 型番（[検証記録](work-in-progress/2026-12-15_sample_pcba.md)）を含みます。残りは [未設計型番の一覧](pcb-demo/_carrier/remaining.md) を参照してください。
 
-![図7　仮想 IC の型番のうち、タイルがあるもの・今の規則で作れるもの・規則の追加が要るもの](docs/design/images/tile_coverage.png)
+![図8　仮想 IC の型番のうち、タイルがあるもの・今の規則で作れるもの・規則の追加が要るもの](docs/design/images/tile_coverage.png)
 
 </details>
 
