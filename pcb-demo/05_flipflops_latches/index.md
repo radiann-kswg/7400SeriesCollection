@@ -11,7 +11,6 @@
 | [74x175](74x175/README.md) | Quad D-type flip-flop | 4回路D型フリップフロップ |
 | [74x259](74x259/README.md) | 8-bit addressable latch | 8ビットアドレサブルラッチ |
 | [74x273](74x273/README.md) | Octal D-type flip-flop with clear | 8ビットD型フリップフロップ（クリア付き） |
-| [74x274](74x274/README.md) | Octal D-type flip-flop | 8ビットD型フリップフロップ |
 | [74x279](74x279/README.md) | Quad SR latch | 4回路SRラッチ |
 | [74x373](74x373/README.md) | Octal transparent latch, 3-state outputs | 8ビットトランスペアレントラッチ（3状態出力） |
 | [74x374](74x374/README.md) | Octal D-type flip-flop, 3-state outputs | 8ビットD型フリップフロップ（3状態出力） |

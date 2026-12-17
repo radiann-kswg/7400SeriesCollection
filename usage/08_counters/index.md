@@ -22,9 +22,6 @@
 - [74x461](./74x461/74x461.md) — 8-bit presettable binary counter
 - [74x490](./74x490/74x490.md) — Dual decade counter
 - [74x491](./74x491/74x491.md) — 10-bit binary up/down counter, limited preset, three-state outputs
-- [74x508](./74x508/74x508.md) — 8-bit multiplier/divider
-- [74x516](./74x516/74x516.md) — 16-bit multiplier/divider
-- [74x559](./74x559/74x559.md) — 8-bit expandable two's complement multiplier/divider, three-state
 - [74x56](./74x56/74x56.md) — 50:1 frequency divider
 - [74x560](./74x560/74x560.md) — 4-bit decade counter, three-state
 - [74x568](./74x568/74x568.md) — Decade up/down counter, three-state

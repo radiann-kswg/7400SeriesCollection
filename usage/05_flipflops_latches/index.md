@@ -34,7 +34,6 @@
 - [74x259](./74x259/74x259.md) — 8-bit addressable latch
 - [74x268](./74x268/74x268.md) — Hex D-type latches, shared enable and output control
 - [74x273](./74x273/74x273.md) — Octal D-type flip-flop with clear
-- [74x274](./74x274/74x274.md) — 4x4-bit parallel binary multiplier with an 8-bit three-state product output (e.g., SN74S274N)
 - [74x279](./74x279/74x279.md) — Quad SR latch
 - [74x311](./74x311/74x311.md) — 144-bit RAM (16x9) with output latch, open-collector outputs
 - [74x363](./74x363/74x363.md) — octal transparent latch, three-state

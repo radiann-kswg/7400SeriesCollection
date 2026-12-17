@@ -8,18 +8,18 @@
     (date "2026-06-15")
     (rev "0.1")
     (company "7400 Series Collection")
-    (comment 1 "Octal D-type flip-flop")
-    (comment 2 "8ビットD型フリップフロップ")
-    (comment 3 "Category: 05_flipflops_latches")
+    (comment 1 "SN74LS274N: unverified")
+    (comment 2 "LS表記品は照合保留")
+    (comment 3 "Category: 10_arithmetic")
     (comment 4 "IC: SN74LS274N")
   )
   (lib_symbols
   )
-  (text "【回路概要】74x274 フリップフロップ/ラッチ 基本動作デモ\n電源: +5V（ロジックファミリにより範囲が異なるため一次資料で確認）\nIC: SN74LS274N"
+  (text "【回路概要】74x274 旧デモ（照合保留・配線不可）\n電源: +5V（ロジックファミリにより範囲が異なるため一次資料で確認）\nIC: SN74LS274N"
     (at 10 15 0)
     (effects (font (size 1.5 1.5)))
   )
-  (text "【ピン配置】\n(ピン情報なし — usage/05_flipflops_latches/74x274/ を参照)"
+  (text "【ピン配置】\n(ピン情報なし — usage/10_arithmetic/74x274/ を参照)"
     (at 10 38 0)
     (effects (font (size 1.27 1.27)))
   )
@@ -31,7 +31,7 @@
     (at 10 95 0)
     (effects (font (size 1.27 1.27)))
   )
-  (text "TODO: 74xxライブラリから 74x274 シンボルを配置し\n上記ピン配置・配線要点に従って回路を完成させてください。\nusage/05_flipflops_latches/74x274/ の一次資料確認チェックリストも参照。"
+  (text "TODO: 74xxライブラリから 74x274 シンボルを配置し\n上記ピン配置・配線要点に従って回路を完成させてください。\nusage/10_arithmetic/74x274/ の一次資料確認チェックリストも参照。"
     (at 10 140 0)
     (effects (font (size 1.5 1.5)) (justify left))
   )

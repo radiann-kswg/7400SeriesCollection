@@ -33,14 +33,14 @@
         (hide yes)
       )
     )
-    (property "Description" "Octal D-type flip-flop"
+    (property "Description" "SN74LS274N: unverified"
       (at 0 0 0)
       (effects
         (font (size 1.27 1.27))
         (hide yes)
       )
     )
-    (property "ki_description" "Octal D-type flip-flop"
+    (property "ki_description" "SN74LS274N: unverified"
       (at 0 0 0)
       (effects
         (font (size 1.27 1.27))
@@ -54,7 +54,7 @@
         (stroke (width 0) (type default))
         (fill (type background))
       )
-      (text "STUB\n74x274\n8ビットD型フリップフロップ"
+      (text "STUB\n74x274\nLS表記品は照合保留"
         (at 0 0 0)
         (effects
           (font (size 1.0 1.0))
