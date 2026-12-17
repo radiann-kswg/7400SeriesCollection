@@ -119,26 +119,6 @@
     "Rarity": "SuperRare"
   },
   {
-    "PartNumber": "74x508",
-    "isDIP": true,
-    "Description": "8-bit multiplier/divider",
-    "Description_JP": "8ビット乗算/除算器",
-    "Rarity": "LegendaryNerd(LU)"
-  },
-  {
-    "PartNumber": "74x516",
-    "isDIP": true,
-    "Description": "16-bit multiplier/divider",
-    "Description_JP": "16ビット乗算/除算器",
-    "Rarity": "LegendaryNerd(LU)"
-  },
-  {
-    "PartNumber": "74x559",
-    "Description": "8-bit expandable two's complement multiplier/divider, three-state",
-    "Description_JP": "拡張可能8ビット2の補数 乗算/除算器（3状態）",
-    "Rarity": "LegendaryNerd(LU)"
-  },
-  {
     "PartNumber": "74x560",
     "isDIP": true,
     "Description": "4-bit decade counter, three-state",

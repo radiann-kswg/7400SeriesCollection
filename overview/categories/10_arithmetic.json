@@ -63,6 +63,13 @@
     "Rarity": "VeryNerd(UR)"
   },
   {
+    "PartNumber": "74x274",
+    "isDIP": true,
+    "Description": "4x4-bit parallel binary multiplier with an 8-bit three-state product output (e.g., SN74S274N)",
+    "Description_JP": "4×4ビット並列2進乗算器（積は8ビット3状態出力、例 SN74S274N）",
+    "Rarity": "Maniac(SR+)"
+  },
+  {
     "PartNumber": "74x281",
     "isDIP": true,
     "Description": "4-bit parallel binary accumulator",
@@ -147,6 +154,20 @@
     "Rarity": "Rare"
   },
   {
+    "PartNumber": "74x508",
+    "isDIP": true,
+    "Description": "8-bit multiplier/divider",
+    "Description_JP": "8ビット乗算/除算器",
+    "Rarity": "LegendaryNerd(LU)"
+  },
+  {
+    "PartNumber": "74x516",
+    "isDIP": true,
+    "Description": "16-bit multiplier/divider",
+    "Description_JP": "16ビット乗算/除算器",
+    "Rarity": "LegendaryNerd(LU)"
+  },
+  {
     "PartNumber": "74x556",
     "isDIP": false,
     "Description": "16x16-bit multiplier slice, three-state",
@@ -166,6 +187,12 @@
     "Description": "8x8-bit multiplier with separate signed and unsigned rounding inputs, three-state outputs",
     "Description_JP": "8×8ビット乗算器（符号付き・符号なしの丸め入力を分離、3状態出力）",
     "Rarity": "ManiacRare(SSR)"
+  },
+  {
+    "PartNumber": "74x559",
+    "Description": "8-bit expandable two's complement multiplier/divider, three-state",
+    "Description_JP": "拡張可能8ビット2の補数 乗算/除算器（3状態）",
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x582",

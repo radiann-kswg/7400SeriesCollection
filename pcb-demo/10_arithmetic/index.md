@@ -3,6 +3,7 @@
 | 汎用型番 | 機能 (EN) | 機能 (JP) |
 |---------|-----------|----------|
 | [74x181](74x181/README.md) | 4-bit arithmetic logic unit (ALU) | 4ビット算術論理演算装置（ALU） |
+| [74x274](74x274/README.md) | SN74LS274N: unverified | LS表記品は照合保留 |
 | [74x283](74x283/README.md) | 4-bit binary full adder | 4ビットバイナリ全加算器 |
 | [74x284](74x284/README.md) | 4x4 parallel binary multiplier (high 4 bits) | 4×4並列バイナリ乗算器（積の上位4ビット） |
 | [74x285](74x285/README.md) | 4x4 parallel binary multiplier (low 4 bits) | 4×4並列バイナリ乗算器（積の下位4ビット） |

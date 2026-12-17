@@ -14,12 +14,12 @@
 | [02_nand_and_gates](02_nand_and_gates/index.md) | 18 |
 | [03_nor_or_gates](03_nor_or_gates/index.md) | 7 |
 | [04_xor_xnor_gates](04_xor_xnor_gates/index.md) | 5 |
-| [05_flipflops_latches](05_flipflops_latches/index.md) | 30 |
+| [05_flipflops_latches](05_flipflops_latches/index.md) | 29 |
 | [06_encoders_decoders](06_encoders_decoders/index.md) | 16 |
 | [07_data_selectors_mux_demux](07_data_selectors_mux_demux/index.md) | 14 |
 | [08_counters](08_counters/index.md) | 6 |
 | [09_registers](09_registers/index.md) | 23 |
-| [10_arithmetic](10_arithmetic/index.md) | 8 |
+| [10_arithmetic](10_arithmetic/index.md) | 9 |
 | [11_error_detection_correction](11_error_detection_correction/index.md) | 1 |
 | [12_memory_storage](12_memory_storage/index.md) | 6 |
 | [14_system_controllers_timing](14_system_controllers_timing/index.md) | 7 |
@@ -106,7 +106,7 @@
 | [74x386](04_xor_xnor_gates/74x386/README.md) | quad 2-input XOR gate |
 | [74x86](04_xor_xnor_gates/74x86/README.md) | Quad 2-input XOR gate |
 
-## [05_flipflops_latches](05_flipflops_latches/index.md)  (30 件)
+## [05_flipflops_latches](05_flipflops_latches/index.md)  (29 件)
 
 | 汎用型番 | 機能 (EN) |
 |---------|----------|
@@ -119,7 +119,6 @@
 | [74x175](05_flipflops_latches/74x175/README.md) | Quad D-type flip-flop |
 | [74x259](05_flipflops_latches/74x259/README.md) | 8-bit addressable latch |
 | [74x273](05_flipflops_latches/74x273/README.md) | Octal D-type flip-flop with clear |
-| [74x274](05_flipflops_latches/74x274/README.md) | Octal D-type flip-flop |
 | [74x279](05_flipflops_latches/74x279/README.md) | Quad SR latch |
 | [74x373](05_flipflops_latches/74x373/README.md) | Octal transparent latch, 3-state outputs |
 | [74x374](05_flipflops_latches/74x374/README.md) | Octal D-type flip-flop, 3-state outputs |
@@ -220,11 +219,12 @@
 | [74x640](09_registers/74x640/README.md) | Octal bus transceiver, inverting, 3-state outputs |
 | [74x645](09_registers/74x645/README.md) | Octal bus transceiver, non-inverting, 3-state outputs |
 
-## [10_arithmetic](10_arithmetic/index.md)  (8 件)
+## [10_arithmetic](10_arithmetic/index.md)  (9 件)
 
 | 汎用型番 | 機能 (EN) |
 |---------|----------|
 | [74x181](10_arithmetic/74x181/README.md) | 4-bit arithmetic logic unit (ALU) |
+| [74x274](10_arithmetic/74x274/README.md) | SN74LS274N: unverified |
 | [74x283](10_arithmetic/74x283/README.md) | 4-bit binary full adder |
 | [74x284](10_arithmetic/74x284/README.md) | 4x4 parallel binary multiplier (high 4 bits) |
 | [74x285](10_arithmetic/74x285/README.md) | 4x4 parallel binary multiplier (low 4 bits) |

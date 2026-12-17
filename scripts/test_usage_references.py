@@ -2,6 +2,10 @@
 
 import json
 import re
+import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -19,6 +23,28 @@ def records(name):
 
 
 class UsageReferenceTest(unittest.TestCase):
+    def test_multiplier_categories_after_split(self):
+        arithmetic = {f"74x{n}" for n in (261, 274, 284, 285, 384, 508, 516, 556, 557, 558, 559, 784, 1016, 1017)}
+        timing = {"74x97", "74x167"}
+        (ROOT / ".temp").mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=ROOT / ".temp") as tmp:
+            root = Path(tmp)
+            (root / "overview").mkdir()
+            (root / "scripts").mkdir()
+            master = Path("overview/7400_series_ic_overview.json")
+            script = Path("scripts/split_overview_by_logic_category.py")
+            for path in (master, script):
+                shutil.copyfile(ROOT / path, root / path)
+            subprocess.run([sys.executable, script], cwd=root, check=True, stdout=subprocess.PIPE)
+            parts = records(master.name)
+            for category, expected in (("10_arithmetic", arithmetic), ("14_system_controllers_timing", timing)):
+                file = Path(f"overview/categories/{category}.json")
+                generated = {r["PartNumber"] for r in json.loads(read(root / file))}
+                self.assertEqual(generated & (arithmetic | timing), expected)
+                self.assertEqual(set(records(f"categories/{file.name}")) & (arithmetic | timing), expected)
+                for part in expected:
+                    self.assertEqual(parts[part]["Category"], category)
+
     def test_dip(self):
         parts = records("7400_series_ic_overview.json")
         self.assertIs(parts["74x481"]["isDIP"], True)  # QUIP と DIP が併存

@@ -89,6 +89,10 @@ def classify(desc_en: str, desc_jp: str) -> str:
         return any(re.search(p, haystack) for p in patterns)
 
     # 優先度の高いものから判定（複合機能はここで落ちる）
+    # 算術乗算器は出力ラッチや乗除算の divider より優先する。レート乗算器は除く。
+    if re.search(r"\bmultipliers?\b", en) and not re.search(r"\brate[ -]+multipliers?\b", en):
+        return "arithmetic"
+
     if has_any(
         en,
         [
@@ -287,7 +291,6 @@ def classify(desc_en: str, desc_jp: str) -> str:
             "arithmetic logic unit",
             "adder",
             "subtractor",
-            "multiplier",
             "divider",
             "comparator",
             "converter",

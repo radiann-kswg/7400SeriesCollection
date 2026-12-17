@@ -1930,7 +1930,7 @@
   },
   {
     "PartNumber": "74x274",
-    "Category": "05_flipflops_latches",
+    "Category": "10_arithmetic",
     "isDIP": true,
     "Description": "4x4-bit parallel binary multiplier with an 8-bit three-state product output (e.g., SN74S274N)",
     "Description_JP": "4×4ビット並列2進乗算器（積は8ビット3状態出力、例 SN74S274N）",
@@ -3227,7 +3227,7 @@
   },
   {
     "PartNumber": "74x508",
-    "Category": "08_counters",
+    "Category": "10_arithmetic",
     "isDIP": true,
     "Description": "8-bit multiplier/divider",
     "Description_JP": "8ビット乗算/除算器",
@@ -3242,7 +3242,7 @@
   },
   {
     "PartNumber": "74x516",
-    "Category": "08_counters",
+    "Category": "10_arithmetic",
     "isDIP": true,
     "Description": "16-bit multiplier/divider",
     "Description_JP": "16ビット乗算/除算器",
@@ -3522,7 +3522,7 @@
   },
   {
     "PartNumber": "74x559",
-    "Category": "08_counters",
+    "Category": "10_arithmetic",
     "Description": "8-bit expandable two's complement multiplier/divider, three-state",
     "Description_JP": "拡張可能8ビット2の補数 乗算/除算器（3状態）",
     "Rarity": "LegendaryNerd(LU)"

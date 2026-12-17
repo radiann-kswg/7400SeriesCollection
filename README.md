@@ -306,6 +306,12 @@ python3 scripts/merge_fp.py
 
 ### マスターデータの論理分類分割
 
+算術乗算器・乗除算器は出力ラッチの有無にかかわらず `10_arithmetic` に分類します。同期式レートマルチプライヤの 74x97・74x167 は `14_system_controllers_timing` です。
+
+74x274・74x508・74x516・74x559 の旧分類を移行する場合は、`python scripts/unify_multiplier_categories.py` で対象を確認し、`--apply` を付けて実行します。[移行の記録](work-in-progress/2026-12-17_multiplier-categories.md)を参照してください。
+
+以下の一括分割は機能説明から全型番を再判定します。個別に調整した分類と食い違う場合があるため、実行後はマスターとの差分を確認してください。
+
 Wikipedia の 7400 シリーズ機能分類を参考に、`overview/7400_series_ic_overview.json` を分類別 JSON に分割して `overview/categories/` に出力します。
 
 ```bash

@@ -3,14 +3,16 @@
 > このファイルはスクリプトにより自動生成されたスタブです。
 > 回路の詳細（ピン配置・真理値表・サンプル回路）は一次資料を確認後、以下を参照して補完してください。
 
+> **照合保留**　乗算器の動作例は SN74S274N 用です。この雛形の SN74LS274N には適用できません。
+
 ## IC 情報
 
 | 項目                 | 内容               |
 | -------------------- | ------------------ |
 | **汎用型番**         | `74x274`  |
-| **機能 (EN)**        | Octal D-type flip-flop    |
-| **機能 (JP)**        | 8ビットD型フリップフロップ |
-| **カテゴリ**         | `05_flipflops_latches`     |
+| **機能 (EN)**        | SN74LS274N: unverified    |
+| **機能 (JP)**        | LS表記品は照合保留 |
+| **カテゴリ**         | `10_arithmetic`     |
 | **入手済み (CMOS)**  | (なし)     |
 | **入手済み (TTL)**   | SN74LS274N      |
 | **入手済み (Other)** | (なし)    |
@@ -34,7 +36,7 @@ KiCAD 10 には 74xx シリーズのシンボル・フットプリントが標�
 
 ## 関連ドキュメント
 
-- 回路設計情報（usage）: [`usage/05_flipflops_latches/74x274/`](../../../usage/05_flipflops_latches/74x274/)
+- 回路設計情報（usage）: [`usage/10_arithmetic/74x274/`](../../../usage/10_arithmetic/74x274/)
 - データシート収集状況: [`datasheets/7400_series_ic_datasheet_collection_status.json`](../../../datasheets/7400_series_ic_datasheet_collection_status.json)
 - 入手履歴: [`getstarting/7400_series_ic_collection_acquisition_history.json`](../../../getstarting/7400_series_ic_collection_acquisition_history.json)
 
@@ -44,7 +46,7 @@ KiCAD 10 には 74xx シリーズのシンボル・フットプリントが標�
 
 - [ ] 使用 IC の実型番・パッケージを決定（DIP-14 / DIP-16 / SOP-14 等）
 - [ ] 対応データシートの一次資料でピン配置・真理値表を確認
-- [ ] `usage/05_flipflops_latches/74x274/` のファクトチェックが完了している
+- [ ] `usage/10_arithmetic/74x274/` のファクトチェックが完了している
 
 ### PCB 設計
 
