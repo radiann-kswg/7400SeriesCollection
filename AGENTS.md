@@ -424,3 +424,7 @@ PCBA のチェック結果を受領したら [反映・再レビュー手順](pc
 
 - `tiles/` と `panels/` の生成物を、`scripts/generate_specimen_tile.py`・`build_mixed_panel.py` を直さずに手で編集していたら指摘する。
 - 上記「PCBA 化プロジェクト（Specimen Tiles）」の型番別変更範囲、リファレンス、`Rd` の制約、pinspec の確認に違反する変更を指摘する。
+
+## 台帳・根拠の保存先
+
+- 保存ルールの正本は [コレクション台帳と照合根拠の保存ルール](docs/ledger-storage.md)。非公開の作業記録・真贋記録・公開用雛形の置き方も同じ正本を参照する。系列固有の項目と照合手順はこのファイルに従う。
