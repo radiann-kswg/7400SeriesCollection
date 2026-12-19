@@ -1,6 +1,6 @@
 [submodule "structures"]
 	path = structures
-	url = https://github.com/radiann-kswg/7400SeriesStructures.git
+	url = https://github.com/radiann-kswg/7400SeriesStructure.git
 [submodule "third_party/fonts/x12y12pxMaruMinya"]
 	path = third_party/fonts/x12y12pxMaruMinya
 	url = https://github.com/hicchicc/x12y12pxMaruMinya

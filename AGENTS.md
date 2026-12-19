@@ -243,7 +243,7 @@ overview 由来の説明（機能/カテゴリ/レア度）、一般的な配線
 
 ## 回路構造資料（`structures/` サブモジュール）
 
-`structures/` は別リポジトリ [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) の git サブモジュール。ロジックファミリ別の物理構造（トランジスタレベル）と型番横断の「構造の型」（ゲートレベル）を KiCAD 回路図＋SVG で収録する。ピン配置・真理値表・定格は引き続き `usage/` が担当する。
+`structures/` は別リポジトリ [7400SeriesStructure](https://github.com/radiann-kswg/7400SeriesStructure) の git サブモジュール。ロジックファミリ別の物理構造（トランジスタレベル）と型番横断の「構造の型」（ゲートレベル）を KiCAD 回路図＋SVG で収録する。ピン配置・真理値表・定格は引き続き `usage/` が担当する。
 
 - 内容の追加・修正は **Structures 側の作業コピーで行い**、push 後に本リポジトリのサブモジュールポインタを更新する（`git submodule update --remote structures` → commit）。サブモジュール内で直接編集・commit しない。
 - `usage/` から構造を参照するときは `../../../structures/...` への相対リンクを使う。型番別の補足は `structures/parts/{74xNN}.md`。
@@ -259,7 +259,7 @@ overview 由来の説明（機能/カテゴリ/レア度）、一般的な配線
 - 対応は両方のマスターの `CompatiblePartNumbers` に持つ（本リポジトリは `4002`、4000 側は `74x4002`）。片方を変えたら、もう片方も同じ作業で直す。
 - 突き合わせは `python series4000/scripts/check_overview.py --crossref overview/7400_series_ic_overview.json`。食い違いがあれば終了コードが 0 以外になる。
 - 内容の追加・修正は **4000SeriesCollection 側の作業コピーで行い**、push 後に本リポジトリのサブモジュールポインタを更新する（`git submodule update --remote series4000` → commit）。サブモジュール内で直接編集・commit しない。
-- 向きは片方向。4000SeriesCollection は本リポジトリも 7400SeriesStructures もサブモジュールにしない。
+- 向きは片方向。4000SeriesCollection は本リポジトリも 7400SeriesStructure もサブモジュールにしない。
 - 本リポジトリのスクリプトは `series4000/` の中を走査しない。4000 側の検査とテストは 4000 側のスクリプトで行う。
 
 ---

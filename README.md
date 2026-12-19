@@ -13,8 +13,8 @@
 | 型番を調べる | 743 型番のマスター（機能の説明・レア度・互換型番）と、19 の分類別一覧 | [`overview/7400_series_ic_overview.json`](overview/7400_series_ic_overview.json)、[`overview/categories/`](overview/categories/) |
 | 配線の前に確かめる | 743 型番の使用例・資料案内と、回路例 173 件。607 型番には動作図がある。ピン配置や真理値表は、一次資料で照合した項目にだけ確認済みの印が付く | [`usage/index.md`](usage/index.md) |
 | 資料の出典をたどる | 型番ページから PDF の該当頁へ進める。動作図のない 136 件は、機能・選択表を読める 132 件と機能が未照合の 4 件に分けた。出典 JSON には図鑑外の既存 4 件を含む 617 型番を登録 | [資料の読み方と確認範囲](usage/datasheets.md)、[TI 35 品種の端子と測定条件](usage/datasheet-notes.md)、 [`datasheets/datasheet_sources.json`](datasheets/datasheet_sources.json)、[収集状況](datasheets/7400_series_ic_datasheet_collection_status.json) |
-| 回路の中身を読む | 図鑑の全 743 型番から、資料で分かる範囲を確認できる。ゲートレベルの構造の型と、ロジックファミリ別のトランジスタレベルの構造（KiCAD の回路図と SVG） | [`structures/`](https://github.com/radiann-kswg/7400SeriesStructures)（サブモジュール） |
-| 仮想 IC で動かす | Unity・.NET・JavaScript で同じ動きをする仮想 IC 180 型番 | [仮想 IC の使い方](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/unity/Documentation~/usage.md) |
+| 回路の中身を読む | 図鑑の全 743 型番から、資料で分かる範囲を確認できる。ゲートレベルの構造の型と、ロジックファミリ別のトランジスタレベルの構造（KiCAD の回路図と SVG） | [`structures/`](https://github.com/radiann-kswg/7400SeriesStructure)（サブモジュール） |
+| 仮想 IC で動かす | Unity・.NET・JavaScript で同じ動きをする仮想 IC 180 型番 | [仮想 IC の使い方](https://github.com/radiann-kswg/7400SeriesStructure/blob/main/unity/Documentation~/usage.md) |
 | 現物を動かして見せる | 展示基板 Specimen Tile の KiCad 設計 71 型番（共通基板を含む 72 設計）。ソケットに挿した現物の IC を、スイッチと LED で動かす | [設計・再開・検査手順](pcb-demo/SAMPLE_PCBA.md)、[キャリア仕様](pcb-demo/_carrier/README.md)、[目次](pcb-demo/index.md) |
 | 仮想の展示に使う | タイルの接点の構成（名前・向き・部品）を機械で読める一覧。VRChat のショールーム（別のリポジトリ）がこれを読む | [`pcb-demo/_carrier/tiles/index.json`](pcb-demo/_carrier/tiles/index.json) |
 
@@ -27,7 +27,7 @@
 | 型番の使い方を知りたい | [`usage/index.md`](usage/index.md) で分類から型番を選ぶ |
 | 展示基板の仕組みを知りたい | [`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md)、下の図3 |
 | データをプログラムから使いたい | [`overview/7400_series_ic_overview.json`](overview/7400_series_ic_overview.json) と [`pcb-demo/_carrier/tiles/index.json`](pcb-demo/_carrier/tiles/index.json)。書式は「詳しく」の「データファイル」と [`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md) |
-| 仮想 IC を自分のプロジェクトに入れたい | [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) の README |
+| 仮想 IC を自分のプロジェクトに入れたい | [7400SeriesStructure](https://github.com/radiann-kswg/7400SeriesStructure) の README |
 | このリポジトリを直したい | [`AGENTS.md`](AGENTS.md)（Codex・Claude・Copilot 共通の規則の正本）と、下の「まず試す」 |
 
 ## しくみ
@@ -108,7 +108,7 @@ sh scripts/setup-dev.sh
 │   ├── split_overview_by_logic_category.py # overviewを論理分類で分割
 │   └── sort_datasheet_by_partnumber.py  # データシートソート
 ├── series4000/                           # 【サブモジュール】CMOS 4000 シリーズの収集データベース（4000SeriesCollection）
-├── structures/                           # 【サブモジュール】回路構造資料と仮想 IC（7400SeriesStructures）
+├── structures/                           # 【サブモジュール】回路構造資料と仮想 IC（7400SeriesStructure）
 ├── third_party/fonts/                    # 【サブモジュール】図に使う書体
 ├── work-in-progress/                     # 調査と照合の記録
 └── usage/                                # 回路設計実例
@@ -450,7 +450,7 @@ python3 scripts/generate_usage_cheatsheets.py
 <details>
 <summary><b>回路構造と仮想 IC（<code>structures/</code>）</b>　ゲートとトランジスタの構造、Unity・.NET・JavaScript の仮想 IC</summary>
 
-回路の中身（図鑑の全 743 型番から、資料で分かる範囲を確認できる。ゲートレベルの構造の型と、ロジックファミリ別のトランジスタレベルの構造）は、サブモジュール [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) にあります。Unity・.NET・JavaScript で動く仮想 IC も Structures 側で配布しています（導入方法は [`structures/unity/Documentation~/usage.md`](structures/unity/Documentation~/usage.md)）。収集済みの型番のうち仮想 IC にした範囲は [作業記録](work-in-progress/2026-12-10_expand_virtual_7400_catalog.md) にあります。
+回路の中身（図鑑の全 743 型番から、資料で分かる範囲を確認できる。ゲートレベルの構造の型と、ロジックファミリ別のトランジスタレベルの構造）は、サブモジュール [7400SeriesStructure](https://github.com/radiann-kswg/7400SeriesStructure) にあります。Unity・.NET・JavaScript で動く仮想 IC も Structures 側で配布しています（導入方法は [`structures/unity/Documentation~/usage.md`](structures/unity/Documentation~/usage.md)）。収集済みの型番のうち仮想 IC にした範囲は [作業記録](work-in-progress/2026-12-10_expand_virtual_7400_catalog.md) にあります。
 
 </details>
 
