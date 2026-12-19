@@ -2,6 +2,8 @@
 
 74LS 54 種が公開マスター 743 番号のうち 54 件と一致。 2026-12-19 に上流の `src/web/scripts/catalog/index.js` の組み込み 117 件を family と id で照合した。番号一致は機能を調べる入口に限る。
 
+![型番から Chip Hippo のモデルを探した結果](images/2026-12-19_lookup7400.png)
+
 ## 試す
 
 [Chip Hippo 1.5.10](https://github.com/jfigge/chiphippo/tree/ee307e1d04f2046d4be370dc641b4cef68d9ad76) の外部作業コピーを使用する。Node.js 24.16.0 で確認。次はリポジトリ直下で初回に実行する。既に同じ版がある場合は、そのディレクトリを指定できる。指定先の JavaScript を実行するので、出所と版を確認する。
