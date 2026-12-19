@@ -88,7 +88,7 @@ class UsageReferenceTest(unittest.TestCase):
                     self.assertIn(row[field], text)
                 self.assertEqual(text.count("\n## 資料を開く\n"), 1)
                 section = text.split("## 資料を開く\n")[1].split("\n## ")[0]
-                self.assertIn(f"/7400SeriesStructures/blob/main/parts/{number}.md)", section)
+                self.assertIn(f"/7400SeriesStructure/blob/main/parts/{number}.md)", section)
                 self.assertIn("(../../datasheets.md)", section)
                 self.assertNotIn("getstarting/", text)
                 self.assertNotIn("TODO", section)
