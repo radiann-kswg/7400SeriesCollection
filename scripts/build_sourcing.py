@@ -628,13 +628,29 @@ def dump(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=2) + "\n"
 
 
-def guard(texts):
-    """公開する文字列に、日付・注文番号の形が混じっていないか確かめる。"""
+def private_ids(doc):
+    """注文控えの識別子は照合専用。例外やログにも値を含めない。"""
+    if isinstance(doc, dict):
+        for key, value in doc.items():
+            if key.casefold() in {"storeid", "ebayid", "sellerid", "accountid", "ordernumber"} and value:
+                yield str(value).strip().casefold()
+            else:
+                yield from private_ids(value)
+    elif isinstance(doc, list):
+        for value in doc:
+            yield from private_ids(value)
+
+
+def guard(texts, identifiers=()):
+    """表示名、公開用の管理キー、出力の全項目を検査する。"""
     for name, text in texts.items():
+        folded = text.casefold()
+        if any(key and key in folded for key in identifiers):
+            raise SystemExit(f"{name}: 注文控えの識別子が含まれています。")
         if DATE_RE.search(text):
             raise SystemExit(f"{name}: 日付または注文番号の形が出力に含まれています。")
-        for word in ("OrderNumber", "OrderTotal", "Shipping", "StoreId", "EbayId", "Comments", "@"):
-            if word in text:
+        for word in ("OrderNumber", "OrderTotal", "Shipping", "StoreId", "EbayId", "SellerId", "AccountId", "Comments", "@"):
+            if word.casefold() in folded:
                 raise SystemExit(f"{name}: 公開しない項目（{word}）が出力に含まれています。")
 
 
@@ -668,17 +684,16 @@ def main(argv=None):
         print("台帳（getstarting/）が無いので何も書きません。公開済みの sourcing/*.json をそのまま使ってください。")
         return 0
 
-    builder = Builder(vendors_doc, load_json(private / ".wip" / "sourcing_review.json"))
+    review = load_json(private / ".wip" / "sourcing_review.json")
+    builder = Builder(vendors_doc, review)
     used_ledgers = []
     for series, path in ledgers.items():
         entries = load_json(path)
         if entries is not None:
             builder.add_ledger(series, entries)
             used_ledgers.append(series)
-    notes_path = args.notes
-    if notes_path is None:
-        found = sorted((private / ".wip").glob("*_sourcing_order_notes.json"))
-        notes_path = found[-1] if found else None
+    found = sorted((private / ".wip").glob("*_sourcing_order_notes.json"))
+    notes_path = args.notes or (found[-1] if found else None)
     notes = load_json(notes_path) if notes_path else None
     history = load_json(private / "7400_series_ic_collection_order_history.json")
     builder.add_orders(history or {}, notes or {})
@@ -697,7 +712,11 @@ def main(argv=None):
     outputs = {"dip_ic_sourcing.json": dump(data), "dip_ic_sourcing.md": render_markdown(data, bom)}
     if bom:
         outputs["ccp8_bom_routes.json"] = dump(bom)
-    guard(outputs)
+    identifiers = set(private_ids([notes, history, review, kits]))
+    for path in found:
+        if path != notes_path:
+            identifiers.update(private_ids(load_json(path)))
+    guard({"vendors.json": dump(vendors_doc), **outputs}, identifiers)
 
     if args.report:
         if (args.check or args.report.resolve().parent != private / ".wip"

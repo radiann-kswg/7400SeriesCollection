@@ -12,7 +12,7 @@ VENDORS = {
     "Vendors": [
         {"Id": "shop", "Ledger": ["架空電子"], "Name": "架空電子", "Region": "日本", "Channel": "部品店", "Kind": "single"},
         {"Id": "ebay", "Ledger": ["eBay(国際通販)"], "Name": "eBay（出品者との対応は未確認）", "Channel": "eBay", "Kind": "unknown"},
-        {"Id": "ebay-bag", "Ledger": ["架空の袋"], "Name": "Bag Store", "EbayId": "bag", "Channel": "eBay の業者ストア", "Kind": "grabbag"},
+        {"Id": "ebay-bag", "Ledger": ["架空の袋"], "Name": "Bag Store", "Channel": "eBay の業者ストア", "Kind": "grabbag"},
     ],
     "Business": [{"Id": "ebay-shop", "Name": "Chip Shop"}],
     "Fixed": [
@@ -234,9 +234,30 @@ class Build(unittest.TestCase):
         self.assertIn("Chip Shop", result)
         self.assertNotIn("chip_shop", result)
         self.assertNotIn("EbayId", result)
-        for value in ("2025/08/01", "01-12345-67890", "a@b.example", "2025年8月1日"):
+        for value in ("2025/08/01", "01-12345-67890", "a@b.example", "2025年8月1日", "ebayID", "SellerID"):
             with self.assertRaises(SystemExit):
                 bs.guard({"sample": value})
+
+    def test_public_files_reject_private_ids_even_in_unused_display_fields(self):
+        path = self.root / "sourcing/vendors.json"
+        public = self.root / "sourcing/dip_ic_sourcing.json"
+        for field, value in [("Id", "ebay-CHIP_SHOP"), ("Name", "Chip_Shop"), ("Region", "A-123")]:
+            with self.subTest(field=field):
+                doc = json.loads(json.dumps(VENDORS))
+                doc["Business"].append({"Id": "unused", "Name": "Unused", field: value})
+                path.write_text(bs.dump(doc), encoding="utf-8")
+                with self.assertRaises(SystemExit) as error:
+                    run(["--root", str(self.root), "--check"])
+                self.assertNotIn(value.casefold(), str(error.exception).casefold())
+                self.assertEqual(public.read_text(encoding="utf-8"), self.text)
+
+    def test_previous_notes_protect_current_output_without_adding_orders(self):
+        older = self.root / "getstarting/.wip/2025-12-01_sourcing_order_notes.json"
+        older.write_text(bs.dump({"Orders": [{"StoreId": "EBAY-BAG"}]}), encoding="utf-8")
+        with self.assertRaises(SystemExit) as error:
+            run(["--root", str(self.root)])
+        self.assertNotIn("ebay-bag", str(error.exception).casefold())
+        self.assertEqual((self.root / "sourcing/dip_ic_sourcing.json").read_text(encoding="utf-8"), self.text)
 
     def test_individual_seller_and_notation(self):
         item = self.route("74x93", "ebay-individual")["Items"][0]
