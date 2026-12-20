@@ -121,6 +121,10 @@ single-context（リポジトリ直下の `CONTEXT.md` + `docs/adr/`、いずれ
 
 一次資料の **再現可能な参照情報**（URL / Document ID / Revision / 参照日 / sha256 等）。本文 PDF を Git に含めない将来の公開状態でも検証できるようにするためのメタ情報。雛形は `datasheet_sources.example.json`。
 
+### `sourcing/`（入手ルートの公開用一覧）
+
+DIP IC を実際に入手できた店・時期・価格帯の一覧。`getstarting/` の内容を公開してよい唯一の経路で、`scripts/build_sourcing.py` が 7400・4000・VariousDIP の台帳から、所有者が決めた粒度（[sourcing/README.md](sourcing/README.md#公開する粒度)）だけを書き出す。生成物（`dip_ic_sourcing.json`・`dip_ic_sourcing.md`・`ccp8_bom_routes.json`）は手で直さない。店の対応表 `sourcing/vendors.json` だけが手書き。台帳の判定を直したら作り直し、`--check` で差が無いことを確かめる。
+
 ### `getstarting/7400_series_ic_collection_acquisition_history.json`（入手履歴）
 
 実型番別の `GottenItemsCheck` と注文明細の三値は [README の台帳の三値判定](README.md#台帳の三値判定) に従う。汎用型番の集計は `tools/ledger` で計算し、未着の別注文を含めない。下例は従来の型番・メーカー部分のみ。
@@ -402,7 +406,7 @@ PCBA のチェック結果を受領したら [反映・再レビュー手順](pc
 6. **購入予定 JSON（`getstarting/..._purchase_*.json` / `..._wishlist_*.json`）への配列要素追加**（ユーザー管理。提案・候補提示のみ可）
 7. **一次資料未確認のピン配置・真理値表・電気特性の断定記述**
 8. データシート図表・文章の転載
-9. **`getstarting/` を git 追跡対象に戻すこと**（購入先・コメントを含む私物情報。`.gitignore` 除外済み）
+9. **`getstarting/` を git 追跡対象に戻すこと**（購入先・コメントを含む私物情報。`.gitignore` 除外済み）。入手先を公開するのは `sourcing/` の生成物だけで、[決めた粒度](sourcing/README.md#公開する粒度)を超える項目は足さない
 
 ---
 
@@ -412,7 +416,7 @@ PCBA のチェック結果を受領したら [反映・再レビュー手順](pc
 
 ### データの整合性
 
-- `getstarting/`（入手履歴・購入予定。`.gitignore` で除外した私物情報）を追跡対象に戻す変更や、その内容（購入先・入手メモ・購入予定）をほかのファイルへ写す変更を指摘する。
+- `getstarting/`（入手履歴・購入予定。`.gitignore` で除外した私物情報）を追跡対象に戻す変更や、その内容（購入先・入手メモ・購入予定）をほかのファイルへ写す変更を指摘する。例外は `scripts/build_sourcing.py` が書き出す `sourcing/` の生成物だけ。そこに日付・注文番号・数量・金額・台帳のコメント・個人の出品者名が出ていないか、生成物を手で書き換えていないかを確かめる。
 - マスター（`overview/`）・カテゴリ JSON・データシート収集状況・`datasheet_sources.json` の間で `PartNumber` が食い違う変更、`74x` 形式を崩す変更、配列の並び（`PartNumber` 昇順など）を壊す変更、`ensure_ascii=False` / `indent=2` 以外で書き直した JSON を指摘する。
 
 ### 一次資料

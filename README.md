@@ -17,6 +17,7 @@
 | 仮想 IC で動かす | Unity・.NET・JavaScript で同じ動きをする仮想 IC 180 型番 | [仮想 IC の使い方](https://github.com/radiann-kswg/7400SeriesStructure/blob/main/unity/Documentation~/usage.md) |
 | 現物を動かして見せる | 展示基板 Specimen Tile の KiCad 設計 71 型番（共通基板を含む 72 設計）。ソケットに挿した現物の IC を、スイッチと LED で動かす | [設計・再開・検査手順](pcb-demo/SAMPLE_PCBA.md)、[キャリア仕様](pcb-demo/_carrier/README.md)、[目次](pcb-demo/index.md) |
 | 仮想の展示に使う | タイルの接点の構成（名前・向き・部品）を機械で読める一覧。VRChat のショールーム（別のリポジトリ）がこれを読む | [`pcb-demo/_carrier/tiles/index.json`](pcb-demo/_carrier/tiles/index.json) |
+| 部品をそろえる | DIP IC を実際に入手できた店・時期・1 個の価格帯。詰め合わせとキットは型番指定不可として分けてある。7400sCCP8 の部品表から引ける表つき | [入手ルートの読み方](sourcing/README.md)、[一覧](sourcing/dip_ic_sourcing.md) |
 
 使用例・資料案内・展示基板は 2026 年 12 月 15 日時点、仮想 IC の件数は 2026 年 12 月 12 日時点です。PDF 本体は Git に含めません。展示基板は、試作した 3 型番（74x00・74x244・74x273）の外観とスイッチの切り替えまで確かめてあり、電気的な動作確認はこれからです。ほかのタイルは設計データまでで、次の発注はその確認のあとに見積もります（[Issue #5](https://github.com/radiann-kswg/7400SeriesCollection/issues/5)）。
 
