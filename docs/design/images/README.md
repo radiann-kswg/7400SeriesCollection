@@ -18,6 +18,7 @@
 | `usage_bus_turnaround.png` | BusTurnaround | 74x244 と 74x245 で、IC が駆動する線・外部が駆動する線・解放した線を見分ける。方向変更の4段階 | `usage/01_buffers_inverters/74x244/74x244.md`、`usage/09_registers/74x245/74x245.md` の動作例、`docs/design/usage.md` |
 | `reading_compare_74x54.png` | ReadCompare54 | 74x54 の動作例（Collection）と構造（Structures）を読み比べる。使用例・機能モデル・構造の 3 枠と、読む順 | `usage/05_flipflops_latches/74x54/74x54.md`、`structures/parts/74x54.md`、`docs/design/usage.md` |
 | `multiplier_categories.png` | MultiplierCategories | 積や商を数として出す乗算器・乗除算器は出力ラッチ・命令・クロックの有無にかかわらず演算（`10_arithmetic`）。レートマルチプライヤ 74x97・74x167 はタイミング（`14_system_controllers_timing`）。金の枠は 2026-12-17 にほかの分類から移した 4 型番 | `README.md`「マスターデータの論理分類分割」、`overview/categories/10_arithmetic.json`、`work-in-progress/2026-12-17_multiplier-categories.md` |
+| `sourcing_routes.png` | SourcingRoutes | DIP IC の入手ルートを、型番を指定して買えた経路（単品）と指定できなかった経路（キット・セット、詰め合わせ）に分ける。7400sCCP8 の部品表の 4 つの区分（`single`・`owned`・`other`・`none`） | `sourcing/README.md`「読み方」、`scripts/build_sourcing.py` |
 
 書き出し: 2026-12-11（5 枚を基板の見た目に変えて書き出し直し、`data_flow.png` を新しく作りました）。2026-12-12 に `collection_features.png` を足しました。この 1 枚は初めから基板の見た目で描いてあり、`pcb_style.py` を通していません。
 
@@ -30,6 +31,8 @@
 `multiplier_categories.png` は 2026-12-17 に、乗算器・乗除算器を `10_arithmetic` にそろえた変更（74x274・74x508・74x516・74x559 の移動）に合わせて足した。キャンバス「7400SeriesCollection README 図解」の頁「論理分類」にあり、基板の見た目で直接描いている（`pcb_style.py` を通さない）。型番の並びはマスターの機能説明に「multiplier」を含む型番から、multiplexer を除いて取った。
 
 `reading_compare_74x54.png` は 2026-12-15 に IC 図鑑の「動作例と構造を読み比べる」の例として作図し、2026-12-17 に PNG へ書き出して [図の読み方](../usage.md) に載せた。キャンバス「7400SeriesCollection README 図解」の頁「動作例と構造を読み比べる」の ReadCompare54。同じ頁の ReadCompare4051 は 4000SeriesCollection の `docs/design/images/reading_compare_4051.png` に書き出した。
+
+`sourcing_routes.png` は 2026-12-20 に、入手ルートの一覧（`sourcing/`）を足したときに作図した。キャンバス「7400SeriesCollection README 図解」の頁「入手ルート」にあり、基板の見た目で直接描いている（`pcb_style.py` を通さない）。件数と店の数は入れていない。経路の種別や部品表の区分を変えたら描き直す。
 
 ## 図の約束
 
