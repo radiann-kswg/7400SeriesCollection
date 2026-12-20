@@ -1,0 +1,785 @@
+{
+  "Schema": 1,
+  "Note": "7400sCCP8 の部品表の行ごとに、実際の入手実績を引いた表。scripts/build_sourcing.py の生成物。店の名前と凡例は dip_ic_sourcing.json を参照。",
+  "Source": {
+    "Repository": "radiann-kswg/7400SeriesProcessor",
+    "SystemVersion": "0.14-draft",
+    "Files": "hw/cards/*/card.json"
+  },
+  "Legend": {
+    "Status": {
+      "single": "部品表の実型番を、型番を指定して買えた経路がある",
+      "owned": "部品表と同じ型番の入手記録あり。単品注文と刻印の対応は未確認（キット・刻印未照合など）",
+      "other": "同じ汎用型番の別品のみ記録あり。置き換え可否は未確認",
+      "none": "公開できる入手記録なし"
+    }
+  },
+  "Summary": {
+    "single": 8,
+    "owned": 20,
+    "other": 26,
+    "none": 2
+  },
+  "Cards": [
+    {
+      "Card": "acc",
+      "Title": "A レジスタと黄 LED 8 灯",
+      "Parts": [
+        {
+          "Part": "74x240",
+          "Device": "SN74ALS240AN",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x374",
+          "Device": "SN74ALS374AN",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        }
+      ]
+    },
+    {
+      "Card": "alu8",
+      "Title": "8bit ALU カード（74S181 × 2 + 74S182）",
+      "Parts": [
+        {
+          "Part": "74x181",
+          "Device": "SN74S181NC",
+          "Count": 2,
+          "Status": "single",
+          "DeviceRoutes": [
+            {
+              "Vendor": "ebay-tvsat",
+              "MPN": "SN74S181NC",
+              "Season": "2025夏",
+              "PriceBand": "50〜300円"
+            }
+          ],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x182",
+          "Device": "SN74S182N",
+          "Count": 1,
+          "Status": "single",
+          "DeviceRoutes": [
+            {
+              "Vendor": "ebay-accord",
+              "MPN": "SN74S182N",
+              "Season": "2025秋",
+              "PriceBand": "300円〜"
+            }
+          ],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        }
+      ]
+    },
+    {
+      "Card": "bsel",
+      "Title": "即値と RAM の選択、B バスと黄 LED 8 灯",
+      "Parts": [
+        {
+          "Part": "74x157",
+          "Device": "SN74AS157N",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "SN74HC157N",
+            "74S157",
+            "74F157A",
+            "DM74S157N",
+            "MC74F157AN",
+            "SN74ALS157AN"
+          ]
+        },
+        {
+          "Part": "74x157",
+          "Device": "SN74F157AN",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "SN74HC157N",
+            "74S157",
+            "74F157A",
+            "DM74S157N",
+            "MC74F157AN",
+            "SN74ALS157AN"
+          ]
+        },
+        {
+          "Part": "74x244",
+          "Device": "SN74ALS244CN",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "SN74HC244N",
+            "SN74AS244N",
+            "SN74ALS244AN"
+          ]
+        }
+      ]
+    },
+    {
+      "Card": "clk",
+      "Title": "手動・自動クロック、4 位相と停止保持",
+      "Parts": [
+        {
+          "Part": "74x05",
+          "Device": "SN74ALS05AN",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x74",
+          "Device": "SN74ALS74AN",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x109",
+          "Device": "SN74F109N",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x124",
+          "Device": "SN74S124N",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x132",
+          "Device": "SN74HC132N",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x139",
+          "Device": "SN74LS139AN",
+          "Count": 1,
+          "Status": "single",
+          "DeviceRoutes": [
+            {
+              "Vendor": "mouser",
+              "MPN": "SN74LS139ANE4",
+              "Season": "2025夏",
+              "PriceBand": "50〜300円"
+            }
+          ],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x157",
+          "Device": "SN74F157AN",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "SN74HC157N",
+            "74S157",
+            "74F157A",
+            "DM74S157N",
+            "MC74F157AN",
+            "SN74ALS157AN"
+          ]
+        },
+        {
+          "Part": "74x393",
+          "Device": "SN74LS393N",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "SN74HC393N"
+          ]
+        }
+      ]
+    },
+    {
+      "Card": "ctrl",
+      "Title": "命令デコード・フラグ・制御信号と表示",
+      "Parts": [
+        {
+          "Part": "74x00",
+          "Device": "SN74ALS00AN",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "74HC00N",
+            "74HC00AP",
+            "SN74HC00N",
+            "U74HC00L",
+            "SN74S00N"
+          ]
+        },
+        {
+          "Part": "74x00",
+          "Device": "SN74AS00N",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "74HC00N",
+            "74HC00AP",
+            "SN74HC00N",
+            "U74HC00L",
+            "SN74S00N"
+          ]
+        },
+        {
+          "Part": "74x05",
+          "Device": "SN74ALS05AN",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x11",
+          "Device": "SN74ALS11AN",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "SN74HC11N",
+            "HD74LS11P",
+            "DM74AS11N"
+          ]
+        },
+        {
+          "Part": "74x30",
+          "Device": "SN74ALS30AN",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "SN74HC30N",
+            "74F30PC",
+            "SN74H30N"
+          ]
+        },
+        {
+          "Part": "74x32",
+          "Device": "SN74ALS32N",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "74HC32AP",
+            "SN74HC32N",
+            "74HCT32N",
+            "MC74F32N"
+          ]
+        },
+        {
+          "Part": "74x32",
+          "Device": "SN74AS32N",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "74HC32AP",
+            "SN74HC32N",
+            "74HCT32N",
+            "MC74F32N"
+          ]
+        },
+        {
+          "Part": "74x74",
+          "Device": "SN74ALS74AN",
+          "Count": 2,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x151",
+          "Device": "SN74ALS151N",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "SN74HC151N",
+            "TC74HC151AP",
+            "74F151",
+            "74S151N",
+            "DM74S151N"
+          ]
+        },
+        {
+          "Part": "74x151",
+          "Device": "SN74F151BN",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "SN74HC151N",
+            "TC74HC151AP",
+            "74F151",
+            "74S151N",
+            "DM74S151N"
+          ]
+        },
+        {
+          "Part": "74x154",
+          "Device": "CD74HCT154E",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "CD74HC154EN"
+          ]
+        },
+        {
+          "Part": "74x241",
+          "Device": "SN74LS241N",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        }
+      ]
+    },
+    {
+      "Card": "io",
+      "Title": "入出力 8 番（拡張ポート）",
+      "Parts": [
+        {
+          "Part": "74x138",
+          "Device": "SN74ALS138AN",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "74HC138AP",
+            "SN74HC138N"
+          ]
+        },
+        {
+          "Part": "74x138",
+          "Device": "SN74F138N",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "74HC138AP",
+            "SN74HC138N"
+          ]
+        },
+        {
+          "Part": "74x244",
+          "Device": "SN74ALS244CN",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "SN74HC244N",
+            "SN74AS244N",
+            "SN74ALS244AN"
+          ]
+        }
+      ]
+    },
+    {
+      "Card": "mul",
+      "Title": "乗算器カード（74284 + 74285）",
+      "Parts": [
+        {
+          "Part": "74x284",
+          "Device": "SN74284N",
+          "Count": 1,
+          "Status": "single",
+          "DeviceRoutes": [
+            {
+              "Vendor": "wakamatsu",
+              "MPN": "SN74284N",
+              "Season": "2026秋",
+              "PriceBand": "300円〜"
+            }
+          ],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x285",
+          "Device": "SN74285N",
+          "Count": 1,
+          "Status": "single",
+          "DeviceRoutes": [
+            {
+              "Vendor": "wakamatsu",
+              "MPN": "SN74285N",
+              "Season": "2026秋",
+              "PriceBand": "300円〜"
+            }
+          ],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        }
+      ]
+    },
+    {
+      "Card": "pc",
+      "Title": "8 bit プログラムカウンタ",
+      "Parts": [
+        {
+          "Part": "74x161",
+          "Device": "SN74F161AN",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x161",
+          "Device": "SN74HC161N",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x573",
+          "Device": "CD74ACT573E",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        }
+      ]
+    },
+    {
+      "Card": "pmem",
+      "Title": "プログラムメモリ（SRAM 2個）と命令語の駆動・表示",
+      "Parts": [
+        {
+          "Part": "74x11",
+          "Device": "CD74HCT11E",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "SN74HC11N",
+            "HD74LS11P",
+            "DM74AS11N"
+          ]
+        },
+        {
+          "Part": "74x32",
+          "Device": "SN74HCT32N",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "74HC32AP",
+            "SN74HC32N",
+            "74HCT32N",
+            "MC74F32N"
+          ]
+        },
+        {
+          "Part": "74x74",
+          "Device": "SN74HCT74N",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "74HC74AP",
+            "SN74HC74N",
+            "CD74HCT74E",
+            "74S74N",
+            "SN74F74N",
+            "SN74ALS74AN",
+            "SN74AS74N",
+            "SN74LS74AN"
+          ]
+        },
+        {
+          "Part": "74x132",
+          "Device": "CD74HCT132E",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "SN74HC132N",
+            "74S132"
+          ]
+        },
+        {
+          "Part": "74x157",
+          "Device": "CD74ACT157E",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "SN74HC157N",
+            "74S157",
+            "74F157A",
+            "DM74S157N",
+            "MC74F157AN",
+            "SN74ALS157AN"
+          ]
+        },
+        {
+          "Part": "74x157",
+          "Device": "SN74HCT157N",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "SN74HC157N",
+            "74S157",
+            "74F157A",
+            "DM74S157N",
+            "MC74F157AN",
+            "SN74ALS157AN"
+          ]
+        },
+        {
+          "Part": "74x240",
+          "Device": "SN74ALS240AN",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x240",
+          "Device": "SN74LS240N",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x244",
+          "Device": "SN74ALS244CN",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "SN74HC244N",
+            "SN74AS244N",
+            "SN74ALS244AN"
+          ]
+        },
+        {
+          "Part": "74x244",
+          "Device": "SN74LS244N",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "SN74HC244N",
+            "SN74AS244N",
+            "SN74ALS244AN"
+          ]
+        },
+        {
+          "Part": "74x541",
+          "Device": "SN74HC541N",
+          "Count": 1,
+          "Status": "single",
+          "DeviceRoutes": [
+            {
+              "Vendor": "marutsu",
+              "MPN": "SN74HC541N",
+              "Season": "2025夏",
+              "PriceBand": "300円〜"
+            }
+          ],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "6264",
+          "Device": "AS6C6264-55PCN",
+          "Count": 2,
+          "Status": "none",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "MAX691A",
+          "Device": "MAX691ACPE",
+          "Count": 1,
+          "Status": "none",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        }
+      ]
+    },
+    {
+      "Card": "ram",
+      "Title": "データ RAM カード（7489 + 74LS189A + 74LS240）",
+      "Parts": [
+        {
+          "Part": "74x89",
+          "Device": "SN7489N",
+          "Count": 1,
+          "Status": "single",
+          "DeviceRoutes": [
+            {
+              "Vendor": "wakamatsu",
+              "MPN": "SN7489N",
+              "Season": "2026秋",
+              "PriceBand": "50〜300円"
+            }
+          ],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x189",
+          "Device": "SN74LS189AN",
+          "Count": 1,
+          "Status": "single",
+          "DeviceRoutes": [
+            {
+              "Vendor": "ebay-withheld",
+              "MPN": "SN74LS189AN",
+              "Season": "2025夏",
+              "PriceBand": "50〜300円"
+            }
+          ],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x240",
+          "Device": "SN74LS240N",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        }
+      ]
+    },
+    {
+      "Card": "reg8_574",
+      "Title": "8bit レジスタカード（74x574）",
+      "Parts": [
+        {
+          "Part": "74x574",
+          "Device": "SN74ABT574A",
+          "Count": 1,
+          "Status": "other",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [
+            "SN74HC574N",
+            "74F574N",
+            "SN74ABT574AN"
+          ]
+        }
+      ]
+    },
+    {
+      "Card": "rsel",
+      "Title": "結果選択、R バスの解放とゼロ検出",
+      "Parts": [
+        {
+          "Part": "74x257",
+          "Device": "SN74ALS257AN",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x257",
+          "Device": "SN74F257N",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x521",
+          "Device": "SN74ALS521N",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        },
+        {
+          "Part": "74x760",
+          "Device": "SN74ALS760N",
+          "Count": 1,
+          "Status": "owned",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": []
+        }
+      ]
+    }
+  ]
+}

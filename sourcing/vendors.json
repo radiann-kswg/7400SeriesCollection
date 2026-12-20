@@ -1,0 +1,38 @@
+{
+  "Note": "Ledger は台帳での呼び名。公開する店名・地域・商品名はこの表の表記だけを使う。eBay の単品は業者と確認でき、Business にある店名だけを掲載する。店名と個別の入手品の対応が不明な袋はまとめる。",
+  "Vendors": [
+    {"Id": "akizuki", "Ledger": ["秋月電子"], "Name": "秋月電子通商", "Region": "日本", "Channel": "部品店（通販・店頭）", "Kind": "single"},
+    {"Id": "marutsu", "Ledger": ["マルツ電商", "マルツオンライン"], "Name": "マルツ（マルツオンライン）", "Region": "日本", "Channel": "部品店（通販・店頭）", "Kind": "single"},
+    {"Id": "kyoritsu", "Ledger": ["共立エレショップ"], "Name": "共立エレショップ", "Region": "日本", "Channel": "部品店（通販・店頭）", "Kind": "single"},
+    {"Id": "wakamatsu", "Ledger": ["若松通商"], "Name": "若松通商", "Region": "日本", "Channel": "部品店（通販・店頭）", "Kind": "single"},
+    {"Id": "umezawa", "Ledger": ["梅沢無線電機（仙台通販）"], "Name": "梅沢無線電機（仙台）", "Region": "日本", "Channel": "部品店（通販・店頭）", "Kind": "single"},
+    {"Id": "tezukuriya", "Ledger": ["手創り屋"], "Name": "手創り屋", "Region": "日本", "Channel": "部品店（通販）", "Kind": "single"},
+    {"Id": "mouser", "Ledger": ["Mouser"], "Name": "Mouser Electronics", "Region": "米国（日本向け通販）", "Channel": "正規代理店の通販", "Kind": "single"},
+    {"Id": "amazon", "Ledger": ["Amazon"], "Name": "Amazon", "Region": "日本", "Channel": "通販モール", "Kind": "unknown",
+     "Kits": {"ADTTM8": "BitTradeOne TTM8（ADTTM8）"},
+     "Rules": [
+       {"Comment": "74HCシリーズICキット", "Kind": "kit", "Product": "74HC シリーズ IC セット"},
+       {"Comment": "7400 シリーズセット", "Kind": "kit", "Product": "74HC シリーズ IC セット"},
+       {"Comment": "組み立て式ニキシー管時計キットに同梱", "Kind": "kit", "Product": "ニキシー管時計キット"}
+     ]},
+    {"Id": "ebay", "Ledger": ["eBay(国際通販)"], "Name": "eBay（出品者との対応は未確認）", "Region": "海外", "Channel": "eBay", "Kind": "unknown",
+     "Rules": [{"Comment": "eBay 単品購入分の写真", "Kind": "unknown"}]},
+    {"Id": "grabpack-unsorted", "Ledger": ["Barbey Electronics"], "Name": "詰め合わせ（入手先は未整理）", "Region": "未整理", "Channel": "詰め合わせ", "Kind": "grabbag", "Unlinked": true},
+    {"Id": "ebay-jameco", "Ledger": ["JAMECO(海外)"], "Name": "Jameco Electronics", "Region": "米国", "Channel": "eBay の業者ストア", "Kind": "grabbag", "Product": "7400 シリーズ詰め合わせ（DIP と SOIC が混在）"}
+  ],
+  "Business": [
+    {"Id": "ebay-accord", "Name": "Accord Technologies, Inc", "Region": "米国"},
+    {"Id": "ebay-elzet", "Name": "EL ZET ELECTRONICS", "Region": "ブルガリア"},
+    {"Id": "ebay-tvsat", "Name": "TV SAT ELECTRONIC", "Region": "ポーランド"}
+  ],
+  "Fixed": [
+    {"Id": "ebay-individual", "Name": "eBay 個人出品", "Region": "海外", "Channel": "eBay"},
+    {"Id": "ebay-unconfirmed", "Name": "eBay（出品者の区分は未確認）", "Region": "海外", "Channel": "eBay"},
+    {"Id": "ebay-withheld", "Name": "eBay の業者ストア（店名非掲載）", "Region": "海外", "Channel": "eBay の業者ストア"},
+    {"Id": "kit-unsorted", "Name": "キット（購入先未確認）", "Region": "未整理", "Channel": "キット"}
+  ],
+  "CommentRules": [
+    {"Comment": "グラブパック", "Vendor": "grabpack-unsorted", "Kind": "grabbag"},
+    {"Comment": "キットの同梱品。購入先は未確認", "Vendor": "kit-unsorted", "Kind": "kit"}
+  ]
+}
