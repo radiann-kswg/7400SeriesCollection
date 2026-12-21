@@ -1,3 +1,5 @@
+<a href="https://github.com/radiann-kswg/LustrousTechnica_Instrument"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/LustrousTechnica-Instrument-light.svg"><img src="docs/brand/LustrousTechnica-Instrument.svg" alt="LustrousTechnica Instrument" width="64" align="right"></picture></a>
+
 # 7400 シリーズ汎用 IC Collection Database
 
 **7400 シリーズ汎用ロジック IC を、調べる・配線する・中身を見る・現物を動かして見せるためのデータベースです。どの資料も汎用型番 `74xNN` でつながっています。**
@@ -492,6 +494,8 @@ MIT License（[LICENSE](LICENSE)）。
 **創作ロールプレイプロンプトは、このリポジトリの MIT ライセンスの対象に含みません。** 外部またはプロジェクト設定から参照するキャラクター設定とプロンプトは、出典で示された権利者の利用条件に従います。百花繚乱研究所のキャラクターについては、[百花繚乱研究所ガイドライン](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/develop/guideline.md)を参照してください。このリポジトリに置く [`SOUL.md`](SOUL.md)（「六花雙葉」のロールプレイプロンプトの写し）は CC BY-NC 4.0 で、条件は [ROLEPLAY-LICENSE.md](ROLEPLAY-LICENSE.md) にあります。
 
 **ハードウェア設計データ（`pcb-demo/` 配下の KiCAD プロジェクト・Gerber・BOM を含む）も同じく MIT License** で提供します。
+
+ラストラステクニカ・インストゥルメントのロゴ（[`docs/brand/`](docs/brand/README.md)）はこのリポジトリの MIT License の対象に含まず、[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.ja) で提供します。
 
 ---
 
