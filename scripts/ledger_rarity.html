@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>$series ｜ 実型番別レアリティ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1200px;padding:3vw;color:#172d36;background:#f5f6f4;font:15px/1.6 system-ui,sans-serif}
+header{border-top:4px solid #17685e;padding-top:18px}
+small{font-weight:650;color:#42605d;letter-spacing:.05em}
+h1{font-size:clamp(22px,3vw,32px);margin:.25em 0}
+p{margin:.4em 0;color:#465966}
+form{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0 14px}
+input,select,button{max-width:100%;padding:8px 12px;font:inherit;border:1px solid #a9b9bd;border-radius:6px;color:inherit;background:white}
+input{flex:1 1 230px;min-width:0}
+button,summary{cursor:pointer;color:#075e5a;font-weight:600}
+button:active{background:#d7ebe7}
+output{min-width:6em;text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;background:white;text-align:left;box-shadow:0 1px 5px #172d3610}
+th,td{padding:11px 12px;vertical-align:top;border-bottom:1px solid #dee5e5;overflow-wrap:anywhere}
+th{position:sticky;top:0;background:#213d46;color:white;white-space:nowrap;font-size:14px}
+td:first-child,td:nth-child(3){font:600 15px/1.6 Consolas,monospace}
+td:nth-child(3){min-width:12em}
+td:last-child{width:30%;font-size:14px;color:#4a606a}
+strong{color:#096052}
+tr[data-status="保留"] strong{color:#905519}
+tr[data-status="未査定"] strong{color:#52636b;font-weight:400}
+details p{font-weight:400}
+a{color:#165995;margin-right:.8em}
+@media(hover:hover){tbody tr:hover{background:#f0f7f5}}
+@media(max-width:850px){
+  body{padding:16px} table,tbody,tr:not([hidden]){display:block}
+  thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  tr{padding:10px 0;border-bottom:3px solid #dde4e4}
+  td,td:last-child{display:grid;grid-template-columns:8.2rem 1fr;width:auto;gap:5px;padding:3px 10px;border:0}
+  td::before{content:attr(data-label);color:#52636b;font:14px/1.6 system-ui,sans-serif}
+  td:nth-child(3){min-width:0}
+}
+</style>
+<header>
+  <small>$series　／　入手履歴 v2　・　非公開</small>
+  <h1>実型番別レアリティ</h1>
+  <p>$counts</p>
+  <p>同じ実型番も刻印メーカーごとに表示します。件数は個体数と異なります。根拠の日付は調査時点です。</p>
+</header>
+<form role="search">
+  <input type="search" aria-label="型番・メーカー検索" placeholder="汎用番号・実型番・メーカーを検索">
+  <select aria-label="査定状態"><option value="">すべての状態</option><option>査定済み</option><option>保留</option><option>未査定</option><option>汎用と異なる</option><option>マスター未収録</option></select>
+  <select aria-label="サブレアリティ"><option value="">全サブレアリティ</option>$options</select>
+  <button type="reset">クリア</button><output aria-live="polite"></output>
+</form>
+<table>
+  <thead><tr>$headers</tr></thead>
+  <tbody>$body</tbody>
+</table>
+<p id="empty" hidden>該当する実型番はありません。検索条件を変えてください。</p>
+<script>
+const form = document.querySelector('form')
+const [query, statusFilter, grade] = form.elements
+const rows = Array.from(document.querySelectorAll('tbody tr'))
+function filter() {
+  const q = query.value.trim().toLowerCase()
+  let count = 0
+  for (const row of rows) {
+    const s = statusFilter.value
+    let match = !s || s === row.dataset.status
+    if (s === '汎用と異なる') match = row.dataset.different === '1'
+    if (s === 'マスター未収録') match = row.dataset.missing === '1'
+    row.hidden = !match || !row.dataset.search.includes(q) || !!grade.value && row.cells[4].textContent !== grade.value
+    if (!row.hidden) count++
+  }
+  document.querySelector('output').value = count + ' / ' + rows.length + ' 件'
+  document.querySelector('#empty').hidden = count > 0
+}
+form.addEventListener('input', filter)
+form.addEventListener('reset', () => setTimeout(filter, 0))
+form.addEventListener('submit', e => e.preventDefault())
+filter()
+</script>
+</html>
