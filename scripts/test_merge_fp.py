@@ -12,6 +12,21 @@ MASTER = Path("overview/7400_series_ic_overview.json")
 
 
 class RarityMergeTest(unittest.TestCase):
+    def test_rarity_enum_matches_catalog_and_purchase_groups(self):
+        from merge_fp import output_specs
+        grouped = [grade for _, spec in output_specs("getstarting") for grade in spec.allowed_rarities]
+        schema = json.loads((ROOT / "schemas/rarity.enum.json").read_text(encoding="utf-8"))
+        self.assertCountEqual(schema["enum"], grouped)
+        self.assertEqual(len(set(schema["enum"])), 10)
+        names = schema["x-enumNames"]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertEqual(len(names), len(schema["enum"]))
+        self.assertTrue(all(name.isidentifier() for name in names))
+        self.assertNotIn("Rare+", schema["enum"])
+        self.assertIn("Abolition(R+)", schema["enum"])
+        catalog = json.loads((ROOT / MASTER).read_text(encoding="utf-8"))
+        self.assertTrue(all(r["Rarity"] in schema["enum"] for r in catalog))
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

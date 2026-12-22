@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rarity",
+  "description": "汎用番号と実型番に共通する査定済みの値。列挙順は点数を表さない。",
+  "type": "string",
+  "enum": [
+    "Commons",
+    "Normal",
+    "Normal+",
+    "Rare",
+    "Abolition(R+)",
+    "SuperRare",
+    "Maniac(SR+)",
+    "ManiacRare(SSR)",
+    "VeryNerd(UR)",
+    "LegendaryNerd(LU)"
+  ],
+  "x-enumNames": [
+    "Commons",
+    "Normal",
+    "NormalPlus",
+    "Rare",
+    "Abolition",
+    "SuperRare",
+    "Maniac",
+    "ManiacRare",
+    "VeryNerd",
+    "LegendaryNerd"
+  ]
+}
