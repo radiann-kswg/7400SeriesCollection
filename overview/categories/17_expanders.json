@@ -2,6 +2,9 @@
   {
     "PartNumber": "74x60",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛД1"
+    ],
     "Description": "Dual 4-input expander (SN7460N for SN7423, SN7450 and SN7453, SN74H60N for SN74H50, SN74H53 and SN74H55)",
     "Description_JP": "4入力エキスパンダ2回路（SN7460N はSN7423・SN7450・SN7453用、SN74H60N はSN74H50・SN74H53・SN74H55用）",
     "Rarity": "ManiacRare(SSR)"

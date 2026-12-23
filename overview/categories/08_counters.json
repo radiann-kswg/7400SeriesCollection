@@ -30,6 +30,10 @@
   {
     "PartNumber": "74x90",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ИЕ2",
+      "К555ИЕ2"
+    ],
     "Description": "Decade counter (4-bit, divide-by-10 and divide-by-2 sections)",
     "Description_JP": "10進カウンタ（4ビット、10分周・2分周セクション）",
     "Rarity": "Normal"
@@ -37,6 +41,9 @@
   {
     "PartNumber": "74x92",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ИЕ4"
+    ],
     "Description": "Divide-by-12 counter (separate divide-by-2 and divide-by-6 sections)",
     "Description_JP": "12分周カウンタ（2分周・6分周セクションで構成）",
     "Rarity": "Rare"
@@ -44,6 +51,10 @@
   {
     "PartNumber": "74x93",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ИЕ5",
+      "К555ИЕ5"
+    ],
     "Description": "4-bit binary counter (separate divide-by-2 and divide-by-8 sections); different pinout for 74L93",
     "Description_JP": "4ビットバイナリカウンタ（2剰余と8剰余でセクションを区切る）；74L93はピン配置が異なる",
     "Rarity": "ManiacRare(SSR)"

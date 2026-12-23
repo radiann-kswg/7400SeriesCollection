@@ -2,6 +2,10 @@
   {
     "PartNumber": "74x04",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛН1",
+      "К555ЛН1"
+    ],
     "Description": "Hex inverter",
     "Description_JP": "6回路NOTゲート / 6回路インバータ",
     "Rarity": "Commons"
@@ -9,6 +13,9 @@
   {
     "PartNumber": "74x05",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛН2"
+    ],
     "Description": "Hex inverter, open-collector (TTL) or open-drain (HC) outputs",
     "Description_JP": "6回路インバータ（TTLはオープンコレクタ、HCはオープンドレイン）",
     "Rarity": "Normal"
@@ -16,6 +23,9 @@
   {
     "PartNumber": "74x06",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛН3"
+    ],
     "Description": "Hex inverter buffer/driver with open-collector outputs",
     "Description_JP": "6回路インバータバッファ/ドライバ（オープンコレクタ出力）",
     "Rarity": "Normal"
@@ -23,6 +33,9 @@
   {
     "PartNumber": "74x07",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛП9"
+    ],
     "Description": "Hex buffer, open-collector (TTL) or open-drain (HC) outputs",
     "Description_JP": "6回路非反転バッファ（TTLはオープンコレクタ、HCはオープンドレイン）",
     "Rarity": "Rare"
@@ -30,6 +43,10 @@
   {
     "PartNumber": "74x14",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ТЛ2",
+      "К555ТЛ2"
+    ],
     "Description": "Hex Schmitt-trigger inverter",
     "Description_JP": "6回路シュミットトリガインバータ",
     "Rarity": "Commons"
@@ -37,6 +54,9 @@
   {
     "PartNumber": "74x16",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛН5"
+    ],
     "Description": "Hex inverter, open-collector (15 V / 40 mA)",
     "Description_JP": "6回路インバータ（オープンコレクタ、15V/40mA）",
     "Rarity": "Normal"
@@ -44,6 +64,9 @@
   {
     "PartNumber": "74x17",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛП4"
+    ],
     "Description": "Hex buffer, open-collector (15 V / 40 mA)",
     "Description_JP": "6回路バッファ（オープンコレクタ、15V/40mA）",
     "Rarity": "Normal"
@@ -66,6 +89,9 @@
   {
     "PartNumber": "74x37",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛА12"
+    ],
     "Description": "Quad 2-input NAND buffer",
     "Description_JP": "4回路2入力NANDバッファ",
     "Rarity": "Normal+"
@@ -73,6 +99,9 @@
   {
     "PartNumber": "74x38",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛА13"
+    ],
     "Description": "Quad 2-input NAND buffer/driver with open-collector outputs",
     "Description_JP": "4回路2入力NANDバッファ/ドライバ（オープンコレクタ出力）",
     "Rarity": "Normal+"
@@ -87,6 +116,9 @@
   {
     "PartNumber": "74x40",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛА6"
+    ],
     "Description": "Dual 4-input NAND buffer",
     "Description_JP": "2回路4入力NANDバッファ",
     "Rarity": "Normal+"
@@ -94,6 +126,10 @@
   {
     "PartNumber": "74x125",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К555ЛП8",
+      "КМ155ЛП8"
+    ],
     "Description": "Quad bus buffer, tri-state outputs",
     "Description_JP": "4回路バスバッファ（3状態出力）",
     "Rarity": "Commons"
@@ -108,6 +144,9 @@
   {
     "PartNumber": "74x128",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛЕ6"
+    ],
     "Description": "Quad 2-input NOR gate, 50Ω driver outputs",
     "Description_JP": "4回路2入力NORゲート（50Ωドライバ）",
     "Rarity": "Maniac(SR+)"

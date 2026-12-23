@@ -16,6 +16,9 @@
   {
     "PartNumber": "74x83",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ИМ3"
+    ],
     "Description": "4-bit binary full adder",
     "Description_JP": "4ビットバイナリ全加算器",
     "Rarity": "Normal"

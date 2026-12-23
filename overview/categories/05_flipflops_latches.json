@@ -30,6 +30,9 @@
   {
     "PartNumber": "74x72",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ТВ1"
+    ],
     "Description": "AND-gated J-K master-slave flip-flop, asynchronous preset and clear",
     "Description_JP": "ANDゲート入力付きJKマスタスレーブ・フリップフロップ（非同期プリセット・クリア）",
     "Rarity": "Maniac(SR+)"
@@ -44,6 +47,10 @@
   {
     "PartNumber": "74x74",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ТМ2",
+      "К555ТМ2"
+    ],
     "Description": "Dual D flip-flop, positive-edge-triggered, set and reset",
     "Description_JP": "2回路D型フリップフロップ（正論理エッジトリガ、セット・リセット付き）",
     "Rarity": "Commons"
@@ -51,6 +58,9 @@
   {
     "PartNumber": "74x75",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ТМ7"
+    ],
     "Description": "4-bit bistable latch",
     "Description_JP": "4ビットバイスタブルラッチ",
     "Rarity": "Rare"
@@ -163,6 +173,9 @@
   {
     "PartNumber": "74x112",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К555ТВ9"
+    ],
     "Description": "Dual JK flip-flop, negative-edge-triggered, preset and clear",
     "Description_JP": "2回路JKフリップフロップ（負論理エッジトリガ、プリセット・クリア付き）",
     "Rarity": "Rare"
@@ -231,6 +244,9 @@
   {
     "PartNumber": "74x175",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ТМ8"
+    ],
     "Description": "Quad D-type flip-flop",
     "Description_JP": "4回路D型フリップフロップ",
     "Rarity": "Normal"
@@ -328,6 +344,9 @@
   {
     "PartNumber": "74x373",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К555ИР22"
+    ],
     "Description": "Octal transparent latch, 3-state outputs",
     "Description_JP": "8ビットトランスペアレントラッチ（3状態出力）",
     "Rarity": "Commons"
@@ -335,6 +354,9 @@
   {
     "PartNumber": "74x374",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К555ИР23"
+    ],
     "Description": "Octal D-type flip-flop, 3-state outputs",
     "Description_JP": "8ビットD型フリップフロップ（3状態出力）",
     "Rarity": "Normal"

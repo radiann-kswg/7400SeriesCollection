@@ -58,6 +58,9 @@
   {
     "PartNumber": "74x138",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К555ИД7"
+    ],
     "Description": "3-to-8 line decoder/demultiplexer",
     "Description_JP": "3入力8出力デコーダ/デマルチプレクサ",
     "Rarity": "Commons"
@@ -73,7 +76,7 @@
     "PartNumber": "74x141",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "K1x551D1"
+      "К155ИД1"
     ],
     "Description": "BCD to decimal decoder/driver for cold-cathode indicator or Nixie tube",
     "Description_JP": "BCD-10進デコーダ/ドライバー（冷陰極表示器/ニキシー管用）",
@@ -96,6 +99,9 @@
   {
     "PartNumber": "74x145",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ИД10"
+    ],
     "Description": "BCD to decimal decoder",
     "Description_JP": "BCD-10進デコーダ",
     "Rarity": "Normal"
@@ -124,6 +130,9 @@
   {
     "PartNumber": "74x154",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ИД3"
+    ],
     "Description": "4-to-16 line decoder/demultiplexer",
     "Description_JP": "4入力16出力デコーダ/デマルチプレクサ",
     "Rarity": "Abolition(R+)"
@@ -131,6 +140,9 @@
   {
     "PartNumber": "74x155",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "КМ155ИД4"
+    ],
     "Description": "dual 2-to-4 line decoder/demultiplexer, inverting outputs",
     "Description_JP": "2回路2入力4出力デコーダ/デマルチプレクサ（反転出力）",
     "Rarity": "Abolition(R+)"

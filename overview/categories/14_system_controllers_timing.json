@@ -16,6 +16,9 @@
   {
     "PartNumber": "74x97",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ИЕ8"
+    ],
     "Description": "Synchronous 6-bit binary rate multiplier",
     "Description_JP": "同期式6ビットバイナリ・レート・マルチプライヤ",
     "Rarity": "SuperRare"
@@ -23,6 +26,9 @@
   {
     "PartNumber": "74x160",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ИЕ9"
+    ],
     "Description": "Synchronous presettable 4-bit decade counter, asynchronous clear",
     "Description_JP": "同期式プリセット可能4ビット10進カウンタ（非同期クリア）",
     "Rarity": "Normal"
@@ -30,6 +36,9 @@
   {
     "PartNumber": "74x161",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К555ИЕ10"
+    ],
     "Description": "4-bit binary counter, synchronous, with clear and load",
     "Description_JP": "4ビットバイナリカウンタ（同期式、クリア・ロード付き）",
     "Rarity": "Normal"
@@ -93,6 +102,10 @@
   {
     "PartNumber": "74x192",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ИЕ6",
+      "К555ИЕ6"
+    ],
     "Description": "Synchronous up/down decade counter",
     "Description_JP": "同期式アップ/ダウン10進カウンタ",
     "Rarity": "Rare"
@@ -100,6 +113,10 @@
   {
     "PartNumber": "74x193",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ИЕ7",
+      "К555ИЕ7"
+    ],
     "Description": "Synchronous up/down binary counter",
     "Description_JP": "同期式アップ/ダウンバイナリカウンタ",
     "Rarity": "Rare"

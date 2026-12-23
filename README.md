@@ -110,6 +110,7 @@ sh scripts/setup-dev.sh
 │   ├── refine_descriptions.py           # 説明文洗練化
 │   ├── split_overview_by_logic_category.py # overviewを論理分類で分割
 │   └── sort_datasheet_by_partnumber.py  # データシートソート
+├── seriesK1/                             # 【サブモジュール】キリル型番の公開資料（K155SeriesCollection）
 ├── series4000/                           # 【サブモジュール】CMOS 4000 シリーズの収集データベース（4000SeriesCollection）
 ├── structures/                           # 【サブモジュール】回路構造資料と仮想 IC（7400SeriesStructure）
 ├── third_party/fonts/                    # 【サブモジュール】図に使う書体
@@ -163,8 +164,23 @@ sh scripts/setup-dev.sh
 #### 互換番号
 
 `CompatiblePartNumbers` は、資料で機能上の対応を確認できた場合に記載する任意の文字列配列。
-`74x40103` では `["40103"]`、`74x141` では `["K1x551D1"]` とする。分類別 JSON にも同じ値を収録する。
-特定のロジックファミリだけに対応する場合がある。たとえば `74x53` の `K1x31LR3` は `74H53` に対応する。 [互換番号の照合記録](work-in-progress/2026-12-08_compatible_part_numbers.md)
+`74x40103` では `["40103"]`、`74x141` では `["К155ИД1"]` とする。分類別 JSON にも同じ値を収録する。
+特定のロジックファミリだけに対応する場合がある。たとえば `74x53` の `К131ЛР3` は `74H53` に対応する。 [互換番号の照合記録](work-in-progress/2026-12-08_compatible_part_numbers.md)
+
+キリル型番は [K155SeriesCollection](https://github.com/radiann-kswg/K155SeriesCollection) のサブモジュールから参照できる。[型番一覧](seriesK1/usage/index.md) · [74 系からの逆引き](seriesK1/usage/checklist.md) · [入手性と保留理由](seriesK1/docs/rarity.md)
+
+例として `74x00` は К155ЛА3（7400）と К555ЛА3（74LS00）に対応する。実品は隣の独立した作業コピーでのみ集計する。下表は旧管理番号を持つ3件で、別表記は K1 側の `Aliases` に保存する。
+
+| 74 系 | K1 系 | ラテン表記 | 旧管理番号 |
+|---|---|---|---|
+| [74x50](usage/02_nand_and_gates/74x50/74x50.md) | [К1ЛР551](seriesK1/usage/parts/К1ЛР551/К1ЛР551.md) | K1LR551 | K1x55LR1 |
+| [74x53](usage/02_nand_and_gates/74x53/74x53.md) | [К131ЛР3](seriesK1/usage/parts/К131ЛР3/К131ЛР3.md) | K131LR3 | K1x31LR3 |
+| [74x141](usage/06_encoders_decoders/74x141/74x141.md) | [К155ИД1](seriesK1/usage/parts/К155ИД1/К155ИД1.md) | K155ID1 | K1x551D1 |
+
+```sh
+git submodule update --init seriesK1
+python seriesK1/scripts/check_overview.py --crossref overview/7400_series_ic_overview.json
+```
 
 先頭が 4 の数字列（4 桁または 5 桁）は、サブモジュール [`series4000/`](https://github.com/radiann-kswg/4000SeriesCollection)（4000SeriesCollection）の汎用型番に対応する。4000 側のマスターにも逆向きの互換番号（例 `74x40103`）を書き、次のコマンドで両方向を突き合わせる。
 

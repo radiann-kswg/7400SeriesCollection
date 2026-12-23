@@ -2,6 +2,10 @@
   {
     "PartNumber": "74x00",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛА3",
+      "К555ЛА3"
+    ],
     "Description": "Quad 2-input NAND gate",
     "Description_JP": "4回路2入力NANDゲート",
     "Rarity": "Commons"
@@ -9,6 +13,9 @@
   {
     "PartNumber": "74x01",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛА8"
+    ],
     "Description": "Quad 2-input NAND gate, open-collector outputs",
     "Description_JP": "4回路2入力NANDゲート（オープンコレクタ出力）",
     "Rarity": "Normal+"
@@ -16,6 +23,10 @@
   {
     "PartNumber": "74x03",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛА9",
+      "К555ЛА9"
+    ],
     "Description": "Quad 2-input NAND gate with open-collector outputs",
     "Description_JP": "4回路2入力NANDゲート（オープンコレクタ出力）",
     "Rarity": "Normal"
@@ -23,6 +34,10 @@
   {
     "PartNumber": "74x08",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛИ1",
+      "К555ЛИ1"
+    ],
     "Description": "Quad 2-input AND gate",
     "Description_JP": "4回路2入力ANDゲート",
     "Rarity": "Commons"
@@ -37,6 +52,10 @@
   {
     "PartNumber": "74x10",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛА4",
+      "К555ЛА4"
+    ],
     "Description": "Triple 3-input NAND gate",
     "Description_JP": "3回路3入力NANDゲート",
     "Rarity": "Commons"
@@ -51,6 +70,9 @@
   {
     "PartNumber": "74x12",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛА10"
+    ],
     "Description": "Triple 3-input NAND gate, open-collector outputs",
     "Description_JP": "3回路3入力NANDゲート（オープンコレクタ出力）",
     "Rarity": "Normal+"
@@ -58,6 +80,9 @@
   {
     "PartNumber": "74x13",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ТЛ1"
+    ],
     "Description": "Dual 4-input NAND gate with Schmitt-trigger inputs",
     "Description_JP": "2回路4入力NANDゲート（シュミットトリガ入力）",
     "Rarity": "Normal+"
@@ -79,6 +104,10 @@
   {
     "PartNumber": "74x20",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛА1",
+      "К555ЛА1"
+    ],
     "Description": "Dual 4-input NAND gate",
     "Description_JP": "2回路4入力NANDゲート",
     "Rarity": "Normal"
@@ -93,6 +122,10 @@
   {
     "PartNumber": "74x30",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛА2",
+      "К555ЛА2"
+    ],
     "Description": "8-input NAND gate",
     "Description_JP": "8入力NANDゲート",
     "Rarity": "Normal"
@@ -101,7 +134,7 @@
     "PartNumber": "74x50",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "K1x55LR1"
+      "К1ЛР551"
     ],
     "Description": "Dual AND-OR-invert gate, two 2-input terms per gate, one gate expandable (e.g., SN7450N)",
     "Description_JP": "積和反転ゲート2回路（各回路は2入力の積項2組、片方のみ拡張可能、例 SN7450N）",
@@ -125,7 +158,8 @@
     "PartNumber": "74x53",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "K1x31LR3"
+      "К131ЛР3",
+      "К155ЛР3"
     ],
     "Description": "Expandable AND-OR-invert gate (SN7453N has 2-2-2-2 inputs, SN74H53N has 2-2-3-2)",
     "Description_JP": "拡張可能な積和反転ゲート1回路（SN7453N は2-2-2-2入力、SN74H53N は2-2-3-2入力）",

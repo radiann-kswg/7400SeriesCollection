@@ -123,7 +123,7 @@ single-context（リポジトリ直下の `CONTEXT.md` + `docs/adr/`、いずれ
 
 ### `sourcing/`（入手ルートの公開用一覧）
 
-DIP IC を実際に入手できた店・時期・価格帯の一覧。`getstarting/` の内容を公開してよい唯一の経路で、`scripts/build_sourcing.py` が 7400・4000・VariousDIP の台帳から、所有者が決めた粒度（[sourcing/README.md](sourcing/README.md#公開する粒度)）だけを書き出す。生成物（`dip_ic_sourcing.json`・`dip_ic_sourcing.md`・`ccp8_bom_routes.json`）は手で直さない。店の対応表 `sourcing/vendors.json` だけが手書き。台帳の判定を直したら作り直し、`--check` で差が無いことを確かめる。
+DIP IC を実際に入手できた店・時期・価格帯の一覧。`getstarting/` の内容を公開してよい唯一の経路で、`scripts/build_sourcing.py` が 7400・4000・K1・VariousDIP の台帳から、所有者が決めた粒度（[sourcing/README.md](sourcing/README.md#公開する粒度)）だけを書き出す。生成物（`dip_ic_sourcing.json`・`dip_ic_sourcing.md`・`ccp8_bom_routes.json`）は手で直さない。店の対応表 `sourcing/vendors.json` だけが手書き。台帳の判定を直したら作り直し、`--check` で差が無いことを確かめる。
 
 ### `getstarting/7400_series_ic_collection_acquisition_history.json`（入手履歴）
 
@@ -143,7 +143,7 @@ DIP IC を実際に入手できた店・時期・価格帯の一覧。`getstarti
 
 - `GetStartingECS_JP`: 購入先（日本語）
 - `Comments`: 入手メモ
-- `GottenItemsMN_CMOS` / `_TTL` / `_Other`: 入手済みの **実型番**（Other はソビエト互換品など）
+- `GottenItemsMN_CMOS` / `_TTL` / `_Other`: 入手済みの **実型番**（キリル型番の K1 系実品は K155SeriesCollection だけに記録する）
 - `GottenItemsMaker`（任意）: 実型番 → **現物の刻印・ロゴで確かめたメーカー**の一覧。同じ実型番に複数メーカーの現物があれば並べる（例: `"SN74HC373N": ["TI", "XBLW"]`）。確かめていない実型番は載せない。値は刻印のメーカー名を英大文字で書く（`TI` / `TOSHIBA` / `HITACHI` / `MITSUBISHI` / `MOTOROLA` / `NSC` / `FAIRCHILD` / `RAYTHEON` / `MMI` / `XBLW` など。日立品は RENESAS ではなく `HITACHI`）。メーカーを特定できないものは `(未特定:手がかり)`（例: `(未特定:SBロゴ)`）。データシートの発行元（収集状況 JSON・`datasheet_sources.json` のメーカー）とは別の情報で、型番の接頭辞からの推定より優先する（2026-11-27 追加）
 
 ### IC の型番と現物の照合
@@ -256,6 +256,13 @@ overview 由来の説明（機能/カテゴリ/レア度）、一般的な配線
 
 ---
 
+## キリル型番（`seriesK1/` サブモジュール）
+
+- 公開資料は [K155SeriesCollection](https://github.com/radiann-kswg/K155SeriesCollection) の固定版を参照する。編集・コミットは独立した作業コピーで行い、上流への反映後に `git submodule update --remote seriesK1` で参照を更新する。台帳識別子は K1 のまま使う。
+
+- 実品の所持・査定は隣の独立した K155SeriesCollection の指示と台帳を使う。74 系の動作例に登場する対応品は 74 系の入手分に含めない。
+- [互換番号](README.md#互換番号)はキリル原綴り。変更時は両マスター、分類別 JSON、型番ページのリンクを確認し、K1 側で `--crossref` を実行する。
+
 ## 4000 シリーズ（`series4000/` サブモジュール）
 
 `series4000/` は別リポジトリ [4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection) の git サブモジュール。CMOS 4000 シリーズ（4000B・4000UB、4500 番台、40100 番台）の実品を、4桁または5桁の数字だけの汎用型番で収録する。4000 の番号を引き継いだ 74 系品（`74x40NN`、`74x4010N`）は、これまでどおり本リポジトリが収録する。
@@ -303,7 +310,7 @@ overview 由来の説明（機能/カテゴリ/レア度）、一般的な配線
 - **データシートの図表・文章は転載しない。** 要点を自分の言葉で要約し、リンクで誘導する。
 - **画像主体 PDF**（テキスト抽出不可）と**データブック**（OCR テキスト層はあるが誤認識が多い）は `render_datasheet_pages.py` で PNG 化し、目視確認。確認できない項目は追加しない。確認後はレンダリング画像を整理・削除する。
 - 入手済みの実型番（`GottenItemsMN_*`）を優先し、対応する一次資料の有無を確認してから記述。
-- **キリル型番等の互換パーツ**（`GottenItemsMN_Other` の `K155ID1/К155ИД1` など）は PDF 入手・機械解読が困難なことがあり、例外的にネット情報に依存可。ただし世代差・ピン配置差の可能性を明示し、断定せずユーザーと共同確認する。
+- **キリル型番等の互換パーツ**（K155SeriesCollection の `K155ID1/К155ИД1` など）は PDF 入手・機械解読が困難なことがあり、例外的にネット情報に依存可。ただし世代差・ピン配置差の可能性を明示し、断定せずユーザーと共同確認する。
 
 ### 対話型ファクトチェック手順
 

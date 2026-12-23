@@ -9,6 +9,9 @@
   {
     "PartNumber": "74x123",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155АГ3"
+    ],
     "Description": "Dual retriggerable monostable multivibrator",
     "Description_JP": "2回路リトリガ可能単安定マルチバイブレータ",
     "Rarity": "Normal"

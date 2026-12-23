@@ -2,6 +2,10 @@
   {
     "PartNumber": "74x02",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛЕ1",
+      "К555ЛЕ1"
+    ],
     "Description": "Quad 2-input NOR gate",
     "Description_JP": "4回路2入力NORゲート",
     "Rarity": "Commons"
@@ -9,6 +13,9 @@
   {
     "PartNumber": "74x23",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛЕ2"
+    ],
     "Description": "dual 4-input NOR gate with strobe, one gate expandable with 74x60",
     "Description_JP": "2回路4入力ストローブ付きNORゲート（1ゲートは74x60で拡張可能）",
     "Rarity": "ManiacRare(SSR)"
@@ -16,6 +23,9 @@
   {
     "PartNumber": "74x25",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛЕ3"
+    ],
     "Description": "Dual 4-input NOR gate with separate strobes (e.g., SN7425N)",
     "Description_JP": "4入力NORゲート2回路（各回路にストローブ入力、例 SN7425N）",
     "Rarity": "Normal+"
@@ -23,6 +33,9 @@
   {
     "PartNumber": "74x26",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛА11"
+    ],
     "Description": "Quad 2-input NAND gate with open-collector outputs",
     "Description_JP": "4回路2入力NANDゲート（オープンコレクタ出力）",
     "Rarity": "Normal"
@@ -30,6 +43,9 @@
   {
     "PartNumber": "74x27",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛЕ4"
+    ],
     "Description": "Triple 3-input NOR gate",
     "Description_JP": "3回路3入力NORゲート",
     "Rarity": "Normal"
@@ -37,6 +53,10 @@
   {
     "PartNumber": "74x32",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛЛ1",
+      "К555ЛЛ1"
+    ],
     "Description": "Quad 2-input OR gate",
     "Description_JP": "4回路2入力ORゲート",
     "Rarity": "Commons"

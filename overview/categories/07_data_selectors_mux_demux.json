@@ -9,6 +9,10 @@
   {
     "PartNumber": "74x151",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155КП7",
+      "К555КП7"
+    ],
     "Description": "8-input multiplexer",
     "Description_JP": "8入力マルチプレクサ",
     "Rarity": "Normal"
@@ -16,6 +20,10 @@
   {
     "PartNumber": "74x153",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155КП2",
+      "К555КП2"
+    ],
     "Description": "Dual 4-input multiplexer",
     "Description_JP": "2回路4入力マルチプレクサ",
     "Rarity": "Normal"

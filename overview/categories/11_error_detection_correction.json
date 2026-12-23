@@ -2,6 +2,9 @@
   {
     "PartNumber": "74x180",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ИП2"
+    ],
     "Description": "9-bit odd/even parity generator/checker",
     "Description_JP": "9ビット奇偶パリティジェネレータ/チェッカ",
     "Rarity": "Maniac(SR+)"

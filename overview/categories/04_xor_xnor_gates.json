@@ -2,6 +2,10 @@
   {
     "PartNumber": "74x86",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛП5",
+      "К555ЛП5"
+    ],
     "Description": "Quad 2-input XOR gate",
     "Description_JP": "4回路2入力XORゲート",
     "Rarity": "Commons"

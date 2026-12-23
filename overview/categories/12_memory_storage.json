@@ -2,6 +2,9 @@
   {
     "PartNumber": "74x81",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155РУ1"
+    ],
     "Description": "16-bit RAM",
     "Description_JP": "16ビットRAM",
     "Rarity": "ManiacRare(SSR)"
@@ -23,6 +26,9 @@
   {
     "PartNumber": "74x89",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155РУ2"
+    ],
     "Description": "64-bit RAM (16x4), inverted data outputs, open-collector",
     "Description_JP": "64ビットRAM（16×4、反転データ出力、オープンコレクタ）",
     "Rarity": "ManiacRare(SSR)"
@@ -58,6 +64,9 @@
   {
     "PartNumber": "74x188",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155РЕ3"
+    ],
     "Description": "256-bit PROM (32x8), open-collector outputs",
     "Description_JP": "256ビットPROM（32×8、オープンコレクタ出力）",
     "Rarity": "ManiacRare(SSR)"

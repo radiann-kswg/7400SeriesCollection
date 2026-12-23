@@ -3,6 +3,7 @@
     "PartNumber": "74x00",
     "Category": "02_nand_and_gates",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛА3", "К555ЛА3"],
     "Description": "Quad 2-input NAND gate",
     "Description_JP": "4回路2入力NANDゲート",
     "Rarity": "Commons"
@@ -11,6 +12,7 @@
     "PartNumber": "74x01",
     "Category": "02_nand_and_gates",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛА8"],
     "Description": "Quad 2-input NAND gate, open-collector outputs",
     "Description_JP": "4回路2入力NANDゲート（オープンコレクタ出力）",
     "Rarity": "Normal+"
@@ -19,6 +21,7 @@
     "PartNumber": "74x02",
     "Category": "03_nor_or_gates",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛЕ1", "К555ЛЕ1"],
     "Description": "Quad 2-input NOR gate",
     "Description_JP": "4回路2入力NORゲート",
     "Rarity": "Commons"
@@ -27,6 +30,7 @@
     "PartNumber": "74x03",
     "Category": "02_nand_and_gates",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛА9", "К555ЛА9"],
     "Description": "Quad 2-input NAND gate with open-collector outputs",
     "Description_JP": "4回路2入力NANDゲート（オープンコレクタ出力）",
     "Rarity": "Normal"
@@ -35,6 +39,7 @@
     "PartNumber": "74x04",
     "Category": "01_buffers_inverters",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛН1", "К555ЛН1"],
     "Description": "Hex inverter",
     "Description_JP": "6回路NOTゲート / 6回路インバータ",
     "Rarity": "Commons"
@@ -43,6 +48,7 @@
     "PartNumber": "74x05",
     "Category": "01_buffers_inverters",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛН2"],
     "Description": "Hex inverter, open-collector (TTL) or open-drain (HC) outputs",
     "Description_JP": "6回路インバータ（TTLはオープンコレクタ、HCはオープンドレイン）",
     "Rarity": "Normal"
@@ -51,6 +57,7 @@
     "PartNumber": "74x06",
     "Category": "01_buffers_inverters",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛН3"],
     "Description": "Hex inverter buffer/driver with open-collector outputs",
     "Description_JP": "6回路インバータバッファ/ドライバ（オープンコレクタ出力）",
     "Rarity": "Normal"
@@ -59,6 +66,7 @@
     "PartNumber": "74x07",
     "Category": "01_buffers_inverters",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛП9"],
     "Description": "Hex buffer, open-collector (TTL) or open-drain (HC) outputs",
     "Description_JP": "6回路非反転バッファ（TTLはオープンコレクタ、HCはオープンドレイン）",
     "Rarity": "Rare"
@@ -67,6 +75,7 @@
     "PartNumber": "74x08",
     "Category": "02_nand_and_gates",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛИ1", "К555ЛИ1"],
     "Description": "Quad 2-input AND gate",
     "Description_JP": "4回路2入力ANDゲート",
     "Rarity": "Commons"
@@ -83,6 +92,7 @@
     "PartNumber": "74x10",
     "Category": "02_nand_and_gates",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛА4", "К555ЛА4"],
     "Description": "Triple 3-input NAND gate",
     "Description_JP": "3回路3入力NANDゲート",
     "Rarity": "Commons"
@@ -99,6 +109,7 @@
     "PartNumber": "74x12",
     "Category": "02_nand_and_gates",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛА10"],
     "Description": "Triple 3-input NAND gate, open-collector outputs",
     "Description_JP": "3回路3入力NANDゲート（オープンコレクタ出力）",
     "Rarity": "Normal+"
@@ -107,6 +118,7 @@
     "PartNumber": "74x13",
     "Category": "02_nand_and_gates",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ТЛ1"],
     "Description": "Dual 4-input NAND gate with Schmitt-trigger inputs",
     "Description_JP": "2回路4入力NANDゲート（シュミットトリガ入力）",
     "Rarity": "Normal+"
@@ -115,6 +127,7 @@
     "PartNumber": "74x14",
     "Category": "01_buffers_inverters",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ТЛ2", "К555ТЛ2"],
     "Description": "Hex Schmitt-trigger inverter",
     "Description_JP": "6回路シュミットトリガインバータ",
     "Rarity": "Commons"
@@ -131,6 +144,7 @@
     "PartNumber": "74x16",
     "Category": "01_buffers_inverters",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛН5"],
     "Description": "Hex inverter, open-collector (15 V / 40 mA)",
     "Description_JP": "6回路インバータ（オープンコレクタ、15V/40mA）",
     "Rarity": "Normal"
@@ -139,6 +153,7 @@
     "PartNumber": "74x17",
     "Category": "01_buffers_inverters",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛП4"],
     "Description": "Hex buffer, open-collector (15 V / 40 mA)",
     "Description_JP": "6回路バッファ（オープンコレクタ、15V/40mA）",
     "Rarity": "Normal"
@@ -163,6 +178,7 @@
     "PartNumber": "74x20",
     "Category": "02_nand_and_gates",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛА1", "К555ЛА1"],
     "Description": "Dual 4-input NAND gate",
     "Description_JP": "2回路4入力NANDゲート",
     "Rarity": "Normal"
@@ -179,6 +195,7 @@
     "PartNumber": "74x23",
     "Category": "03_nor_or_gates",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛЕ2"],
     "Description": "dual 4-input NOR gate with strobe, one gate expandable with 74x60",
     "Description_JP": "2回路4入力ストローブ付きNORゲート（1ゲートは74x60で拡張可能）",
     "Rarity": "ManiacRare(SSR)"
@@ -187,6 +204,7 @@
     "PartNumber": "74x25",
     "Category": "03_nor_or_gates",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛЕ3"],
     "Description": "Dual 4-input NOR gate with separate strobes (e.g., SN7425N)",
     "Description_JP": "4入力NORゲート2回路（各回路にストローブ入力、例 SN7425N）",
     "Rarity": "Normal+"
@@ -195,6 +213,7 @@
     "PartNumber": "74x26",
     "Category": "03_nor_or_gates",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛА11"],
     "Description": "Quad 2-input NAND gate with open-collector outputs",
     "Description_JP": "4回路2入力NANDゲート（オープンコレクタ出力）",
     "Rarity": "Normal"
@@ -203,6 +222,7 @@
     "PartNumber": "74x27",
     "Category": "03_nor_or_gates",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛЕ4"],
     "Description": "Triple 3-input NOR gate",
     "Description_JP": "3回路3入力NORゲート",
     "Rarity": "Normal"
@@ -211,6 +231,7 @@
     "PartNumber": "74x30",
     "Category": "02_nand_and_gates",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛА2", "К555ЛА2"],
     "Description": "8-input NAND gate",
     "Description_JP": "8入力NANDゲート",
     "Rarity": "Normal"
@@ -219,6 +240,7 @@
     "PartNumber": "74x32",
     "Category": "03_nor_or_gates",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛЛ1", "К555ЛЛ1"],
     "Description": "Quad 2-input OR gate",
     "Description_JP": "4回路2入力ORゲート",
     "Rarity": "Commons"
@@ -245,6 +267,7 @@
     "PartNumber": "74x37",
     "Category": "01_buffers_inverters",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛА12"],
     "Description": "Quad 2-input NAND buffer",
     "Description_JP": "4回路2入力NANDバッファ",
     "Rarity": "Normal+"
@@ -253,6 +276,7 @@
     "PartNumber": "74x38",
     "Category": "01_buffers_inverters",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛА13"],
     "Description": "Quad 2-input NAND buffer/driver with open-collector outputs",
     "Description_JP": "4回路2入力NANDバッファ/ドライバ（オープンコレクタ出力）",
     "Rarity": "Normal+"
@@ -269,6 +293,7 @@
     "PartNumber": "74x40",
     "Category": "01_buffers_inverters",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛА6"],
     "Description": "Dual 4-input NAND buffer",
     "Description_JP": "2回路4入力NANDバッファ",
     "Rarity": "Normal+"
@@ -333,7 +358,7 @@
     "PartNumber": "74x50",
     "Category": "02_nand_and_gates",
     "isDIP": true,
-    "CompatiblePartNumbers": ["K1x55LR1"],
+    "CompatiblePartNumbers": ["К1ЛР551"],
     "Description": "Dual AND-OR-invert gate, two 2-input terms per gate, one gate expandable (e.g., SN7450N)",
     "Description_JP": "積和反転ゲート2回路（各回路は2入力の積項2組、片方のみ拡張可能、例 SN7450N）",
     "Rarity": "Maniac(SR+)"
@@ -358,7 +383,7 @@
     "PartNumber": "74x53",
     "Category": "02_nand_and_gates",
     "isDIP": true,
-    "CompatiblePartNumbers": ["K1x31LR3"],
+    "CompatiblePartNumbers": ["К131ЛР3", "К155ЛР3"],
     "Description": "Expandable AND-OR-invert gate (SN7453N has 2-2-2-2 inputs, SN74H53N has 2-2-3-2)",
     "Description_JP": "拡張可能な積和反転ゲート1回路（SN7453N は2-2-2-2入力、SN74H53N は2-2-3-2入力）",
     "Rarity": "Maniac(SR+)"
@@ -414,6 +439,7 @@
     "PartNumber": "74x60",
     "Category": "17_expanders",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛД1"],
     "Description": "Dual 4-input expander (SN7460N for SN7423, SN7450 and SN7453, SN74H60N for SN74H50, SN74H53 and SN74H55)",
     "Description_JP": "4入力エキスパンダ2回路（SN7460N はSN7423・SN7450・SN7453用、SN74H60N はSN74H50・SN74H53・SN74H55用）",
     "Rarity": "ManiacRare(SSR)"
@@ -502,6 +528,7 @@
     "PartNumber": "74x72",
     "Category": "05_flipflops_latches",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ТВ1"],
     "Description": "AND-gated J-K master-slave flip-flop, asynchronous preset and clear",
     "Description_JP": "ANDゲート入力付きJKマスタスレーブ・フリップフロップ（非同期プリセット・クリア）",
     "Rarity": "Maniac(SR+)"
@@ -518,6 +545,7 @@
     "PartNumber": "74x74",
     "Category": "05_flipflops_latches",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ТМ2", "К555ТМ2"],
     "Description": "Dual D flip-flop, positive-edge-triggered, set and reset",
     "Description_JP": "2回路D型フリップフロップ（正論理エッジトリガ、セット・リセット付き）",
     "Rarity": "Commons"
@@ -526,6 +554,7 @@
     "PartNumber": "74x75",
     "Category": "05_flipflops_latches",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ТМ7"],
     "Description": "4-bit bistable latch",
     "Description_JP": "4ビットバイスタブルラッチ",
     "Rarity": "Rare"
@@ -574,6 +603,7 @@
     "PartNumber": "74x81",
     "Category": "12_memory_storage",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155РУ1"],
     "Description": "16-bit RAM",
     "Description_JP": "16ビットRAM",
     "Rarity": "ManiacRare(SSR)"
@@ -590,6 +620,7 @@
     "PartNumber": "74x83",
     "Category": "10_arithmetic",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ИМ3"],
     "Description": "4-bit binary full adder",
     "Description_JP": "4ビットバイナリ全加算器",
     "Rarity": "Normal"
@@ -614,6 +645,7 @@
     "PartNumber": "74x86",
     "Category": "04_xor_xnor_gates",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛП5", "К555ЛП5"],
     "Description": "Quad 2-input XOR gate",
     "Description_JP": "4回路2入力XORゲート",
     "Rarity": "Commons"
@@ -638,6 +670,7 @@
     "PartNumber": "74x89",
     "Category": "12_memory_storage",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155РУ2"],
     "Description": "64-bit RAM (16x4), inverted data outputs, open-collector",
     "Description_JP": "64ビットRAM（16×4、反転データ出力、オープンコレクタ）",
     "Rarity": "ManiacRare(SSR)"
@@ -646,6 +679,7 @@
     "PartNumber": "74x90",
     "Category": "08_counters",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ИЕ2", "К555ИЕ2"],
     "Description": "Decade counter (4-bit, divide-by-10 and divide-by-2 sections)",
     "Description_JP": "10進カウンタ（4ビット、10分周・2分周セクション）",
     "Rarity": "Normal"
@@ -662,6 +696,7 @@
     "PartNumber": "74x92",
     "Category": "08_counters",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ИЕ4"],
     "Description": "Divide-by-12 counter (separate divide-by-2 and divide-by-6 sections)",
     "Description_JP": "12分周カウンタ（2分周・6分周セクションで構成）",
     "Rarity": "Rare"
@@ -670,6 +705,7 @@
     "PartNumber": "74x93",
     "Category": "08_counters",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ИЕ5", "К555ИЕ5"],
     "Description": "4-bit binary counter (separate divide-by-2 and divide-by-8 sections); different pinout for 74L93",
     "Description_JP": "4ビットバイナリカウンタ（2剰余と8剰余でセクションを区切る）；74L93はピン配置が異なる",
     "Rarity": "ManiacRare(SSR)"
@@ -686,6 +722,7 @@
     "PartNumber": "74x95",
     "Category": "09_registers",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ИР1"],
     "Description": "4-bit shift register, parallel in/parallel out, serial input",
     "Description_JP": "4ビットシフトレジスタ（パラレル入出力、シリアル入力）",
     "Rarity": "Abolition(R+)"
@@ -702,6 +739,7 @@
     "PartNumber": "74x97",
     "Category": "14_system_controllers_timing",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ИЕ8"],
     "Description": "Synchronous 6-bit binary rate multiplier",
     "Description_JP": "同期式6ビットバイナリ・レート・マルチプライヤ",
     "Rarity": "SuperRare"
@@ -822,6 +860,7 @@
     "PartNumber": "74x112",
     "Category": "05_flipflops_latches",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К555ТВ9"],
     "Description": "Dual JK flip-flop, negative-edge-triggered, preset and clear",
     "Description_JP": "2回路JKフリップフロップ（負論理エッジトリガ、プリセット・クリア付き）",
     "Rarity": "Rare"
@@ -884,6 +923,7 @@
     "PartNumber": "74x123",
     "Category": "16_analog_mixed_signal",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155АГ3"],
     "Description": "Dual retriggerable monostable multivibrator",
     "Description_JP": "2回路リトリガ可能単安定マルチバイブレータ",
     "Rarity": "Normal"
@@ -900,6 +940,7 @@
     "PartNumber": "74x125",
     "Category": "01_buffers_inverters",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К555ЛП8", "КМ155ЛП8"],
     "Description": "Quad bus buffer, tri-state outputs",
     "Description_JP": "4回路バスバッファ（3状態出力）",
     "Rarity": "Commons"
@@ -916,6 +957,7 @@
     "PartNumber": "74x128",
     "Category": "01_buffers_inverters",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ЛЕ6"],
     "Description": "Quad 2-input NOR gate, 50Ω driver outputs",
     "Description_JP": "4回路2入力NORゲート（50Ωドライバ）",
     "Rarity": "Maniac(SR+)"
@@ -988,6 +1030,7 @@
     "PartNumber": "74x138",
     "Category": "06_encoders_decoders",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К555ИД7"],
     "Description": "3-to-8 line decoder/demultiplexer",
     "Description_JP": "3入力8出力デコーダ/デマルチプレクサ",
     "Rarity": "Commons"
@@ -1004,7 +1047,7 @@
     "PartNumber": "74x141",
     "Category": "06_encoders_decoders",
     "isDIP": true,
-    "CompatiblePartNumbers": ["K1x551D1"],
+    "CompatiblePartNumbers": ["К155ИД1"],
     "Description": "BCD to decimal decoder/driver for cold-cathode indicator or Nixie tube",
     "Description_JP": "BCD-10進デコーダ/ドライバー（冷陰極表示器/ニキシー管用）",
     "Rarity": "Maniac(SR+)"
@@ -1029,6 +1072,7 @@
     "PartNumber": "74x145",
     "Category": "06_encoders_decoders",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ИД10"],
     "Description": "BCD to decimal decoder",
     "Description_JP": "BCD-10進デコーダ",
     "Rarity": "Normal"
@@ -1061,6 +1105,7 @@
     "PartNumber": "74x151",
     "Category": "07_data_selectors_mux_demux",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155КП7", "К555КП7"],
     "Description": "8-input multiplexer",
     "Description_JP": "8入力マルチプレクサ",
     "Rarity": "Normal"
@@ -1069,6 +1114,7 @@
     "PartNumber": "74x153",
     "Category": "07_data_selectors_mux_demux",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155КП2", "К555КП2"],
     "Description": "Dual 4-input multiplexer",
     "Description_JP": "2回路4入力マルチプレクサ",
     "Rarity": "Normal"
@@ -1077,6 +1123,7 @@
     "PartNumber": "74x154",
     "Category": "06_encoders_decoders",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ИД3"],
     "Description": "4-to-16 line decoder/demultiplexer",
     "Description_JP": "4入力16出力デコーダ/デマルチプレクサ",
     "Rarity": "Abolition(R+)"
@@ -1085,6 +1132,7 @@
     "PartNumber": "74x155",
     "Category": "06_encoders_decoders",
     "isDIP": true,
+    "CompatiblePartNumbers": ["КМ155ИД4"],
     "Description": "dual 2-to-4 line decoder/demultiplexer, inverting outputs",
     "Description_JP": "2回路2入力4出力デコーダ/デマルチプレクサ（反転出力）",
     "Rarity": "Abolition(R+)"
@@ -1125,6 +1173,7 @@
     "PartNumber": "74x160",
     "Category": "14_system_controllers_timing",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ИЕ9"],
     "Description": "Synchronous presettable 4-bit decade counter, asynchronous clear",
     "Description_JP": "同期式プリセット可能4ビット10進カウンタ（非同期クリア）",
     "Rarity": "Normal"
@@ -1133,6 +1182,7 @@
     "PartNumber": "74x161",
     "Category": "14_system_controllers_timing",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К555ИЕ10"],
     "Description": "4-bit binary counter, synchronous, with clear and load",
     "Description_JP": "4ビットバイナリカウンタ（同期式、クリア・ロード付き）",
     "Rarity": "Normal"
@@ -1245,6 +1295,7 @@
     "PartNumber": "74x175",
     "Category": "05_flipflops_latches",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ТМ8"],
     "Description": "Quad D-type flip-flop",
     "Description_JP": "4回路D型フリップフロップ",
     "Rarity": "Normal"
@@ -1285,6 +1336,7 @@
     "PartNumber": "74x180",
     "Category": "11_error_detection_correction",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ИП2"],
     "Description": "9-bit odd/even parity generator/checker",
     "Description_JP": "9ビット奇偶パリティジェネレータ/チェッカ",
     "Rarity": "Maniac(SR+)"
@@ -1349,6 +1401,7 @@
     "PartNumber": "74x188",
     "Category": "12_memory_storage",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155РЕ3"],
     "Description": "256-bit PROM (32x8), open-collector outputs",
     "Description_JP": "256ビットPROM（32×8、オープンコレクタ出力）",
     "Rarity": "ManiacRare(SSR)"
@@ -1381,6 +1434,7 @@
     "PartNumber": "74x192",
     "Category": "14_system_controllers_timing",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ИЕ6", "К555ИЕ6"],
     "Description": "Synchronous up/down decade counter",
     "Description_JP": "同期式アップ/ダウン10進カウンタ",
     "Rarity": "Rare"
@@ -1389,6 +1443,7 @@
     "PartNumber": "74x193",
     "Category": "14_system_controllers_timing",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ИЕ7", "К555ИЕ7"],
     "Description": "Synchronous up/down binary counter",
     "Description_JP": "同期式アップ/ダウンバイナリカウンタ",
     "Rarity": "Rare"
@@ -1429,6 +1484,7 @@
     "PartNumber": "74x198",
     "Category": "09_registers",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К155ИР13"],
     "Description": "8-bit bidirectional universal shift register",
     "Description_JP": "8ビット双方向ユニバーサルシフトレジスタ",
     "Rarity": "Rare"
@@ -2520,6 +2576,7 @@
     "PartNumber": "74x373",
     "Category": "05_flipflops_latches",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К555ИР22"],
     "Description": "Octal transparent latch, 3-state outputs",
     "Description_JP": "8ビットトランスペアレントラッチ（3状態出力）",
     "Rarity": "Commons"
@@ -2528,6 +2585,7 @@
     "PartNumber": "74x374",
     "Category": "05_flipflops_latches",
     "isDIP": true,
+    "CompatiblePartNumbers": ["К555ИР23"],
     "Description": "Octal D-type flip-flop, 3-state outputs",
     "Description_JP": "8ビットD型フリップフロップ（3状態出力）",
     "Rarity": "Normal"

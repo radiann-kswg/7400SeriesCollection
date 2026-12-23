@@ -9,6 +9,9 @@
   {
     "PartNumber": "74x95",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ИР1"
+    ],
     "Description": "4-bit shift register, parallel in/parallel out, serial input",
     "Description_JP": "4ビットシフトレジスタ（パラレル入出力、シリアル入力）",
     "Rarity": "Abolition(R+)"
@@ -72,6 +75,9 @@
   {
     "PartNumber": "74x198",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ИР13"
+    ],
     "Description": "8-bit bidirectional universal shift register",
     "Description_JP": "8ビット双方向ユニバーサルシフトレジスタ",
     "Rarity": "Rare"
