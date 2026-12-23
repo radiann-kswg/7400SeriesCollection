@@ -99,16 +99,18 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(json.loads(self.history.read_bytes()), self.old)
 
     def test_other_series_use_their_own_family_names_and_empty_grades(self):
-        for series, families in (("4000", ("B", "UB", "Other")), ("various_dip", ("Other",))):
+        for series, families in (("4000", ("B", "UB", "Other")), ("various_dip", ("Other",)),
+                                 ("K1", ("CMOS", "TTL", "Other"))):
             with self.subTest(series=series):
                 folder = self.root / series
                 key = f"{series}_series_ic"
                 history = folder / f"getstarting/{key}_collection_acquisition_history.json"
-                row = {"PartNumber": "4001", "GottenItemsCheck": {"DEMO": self.item}}
+                number = "К199ЛА9" if series == "K1" else "4001"
+                row = {"PartNumber": number, "GottenItemsCheck": {"DEMO": self.item}}
                 for family in families:
                     row["GottenItemsMN_" + family] = ["DEMO"] if family == families[0] else []
                 self.put(history, [row])
-                self.put(folder / f"overview/{key}_overview.json", [{"PartNumber": "4001", "Rarity": ""}])
+                self.put(folder / f"overview/{key}_overview.json", [{"PartNumber": number, "Rarity": ""}])
                 self.assertTrue(sync(folder, apply=True))
                 self.assertFalse(sync(folder))
                 migrated, = json.loads(history.read_bytes())

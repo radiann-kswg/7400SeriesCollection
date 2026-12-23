@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 FAMILIES = {"7400": ("CMOS", "TTL", "Other"), "4000": ("B", "UB", "Other"),
-            "various_dip": ("Other",)}
+            "K1": ("CMOS", "TTL", "Other"), "various_dip": ("Other",)}
 ENUM = json.loads((ROOT / "schemas/rarity.enum.json").read_text(encoding="utf-8"))
 GRADES = ENUM["enum"]
 UNKNOWN = "(未特定)"
