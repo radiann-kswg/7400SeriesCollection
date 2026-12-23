@@ -9,7 +9,7 @@ DIP IC を**実際にどこで、いつ頃入手できたか**を、公開でき
 | ファイル | 内容 |
 | --- | --- |
 | [`dip_ic_sourcing.md`](dip_ic_sourcing.md) | 人が読む一覧。店の一覧、型番別の表、7400sCCP8 の部品表から引く表 |
-| [`dip_ic_sourcing.json`](dip_ic_sourcing.json) | 同じ内容の機械向け。7400・4000・そのほかの DIP IC を `Series` で分けて収録 |
+| [`dip_ic_sourcing.json`](dip_ic_sourcing.json) | 同じ内容の機械向け。7400・4000・K1・そのほかの DIP IC を `Series` で分けて収録 |
 | [`ccp8_bom_routes.json`](ccp8_bom_routes.json) | 7400sCCP8 の部品表（7400SeriesProcessor の `hw/cards/*/card.json`）の行ごとに引いた入手実績 |
 | [`vendors.json`](vendors.json) | 台帳の入手先の名前を、公開する店の名前と種別に対応させる表（手書き） |
 
@@ -32,6 +32,7 @@ DIP IC を**実際にどこで、いつ頃入手できたか**を、公開でき
 
 [7400sCCP8 の部品表](dip_ic_sourcing.md#ccp8)では、単品の注文名と現物の両方が部品表に対応した行を `single` とします。末尾を省いた前方一致は採用しません。型番の一致は動作・真贋の確認とは別です。
 
+- 部品表の `CompatiblePartNumbers` は、入手ルート一覧に記録がある別系列の対応番号です。互換ロジックのリンクから比較できます。リンクは同一系列の所持数や `Status` に影響しません。たとえば [К155ИД1](dip_ic_sourcing.md#part-К155ИД1) を [74x141](../usage/06_encoders_decoders/74x141/74x141.md) の入手分に足しません。
 - `owned` は同じ実型番の記録があるものの、単品注文と刻印の対応を確認できない行です。`other` の別品をそのまま置き換えに使えるとは限りません。`none` は公開できる入手記録がない行です。設計数はカード 1 枚に使う個数です。
 - 型番別の表は汎用型番ごとの記録です。横に並ぶすべての店で、すべての実型番を買えたという意味にはなりません。`Owned[].SingleRoutes` は単品の対応だけを示します。詰め合わせ・キットの実型番と店を対応させるには個別の根拠が必要です。
 - 実型番別の受領記録があっても、刻印未照合で単品注文との一致がない記録は掲載しません。写真・本人照合は刻印についての記録で、全品の外形や動作を再検査したものではありません。
@@ -51,7 +52,7 @@ DIP IC を**実際にどこで、いつ頃入手できたか**を、公開でき
 
 ## 作り直す
 
-入力はすべて Git 管理外の `getstarting/` にあります（入手履歴、注文履歴、キットの内訳、注文メールから拾った控え `getstarting/.wip/*_sourcing_order_notes.json`）。4000 シリーズとそのほかの DIP IC の入手履歴は、隣に置いた 4000SeriesCollection と VariousDIPSeriesCollection の作業コピーから読みます。台帳の無い環境では何も書き出しません。
+入手記録は各系列の Git 管理外の `getstarting/` にあります（入手履歴、注文履歴、キットの内訳、注文メールから拾った控え `getstarting/.wip/*_sourcing_order_notes.json`）。他系列は隣に置いた 4000SeriesCollection、K155SeriesCollection、VariousDIPSeriesCollection の入手履歴を読みます。旧注文にある74系番号は、[公開マスター](../overview/7400_series_ic_overview.json)の対応先が K1 の入手実型番と原綴りかラテン転写で一意に一致した場合だけ読み替えます。同日・同店の未着の再注文がメール控えから復活しないよう、この場合は台帳に記録した実型番で重複を判定します。台帳の無い環境では何も書き出しません。
 
 ```sh
 python3 scripts/build_sourcing.py            # 書き出す

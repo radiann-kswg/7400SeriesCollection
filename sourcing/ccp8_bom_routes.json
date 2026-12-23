@@ -16,9 +16,9 @@
   },
   "Summary": {
     "single": 8,
-    "owned": 20,
-    "other": 26,
-    "none": 2
+    "owned": 21,
+    "other": 25,
+    "none": 3
   },
   "Cards": [
     {
@@ -468,6 +468,24 @@
       ]
     },
     {
+      "Card": "nixie_141",
+      "Title": "ニキシー陰極選択（SN74141N）",
+      "Parts": [
+        {
+          "Part": "74x141",
+          "Device": "SN74141N",
+          "Count": 1,
+          "Status": "none",
+          "DeviceRoutes": [],
+          "PartRoutes": [],
+          "OwnedAlternatives": [],
+          "CompatiblePartNumbers": [
+            "К155ИД1"
+          ]
+        }
+      ]
+    },
+    {
       "Card": "pc",
       "Title": "8 bit プログラムカウンタ",
       "Parts": [
@@ -726,16 +744,12 @@
       "Parts": [
         {
           "Part": "74x574",
-          "Device": "SN74ABT574A",
+          "Device": "SN74ABT574AN",
           "Count": 1,
-          "Status": "other",
+          "Status": "owned",
           "DeviceRoutes": [],
           "PartRoutes": [],
-          "OwnedAlternatives": [
-            "SN74HC574N",
-            "74F574N",
-            "SN74ABT574AN"
-          ]
+          "OwnedAlternatives": []
         }
       ]
     },

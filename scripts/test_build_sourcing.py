@@ -110,6 +110,39 @@ class Build(unittest.TestCase):
         self.assertEqual(item, {"MPN": "TC74HC00AP(F)", "Season": "2025夏", "PriceBand": "〜50円",
                                 "Marking": "74HC00AP", "Match": "notation"})
 
+    def test_k1_preserves_old_order_only_with_exact_mpn_and_corresponding_number(self):
+        original = NOTES["Orders"][0]
+        old = {"PartNumber": "74x00", "OrderedMPN": "К199ЛА9 (K199LA9)"}
+        row = {"PartNumber": "К199ЛА9", "GetStartingECS_JP": ["架空電子"],
+               "GottenItemsMN_Other": ["K199LA9/К199ЛА9"],
+               "GottenItemsCheck": {"K199LA9/К199ЛА9": check()}}
+        b = bs.Builder(VENDORS, overview_7400=[dict(PartNumber="74x00", CompatiblePartNumbers=["К199ЛА9"])])
+        b.add_ledger("7400", LEDGER)
+        b.add_ledger("K1", [row])
+        b.add_order(dict(original, Items=[old, dict(old, PartNumber="74x34"), *original["Items"]]))
+        parts = {p["PartNumber"]: p for p in b.export()["Parts"]}
+        self.assertEqual(parts["К199ЛА9"]["Series"], "K1")
+        self.assertEqual(parts["К199ЛА9"]["Routes"][0]["Items"][0]["Marking"], "K199LA9/К199ЛА9")
+        self.assertEqual(parts["74x00"]["Routes"][0]["Items"][0]["Marking"], "74HC00AP")
+        self.assertEqual(len(b.report["order_mpn_missing"]), 1)
+        self.assertEqual(bs.guess_series("К199ЛА9"), "K1")
+        self.assertEqual(bs.guess_series("К555ЛА3"), "K1")
+        self.assertEqual(bs.guess_series("КМ155ЛП8"), "K1")
+        self.assertNotEqual(bs.guess_series("К5550ЛА3"), "K1")
+        self.assertIn("# 型番別（K1）", bs.render_markdown(b.export(), None))
+        card = self.root / "hw/cards/test/card.json"
+        card.parent.mkdir(parents=True)
+        card.write_text(json.dumps({"components": [{"part": "74x00", "device": "SN7400N"}]}), encoding="utf8")
+        data = dict(b.export(), Parts=[parts["К199ЛА9"]])
+        bom = bs.build_bom(self.root, data, b.related)
+        part = bom["Cards"][0]["Parts"][0]
+        self.assertEqual((part["Status"], part["OwnedAlternatives"]), ("none", []))
+        self.assertEqual(part["CompatiblePartNumbers"], ["К199ЛА9"])
+        self.assertIn("[К199ЛА9](#part-К199ЛА9)", bs.render_markdown(data, bom))
+        b.add_ledger("K1", [dict(row, PartNumber="K199ЛА9")])
+        with self.assertRaises(SystemExit):
+            b.export()
+
     def test_unreceived_order_is_left_out(self):
         self.assertEqual(len(self.route("74x00", "shop")["Items"]), 1)
 
@@ -119,6 +152,19 @@ class Build(unittest.TestCase):
         repeat = {**HISTORY["Orders"][0], "Items": [{"PartNumber": "74x00", "OrderedMPN": "SN74LS00NE4"}]}
         earlier = {**repeat, "OrderDateJST": "2025-04-10"}
         b.add_orders(HISTORY, {"Orders": [earlier, repeat]})
+        items = b.export()["Parts"][0]["Routes"][0]["Items"]
+        self.assertEqual([i["Season"] for i in items], ["2025春"])
+
+    def test_unreceived_k1_repeat_blocks_old_number_and_alternate_script(self):
+        b = bs.Builder(VENDORS, overview_7400=[dict(PartNumber="74x00", CompatiblePartNumbers=["К199ЛА9"])])
+        marking = "K199LA9/К199ЛА9"
+        b.add_ledger("K1", [{"PartNumber": "К199ЛА9", "GetStartingECS_JP": ["架空電子"],
+                             "GottenItemsMN_Other": [marking], "GottenItemsCheck": {marking: check()}}])
+        order = HISTORY["Orders"][0]
+        pending = dict(PartNumber="К199ЛА9", OrderedMPN="K199LA9", ItemState="unreceived")
+        note = dict(order, Items=[dict(PartNumber="74x00", OrderedMPN="К199ЛА9 (K199LA9)")])
+        earlier = dict(note, OrderDateJST="2025-04-10")
+        b.add_orders({"Orders": [dict(order, Items=[pending])]}, {"Orders": [earlier, note]})
         items = b.export()["Parts"][0]["Routes"][0]["Items"]
         self.assertEqual([i["Season"] for i in items], ["2025春"])
 

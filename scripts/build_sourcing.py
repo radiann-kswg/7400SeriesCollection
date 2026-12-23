@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """DIP IC の入手ルート一覧（公開用の派生データ）を手元の台帳から作る。
 
-入力はすべて Git 管理外（各コレクションの getstarting/）にある。
+公開マスターの互換番号と、各コレクションの Git 管理外の記録を照合する。
   - 入手履歴 *_acquisition_history.json（型番ごとの入手先・実型番・三値判定）
   - 注文履歴 7400_series_ic_collection_order_history.json
   - キットの内訳 7400_series_ic_collection_kit_inventory.json
@@ -33,7 +33,8 @@ KIND_LABEL = {
 KIND_ORDER = ["single", "kit", "grabbag", "unknown"]
 PRICE_BANDS = [(50, "〜50円"), (300, "50〜300円"), (None, "300円〜")]
 SEASON_NAMES = ["春", "夏", "秋", "冬(年末～年始)"]
-SERIES_ORDER = ["7400", "4000", "VariousDIP"]
+SERIES_ORDER = ["7400", "4000", "K1", "VariousDIP"]
+K1_RE = re.compile(r"К[А-ЯЁ]*(?:1[0-9]*|555)[А-ЯЁ]+[0-9]+[А-ЯЁ0-9]*")
 RECEIVED_STATES = {"photo", "owner", "received"}
 EBAY_LEDGER = "eBay(国際通販)"
 DATE_RE = re.compile(r"\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}|\d{2}-\d{5}-\d{5}|\d{3}-\d{7}-\d{7}")
@@ -102,6 +103,8 @@ def part_key(series: str, part: str):
 
 
 def guess_series(part: str) -> str:
+    if K1_RE.fullmatch(part):
+        return "K1"
     if part.startswith("74x"):
         return "7400"
     if re.fullmatch(r"4\d{3,4}", part):
@@ -126,7 +129,9 @@ def clean_makers(values):
 
 
 class Builder:
-    def __init__(self, vendors_doc, review=None):
+    def __init__(self, vendors_doc, review=None, overview_7400=()):
+        self.related = {r["PartNumber"]: r["CompatiblePartNumbers"] for r in overview_7400
+                        if r.get("CompatiblePartNumbers")}
         self.vendor_defs = {v["Id"]: dict(v) for v in vendors_doc["Vendors"]}
         for fixed in vendors_doc.get("Fixed", []):
             self.vendor_defs[fixed["Id"]] = dict(fixed)
@@ -231,6 +236,15 @@ class Builder:
             return "ebay-individual"
         return "ebay-unconfirmed"
 
+    def order_number(self, number, mpn):
+        """旧控えの74系番号は、対応先が実型番の完全一致で一意になるときだけ読み替える。"""
+        matches = []
+        for other in self.related.get(number, []):
+            part = self.parts.get(("K1", other))
+            if part and self.owned_entry(part, mpn)[1] == "exact":
+                matches.append(other)
+        return matches[0] if len(matches) == 1 else number
+
     def add_order(self, order):
         """注文 1 件を足す。order は控えの形（OrderDateJST・Vendor・Kind・Items）。"""
         if order.get("ItemState", "received") not in RECEIVED_STATES:
@@ -266,7 +280,8 @@ class Builder:
         if kind != "single":
             return
         for item in items:
-            number, mpn = item.get("PartNumber"), item.get("OrderedMPN")
+            original, mpn = item.get("PartNumber"), item.get("OrderedMPN")
+            number = self.order_number(original, mpn)
             if not number or not mpn:
                 continue
             label = f"{number} {mpn}（{ledger_name}）"
@@ -276,7 +291,7 @@ class Builder:
                 continue
             part = self.parts[series, number]
             part["seen_stores"].add(ledger_name)
-            review = self.review.get((order["OrderDateJST"], ledger_name, number, mpn), {})
+            review = self.review.get((order["OrderDateJST"], ledger_name, original, mpn), {})
             owned, match = self.owned_entry(part, mpn)
             # 同じ番号で一つだけ残った実型番を、注文に結び付けない。
             if review.get("Marking"):
@@ -327,7 +342,15 @@ class Builder:
         """同日の同じ明細は注文履歴を優先する。未着分をメールから復活させない。"""
         def key(order, item):
             store = self.by_ledger.get(order["Vendor"], {}).get("Id", order["Vendor"])
-            return order["OrderDateJST"], store, item.get("PartNumber"), clean_mpn(item.get("OrderedMPN"))
+            mpn = item.get("OrderedMPN")
+            number = self.order_number(item.get("PartNumber"), mpn)
+            part = self.parts.get(("K1", number))
+            if part:
+                # 原綴りとラテン転写が同じ現物に一意に結び付く場合だけ同じ明細とする。
+                owned, match = self.owned_entry(part, mpn)
+                if match == "exact":
+                    return order["OrderDateJST"], store, number, owned["MPN"]
+            return order["OrderDateJST"], store, number, clean_mpn(mpn)
 
         recorded = {key(order, item) for order in history.get("Orders", []) for item in order["Items"]}
         for order in notes.get("Orders", []):
@@ -350,6 +373,7 @@ class Builder:
                     continue  # 説明書の構成だけでは、入手した現物の刻印は分からない。
                 if number.startswith("40x"):
                     number = "40" + number[3:]
+                number = self.order_number(number, mpn)
                 part = self.parts.get((self.series_of.get(number), number))
                 if not part or kit["Vendor"] not in part["ledger_stores"]:
                     continue
@@ -433,7 +457,9 @@ class Builder:
                       "SingleRoutes": sorted(o["routes"])} for o in part["owned"]]
             if not owned:
                 continue
-            if not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", part["PartNumber"]):
+            number = part["PartNumber"]
+            if not (len(number) <= 40 and (K1_RE.fullmatch(number) if part["Series"] == "K1"
+                                           else re.fullmatch(r"[A-Za-z0-9_-]+", number))):
                 raise SystemExit("公開用の汎用型番を確認してください。")
             for item in owned + [i for r in routes for i in r.get("Items", [])]:
                 if not MPN_RE.fullmatch(item["MPN"]):
@@ -473,7 +499,7 @@ class Builder:
         }
 
 
-def build_bom(processor_root: Path, data):
+def build_bom(processor_root: Path, data, related=None):
     """7400sCCP8 の部品表（hw/cards/*/card.json）から、行ごとの入手実績を引く。"""
     system = load_json(processor_root / "hw" / "system.json") or {}
     parts = {(p["Series"], p["PartNumber"]): p for p in data["Parts"]}
@@ -513,6 +539,10 @@ def build_bom(processor_root: Path, data):
             summary[status] += 1
             row.update({"Status": status, "DeviceRoutes": device_routes,
                         "PartRoutes": part_routes, "OwnedAlternatives": alternatives})
+            # 別系列のリンクは入手実績や同一番号の代替品に含めない。
+            links = [n for n in (related or {}).get(number, []) if (guess_series(n), n) in parts]
+            if links:
+                row["CompatiblePartNumbers"] = links
             out_rows.append(row)
         if out_rows:
             cards.append({"Card": card.get("card", card_file.parent.name),
@@ -616,6 +646,9 @@ def render_markdown(data, bom):
                                               for r in row["PartRoutes"] if r["Kind"] != "single"})) or "単品と刻印の対応未確認"
                 else:
                     where = "—"
+                if row.get("CompatiblePartNumbers"):
+                    links = "、".join(f"[{n}](#part-{n})" for n in row["CompatiblePartNumbers"])
+                    where = (where + "<br>" if where != "—" else "") + f"互換ロジック（置換未確認） {links}"
                 number = row["Part"]
                 if row["Status"] != "none":
                     number = f"[{number}](#part-{number})"
@@ -675,6 +708,7 @@ def main(argv=None):
         raise SystemExit("sourcing/vendors.json がありません。")
     ledgers = {"7400": private / "7400_series_ic_collection_acquisition_history.json",
                "4000": root.parent / "4000SeriesCollection" / "getstarting" / "4000_series_ic_collection_acquisition_history.json",
+               "K1": root.parent / "K155SeriesCollection" / "getstarting" / "K1_series_ic_collection_acquisition_history.json",
                "VariousDIP": root.parent / "VariousDIPSeriesCollection" / "getstarting" / "various_dip_series_ic_collection_acquisition_history.json"}
     for spec in args.ledger:
         series, _, path = spec.partition("=")
@@ -685,7 +719,8 @@ def main(argv=None):
         return 0
 
     review = load_json(private / ".wip" / "sourcing_review.json")
-    builder = Builder(vendors_doc, review)
+    overview_7400 = load_json(root / "overview/7400_series_ic_overview.json")
+    builder = Builder(vendors_doc, review, overview_7400 or [])
     used_ledgers = []
     for series, path in ledgers.items():
         entries = load_json(path)
@@ -704,9 +739,9 @@ def main(argv=None):
 
     data = builder.export()
     bom_root = args.bom or root.parent / "7400SeriesProcessor"
-    bom = build_bom(bom_root, data) if (bom_root / "hw" / "cards").is_dir() else None
+    bom = build_bom(bom_root, data, builder.related) if (bom_root / "hw" / "cards").is_dir() else None
     if (out_dir / "ccp8_bom_routes.json").exists() and (
-            not bom or not bom["Cards"] or not bom["Source"]["SystemVersion"]
+            not overview_7400 or not bom or not bom["Cards"] or not bom["Source"]["SystemVersion"]
             or not notes or not history or not kits or set(SERIES_ORDER) - set(used_ledgers)):
         raise SystemExit("入力が不足しています。既存の一覧と逆引きは更新しません。")
     outputs = {"dip_ic_sourcing.json": dump(data), "dip_ic_sourcing.md": render_markdown(data, bom)}

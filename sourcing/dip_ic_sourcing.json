@@ -1907,44 +1907,6 @@
     },
     {
       "Series": "7400",
-      "PartNumber": "74x50",
-      "Routes": [
-        {
-          "Vendor": "ebay-withheld",
-          "Kind": "single",
-          "Seasons": [
-            "2025秋"
-          ],
-          "Basis": "order",
-          "Items": [
-            {
-              "MPN": "К1ЛР551 (K1LR551)",
-              "Season": "2025秋",
-              "PriceBand": "300円〜",
-              "Marking": "K1LR551/К1ЛР551",
-              "Match": "exact"
-            }
-          ]
-        }
-      ],
-      "Owned": [
-        {
-          "MPN": "K1LR551/К1ЛР551",
-          "Family": "Other",
-          "Makers": [
-            "未特定"
-          ],
-          "ItemState": "photo",
-          "FakeCaution": null,
-          "isConfirmated": null,
-          "SingleRoutes": [
-            "ebay-withheld"
-          ]
-        }
-      ]
-    },
-    {
-      "Series": "7400",
       "PartNumber": "74x51",
       "Routes": [
         {
@@ -1969,44 +1931,6 @@
           "FakeCaution": null,
           "isConfirmated": null,
           "SingleRoutes": []
-        }
-      ]
-    },
-    {
-      "Series": "7400",
-      "PartNumber": "74x53",
-      "Routes": [
-        {
-          "Vendor": "ebay-withheld",
-          "Kind": "single",
-          "Seasons": [
-            "2025秋"
-          ],
-          "Basis": "order",
-          "Items": [
-            {
-              "MPN": "К131ЛР3 (K131LR3)",
-              "Season": "2025秋",
-              "PriceBand": "300円〜",
-              "Marking": "K131LR3/К131ЛР3",
-              "Match": "exact"
-            }
-          ]
-        }
-      ],
-      "Owned": [
-        {
-          "MPN": "K131LR3/К131ЛР3",
-          "Family": "Other",
-          "Makers": [
-            "未特定"
-          ],
-          "ItemState": "photo",
-          "FakeCaution": null,
-          "isConfirmated": null,
-          "SingleRoutes": [
-            "ebay-withheld"
-          ]
         }
       ]
     },
@@ -3694,51 +3618,6 @@
           "FakeCaution": null,
           "isConfirmated": null,
           "SingleRoutes": []
-        }
-      ]
-    },
-    {
-      "Series": "7400",
-      "PartNumber": "74x141",
-      "Routes": [
-        {
-          "Vendor": "ebay-individual",
-          "Kind": "single",
-          "Seasons": [
-            "2025夏"
-          ],
-          "Basis": "order",
-          "Items": [
-            {
-              "MPN": "К155ИД1 (K155ID1)",
-              "Season": "2025夏",
-              "PriceBand": "50〜300円",
-              "Marking": "K155ID1/К155ИД1",
-              "Match": "exact"
-            }
-          ]
-        },
-        {
-          "Vendor": "amazon",
-          "Kind": "kit",
-          "Product": "ニキシー管時計キット",
-          "Seasons": [],
-          "Basis": "ledger"
-        }
-      ],
-      "Owned": [
-        {
-          "MPN": "K155ID1/К155ИД1",
-          "Family": "Other",
-          "Makers": [
-            "INTEGRAL"
-          ],
-          "ItemState": "photo",
-          "FakeCaution": null,
-          "isConfirmated": null,
-          "SingleRoutes": [
-            "ebay-individual"
-          ]
         }
       ]
     },
@@ -9148,6 +9027,15 @@
           "FakeCaution": null,
           "isConfirmated": null,
           "SingleRoutes": []
+        },
+        {
+          "MPN": "74HC595N",
+          "Family": "CMOS",
+          "Makers": [],
+          "ItemState": "photo",
+          "FakeCaution": null,
+          "isConfirmated": null,
+          "SingleRoutes": []
         }
       ]
     },
@@ -10754,6 +10642,127 @@
           "FakeCaution": null,
           "isConfirmated": null,
           "SingleRoutes": []
+        }
+      ]
+    },
+    {
+      "Series": "K1",
+      "PartNumber": "К1ЛР551",
+      "Routes": [
+        {
+          "Vendor": "ebay-withheld",
+          "Kind": "single",
+          "Seasons": [
+            "2025秋"
+          ],
+          "Basis": "order",
+          "Items": [
+            {
+              "MPN": "К1ЛР551 (K1LR551)",
+              "Season": "2025秋",
+              "PriceBand": "300円〜",
+              "Marking": "K1LR551/К1ЛР551",
+              "Match": "exact"
+            }
+          ]
+        }
+      ],
+      "Owned": [
+        {
+          "MPN": "K1LR551/К1ЛР551",
+          "Family": "Other",
+          "Makers": [
+            "未特定"
+          ],
+          "ItemState": "photo",
+          "FakeCaution": null,
+          "isConfirmated": null,
+          "SingleRoutes": [
+            "ebay-withheld"
+          ]
+        }
+      ]
+    },
+    {
+      "Series": "K1",
+      "PartNumber": "К131ЛР3",
+      "Routes": [
+        {
+          "Vendor": "ebay-withheld",
+          "Kind": "single",
+          "Seasons": [
+            "2025秋"
+          ],
+          "Basis": "order",
+          "Items": [
+            {
+              "MPN": "К131ЛР3 (K131LR3)",
+              "Season": "2025秋",
+              "PriceBand": "300円〜",
+              "Marking": "K131LR3/К131ЛР3",
+              "Match": "exact"
+            }
+          ]
+        }
+      ],
+      "Owned": [
+        {
+          "MPN": "K131LR3/К131ЛР3",
+          "Family": "Other",
+          "Makers": [
+            "未特定"
+          ],
+          "ItemState": "photo",
+          "FakeCaution": null,
+          "isConfirmated": null,
+          "SingleRoutes": [
+            "ebay-withheld"
+          ]
+        }
+      ]
+    },
+    {
+      "Series": "K1",
+      "PartNumber": "К155ИД1",
+      "Routes": [
+        {
+          "Vendor": "ebay-individual",
+          "Kind": "single",
+          "Seasons": [
+            "2025夏"
+          ],
+          "Basis": "order",
+          "Items": [
+            {
+              "MPN": "К155ИД1 (K155ID1)",
+              "Season": "2025夏",
+              "PriceBand": "50〜300円",
+              "Marking": "K155ID1/К155ИД1",
+              "Match": "exact"
+            }
+          ]
+        },
+        {
+          "Vendor": "amazon",
+          "Kind": "kit",
+          "Product": "ニキシー管時計キット",
+          "Seasons": [],
+          "Basis": "ledger"
+        }
+      ],
+      "Owned": [
+        {
+          "MPN": "K155ID1/К155ИД1",
+          "Family": "Other",
+          "Makers": [
+            "INTEGRAL"
+          ],
+          "ItemState": "photo",
+          "FakeCaution": null,
+          "isConfirmated": null,
+          "SingleRoutes": [
+            "ebay-individual"
+          ]
         }
       ]
     },
