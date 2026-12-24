@@ -112,6 +112,7 @@ sh scripts/setup-dev.sh
 │   └── sort_datasheet_by_partnumber.py  # データシートソート
 ├── seriesK1/                             # 【サブモジュール】キリル型番の公開資料（K155SeriesCollection）
 ├── series4000/                           # 【サブモジュール】CMOS 4000 シリーズの収集データベース（4000SeriesCollection）
+├── seriesVariousDIP/                     # 【サブモジュール】74 系・4000 系以外の DIP IC の公開資料（VariousDIPSeriesCollection）
 ├── structures/                           # 【サブモジュール】回路構造資料と仮想 IC（7400SeriesStructure）
 ├── third_party/fonts/                    # 【サブモジュール】図に使う書体
 ├── work-in-progress/                     # 調査と照合の記録
@@ -187,6 +188,15 @@ python seriesK1/scripts/check_overview.py --crossref overview/7400_series_ic_ove
 ```sh
 python series4000/scripts/check_overview.py --crossref overview/7400_series_ic_overview.json
 ```
+
+SRAM・タイマー・アナログなど、74 系にも 4000 系にも入らない DIP IC は [VariousDIPSeriesCollection](https://github.com/radiann-kswg/VariousDIPSeriesCollection) のサブモジュールから参照できる。[型番一覧](https://github.com/radiann-kswg/VariousDIPSeriesCollection/blob/main/usage/index.md)
+
+キリル型番と DIP IC の回路の中身は、それぞれの Collection が持つサブモジュール `structures/`（[K155SeriesStructure](https://github.com/radiann-kswg/K155SeriesStructure)、[VariousDIPSeriesStructure](https://github.com/radiann-kswg/VariousDIPSeriesStructure)）にある。まとめて取得するには次を実行する。
+
+```sh
+git submodule update --init --recursive seriesK1 seriesVariousDIP
+```
+
 部品を置き換える際は、選んだ実型番の資料でピン配置、動作条件および電気特性を確認する。
 
 **レア度分類**:

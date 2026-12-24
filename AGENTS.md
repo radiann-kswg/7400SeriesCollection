@@ -273,6 +273,12 @@ overview 由来の説明（機能/カテゴリ/レア度）、一般的な配線
 - 向きは片方向。4000SeriesCollection は本リポジトリも 7400SeriesStructure もサブモジュールにしない。
 - 本リポジトリのスクリプトは `series4000/` の中を走査しない。4000 側の検査とテストは 4000 側のスクリプトで行う。
 
+## 74 系・4000 系以外の DIP IC（`seriesVariousDIP/` サブモジュール）
+
+- 公開資料は [VariousDIPSeriesCollection](https://github.com/radiann-kswg/VariousDIPSeriesCollection) の固定版を参照する。編集・コミットは独立した作業コピーで行い、上流への反映後に `git submodule update --remote seriesVariousDIP` で参照を更新する。フォルダ名は台帳識別子の VariousDIP に合わせている。
+- 実品の所持・査定は、隣の独立した VariousDIPSeriesCollection の指示と台帳を使う。
+- 向きは片方向。本リポジトリのスクリプトは `seriesVariousDIP/` の中を走査しない。検査とテストは VariousDIP 側のスクリプトで行う。
+
 ---
 
 ## ⚠️ 一次資料照合ルール（推測禁止・最重要）

@@ -15,3 +15,6 @@
 [submodule "seriesK1"]
 	path = seriesK1
 	url = https://github.com/radiann-kswg/K155SeriesCollection.git
+[submodule "seriesVariousDIP"]
+	path = seriesVariousDIP
+	url = https://github.com/radiann-kswg/VariousDIPSeriesCollection.git
