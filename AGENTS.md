@@ -273,6 +273,11 @@ overview 由来の説明（機能/カテゴリ/レア度）、一般的な配線
 - 向きは片方向。4000SeriesCollection は本リポジトリも 7400SeriesStructure もサブモジュールにしない。
 - 本リポジトリのスクリプトは `series4000/` の中を走査しない。4000 側の検査とテストは 4000 側のスクリプトで行う。
 
+## TESLA MH（`seriesTeslaMH/` サブモジュール）
+
+- [TeslaMHSeriesCollection](https://github.com/radiann-kswg/TeslaMHSeriesCollection) の独立した作業コピーで編集・コミットする。構造資料は TeslaMHSeriesStructure → TeslaMHSeriesCollection → 本リポジトリの順で公開済みの参照を更新する。
+- 型番とロジック番号は別に管理する。対応表は Tesla 側のマスターから生成する。README の照合コマンドで参照先を検査し、74系の所持・レア度に重複計上しない。
+
 ## 74 系・4000 系以外の DIP IC（`seriesVariousDIP/` サブモジュール）
 
 - 公開資料は [VariousDIPSeriesCollection](https://github.com/radiann-kswg/VariousDIPSeriesCollection) の固定版を参照する。編集・コミットは独立した作業コピーで行い、上流への反映後に `git submodule update --remote seriesVariousDIP` で参照を更新する。フォルダ名は台帳識別子の VariousDIP に合わせている。

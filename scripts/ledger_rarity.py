@@ -11,7 +11,8 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 FAMILIES = {"7400": ("CMOS", "TTL", "Other"), "4000": ("B", "UB", "Other"),
-            "K1": ("CMOS", "TTL", "Other"), "various_dip": ("Other",)}
+            "K1": ("CMOS", "TTL", "Other"), "various_dip": ("Other",),
+            "tesla_mh": ("CMOS", "TTL", "Other")}
 ENUM = json.loads((ROOT / "schemas/rarity.enum.json").read_text(encoding="utf-8"))
 GRADES = ENUM["enum"]
 UNKNOWN = "(未特定)"
@@ -125,7 +126,7 @@ def render(rows, catalog, evidence, prefix):
                              f'data-missing="{missing}" data-search="{search}">{cells}</tr>')
     summary = "　".join(f"{key} {counts[key]} 件" for key in ("査定済み", "保留", "未査定"))
     page = Template(Path(__file__).with_suffix(".html").read_text(encoding="utf-8"))
-    return page.substitute(series="VariousDIP" if prefix == "various_dip" else prefix,
+    return page.substitute(series={"various_dip": "VariousDIP", "tesla_mh": "TeslaMH"}.get(prefix, prefix),
                            counts=summary, headers="".join(f"<th>{h}</th>" for h in headers),
                            options="".join(f"<option>{escape(g)}</option>" for g in GRADES),
                            body="\n".join(lines)).encode("utf-8")

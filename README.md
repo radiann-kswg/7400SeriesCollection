@@ -112,6 +112,7 @@ sh scripts/setup-dev.sh
 │   └── sort_datasheet_by_partnumber.py  # データシートソート
 ├── seriesK1/                             # 【サブモジュール】キリル型番の公開資料（K155SeriesCollection）
 ├── series4000/                           # 【サブモジュール】CMOS 4000 シリーズの収集データベース（4000SeriesCollection）
+├── seriesTeslaMH/                        # 【サブモジュール】TESLA MH の型番・番号別索引と構造資料
 ├── seriesVariousDIP/                     # 【サブモジュール】74 系・4000 系以外の DIP IC の公開資料（VariousDIPSeriesCollection）
 ├── structures/                           # 【サブモジュール】回路構造資料と仮想 IC（7400SeriesStructure）
 ├── third_party/fonts/                    # 【サブモジュール】図に使う書体
@@ -190,6 +191,16 @@ python series4000/scripts/check_overview.py --crossref overview/7400_series_ic_o
 ```
 
 SRAM・タイマー・アナログなど、74 系にも 4000 系にも入らない DIP IC は [VariousDIPSeriesCollection](https://github.com/radiann-kswg/VariousDIPSeriesCollection) のサブモジュールから参照できる。[型番一覧](https://github.com/radiann-kswg/VariousDIPSeriesCollection/blob/main/usage/index.md)
+
+チェコスロバキアの [TeslaMHSeriesCollection](https://github.com/radiann-kswg/TeslaMHSeriesCollection) は、[型番一覧](seriesTeslaMH/usage/index.md)と[番号別索引](seriesTeslaMH/usage/checklist.md)から比較できる。例として MH74S03S は `74x03`、MHF4030B は `4030`。独自番号の MH102 は[乗算器の資料](seriesTeslaMH/docs/mh102.md)を参照。対応番号は電気的な互換を保証しない。
+
+[ALS の構造資料](https://github.com/radiann-kswg/TeslaMHSeriesStructure)を含めて取得し、Tesla 側から3系列の公開マスターにある番号と照合する。
+
+```sh
+git submodule update --init --recursive seriesTeslaMH
+git submodule update --init series4000 seriesVariousDIP
+python seriesTeslaMH/scripts/check_overview.py --crossref overview/7400_series_ic_overview.json series4000/overview/4000_series_ic_overview.json seriesVariousDIP/overview/various_dip_series_ic_overview.json
+```
 
 キリル型番と DIP IC の回路の中身は、それぞれの Collection が持つサブモジュール `structures/`（[K155SeriesStructure](https://github.com/radiann-kswg/K155SeriesStructure)、[VariousDIPSeriesStructure](https://github.com/radiann-kswg/VariousDIPSeriesStructure)）にある。まとめて取得するには次を実行する。
 

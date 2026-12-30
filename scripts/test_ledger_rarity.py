@@ -34,6 +34,19 @@ class LedgerTest(unittest.TestCase):
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    def test_tesla_uses_exact_number(self):
+        self.history = self.history.rename(self.private / "tesla_mh_series_ic_collection_acquisition_history.json")
+        self.master = self.master.rename(self.master.parent / "tesla_mh_series_ic_overview.json")
+        self.old[0]["PartNumber"] = self.assessment["PartNumber"] = "MH74ALS00"
+        self.put(self.history, self.old)
+        self.put(self.proof, [self.assessment])
+        self.put(self.master, [{"PartNumber": "MH74ALS00", "LogicNumber": "74x00", "Rarity": "Rare"}])
+        sync(self.root, apply=True)
+        row, = json.loads(self.history.read_bytes())
+        self.assertEqual(row["Rarity"], "Rare")
+        self.assertIn("TeslaMH", self.view.read_text(encoding="utf-8"))
+        self.assertFalse(sync(self.root))
+
     def test_migration_keeps_old_fields_and_separates_makers(self):
         before = self.history.read_bytes()
         self.assertTrue(sync(self.root))

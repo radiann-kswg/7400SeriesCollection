@@ -1,6 +1,6 @@
 # コレクション台帳と照合根拠の保存ルール（SSOT）
 
-対象：7400SeriesCollection、4000SeriesCollection、K155SeriesCollection、VariousDIPSeriesCollection。
+対象：7400SeriesCollection、4000SeriesCollection、K155SeriesCollection、VariousDIPSeriesCollection、TeslaMHSeriesCollection。
 
 - 所持・発注・購入予定は、各コレクションの `getstarting/` に既存の該当 JSON があればそれを正本にする。既存のキー、型、並び、判定の意味を維持し、根拠を持たせるための新しいキーは足さない。必要なら既存の `Comments` に根拠ファイルへの参照だけを書く。
 - 実物照合は各 `getstarting/photo-check/` に置く。構造化済みの記録（例：`Items` 形式）がある場合はそれを使い、CSV と重複管理しない。画像・HTML・Markdown は照合資料・閲覧用として置けるが、所持台帳の正本にはしない。
@@ -43,13 +43,14 @@
 
 ### 確認・更新
 
-7400SeriesCollection のルートから Python 3.10 以上で系列ごとに実行する。対象は独立した作業コピー。引数の既定値は 7400。4000、K1、VariousDIP は隣の作業コピーを指定する。
+7400SeriesCollection のルートから Python 3.10 以上で系列ごとに実行する。対象は独立した作業コピー。引数の既定値は 7400。4000、K1、VariousDIP、TeslaMH は隣の作業コピーを指定する。
 
 ```sh
 python scripts/ledger_rarity.py
 python scripts/ledger_rarity.py ../4000SeriesCollection
 python scripts/ledger_rarity.py ../K155SeriesCollection
 python scripts/ledger_rarity.py ../VariousDIPSeriesCollection
+python scripts/ledger_rarity.py ../TeslaMHSeriesCollection
 ```
 
 既定は確認のみ（整合 0、要更新 1、入力不正 2）。対象と根拠を確認後、同じコマンドに `--apply` を付ける。変更する入手履歴を同じ系列の `getstarting/.temp/rarity-日時/` に退避する。再度確認し、差分がないことを確認する。過去の査定を削除する場合も、根拠行を残して null と理由を記入する。古い雛形に照合欄がない場合は現物の照合手順に従い、実型番ごとの照合欄を先に整える。
@@ -60,7 +61,8 @@ python scripts/ledger_rarity.py ../VariousDIPSeriesCollection
 
 - 非公開の台帳作業の進捗・調査メモは各 `getstarting/.wip/` に置く。公開リポジトリの開発ログ `work-in-progress/` とは分け、所持・発注・購入予定の正本や照合根拠を二重に管理しない。
 - 使用済みの台帳整理用 `.patch` は各 `getstarting/.temp/` に退避する。保管済みのパッチは進捗ログや適用待ちに数えず、自動で再適用しない。
-- 未入手品の真贋判定は、日付なしの `getstarting/<系列>_series_ic_unacquired_fake_caution.json` を継続更新する。系列接頭辞は `7400`、`4000`、`K1`、`various_dip`。確認日は既存の記録欄（`CheckedOn` など）で管理し、日付別ファイルを正本に増やさない。未判定を真贋確定や所持品の判定に転記しない。
+- 未入手品の真贋判定は、日付なしの `getstarting/<系列>_series_ic_unacquired_fake_caution.json` を継続更新する。系列接頭辞は `7400`、`4000`、`K1`、`various_dip`、`tesla_mh`。確認日は既存の記録欄（`CheckedOn` など）で管理し、日付別ファイルを正本に増やさない。未判定を真贋確定や所持品の判定に転記しない。
+- Tesla MH は `tesla_mh_series_ic_collection_acquisition_history.json` で TESLA の `PartNumber` を使う。比較用の `LogicNumber` に変換しない。
 - K1 系は `K1_series_ic_collection_acquisition_history.json` に原綴りを主キーとして記録する。ラテン転写と原綴りを併記した実型番は1件。照合記録が複数系列にまたがる場合は元の記録を相対パスで参照する。74 系の汎用レア度・外形は K1 系に引き継がない。
 - VariousDIP の購入計画・希望は、既存の `various_dip_series_ic_purchase_plan_*.json` と `various_dip_series_ic_purchase_wishlist_*.json` を使う。空のオブジェクト `{}` は未入力を表し、他系列の配列形式 `[]` に統一しない。購入予定は持ち主管理、初買い・月次の取りまとめは Muse。指示なく要素を追加しない。
 

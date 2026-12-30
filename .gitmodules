@@ -18,3 +18,6 @@
 [submodule "seriesVariousDIP"]
 	path = seriesVariousDIP
 	url = https://github.com/radiann-kswg/VariousDIPSeriesCollection.git
+[submodule "seriesTeslaMH"]
+	path = seriesTeslaMH
+	url = https://github.com/radiann-kswg/TeslaMHSeriesCollection.git
