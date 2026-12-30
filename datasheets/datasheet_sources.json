@@ -7234,6 +7234,21 @@
     ]
   },
   {
+    "PartNumber": "74x416",
+    "Sources": [
+      {
+        "ExactPartNumber": "UCY74S416N",
+        "Manufacturer": "UNITRA CEMI",
+        "DocumentId": "UCY 74S416N / UCY 74S426N（CE 71）",
+        "Revision": "版記号未確認",
+        "Url": "https://datasheet.datasheetarchive.com/originals/distributors/Datasheets-7/DSA-130475.pdf",
+        "LastAccessed": "2026-12-30",
+        "Sha256": "a59caa5920aecb0026cc380fa4d7e60eee6fb32cce81be742349cccbd9d54080",
+        "Notes": "印刷 124〜128 頁。PDF 1 頁の非反転品の端子と方向、2 頁の論理図、2〜5 頁の直流・交流特性と測定条件を目視。74S426N は反転品。"
+      }
+    ]
+  },
+  {
     "PartNumber": "74x420",
     "Sources": [
       {

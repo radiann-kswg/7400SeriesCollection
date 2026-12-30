@@ -2839,6 +2839,15 @@
     "Rarity": "VeryNerd(UR)"
   },
   {
+    "PartNumber": "74x416",
+    "Category": "15_interfaces_links",
+    "isDIP": true,
+    "CompatiblePartNumbers": ["8216"],
+    "Description": "4-bit non-inverting bidirectional bus driver/receiver with three-state outputs (UCY74S416N)",
+    "Description_JP": "4ビット非反転双方向バス送受信器（3ステート出力、UCY74S416N）",
+    "Rarity": "VeryNerd(UR)"
+  },
+  {
     "PartNumber": "74x417",
     "Category": "08_counters",
     "isDIP": true,

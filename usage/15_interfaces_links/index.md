@@ -4,6 +4,7 @@
 
 - [74x1018](./74x1018/74x1018.md) — 18-bit Schottky diode R-C bus termination array
 - [74x306](./74x306/74x306.md) — 8-bit LVTTL/GTLP bus transceiver, push-pull LVTTL and open-drain GTLP outputs
+- [74x416](./74x416/74x416.md) — 4-bit non-inverting bidirectional bus driver/receiver with three-state outputs (UCY74S416N)
 - [74x462](./74x462/74x462.md) — Fiber-optic data-link transmitter
 - [74x463](./74x463/74x463.md) — Fiber-optic data-link receiver
 - [74x488](./74x488/74x488.md) — IEEE-488 bus interface

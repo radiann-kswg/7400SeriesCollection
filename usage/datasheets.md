@@ -23,10 +23,11 @@
 - [74x334](13_programmable_logic/74x334/74x334.md)・[74x336](13_programmable_logic/74x336/74x336.md) の IN\* は資料の表と図で記号の順序が違う。入力としての位置だけを示した。
 - [74x819](09_registers/74x819/74x819.md) のように同じ資料に別品種の図が載ることもある。ページ内の品種名を見てから配線例と比べる。
 
-端子図は DIP 711 件、QUIP 1 件。残り 31 型番は[未掲載の理由](../docs/design/pinout_pending.json)を記録した。外形の判定は 2026-12-15 の調査による。外形が不明でも原図に番号のある 7 件は、信号を探せるように番号索引を付けた。実配線への適用は保留している。
+端子図は DIP 711 件、QUIP 1 件。残り 32 型番は[未掲載の理由](../docs/design/pinout_pending.json)を記録した。外形の判定は 2026-12-15 の調査と 2026-12-30 の 74x416 の照合による。外形が不明でも原図に番号のある 7 件は、信号を探せるように番号索引を付けた。実配線への適用は保留している。
 
 | 確認範囲 | 型番 |
 |---|---|
+| DIP 品の端子照合済み、図は清書待ち | [74x416](15_interfaces_links/74x416/74x416.md) |
 | DIP 品の端子割当を調査中 | [74x694](07_data_selectors_mux_demux/74x694/74x694.md)・[74x695](07_data_selectors_mux_demux/74x695/74x695.md) |
 | 資料中の番号のみ確認、外形未確定 | [74x216](12_memory_storage/74x216/74x216.md)・[74x311](05_flipflops_latches/74x311/74x311.md)・[74x312](12_memory_storage/74x312/74x312.md)・[74x313](12_memory_storage/74x313/74x313.md)・[74x316](12_memory_storage/74x316/74x316.md)・[74x388](09_registers/74x388/74x388.md)・[74x559](10_arithmetic/74x559/74x559.md) |
 | 外形と端子の照合待ち | [74x59](02_nand_and_gates/74x59/74x59.md)・[74x117](05_flipflops_latches/74x117/74x117.md)・[74x119](05_flipflops_latches/74x119/74x119.md)・[74x430](11_error_detection_correction/74x430/74x430.md)・[74x480](11_error_detection_correction/74x480/74x480.md)・[74x515](06_encoders_decoders/74x515/74x515.md)・[74x936](06_encoders_decoders/74x936/74x936.md)・[74x937](16_analog_mixed_signal/74x937/74x937.md) |
@@ -34,7 +35,7 @@
 
 ## 掲載範囲とページの読み方
 
-- 全743型番のうち、[動作図付きの607型番](index.md)は「動作例の照合」欄に対象、版、目視した範囲と日付がある。使用例の「資料を開く」から該当箇所へ移れる。
+- 全744型番のうち、[動作図付きの607型番](index.md)は「動作例の照合」欄に対象、版、目視した範囲と日付がある。使用例の「資料を開く」から該当箇所へ移れる。
 - 「見出し候補」は2026-12-15に PDF の文字層と目次を検索した案内。古いスキャンには文字の読み違いがあり、同じ冊子内でも系列ごとに表が分かれる。表題、品種欄、試験条件は原本で確認する。別資料の条件は動作図の照合範囲に含めない。
 - リンク先の頁は PDF の先頭から数える。移動しない閲覧ソフトでは表示した頁を入力する。メーカーの改訂で頁が移動した場合は文書番号、版、印刷頁を手掛かりに探す。
 - 「構造解説」は信号がどう伝わるかをたどる入口。分類とディレクトリ名は従来の図鑑リンクを保つため維持している。機能は各ページの実型番と出典で確認する。
@@ -48,7 +49,7 @@
 | [74x119](05_flipflops_latches/74x119/74x119.md) | D.A.T.A.・Towers・Hoebeek における図の相違 | 回路数、セットとリセットの優先順位 |
 | [74x515](06_encoders_decoders/74x515/74x515.md) | 74HCT515 の二次資料と参考書の書誌 | 原典、許可条件の設定と初期状態 |
 
-## 機能と掲載箇所を確認した132型番
+## 機能と掲載箇所を確認した133型番
 
 実型番を選ぶと、資料を読むときの要点と確認範囲を開ける。表の掲載は、配線や電気特性の照合完了を意味しない。選択表の3型番には個別仕様の確認が残る。
 
@@ -105,6 +106,7 @@
 | [74x411](12_memory_storage/74x411/74x411.md) | 74F411 | Fairchild 1985 Fairchild FAST Data Book | [PDF 358 頁](https://ftpmirror.your.org/pub/misc/bitsavers/components/fairchild/_dataBooks/1985_Fairchild_FAST_Data_Book.pdf#page=358) |
 | [74x413](12_memory_storage/74x413/74x413.md) | 74F413 | National National Semiconductor 1988 FAST Advanced Schottky Databook | [PDF 418 頁](https://archive.org/download/NationalSemiconductor1988FASTAdvancedSchottkyDatabook/National%20Semiconductor%201988%20FAST%20Advanced%20Schottky%20Databook.pdf#page=418) |
 | [74x414](14_system_controllers_timing/74x414/74x414.md) | UCY74S414N | UNITRA CEMI UCY 74S414N（CE 73、版記号未確認） | [PDF 2 頁](https://web.archive.org/web/20180831035405id_/http://pdf.datasheetcatalog.com/datasheet/CEMI/mXyztyxr.pdf#page=2) |
+| [74x416](15_interfaces_links/74x416/74x416.md) | UCY74S416N | UNITRA CEMI UCY 74S416N / UCY 74S426N · 版記号未確認 | [PDF 1 頁](https://datasheet.datasheetarchive.com/originals/distributors/Datasheets-7/DSA-130475.pdf#page=1) |
 | [74x417](08_counters/74x417/74x417.md) | MC74417P | Motorola Phase-Locked Loop Systems Data Book · 第 2 版 1973-08 | [PDF 86 頁](https://www.bitsavers.org/components/motorola/_dataBooks/Motorola_Phase-Locked_Loop_Systems_Data_Book_2ed_Aug73.pdf#page=86) |
 | [74x429](12_memory_storage/74x429/74x429.md) | N74LS429N | Signetics 74LS429（1987-12、予備仕様） | [PDF 1 頁](https://datasheet.datasheetarchive.com/originals/distributors/Datasheets-111/DSAP0037196.pdf#page=1) |
 | [74x430](11_error_detection_correction/74x430/74x430.md) | 74F430 | Fairchild 1981 Fairchild FAST Data Book | [PDF 310 頁](https://ftpmirror.your.org/pub/misc/bitsavers/components/fairchild/_dataBooks/1981_Fairchild_FAST_Data_Book.pdf#page=310) |
