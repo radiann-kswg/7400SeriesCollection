@@ -138,6 +138,9 @@
   {
     "PartNumber": "74x414",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "8214"
+    ],
     "Description": "Eight-level interrupt priority controller (UCY74S414N)",
     "Description_JP": "8段階の割込み優先度コントローラ（UCY74S414N）",
     "Rarity": "VeryNerd(UR)"
