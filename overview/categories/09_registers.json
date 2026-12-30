@@ -10,6 +10,8 @@
     "PartNumber": "74x95",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "133ИР1",
+      "И133ИР1",
       "К155ИР1"
     ],
     "Description": "4-bit shift register, parallel in/parallel out, serial input",
@@ -26,6 +28,20 @@
   {
     "PartNumber": "74x164",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИР8",
+      "1531ИР8",
+      "1564ИР8",
+      "К555ИР8",
+      "КР1531ИР8",
+      "КР1533ИР8",
+      "КР1554ИР8",
+      "КР1564ИР8",
+      "КР1594ИР8",
+      "КФ1533ИР8",
+      "КФ1594ИР8",
+      "Н533ИР8"
+    ],
     "Description": "8-bit serial-in/parallel-out shift register",
     "Description_JP": "8ビットシリアル入力/パラレル出力シフトレジスタ",
     "Rarity": "Commons"
@@ -33,6 +49,18 @@
   {
     "PartNumber": "74x165",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИР9",
+      "1533ИР9",
+      "1564ИР9",
+      "К555ИР9",
+      "К555ИР9В",
+      "КМ555ИР9",
+      "КР1533ИР9",
+      "КР1564ИР9",
+      "КФ1533ИР9",
+      "Н533ИР9"
+    ],
     "Description": "8-bit parallel-in/serial-out shift register",
     "Description_JP": "8ビットパラレル入力/シリアル出力シフトレジスタ",
     "Rarity": "Commons"
@@ -40,6 +68,17 @@
   {
     "PartNumber": "74x166",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИР10",
+      "1533ИР10",
+      "К555ИР10",
+      "К555ИР10В",
+      "КМ555ИР10",
+      "КР1533ИР10",
+      "КР1554ИР10",
+      "КФ1533ИР10",
+      "Н533ИР10"
+    ],
     "Description": "8-bit parallel-in/serial-out shift register",
     "Description_JP": "8ビットパラレル入力/シリアル出力シフトレジスタ",
     "Rarity": "Normal"
@@ -47,6 +86,16 @@
   {
     "PartNumber": "74x173",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "133ИР15",
+      "533ИР15",
+      "К155ИР15",
+      "К555ИР15",
+      "КМ555ИР15",
+      "КР1533ИР15",
+      "КФ1533ИР15",
+      "Н533ИР15"
+    ],
     "Description": "4-bit D-type register with 3-state outputs",
     "Description_JP": "4ビットD型レジスタ（3状態出力）",
     "Rarity": "Normal+"
@@ -61,6 +110,20 @@
   {
     "PartNumber": "74x194",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ИР11",
+      "533ИР11",
+      "533ИР11А",
+      "1531ИР11",
+      "1564ИР11",
+      "К531ИР11",
+      "К555ИР11",
+      "К555ИР11А",
+      "КМ555ИР11А",
+      "КР531ИР11",
+      "КР1531ИР11",
+      "М533ИР11А"
+    ],
     "Description": "4-bit bidirectional universal shift register",
     "Description_JP": "4ビット双方向ユニバーサルシフトレジスタ",
     "Rarity": "Rare"
@@ -68,6 +131,11 @@
   {
     "PartNumber": "74x195",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ИР12",
+      "К531ИР12",
+      "КР531ИР12"
+    ],
     "Description": "4-bit parallel-access shift register",
     "Description_JP": "4ビット並列アクセスシフトレジスタ",
     "Rarity": "Rare"
@@ -76,7 +144,11 @@
     "PartNumber": "74x198",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ИР13"
+      "133ИР13",
+      "К155ИР13",
+      "КР1533ИР13",
+      "КФ1533ИР13",
+      "Н133ИР13"
     ],
     "Description": "8-bit bidirectional universal shift register",
     "Description_JP": "8ビット双方向ユニバーサルシフトレジスタ",
@@ -92,6 +164,17 @@
   {
     "PartNumber": "74x242",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИП6",
+      "1533ИП6",
+      "1564ИП6",
+      "К555ИП6",
+      "КМ555ИП6",
+      "КР1533ИП6",
+      "КФ1533ИП6",
+      "М533ИП6",
+      "Н533ИП6"
+    ],
     "Description": "Quad bus transceiver, inverting outputs",
     "Description_JP": "4回路バストランシーバ（反転出力）",
     "Rarity": "SuperRare"
@@ -99,6 +182,18 @@
   {
     "PartNumber": "74x243",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИП7",
+      "1533ИП7",
+      "1564ИП7",
+      "К555ИП7",
+      "КМ555ИП7",
+      "КР1533ИП7",
+      "КР1564ИП7",
+      "КФ1533ИП7",
+      "М533ИП7",
+      "Н533ИП7"
+    ],
     "Description": "quad bus transceiver, non-inverting outputs",
     "Description_JP": "4回路バストランシーバ（非反転出力）",
     "Rarity": "Rare"
@@ -106,6 +201,20 @@
   {
     "PartNumber": "74x245",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533АП6",
+      "1531АП6",
+      "1533АП6",
+      "К555АП6",
+      "КР1531АП6",
+      "КР1533АП6",
+      "КР1554АП6",
+      "КР1594АП6",
+      "КФ1533АП6",
+      "КФ1554АП6",
+      "КФ1594АП6",
+      "Н533АП6"
+    ],
     "Description": "Octal bus transceiver, 3-state outputs",
     "Description_JP": "8ビットバストランシーバ（3状態出力）",
     "Rarity": "Commons"
@@ -127,6 +236,12 @@
   {
     "PartNumber": "74x295",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИР16",
+      "К555ИР16",
+      "КР1533ИР16",
+      "КФ1533ИР16"
+    ],
     "Description": "4-bit falling-edge-triggered shift register with parallel load and three-state outputs (e.g., SN74LS295BN)",
     "Description_JP": "立ち下がりで動作する4ビットシフトレジスタ（並列ロード、3状態出力、例 SN74LS295BN）",
     "Rarity": "ManiacRare(SSR)"
@@ -134,6 +249,18 @@
   {
     "PartNumber": "74x299",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ИР24",
+      "533ИР24",
+      "1533ИР24",
+      "К531ИР24",
+      "К555ИР24",
+      "КР531ИР24",
+      "КР1533ИР24",
+      "КР1554ИР24",
+      "КР1594ИР24",
+      "КФ1533ИР24"
+    ],
     "Description": "8-bit universal shift/storage register",
     "Description_JP": "8ビットユニバーサルシフト/ストレージレジスタ",
     "Rarity": "Normal+"
@@ -141,6 +268,10 @@
   {
     "PartNumber": "74x322",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИР28",
+      "К555ИР28"
+    ],
     "Description": "8-bit shift register, sign extend, three-state",
     "Description_JP": "8ビットシフトレジスタ（符号拡張）、3状態",
     "Rarity": "Rare"
@@ -189,6 +320,10 @@
   {
     "PartNumber": "74x395",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИР25",
+      "К555ИР25"
+    ],
     "Description": "4-bit cascadable shift register",
     "Description_JP": "4ビットカスケードシフトレジスタ",
     "Rarity": "Maniac(SR+)"
@@ -196,6 +331,9 @@
   {
     "PartNumber": "74x396",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К555ИР43"
+    ],
     "Description": "octal storage registers, parallel access",
     "Description_JP": "8ビットストレージレジスタ（パラレルアクセス）",
     "Rarity": "Rare"
@@ -399,6 +537,9 @@
   {
     "PartNumber": "74x593",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К555ИЕ21"
+    ],
     "Description": "8-bit binary counter with input registers, three-state",
     "Description_JP": "8ビットバイナリカウンタ（入力レジスタ付き、3状態）",
     "Rarity": "Rare"
@@ -427,6 +568,11 @@
   {
     "PartNumber": "74x620",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "КР1554АП25",
+      "КР1594АП25",
+      "КФ1594АП25"
+    ],
     "Description": "Octal bus transceiver, inverting, 3-state outputs",
     "Description_JP": "8ビットバストランシーバ（反転、3状態出力）",
     "Rarity": "Rare"
@@ -448,6 +594,11 @@
   {
     "PartNumber": "74x623",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "КР1554АП26",
+      "КР1594АП26",
+      "КФ1594АП26"
+    ],
     "Description": "Octal bus transceiver, non-inverting, 3-state outputs",
     "Description_JP": "8ビットバストランシーバ（非反転、3状態出力）",
     "Rarity": "Rare"
@@ -469,6 +620,15 @@
   {
     "PartNumber": "74x640",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К555АП9",
+      "КР1533АП9",
+      "КР1554АП9",
+      "КР1594АП9",
+      "КФ1533АП9",
+      "КФ1554АП9",
+      "КФ1594АП9"
+    ],
     "Description": "Octal bus transceiver, inverting, 3-state outputs",
     "Description_JP": "8ビットバストランシーバ（反転、3状態出力）",
     "Rarity": "Rare"
@@ -476,6 +636,12 @@
   {
     "PartNumber": "74x641",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1533АП7",
+      "К555АП7",
+      "КР1533АП7",
+      "КФ1533АП7"
+    ],
     "Description": "Octal bus transceiver, non-inverting outputs, open-collector",
     "Description_JP": "8ビット・バス・トランシーバ（非反転出力、オープンコレクタ）",
     "Rarity": "Rare"
@@ -490,6 +656,11 @@
   {
     "PartNumber": "74x643",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1533АП16",
+      "КР1533АП16",
+      "КФ1533АП16"
+    ],
     "Description": "Octal bus transceiver, mixed inverting/non-inverting, three-state",
     "Description_JP": "8ビット・バス・トランシーバ（反転/非反転混在、3状態）",
     "Rarity": "Rare"
@@ -504,6 +675,9 @@
   {
     "PartNumber": "74x645",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К555АП8"
+    ],
     "Description": "Octal bus transceiver, non-inverting, 3-state outputs",
     "Description_JP": "8ビットバストランシーバ（非反転、3状態出力）",
     "Rarity": "Rare"
@@ -518,6 +692,15 @@
   {
     "PartNumber": "74x652",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1533АП17",
+      "КР1533АП17",
+      "КР1554АП24",
+      "КР1594АП24",
+      "КФ1533АП17",
+      "КФ1554АП24",
+      "КФ1594АП24"
+    ],
     "Description": "Octal bus transceiver/register, non-inverting, three-state",
     "Description_JP": "8ビット・バス・トランシーバ/レジスタ（非反転、3状態）",
     "Rarity": "Maniac(SR+)"
@@ -630,6 +813,10 @@
   {
     "PartNumber": "74x808",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1530ЛИ7",
+      "КР1530ЛИ7"
+    ],
     "Description": "Six independent 2-input AND drivers (e.g., SN74ALS808AN)",
     "Description_JP": "2入力ANDドライバ6回路（例 SN74ALS808AN）",
     "Rarity": "Normal"
@@ -708,7 +895,13 @@
     "PartNumber": "74x4015",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "4015"
+      "4015",
+      "564ИР2",
+      "1526ИР2",
+      "К176ИР2",
+      "К561ИР2",
+      "КР1554ИР46",
+      "КР1594ИР46"
     ],
     "Description": "dual 4-stage serial-in, parallel-out shift register",
     "Description_JP": "2回路4段シフトレジスタ（シリアル入力、パラレル出力）",
@@ -718,7 +911,10 @@
     "PartNumber": "74x4094",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "4094"
+      "4094",
+      "564ПР1",
+      "1526ПР1",
+      "КР1561ПР1"
     ],
     "Description": "8-stage shift register with output storage and three-state parallel outputs",
     "Description_JP": "出力保持付き8段シフトレジスタ（3状態パラレル出力）",

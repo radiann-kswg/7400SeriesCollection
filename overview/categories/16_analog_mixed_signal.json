@@ -2,6 +2,22 @@
   {
     "PartNumber": "74x85",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "133СП1",
+      "530СП1",
+      "533СП1",
+      "1533СП1",
+      "1564СП1",
+      "К155СП1",
+      "К531СП1",
+      "К555СП1",
+      "КР531СП1",
+      "КР1533СП1",
+      "КР1554СП1",
+      "КР1564СП1",
+      "КР1594СП1",
+      "КФ1533СП1"
+    ],
     "Description": "4-bit magnitude comparator",
     "Description_JP": "4ビットマグニチュードコンパレータ",
     "Rarity": "Normal"
@@ -10,7 +26,18 @@
     "PartNumber": "74x123",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155АГ3"
+      "133АГ3",
+      "533АГ3",
+      "1533АГ3",
+      "1564АГ3",
+      "К155АГ3",
+      "К555АГ3",
+      "К555АГ3В",
+      "КМ555АГ3",
+      "КР1533АГ3",
+      "КФ1533АГ3",
+      "М533АГ3",
+      "Н533АГ3"
     ],
     "Description": "Dual retriggerable monostable multivibrator",
     "Description_JP": "2回路リトリガ可能単安定マルチバイブレータ",
@@ -19,6 +46,12 @@
   {
     "PartNumber": "74x124",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ГГ1",
+      "К531ГГ1",
+      "КР531ГГ1",
+      "Н530ГГ1"
+    ],
     "Description": "Dual voltage-controlled oscillator",
     "Description_JP": "2回路電圧制御発振器",
     "Rarity": "ManiacRare(SSR)"
@@ -33,6 +66,13 @@
   {
     "PartNumber": "74x221",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533АГ4",
+      "К555АГ4",
+      "КМ555АГ4",
+      "КР555АГ4",
+      "Н533АГ4"
+    ],
     "Description": "Dual monostable multivibrator",
     "Description_JP": "2回路単安定マルチバイブレータ",
     "Rarity": "Rare"
@@ -131,6 +171,10 @@
   {
     "PartNumber": "74x521",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1531СП2",
+      "КР1531СП2"
+    ],
     "Description": "8-bit equality comparator, active-low totem-pole match output, no Q-input pull-ups (e.g., SN74ALS521N)",
     "Description_JP": "8ビット一致比較器（一致でL、トーテムポール出力、Q入力にプルアップなし、例 SN74ALS521N）",
     "Rarity": "Rare"
@@ -271,7 +315,8 @@
     "PartNumber": "74x4016",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "4016"
+      "4016",
+      "К176КТ1"
     ],
     "Description": "quad independently controlled bilateral analog switch",
     "Description_JP": "4回路双方向アナログスイッチ（各回路を独立制御）",
@@ -281,7 +326,9 @@
     "PartNumber": "74x4046",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "4046"
+      "4046",
+      "564ГГ1",
+      "КР1561ГГ1"
     ],
     "Description": "PLL with an integrated voltage-controlled oscillator",
     "Description_JP": "電圧制御発振器（VCO）内蔵PLL",
@@ -291,7 +338,11 @@
     "PartNumber": "74x4066",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "4066"
+      "4066",
+      "564КТ3",
+      "К561КТ3",
+      "КР1561КТ3",
+      "КФ1561КТ3"
     ],
     "Description": "quad independently controlled bilateral SPST analog switch",
     "Description_JP": "4回路双方向SPSTアナログスイッチ（各回路を独立制御）",

@@ -17,7 +17,9 @@
     "PartNumber": "74x97",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ИЕ8"
+      "133ИЕ8",
+      "К155ИЕ8",
+      "КМ155ИЕ8"
     ],
     "Description": "Synchronous 6-bit binary rate multiplier",
     "Description_JP": "同期式6ビットバイナリ・レート・マルチプライヤ",
@@ -27,7 +29,15 @@
     "PartNumber": "74x160",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ИЕ9"
+      "133ИЕ9",
+      "533ИЕ9",
+      "1533ИЕ9",
+      "К155ИЕ9",
+      "К555ИЕ9",
+      "КМ555ИЕ9",
+      "КР1533ИЕ9",
+      "КР1554ИЕ9",
+      "КФ1533ИЕ9"
     ],
     "Description": "Synchronous presettable 4-bit decade counter, asynchronous clear",
     "Description_JP": "同期式プリセット可能4ビット10進カウンタ（非同期クリア）",
@@ -37,7 +47,24 @@
     "PartNumber": "74x161",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К555ИЕ10"
+      "530ИЕ10",
+      "533ИЕ10",
+      "1531ИЕ10",
+      "1533ИЕ10",
+      "1564ИЕ10",
+      "К531ИЕ10",
+      "К555ИЕ10",
+      "КМ555ИЕ10",
+      "КР531ИЕ10",
+      "КР1531ИЕ10",
+      "КР1533ИЕ10",
+      "КР1554ИЕ10",
+      "КР1564ИЕ10",
+      "КР1594ИЕ10",
+      "КФ1533ИЕ10",
+      "КФ1594ИЕ10",
+      "М533ИЕ10",
+      "Н533ИЕ10"
     ],
     "Description": "4-bit binary counter, synchronous, with clear and load",
     "Description_JP": "4ビットバイナリカウンタ（同期式、クリア・ロード付き）",
@@ -46,6 +73,17 @@
   {
     "PartNumber": "74x162",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ИЕ11",
+      "533ИЕ11",
+      "1533ИЕ11",
+      "К531ИЕ11",
+      "К555ИЕ11",
+      "КР531ИЕ11",
+      "КР1533ИЕ11",
+      "КР1554ИЕ11",
+      "КФ1533ИЕ11"
+    ],
     "Description": "Synchronous presettable 4-bit decade counter, synchronous clear",
     "Description_JP": "同期式プリセット可能4ビット10進カウンタ（同期クリア）",
     "Rarity": "Normal"
@@ -53,6 +91,21 @@
   {
     "PartNumber": "74x163",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ИЕ18",
+      "533ИЕ18",
+      "1531ИЕ18",
+      "1533ИЕ18",
+      "К531ИЕ18",
+      "К555ИЕ18",
+      "КР531ИЕ18",
+      "КР1531ИЕ18",
+      "КР1533ИЕ18",
+      "КР1554ИЕ18",
+      "КР1594ИЕ18",
+      "КФ1533ИЕ18",
+      "КФ1594ИЕ18"
+    ],
     "Description": "4-bit binary counter, synchronous, with clear and load",
     "Description_JP": "4ビットバイナリカウンタ（同期式、クリア・ロード付き）",
     "Rarity": "Commons"
@@ -67,6 +120,13 @@
   {
     "PartNumber": "74x168",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ИЕ16",
+      "К531ИЕ16",
+      "КР531ИЕ16",
+      "КР1554ИЕ16",
+      "Н530ИЕ16"
+    ],
     "Description": "Synchronous presettable 4-bit up/down decade counter",
     "Description_JP": "同期式プリセット可能4ビットアップ/ダウン10進カウンタ",
     "Rarity": "Normal"
@@ -74,6 +134,16 @@
   {
     "PartNumber": "74x169",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ИЕ17",
+      "533ИЕ17",
+      "К531ИЕ17",
+      "К555ИЕ17",
+      "КМ555ИЕ17",
+      "КР531ИЕ17",
+      "КР1554ИЕ17",
+      "Н530ИЕ17"
+    ],
     "Description": "Synchronous presettable 4-bit up/down binary counter",
     "Description_JP": "同期式プリセット可能4ビットアップ/ダウンバイナリカウンタ",
     "Rarity": "Normal"
@@ -88,6 +158,12 @@
   {
     "PartNumber": "74x190",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИЕ12",
+      "К555ИЕ12",
+      "КР1533ИЕ12",
+      "КФ1533ИЕ12"
+    ],
     "Description": "Synchronous up/down decade counter",
     "Description_JP": "同期式アップ/ダウン10進カウンタ",
     "Rarity": "Rare"
@@ -95,6 +171,12 @@
   {
     "PartNumber": "74x191",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИЕ13",
+      "К555ИЕ13",
+      "КР1533ИЕ13",
+      "КФ1533ИЕ13"
+    ],
     "Description": "Synchronous up/down binary counter",
     "Description_JP": "同期式アップ/ダウンバイナリカウンタ",
     "Rarity": "Normal"
@@ -103,8 +185,20 @@
     "PartNumber": "74x192",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "133ИЕ6",
+      "533ИЕ6",
+      "1531ИЕ6",
+      "1533ИЕ6",
+      "1564ИЕ6",
       "К155ИЕ6",
-      "К555ИЕ6"
+      "К555ИЕ6",
+      "КР1531ИЕ6",
+      "КР1533ИЕ6",
+      "КР1554ИЕ6",
+      "КР1564ИЕ6",
+      "КР1594ИЕ6",
+      "КФ1533ИЕ6",
+      "КФ1594ИЕ6"
     ],
     "Description": "Synchronous up/down decade counter",
     "Description_JP": "同期式アップ/ダウン10進カウンタ",
@@ -114,8 +208,20 @@
     "PartNumber": "74x193",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "133ИЕ7",
+      "533ИЕ7",
+      "1531ИЕ7",
+      "1533ИЕ7",
+      "1564ИЕ7",
       "К155ИЕ7",
-      "К555ИЕ7"
+      "К555ИЕ7",
+      "КР1531ИЕ7",
+      "КР1533ИЕ7",
+      "КР1554ИЕ7",
+      "КР1564ИЕ7",
+      "КР1594ИЕ7",
+      "КФ1533ИЕ7",
+      "КФ1594ИЕ7"
     ],
     "Description": "Synchronous up/down binary counter",
     "Description_JP": "同期式アップ/ダウンバイナリカウンタ",
@@ -124,6 +230,15 @@
   {
     "PartNumber": "74x323",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИР29",
+      "1533ИР29",
+      "К555ИР29",
+      "КР1533ИР29",
+      "КР1554ИР29",
+      "КР1594ИР29",
+      "КФ1533ИР29"
+    ],
     "Description": "8-bit bidirectional universal shift/storage register, synchronous clear, three-state",
     "Description_JP": "8ビット双方向ユニバーサルシフト/ストレージレジスタ（同期クリア、3状態）",
     "Rarity": "Rare"
@@ -139,6 +254,8 @@
     "PartNumber": "74x414",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "589ИК14",
+      "К589ИК14",
       "8214"
     ],
     "Description": "Eight-level interrupt priority controller (UCY74S414N)",
@@ -148,6 +265,10 @@
   {
     "PartNumber": "74x428",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "КР580ВК28",
+      "8228"
+    ],
     "Description": "System controller for Intel 8080A (8228 equivalent)",
     "Description_JP": "Intel 8080A用システムコントローラ（8228相当）",
     "Rarity": "VeryNerd(UR)"
@@ -155,6 +276,10 @@
   {
     "PartNumber": "74x438",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "КР580ВК38",
+      "8238"
+    ],
     "Description": "System controller for Intel 8080A (8238 equivalent)",
     "Description_JP": "Intel 8080A用システムコントローラ（8238相当）",
     "Rarity": "VeryNerd(UR)"
@@ -190,6 +315,9 @@
   {
     "PartNumber": "74x626",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К555ГГ2"
+    ],
     "Description": "Dual voltage-controlled oscillator, enable control, two-phase outputs",
     "Description_JP": "2回路VCO（イネーブル制御、2相出力）",
     "Rarity": "SuperRare"

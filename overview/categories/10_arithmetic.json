@@ -2,6 +2,11 @@
   {
     "PartNumber": "74x80",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "133ИМ1",
+      "И133ИМ1",
+      "К155ИМ1"
+    ],
     "Description": "Gated full adder",
     "Description_JP": "ゲート付き全加算器",
     "Rarity": "Maniac(SR+)"
@@ -9,6 +14,11 @@
   {
     "PartNumber": "74x82",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "133ИМ2",
+      "И133ИМ2",
+      "К155ИМ2"
+    ],
     "Description": "2-bit binary full adder",
     "Description_JP": "2ビット並列全加算器",
     "Rarity": "ManiacRare(SSR)"
@@ -17,6 +27,8 @@
     "PartNumber": "74x83",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "133ИМ3",
+      "И133ИМ3",
       "К155ИМ3"
     ],
     "Description": "4-bit binary full adder",
@@ -33,6 +45,22 @@
   {
     "PartNumber": "74x181",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "133ИП3",
+      "530ИП3",
+      "533ИП3",
+      "1531ИП3",
+      "1533ИП3",
+      "К155ИП3",
+      "К531ИП3",
+      "К555ИП3",
+      "КР531ИП3",
+      "КР1531ИП3",
+      "КР1533ИП3",
+      "КФ1533ИП3",
+      "Н530ИП3",
+      "Н533ИП3"
+    ],
     "Description": "4-bit arithmetic logic unit (ALU)",
     "Description_JP": "4ビット算術論理演算装置（ALU）",
     "Rarity": "ManiacRare(SSR)"
@@ -40,6 +68,11 @@
   {
     "PartNumber": "74x183",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИМ5",
+      "К555ИМ5",
+      "Н533ИМ5"
+    ],
     "Description": "Dual carry-save full adder",
     "Description_JP": "2回路キャリーセーブ全加算器",
     "Rarity": "ManiacRare(SSR)"
@@ -47,6 +80,10 @@
   {
     "PartNumber": "74x184",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "133ПР6",
+      "К155ПР6"
+    ],
     "Description": "BCD to binary converter, open-collector outputs",
     "Description_JP": "BCD-バイナリ変換器（オープンコレクタ出力）",
     "Rarity": "ManiacRare(SSR)"
@@ -54,6 +91,10 @@
   {
     "PartNumber": "74x185",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "133ПР7",
+      "К155ПР7"
+    ],
     "Description": "6-bit binary to BCD converter, open-collector outputs",
     "Description_JP": "6ビットバイナリ-BCD変換器（オープンコレクタ出力）",
     "Rarity": "ManiacRare(SSR)"
@@ -61,6 +102,10 @@
   {
     "PartNumber": "74x261",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИП8",
+      "К555ИП8"
+    ],
     "Description": "2x4-bit parallel binary multiplier with latched partial-product outputs and inverted MSB (e.g., SN74LS261N)",
     "Description_JP": "2×4ビット並列2進乗算器（部分積をラッチし最上位ビットを反転出力、例 SN74LS261N）",
     "Rarity": "VeryNerd(UR)"
@@ -75,6 +120,9 @@
   {
     "PartNumber": "74x281",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИК4"
+    ],
     "Description": "4-bit parallel binary accumulator",
     "Description_JP": "4ビット並列バイナリアキュムレータ",
     "Rarity": "VeryNerd(UR)"
@@ -82,6 +130,15 @@
   {
     "PartNumber": "74x283",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИМ6",
+      "1531ИМ6",
+      "К555ИМ6",
+      "КР1531ИМ6",
+      "КР1554ИМ6",
+      "КР1594ИМ6",
+      "Н533ИМ6"
+    ],
     "Description": "4-bit binary full adder",
     "Description_JP": "4ビットバイナリ全加算器",
     "Rarity": "Normal"
@@ -103,6 +160,10 @@
   {
     "PartNumber": "74x350",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1531ИР42",
+      "КР1531ИР42"
+    ],
     "Description": "4-bit shifter, three-state",
     "Description_JP": "4ビットシフタ、3状態",
     "Rarity": "SuperRare"
@@ -110,6 +171,11 @@
   {
     "PartNumber": "74x381",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К531ИК2",
+      "КР531ИК2",
+      "КС531ИК2"
+    ],
     "Description": "4-bit arithmetic logic unit(ALU), generate and propagate outputs",
     "Description_JP": "4ビット算術論理演算装置（ALU、生成・伝播出力付き）",
     "Rarity": "ManiacRare(SSR)"
@@ -124,6 +190,10 @@
   {
     "PartNumber": "74x384",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИП9",
+      "К555ИП9"
+    ],
     "Description": "8-bit by 1-bit two's complement multipliers",
     "Description_JP": "8ビット×1ビット 2の補数乗算器",
     "Rarity": "VeryNerd(UR)"
@@ -131,6 +201,10 @@
   {
     "PartNumber": "74x385",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИМ7",
+      "К555ИМ7"
+    ],
     "Description": "quad serial adder/subtractor",
     "Description_JP": "4回路シリアル加算/減算器",
     "Rarity": "VeryNerd(UR)"
@@ -138,6 +212,10 @@
   {
     "PartNumber": "74x481",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К531ВС1",
+      "КР531ВС1"
+    ],
     "Description": "4-bit slice cascadable processor elements",
     "Description_JP": "4ビットスライス型カスケード可能プロセッサ要素",
     "Rarity": "VeryNerd(UR)"
@@ -235,6 +313,9 @@
   {
     "PartNumber": "74x881",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "КР1530ИП14"
+    ],
     "Description": "4-bit arithmetic logic unit",
     "Description_JP": "4ビットALU",
     "Rarity": "VeryNerd(UR)"

@@ -2,6 +2,16 @@
   {
     "PartNumber": "74x54",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ЛР13",
+      "1533ЛР13",
+      "1554ЛР13",
+      "К555ЛР13",
+      "КМ555ЛР13",
+      "КР1533ЛР13",
+      "КФ1533ЛР13",
+      "Н533ЛР13"
+    ],
     "Description": "4-wide AND-OR-invert gate",
     "Description_JP": "4組の積をまとめて反転するAND-OR-INVERTゲート",
     "Rarity": "Normal+"
@@ -31,7 +41,12 @@
     "PartNumber": "74x72",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ТВ1"
+      "130ТВ1",
+      "133ТВ1",
+      "К131ТВ1",
+      "К155ТВ1",
+      "КМ155ТВ1",
+      "Н133ТВ1"
     ],
     "Description": "AND-gated J-K master-slave flip-flop, asynchronous preset and clear",
     "Description_JP": "ANDゲート入力付きJKマスタスレーブ・フリップフロップ（非同期プリセット・クリア）",
@@ -48,8 +63,37 @@
     "PartNumber": "74x74",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "130ТМ2",
+      "133ТМ2",
+      "530ТМ2",
+      "533ТМ2",
+      "1531ТМ2",
+      "1533ТМ2",
+      "1554ТМ2",
+      "1564ТМ2",
+      "К131ТМ2",
       "К155ТМ2",
-      "К555ТМ2"
+      "К531ТМ2",
+      "К555ТМ2",
+      "К555ТМ2В",
+      "КМ555ТМ2",
+      "КР531ТМ2",
+      "КР1531ТМ2",
+      "КР1533ТМ2",
+      "КР1554ТМ2",
+      "КР1564ТМ2",
+      "КР1594ТМ2",
+      "КС555ТМ2",
+      "КФ1531ТМ2",
+      "КФ1533ТМ2",
+      "КФ1554ТМ2",
+      "КФ1594ТМ2",
+      "М133ТМ2",
+      "М530ТМ2",
+      "М533ТМ2",
+      "Н530ТМ2",
+      "Н533ТМ2",
+      "Р531ТМ2"
     ],
     "Description": "Dual D flip-flop, positive-edge-triggered, set and reset",
     "Description_JP": "2回路D型フリップフロップ（正論理エッジトリガ、セット・リセット付き）",
@@ -59,7 +103,16 @@
     "PartNumber": "74x75",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ТМ7"
+      "133ТМ7",
+      "533ТМ7",
+      "1564ТМ7",
+      "И133ТМ7",
+      "К155ТМ7",
+      "К555ТМ7",
+      "КР1533ТМ7",
+      "КР1564ТМ7",
+      "КФ1533ТМ7",
+      "М533ТМ7"
     ],
     "Description": "4-bit bistable latch",
     "Description_JP": "4ビットバイスタブルラッチ",
@@ -68,6 +121,9 @@
   {
     "PartNumber": "74x76",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1564ТВ3"
+    ],
     "Description": "Dual J-K flip-flop, asynchronous preset and clear",
     "Description_JP": "2回路JKフリップフロップ（非同期プリセット・クリア）",
     "Rarity": "Rare"
@@ -75,6 +131,12 @@
   {
     "PartNumber": "74x77",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "133ТМ5",
+      "1564ТМ5",
+      "И133ТМ5",
+      "К155ТМ5"
+    ],
     "Description": "4-bit bistable latch",
     "Description_JP": "4ビットバイスタブルラッチ",
     "Rarity": "Rare"
@@ -145,6 +207,14 @@
   {
     "PartNumber": "74x107",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ТВ6",
+      "1533ТВ6",
+      "К555ТВ6",
+      "КР1533ТВ6",
+      "КФ1533ТВ6",
+      "Н533ТВ6"
+    ],
     "Description": "Dual J-K flip-flop with asynchronous clear (SN74107N positive-pulse-triggered, SN74LS107AN falling-edge-triggered)",
     "Description_JP": "非同期クリア付きJKフリップフロップ2回路（SN74107N は正パルストリガ、SN74LS107AN は立ち下がりエッジトリガ）",
     "Rarity": "Rare"
@@ -159,6 +229,21 @@
   {
     "PartNumber": "74x109",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "133ТВ15",
+      "530ТВ15",
+      "1531ТВ15",
+      "1533ТВ15",
+      "1554ТВ15",
+      "К155ТВ15",
+      "КР531ТВ15",
+      "КР1531ТВ15",
+      "КР1533ТВ15",
+      "КР1554ТВ15",
+      "КР1594ТВ15",
+      "КФ1533ТВ15",
+      "КФ1554ТВ15"
+    ],
     "Description": "Dual JK flip-flop, positive-edge-triggered, set and reset",
     "Description_JP": "2回路JKフリップフロップ（正論理エッジトリガ、セット・リセット付き）",
     "Rarity": "Rare"
@@ -174,7 +259,21 @@
     "PartNumber": "74x112",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К555ТВ9"
+      "530ТВ9",
+      "533ТВ9",
+      "1533ТВ9",
+      "К531ТВ9",
+      "К555ТВ9",
+      "КР531ТВ9",
+      "КР1531ТВ9",
+      "КР1533ТВ9",
+      "КР1554ТВ9",
+      "КР1594ТВ9",
+      "КФ1533ТВ9",
+      "КФ1554ТВ9",
+      "КФ1594ТВ9",
+      "М530ТВ9",
+      "Н530ТВ9"
     ],
     "Description": "Dual JK flip-flop, negative-edge-triggered, preset and clear",
     "Description_JP": "2回路JKフリップフロップ（負論理エッジトリガ、プリセット・クリア付き）",
@@ -183,6 +282,18 @@
   {
     "PartNumber": "74x113",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ТВ10",
+      "1531ТВ10",
+      "1533ТВ10",
+      "К531ТВ10",
+      "КР531ТВ10",
+      "КР1531ТВ10",
+      "КР1533ТВ10",
+      "КФ1531ТВ10",
+      "КФ1533ТВ10",
+      "Н530ТВ10"
+    ],
     "Description": "Dual J-K flip-flop with preset",
     "Description_JP": "2回路JKフリップフロップ（プリセット付き）",
     "Rarity": "Maniac(SR+)"
@@ -190,6 +301,17 @@
   {
     "PartNumber": "74x114",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ТВ11",
+      "1531ТВ11",
+      "1533ТВ11",
+      "К531ТВ11",
+      "КР531ТВ11",
+      "КР1531ТВ11",
+      "КР1533ТВ11",
+      "КФ1531ТВ11",
+      "КФ1533ТВ11"
+    ],
     "Description": "Dual JK negative-edge-triggered flip-flop, preset, shared clock and clear",
     "Description_JP": "2回路JK負エッジトリガFF（プリセット、共有クロック・クリア）",
     "Rarity": "Maniac(SR+)"
@@ -237,6 +359,27 @@
   {
     "PartNumber": "74x174",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ТМ9",
+      "533ТМ9",
+      "1531ТМ9",
+      "1533ТМ9",
+      "К531ТМ9",
+      "К555ТМ9",
+      "КМ555ТМ9",
+      "КР531ТМ9",
+      "КР1531ТМ9",
+      "КР1533ТМ9",
+      "КР1554ТМ9",
+      "КР1594ТМ9",
+      "КФ1533ТМ9",
+      "КФ1554ТМ9",
+      "КФ1594ТМ9",
+      "М533ТМ9",
+      "Н530ТМ9",
+      "Н533ТМ9",
+      "Р531ТМ9"
+    ],
     "Description": "Hex D-type flip-flop",
     "Description_JP": "6回路D型フリップフロップ",
     "Rarity": "Normal"
@@ -245,7 +388,30 @@
     "PartNumber": "74x175",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ТМ8"
+      "133ТМ8",
+      "530ТМ8",
+      "533ТМ8",
+      "1531ТМ8",
+      "1533ТМ8",
+      "1564ТМ8",
+      "К155ТМ8",
+      "К531ТМ8",
+      "К555ТМ8",
+      "К555ТМ8В",
+      "КМ555ТМ8",
+      "КР531ТМ8",
+      "КР1531ТМ8",
+      "КР1533ТМ8",
+      "КР1554ТМ8",
+      "КР1564ТМ8",
+      "КР1594ТМ8",
+      "КС555ТМ8",
+      "КФ1533ТМ8",
+      "КФ1554ТМ8",
+      "М533ТМ8",
+      "Н530ТМ8",
+      "Н533ТМ8",
+      "Р531ТМ8"
     ],
     "Description": "Quad D-type flip-flop",
     "Description_JP": "4回路D型フリップフロップ",
@@ -268,6 +434,15 @@
   {
     "PartNumber": "74x196",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "133ИЕ14",
+      "530ИЕ14",
+      "533ИЕ14",
+      "К155ИЕ14",
+      "К531ИЕ14",
+      "К555ИЕ14",
+      "КР531ИЕ14"
+    ],
     "Description": "Presettable 4-bit decade counter/latch",
     "Description_JP": "プリセット可能4ビット10進カウンタ/ラッチ",
     "Rarity": "Rare"
@@ -275,6 +450,13 @@
   {
     "PartNumber": "74x197",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ИЕ15",
+      "533ИЕ15",
+      "К531ИЕ15",
+      "К555ИЕ15",
+      "КР531ИЕ15"
+    ],
     "Description": "Presettable 4-bit binary counter/latch",
     "Description_JP": "プリセット可能4ビットバイナリカウンタ/ラッチ",
     "Rarity": "Rare"
@@ -289,6 +471,10 @@
   {
     "PartNumber": "74x226",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К531ВА1",
+      "КР531ВА1"
+    ],
     "Description": "4-bit parallel latched bus transceiver",
     "Description_JP": "4ビット平行ラッチ付バストランシーバ",
     "Rarity": "Maniac(SR+)"
@@ -303,6 +489,12 @@
   {
     "PartNumber": "74x259",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИР30",
+      "К555ИР30",
+      "КР1533ИР30",
+      "КФ1533ИР30"
+    ],
     "Description": "8-bit addressable latch",
     "Description_JP": "8ビットアドレサブルラッチ",
     "Rarity": "Normal"
@@ -317,6 +509,18 @@
   {
     "PartNumber": "74x273",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИР35",
+      "1533ИР35",
+      "1554ИР35",
+      "К531ИР35",
+      "К555ИР35",
+      "КР1533ИР35",
+      "КР1554ИР35",
+      "КР1594ИР35",
+      "КФ1533ИР35",
+      "КФ1554ИР35"
+    ],
     "Description": "Octal D-type flip-flop with clear",
     "Description_JP": "8ビットD型フリップフロップ（クリア付き）",
     "Rarity": "Normal"
@@ -324,6 +528,17 @@
   {
     "PartNumber": "74x279",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ТР2",
+      "1533ТР2",
+      "К555ТР2",
+      "КМ555ТР2",
+      "КР1533ТР2",
+      "КР1554ТР2",
+      "КР1594ТР2",
+      "КФ1533ТР2",
+      "Н533ТР2"
+    ],
     "Description": "Quad SR latch",
     "Description_JP": "4回路SRラッチ",
     "Rarity": "Rare"
@@ -345,7 +560,21 @@
     "PartNumber": "74x373",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К555ИР22"
+      "530ИР22",
+      "533ИР22",
+      "1531ИР22",
+      "1533ИР22",
+      "К531ИР22",
+      "К555ИР22",
+      "КР531ИР22",
+      "КР1531ИР22",
+      "КР1533ИР22",
+      "КР1554ИР22",
+      "КР1564ИР22",
+      "КР1594ИР22",
+      "КФ1533ИР22",
+      "КФ1554ИР22",
+      "КФ1594ИР22"
     ],
     "Description": "Octal transparent latch, 3-state outputs",
     "Description_JP": "8ビットトランスペアレントラッチ（3状態出力）",
@@ -355,7 +584,23 @@
     "PartNumber": "74x374",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К555ИР23"
+      "530ИР23",
+      "533ИР23",
+      "1531ИР23",
+      "1533ИР23",
+      "К531ИР23",
+      "К555ИР23",
+      "КР531ИР23",
+      "КР1531ИР23",
+      "КР1533ИР23",
+      "КР1554ИР23",
+      "КР1564ИР23",
+      "КР1594ИР23",
+      "КФ1533ИР23",
+      "КФ1554ИР23",
+      "КФ1594ИР23",
+      "М533ИР23",
+      "Н533ИР23"
     ],
     "Description": "Octal D-type flip-flop, 3-state outputs",
     "Description_JP": "8ビットD型フリップフロップ（3状態出力）",
@@ -364,6 +609,10 @@
   {
     "PartNumber": "74x375",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ТМ10",
+      "К555ТМ10"
+    ],
     "Description": "Quad D-type latch",
     "Description_JP": "4ビットD型ラッチ",
     "Rarity": "Rare"
@@ -378,6 +627,13 @@
   {
     "PartNumber": "74x377",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИР27",
+      "1533ИР27",
+      "К555ИР27",
+      "КР1533ИР27",
+      "КФ1533ИР27"
+    ],
     "Description": "Octal D-type flip-flop",
     "Description_JP": "8ビットD型フリップフロップ",
     "Rarity": "Rare"
@@ -385,6 +641,11 @@
   {
     "PartNumber": "74x412",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "589ИР12",
+      "К589ИР12",
+      "8212"
+    ],
     "Description": "Multi-mode buffered 8-bit latches (Intel 3212/8212 equivalent)",
     "Description_JP": "多モードバッファ付き8ビットラッチ（Intel 3212/8212相当）",
     "Rarity": "Rare"
@@ -406,6 +667,14 @@
   {
     "PartNumber": "74x533",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1531ИР40",
+      "КР1531ИР40",
+      "КР1554ИР40",
+      "КР1594ИР40",
+      "КФ1554ИР40",
+      "КФ1594ИР40"
+    ],
     "Description": "Octal D-type transparent latch, inverting, 3-state outputs",
     "Description_JP": "8ビットD型トランスペアレントラッチ（反転、3状態出力）",
     "Rarity": "Rare"
@@ -413,6 +682,14 @@
   {
     "PartNumber": "74x534",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1531ИР41",
+      "КР1531ИР41",
+      "КР1554ИР41",
+      "КР1594ИР41",
+      "КФ1554ИР41",
+      "КФ1594ИР41"
+    ],
     "Description": "Octal rising-edge-triggered D flip-flop with inverting three-state outputs (e.g., CD74HC534E)",
     "Description_JP": "立ち上がりエッジトリガD型フリップフロップ8回路（反転3状態出力、例 CD74HC534E）",
     "Rarity": "Rare"
@@ -462,6 +739,15 @@
   {
     "PartNumber": "74x573",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1533ИР33",
+      "К555ИР33",
+      "КР1533ИР33",
+      "КР1554ИР33",
+      "КР1594ИР33",
+      "КФ1533ИР33",
+      "КФ1594ИР33"
+    ],
     "Description": "Octal transparent latch, 3-state outputs",
     "Description_JP": "8ビットトランスペアレントラッチ（3状態出力）",
     "Rarity": "Commons"
@@ -469,6 +755,14 @@
   {
     "PartNumber": "74x574",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1533ИР37",
+      "КР1533ИР37",
+      "КР1554ИР37",
+      "КР1594ИР37",
+      "КФ1533ИР37",
+      "КФ1594ИР37"
+    ],
     "Description": "Octal D-type flip-flop, 3-state outputs",
     "Description_JP": "8ビットD型フリップフロップ（3状態出力）",
     "Rarity": "Normal"
@@ -728,6 +1022,12 @@
   {
     "PartNumber": "74x873",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1533ИР34",
+      "К555ИР34",
+      "КР1533ИР34",
+      "КФ1533ИР34"
+    ],
     "Description": "dual 4-bit transparent latch with clear",
     "Description_JP": "4ビット透過ラッチ×2（クリア付）",
     "Rarity": "Rare"
@@ -735,6 +1035,12 @@
   {
     "PartNumber": "74x874",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1533ИР38",
+      "К555ИР38",
+      "КР1533ИР38",
+      "КФ1533ИР38"
+    ],
     "Description": "Dual 4-bit rising-edge-triggered D register with asynchronous clear and non-inverting three-state outputs (e.g., SN74AS874NT)",
     "Description_JP": "4ビットD型レジスタ2組（立ち上がりエッジトリガ、非同期クリア、非反転3状態出力、例 SN74AS874NT）",
     "Rarity": "Rare"

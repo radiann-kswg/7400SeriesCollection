@@ -10,8 +10,24 @@
     "PartNumber": "74x151",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "133КП7",
+      "530КП7",
+      "533КП7",
+      "1531КП7",
+      "1533КП7",
+      "1554КП7",
+      "1564КП7",
       "К155КП7",
-      "К555КП7"
+      "К531КП7",
+      "К555КП7",
+      "КР531КП7",
+      "КР1531КП7",
+      "КР1533КП7",
+      "КР1554КП7",
+      "КР1594КП7",
+      "КФ1533КП7",
+      "КФ1594КП7",
+      "Р531КП7"
     ],
     "Description": "8-input multiplexer",
     "Description_JP": "8入力マルチプレクサ",
@@ -21,8 +37,25 @@
     "PartNumber": "74x153",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "133КП2",
+      "530КП2",
+      "533КП2",
+      "1531КП2",
+      "1533КП2",
+      "1564КП2",
       "К155КП2",
-      "К555КП2"
+      "К531КП2",
+      "К555КП2",
+      "КР531КП2",
+      "КР1531КП2",
+      "КР1533КП2",
+      "КР1554КП2",
+      "КР1564КП2",
+      "КР1594КП2",
+      "КФ1533КП2",
+      "КФ1554КП2",
+      "КФ1594КП2",
+      "Н530КП2"
     ],
     "Description": "Dual 4-input multiplexer",
     "Description_JP": "2回路4入力マルチプレクサ",
@@ -31,6 +64,23 @@
   {
     "PartNumber": "74x157",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530КП16",
+      "533КП16",
+      "1531КП16",
+      "1533КП16",
+      "К531КП16",
+      "К555КП16",
+      "КР531КП16",
+      "КР1531КП16",
+      "КР1533КП16",
+      "КР1554КП16",
+      "КР1564КП16",
+      "КР1594КП16",
+      "КФ1533КП16",
+      "КФ1554КП16",
+      "КФ1594КП16"
+    ],
     "Description": "Quad 2-to-1 multiplexer",
     "Description_JP": "4回路2入力マルチプレクサ",
     "Rarity": "Commons"
@@ -38,6 +88,24 @@
   {
     "PartNumber": "74x158",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530КП18",
+      "533КП18",
+      "1531КП18",
+      "1533КП18",
+      "К531КП18",
+      "К555КП18",
+      "КМ555КП18",
+      "КР531КП18",
+      "КР1531КП18",
+      "КР1533КП18",
+      "КР1554КП18",
+      "КР1564КП18",
+      "КР1594КП18",
+      "КФ1533КП18",
+      "КФ1554КП18",
+      "КФ1594КП18"
+    ],
     "Description": "Quad 2-to-1 multiplexer, inverting outputs",
     "Description_JP": "4回路2入力マルチプレクサ（反転出力）",
     "Rarity": "Normal+"
@@ -52,6 +120,26 @@
   {
     "PartNumber": "74x251",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530КП15",
+      "533КП15",
+      "1531КП15",
+      "1533КП15",
+      "1564КП15",
+      "И1533КП15",
+      "К531КП15",
+      "К555КП15",
+      "КМ555КП15",
+      "КР531КП15",
+      "КР1531КП15",
+      "КР1533КП15",
+      "КР1554КП15",
+      "КР1594КП15",
+      "КФ1533КП15",
+      "КФ1554КП15",
+      "КФ1594КП15",
+      "Н533КП15"
+    ],
     "Description": "8-input multiplexer, 3-state outputs",
     "Description_JP": "8入力マルチプレクサ（3状態出力）",
     "Rarity": "Normal+"
@@ -59,6 +147,24 @@
   {
     "PartNumber": "74x253",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530КП12",
+      "533КП12",
+      "1531КП12",
+      "1533КП12",
+      "1564КП12",
+      "К531КП12",
+      "К555КП12",
+      "КР531КП12",
+      "КР1531КП12",
+      "КР1533КП12",
+      "КР1554КП12",
+      "КР1564КП12",
+      "КР1594КП12",
+      "КФ1533КП12",
+      "КФ1554КП12",
+      "КФ1594КП12"
+    ],
     "Description": "Dual 4-to-1 multiplexer with 3-state outputs",
     "Description_JP": "2回路4入力マルチプレクサ（3状態出力）",
     "Rarity": "Normal+"
@@ -66,6 +172,31 @@
   {
     "PartNumber": "74x257",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530КП11",
+      "533КП11",
+      "533КП11А",
+      "1531КП11",
+      "1533КП11",
+      "1533КП11А",
+      "1564КП11",
+      "К531КП11",
+      "К555КП11",
+      "К555КП11А",
+      "К555КП11Б",
+      "КР531КП11",
+      "КР1531КП11",
+      "КР1533КП11",
+      "КР1533КП11А",
+      "КР1554КП11",
+      "КР1564КП11",
+      "КР1594КП11",
+      "КФ1533КП11",
+      "КФ1554КП11",
+      "КФ1594КП11",
+      "М530КП11",
+      "Н530КП11"
+    ],
     "Description": "Quad 2-to-1 multiplexer with 3-state outputs",
     "Description_JP": "4回路2入力マルチプレクサ（3状態出力）",
     "Rarity": "Normal+"
@@ -73,6 +204,28 @@
   {
     "PartNumber": "74x258",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530КП14",
+      "533КП14",
+      "533КП14А",
+      "1531КП14",
+      "1533КП14",
+      "1533КП14А",
+      "К531КП14",
+      "К555КП14",
+      "К555КП14А",
+      "КР531КП14",
+      "КР1531КП14",
+      "КР1533КП14",
+      "КР1533КП14А",
+      "КР1554КП14",
+      "КР1564КП14",
+      "КР1594КП14",
+      "КФ1533КП14",
+      "КФ1554КП14",
+      "КФ1594КП14",
+      "Н530КП14"
+    ],
     "Description": "Quad 2-to-1 multiplexer, inverting, tri-state",
     "Description_JP": "4回路2入力マルチプレクサ（反転、3状態）",
     "Rarity": "Normal+"
@@ -80,6 +233,15 @@
   {
     "PartNumber": "74x298",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533КП13",
+      "1533КП13",
+      "1564КП13",
+      "К555КП13",
+      "КР1533КП13",
+      "КР1564КП13",
+      "КФ1533КП13"
+    ],
     "Description": "Quad 2-input multiplexer with storage, negative-edge-triggered",
     "Description_JP": "4回路2入力マルチプレクサ（立ち下がりエッジで保持）",
     "Rarity": "Rare"
@@ -143,6 +305,11 @@
   {
     "PartNumber": "74x399",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533КП20",
+      "К555КП20",
+      "КМ555КП20"
+    ],
     "Description": "Quad 2-input multiplexer with storage, positive-edge-triggered, true outputs",
     "Description_JP": "4回路2入力マルチプレクサ（立ち上がりエッジで保持、正出力）",
     "Rarity": "Rare"
@@ -178,6 +345,9 @@
   {
     "PartNumber": "74x646",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К555АП10"
+    ],
     "Description": "Non-inverting 8-bit bus transceiver, direct path or rising-edge register, three-state outputs (e.g., TC74HC646P)",
     "Description_JP": "8ビットバストランシーバ（入力値と立ち上がりで記録した値を選択、非反転、3状態出力、例 TC74HC646P）",
     "Rarity": "Abolition(R+)"
@@ -375,7 +545,11 @@
     "PartNumber": "74x4051",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "4051"
+      "4051",
+      "564КП2",
+      "1526КП2",
+      "К561КП2",
+      "КР1561КП2"
     ],
     "Description": "8-channel bidirectional analog multiplexer/demultiplexer",
     "Description_JP": "8チャネル双方向アナログマルチプレクサ/デマルチプレクサ",
@@ -385,7 +559,11 @@
     "PartNumber": "74x4052",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "4052"
+      "4052",
+      "564КП1",
+      "1526КП1",
+      "К561КП1",
+      "КР1561КП1"
     ],
     "Description": "dual 4-channel bidirectional analog multiplexer/demultiplexer",
     "Description_JP": "2回路4チャネル双方向アナログマルチプレクサ/デマルチプレクサ",
@@ -395,7 +573,8 @@
     "PartNumber": "74x4053",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "4053"
+      "4053",
+      "КР1561КП5"
     ],
     "Description": "triple 2-channel bidirectional analog multiplexer/demultiplexer",
     "Description_JP": "3回路2チャネル双方向アナログマルチプレクサ/デマルチプレクサ",

@@ -165,8 +165,21 @@ sh scripts/setup-dev.sh
 
 #### 互換番号
 
+[全ロジック番号を3系列と比較](docs/series-comparison.md)すると、各系列の候補と対応を見つけられなかった番号が分かる。各型番の「他系列との機能比較」を開くと、キリル原綴り・ラテン転写、TESLA MH 型番、汎用 DIP の資料を直接参照できる。
+
+キリル型番と汎用 DIP の登録品は両マスターに対応を記録する。TESLA は主番号を維持して比較先を TESLA 側に記録する。外形未確認の汎用 DIP 候補は[別表](seriesVariousDIP/usage/compatible.md)で扱う。比較先には 54 系や 4000 系経由の番号も含む。機能・外形・定格の確定には、実型番の一次資料が必要となる。
+
+```sh
+git submodule update --init --recursive seriesK1 seriesTeslaMH seriesVariousDIP
+python scripts/series_comparison.py
+python seriesVariousDIP/scripts/check_overview.py --crossref overview/7400_series_ic_overview.json
+python seriesVariousDIP/scripts/check_comparisons.py --crossref overview/7400_series_ic_overview.json
+```
+
+独立した作業コピーとの照合には `python scripts/series_comparison.py --siblings` を使う。正本の両方向を揃えてから `--apply` を付けると、比較表と各動作例の比較欄を再生成する。
+
 `CompatiblePartNumbers` は、資料で機能上の対応を確認できた場合に記載する任意の文字列配列。
-`74x40103` では `["40103"]`、`74x141` では `["К155ИД1"]` とする。分類別 JSON にも同じ値を収録する。
+`74x40103` では `["40103"]`、`74x141` では `["133ИД1", "К155ИД1", "КМ155ИД1"]` とする。分類別 JSON にも同じ値を収録する。
 特定のロジックファミリだけに対応する場合がある。たとえば `74x53` の `К131ЛР3` は `74H53` に対応する。 [互換番号の照合記録](work-in-progress/2026-12-08_compatible_part_numbers.md)
 
 キリル型番は [K155SeriesCollection](https://github.com/radiann-kswg/K155SeriesCollection) のサブモジュールから参照できる。[型番一覧](seriesK1/usage/index.md) · [74 系からの逆引き](seriesK1/usage/checklist.md) · [入手性と保留理由](seriesK1/docs/rarity.md)

@@ -2,6 +2,11 @@
   {
     "PartNumber": "74x42",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИД6",
+      "К555ИД6",
+      "КМ555ИД6"
+    ],
     "Description": "BCD to decimal decoder",
     "Description_JP": "BCD-10進デコーダ",
     "Rarity": "Rare"
@@ -16,6 +21,10 @@
   {
     "PartNumber": "74x45",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "133ИД24",
+      "К155ИД24"
+    ],
     "Description": "BCD to decimal decoder/driver, open-collector (30 V / 80 mA)",
     "Description_JP": "BCD-10進デコーダ/ドライバ（オープンコレクタ、30V/80mA）",
     "Rarity": "Rare"
@@ -44,6 +53,9 @@
   {
     "PartNumber": "74x49",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "133ПП4"
+    ],
     "Description": "BCD to 7-segment decoder/driver, open-collector",
     "Description_JP": "BCD-7セグメントデコーダ/ドライバ（オープンコレクタ）",
     "Rarity": "Rare"
@@ -59,7 +71,22 @@
     "PartNumber": "74x138",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К555ИД7"
+      "530ИД7",
+      "533ИД7",
+      "1531ИД7",
+      "1533ИД7",
+      "1564ИД7",
+      "К531ИД7",
+      "К555ИД7",
+      "К555ИД7А",
+      "КР531ИД7",
+      "КР1531ИД7",
+      "КР1533ИД7",
+      "КР1554ИД7",
+      "КР1594ИД7",
+      "КФ1533ИД7",
+      "КФ1594ИД7",
+      "Р531ИД7"
     ],
     "Description": "3-to-8 line decoder/demultiplexer",
     "Description_JP": "3入力8出力デコーダ/デマルチプレクサ",
@@ -68,6 +95,20 @@
   {
     "PartNumber": "74x139",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ИД14",
+      "1531ИД14",
+      "К531ИД14",
+      "КР531ИД14",
+      "КР1531ИД14",
+      "КР1533ИД14",
+      "КР1554ИД14",
+      "КР1594ИД14",
+      "КФ1533ИД14",
+      "КФ1594ИД14",
+      "Н530ИД14",
+      "Р531ИД14"
+    ],
     "Description": "Dual 2-to-4 line decoder/demultiplexer",
     "Description_JP": "2回路2入力4出力デコーダ/デマルチプレクサ",
     "Rarity": "Commons"
@@ -76,7 +117,9 @@
     "PartNumber": "74x141",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ИД1"
+      "133ИД1",
+      "К155ИД1",
+      "КМ155ИД1"
     ],
     "Description": "BCD to decimal decoder/driver for cold-cathode indicator or Nixie tube",
     "Description_JP": "BCD-10進デコーダ/ドライバー（冷陰極表示器/ニキシー管用）",
@@ -100,7 +143,13 @@
     "PartNumber": "74x145",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ИД10"
+      "133ИД10",
+      "533ИД10",
+      "К155ИД10",
+      "К555ИД10",
+      "К555ИД10В",
+      "КМ555ИД10",
+      "Н533ИД10"
     ],
     "Description": "BCD to decimal decoder",
     "Description_JP": "BCD-10進デコーダ",
@@ -116,6 +165,12 @@
   {
     "PartNumber": "74x147",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИВ3",
+      "1564ИВ3",
+      "К555ИВ3",
+      "КР1564ИВ3"
+    ],
     "Description": "10-to-4 line priority encoder",
     "Description_JP": "10入力4出力プライオリティエンコーダ",
     "Rarity": "Rare"
@@ -123,6 +178,14 @@
   {
     "PartNumber": "74x148",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "133ИВ1",
+      "533ИВ1",
+      "К155ИВ1",
+      "К555ИВ1",
+      "КМ555ИВ1",
+      "М533ИВ1"
+    ],
     "Description": "8-to-3 line priority encoder",
     "Description_JP": "8入力3出力プライオリティエンコーダ",
     "Rarity": "Normal"
@@ -131,7 +194,14 @@
     "PartNumber": "74x154",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ИД3"
+      "133ИД3",
+      "533ИД3",
+      "1533ИД3",
+      "1564ИД3",
+      "К155ИД3",
+      "К555ИД3",
+      "КР1533ИД3",
+      "КФ1533ИД3"
     ],
     "Description": "4-to-16 line decoder/demultiplexer",
     "Description_JP": "4入力16出力デコーダ/デマルチプレクサ",
@@ -141,7 +211,19 @@
     "PartNumber": "74x155",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "КМ155ИД4"
+      "133ИД4",
+      "533ИД4",
+      "1533ИД4",
+      "1554ИД4",
+      "1594ИД4",
+      "К155ИД4",
+      "К555ИД4",
+      "КМ155ИД4",
+      "КР1533ИД4",
+      "КР1564ИД4",
+      "КФ1533ИД4",
+      "М533ИД4",
+      "Н533ИД4"
     ],
     "Description": "dual 2-to-4 line decoder/demultiplexer, inverting outputs",
     "Description_JP": "2回路2入力4出力デコーダ/デマルチプレクサ（反転出力）",
@@ -150,6 +232,12 @@
   {
     "PartNumber": "74x156",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИД5",
+      "И533ИД5",
+      "К555ИД5",
+      "Н533ИД5"
+    ],
     "Description": "Dual 2-to-4 decoder/demultiplexer, active-low open-collector outputs",
     "Description_JP": "2回路2入力4出力デコーダ／デマルチプレクサ（負論理オープンコレクタ出力）",
     "Rarity": "Normal"
@@ -185,6 +273,12 @@
   {
     "PartNumber": "74x247",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИД18",
+      "К555ИД18",
+      "КМ555ИД18",
+      "Н533ИД18"
+    ],
     "Description": "BCD to 7-segment decoder/driver (open-collector outputs)",
     "Description_JP": "BCD-7セグメントデコーダ/ドライバ（オープンコレクタ出力）",
     "Rarity": "Normal"
@@ -213,6 +307,10 @@
   {
     "PartNumber": "74x348",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИВ2",
+      "К555ИВ2"
+    ],
     "Description": "8 to 3-line priority encoder, three-state",
     "Description_JP": "8入力3出力プライオリティエンコーダ、3状態",
     "Rarity": "Rare"
@@ -220,6 +318,9 @@
   {
     "PartNumber": "74x405",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "8205"
+    ],
     "Description": "3-to-8 line binary decoder (UCY74S405N)",
     "Description_JP": "3入力8出力バイナリデコーダ（UCY74S405N）",
     "Rarity": "Rare"
@@ -247,6 +348,9 @@
   {
     "PartNumber": "74x537",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "КР1531ИД22"
+    ],
     "Description": "BCD to decimal decoder, three-state outputs",
     "Description_JP": "BCD-10進デコーダ（3状態出力）",
     "Rarity": "Rare"
@@ -331,7 +435,11 @@
     "PartNumber": "74x4028",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "4028"
+      "4028",
+      "564ИД1",
+      "1526ИД1",
+      "К176ИД1",
+      "К561ИД1"
     ],
     "Description": "BCD-to-decimal decoder with 10 outputs",
     "Description_JP": "BCD→10進デコーダ（10出力）",

@@ -3,6 +3,9 @@
     "PartNumber": "74x60",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "130ЛД1",
+      "133ЛД1",
+      "К131ЛД1",
       "К155ЛД1"
     ],
     "Description": "Dual 4-input expander (SN7460N for SN7423, SN7450 and SN7453, SN74H60N for SN74H50, SN74H53 and SN74H55)",
@@ -26,6 +29,10 @@
   {
     "PartNumber": "74x482",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К531ВГ1",
+      "КР531ВГ1"
+    ],
     "Description": "4-bit slice expandable control elements",
     "Description_JP": "4ビットスライス型拡張制御要素",
     "Rarity": "VeryNerd(UR)"

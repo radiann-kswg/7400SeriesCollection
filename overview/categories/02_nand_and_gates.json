@@ -3,8 +3,33 @@
     "PartNumber": "74x00",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "130ЛА3",
+      "133ЛА3",
+      "530ЛА3",
+      "533ЛА3",
+      "1531ЛА3",
+      "1533ЛА3",
+      "1564ЛА3",
+      "К131ЛА3",
       "К155ЛА3",
-      "К555ЛА3"
+      "К531ЛА3",
+      "К555ЛА3",
+      "КМ555ЛА3",
+      "КН533ЛА3",
+      "КР531ЛА3",
+      "КР1531ЛА3",
+      "КР1533ЛА3",
+      "КР1554ЛА3",
+      "КР1564ЛА3",
+      "КР1594ЛА3",
+      "КФ1531ЛА3",
+      "КФ1533ЛА3",
+      "КФ1554ЛА3",
+      "КФ1594ЛА3",
+      "М530ЛА3",
+      "М533ЛА3",
+      "Н530ЛА3",
+      "Н533ЛА3"
     ],
     "Description": "Quad 2-input NAND gate",
     "Description_JP": "4回路2入力NANDゲート",
@@ -14,7 +39,11 @@
     "PartNumber": "74x01",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ЛА8"
+      "133ЛА8",
+      "1533ЛА8",
+      "К155ЛА8",
+      "КР1533ЛА8",
+      "КФ1533ЛА8"
     ],
     "Description": "Quad 2-input NAND gate, open-collector outputs",
     "Description_JP": "4回路2入力NANDゲート（オープンコレクタ出力）",
@@ -24,8 +53,20 @@
     "PartNumber": "74x03",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "530ЛА9",
+      "533ЛА9",
+      "1533ЛА9",
       "К155ЛА9",
-      "К555ЛА9"
+      "К531ЛА9",
+      "К555ЛА9",
+      "КМ555ЛА9",
+      "КР531ЛА9",
+      "КР1533ЛА9",
+      "КФ1533ЛА9",
+      "М533ЛА9",
+      "Н530ЛА9",
+      "Н533ЛА9",
+      "Р531ЛА9"
     ],
     "Description": "Quad 2-input NAND gate with open-collector outputs",
     "Description_JP": "4回路2入力NANDゲート（オープンコレクタ出力）",
@@ -35,8 +76,31 @@
     "PartNumber": "74x08",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "133ЛИ1",
+      "530ЛИ1",
+      "533ЛИ1",
+      "1531ЛИ1",
+      "1533ЛИ1",
+      "1564ЛИ1",
       "К155ЛИ1",
-      "К555ЛИ1"
+      "К531ЛИ1",
+      "К555ЛИ1",
+      "КМ555ЛИ1",
+      "КН533ЛИ1",
+      "КР531ЛИ1",
+      "КР1531ЛИ1",
+      "КР1533ЛИ1",
+      "КР1554ЛИ1",
+      "КР1564ЛИ1",
+      "КР1594ЛИ1",
+      "КС531ЛИ1",
+      "КС555ЛИ1",
+      "КФ1531ЛИ1",
+      "КФ1533ЛИ1",
+      "КФ1554ЛИ1",
+      "КФ1594ЛИ1",
+      "М533ЛИ1",
+      "Н533ЛИ1"
     ],
     "Description": "Quad 2-input AND gate",
     "Description_JP": "4回路2入力ANDゲート",
@@ -45,6 +109,14 @@
   {
     "PartNumber": "74x09",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ЛИ2",
+      "1533ЛИ2",
+      "К555ЛИ2",
+      "КР1533ЛИ2",
+      "КФ1533ЛИ2",
+      "М533ЛИ2"
+    ],
     "Description": "Quad 2-input AND gate, open-collector outputs",
     "Description_JP": "4回路2入力ANDゲート（オープンコレクタ出力）",
     "Rarity": "Normal+"
@@ -53,8 +125,31 @@
     "PartNumber": "74x10",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "130ЛА4",
+      "133ЛА4",
+      "530ЛА4",
+      "533ЛА4",
+      "1531ЛА4",
+      "1533ЛА4",
+      "1564ЛА4",
+      "К131ЛА4",
       "К155ЛА4",
-      "К555ЛА4"
+      "К531ЛА4",
+      "К555ЛА4",
+      "КР531ЛА4",
+      "КР1531ЛА4",
+      "КР1533ЛА4",
+      "КР1554ЛА4",
+      "КР1564ЛА4",
+      "КР1594ЛА4",
+      "КФ1531ЛА4",
+      "КФ1533ЛА4",
+      "КФ1554ЛА4",
+      "КФ1594ЛА4",
+      "М530ЛА4",
+      "М533ЛА4",
+      "Н530ЛА4",
+      "Н533ЛА4"
     ],
     "Description": "Triple 3-input NAND gate",
     "Description_JP": "3回路3入力NANDゲート",
@@ -63,6 +158,28 @@
   {
     "PartNumber": "74x11",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ЛИ3",
+      "533ЛИ3",
+      "1531ЛИ3",
+      "1533ЛИ3",
+      "1564ЛИ3",
+      "К555ЛИ3",
+      "К555ЛИ3В",
+      "КМ555ЛИ3",
+      "КР531ЛИ3",
+      "КР1531ЛИ3",
+      "КР1533ЛИ3",
+      "КР1554ЛИ3",
+      "КР1564ЛИ3",
+      "КР1594ЛИ3",
+      "КФ1531ЛИ3",
+      "КФ1533ЛИ3",
+      "КФ1554ЛИ3",
+      "КФ1594ЛИ3",
+      "М533ЛИ3",
+      "Н533ЛИ3"
+    ],
     "Description": "Triple 3-input AND gate",
     "Description_JP": "3回路3入力ANDゲート",
     "Rarity": "Normal"
@@ -71,7 +188,15 @@
     "PartNumber": "74x12",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ЛА10"
+      "133ЛА10",
+      "533ЛА10",
+      "1533ЛА10",
+      "К155ЛА10",
+      "К155ЛА10В",
+      "К555ЛА10",
+      "КР1533ЛА10",
+      "КФ1533ЛА10",
+      "Н533ЛА10"
     ],
     "Description": "Triple 3-input NAND gate, open-collector outputs",
     "Description_JP": "3回路3入力NANDゲート（オープンコレクタ出力）",
@@ -81,6 +206,7 @@
     "PartNumber": "74x13",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "133ТЛ1",
       "К155ТЛ1"
     ],
     "Description": "Dual 4-input NAND gate with Schmitt-trigger inputs",
@@ -90,6 +216,14 @@
   {
     "PartNumber": "74x15",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ЛИ4",
+      "1533ЛИ4",
+      "К555ЛИ4",
+      "КМ555ЛИ4",
+      "КР1533ЛИ4",
+      "КФ1533ЛИ4"
+    ],
     "Description": "Triple 3-input AND gate, open-collector outputs",
     "Description_JP": "3回路3入力ANDゲート（オープンコレクタ出力）",
     "Rarity": "Normal+"
@@ -105,8 +239,30 @@
     "PartNumber": "74x20",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "130ЛА1",
+      "133ЛА1",
+      "530ЛА1",
+      "533ЛА1",
+      "1531ЛА1",
+      "1533ЛА1",
+      "1564ЛА1",
+      "К131ЛА1",
       "К155ЛА1",
-      "К555ЛА1"
+      "К531ЛА1",
+      "К555ЛА1",
+      "КМ555ЛА1",
+      "КР531ЛА1",
+      "КР1531ЛА1",
+      "КР1533ЛА1",
+      "КР1554ЛА1",
+      "КР1564ЛА1",
+      "КР1594ЛА1",
+      "КФ1531ЛА1",
+      "КФ1533ЛА1",
+      "КФ1554ЛА1",
+      "М533ЛА1",
+      "Н530ЛА1",
+      "Н533ЛА1"
     ],
     "Description": "Dual 4-input NAND gate",
     "Description_JP": "2回路4入力NANDゲート",
@@ -115,6 +271,18 @@
   {
     "PartNumber": "74x21",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ЛИ6",
+      "1533ЛИ6",
+      "К555ЛИ6",
+      "КМ555ЛИ6",
+      "КР1533ЛИ6",
+      "КР1554ЛИ6",
+      "КР1594ЛИ6",
+      "КФ1533ЛИ6",
+      "М533ЛИ6",
+      "Н533ЛИ6"
+    ],
     "Description": "Dual 4-input AND gate",
     "Description_JP": "2回路4入力ANDゲート",
     "Rarity": "Commons"
@@ -123,8 +291,26 @@
     "PartNumber": "74x30",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "130ЛА2",
+      "133ЛА2",
+      "530ЛА2",
+      "533ЛА2",
+      "1533ЛА2",
+      "1564ЛА2",
+      "1594ЛА2",
+      "К131ЛА2",
       "К155ЛА2",
-      "К555ЛА2"
+      "К531ЛА2",
+      "К555ЛА2",
+      "КМ555ЛА2",
+      "КР531ЛА2",
+      "КР1533ЛА2",
+      "КР1564ЛА2",
+      "КФ1533ЛА2",
+      "М530ЛА2",
+      "М533ЛА2",
+      "Н530ЛА2",
+      "Н533ЛА2"
     ],
     "Description": "8-input NAND gate",
     "Description_JP": "8入力NANDゲート",
@@ -134,7 +320,10 @@
     "PartNumber": "74x50",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К1ЛР551"
+      "130ЛР1",
+      "133ЛР1",
+      "К1ЛР551",
+      "К131ЛР1"
     ],
     "Description": "Dual AND-OR-invert gate, two 2-input terms per gate, one gate expandable (e.g., SN7450N)",
     "Description_JP": "積和反転ゲート2回路（各回路は2入力の積項2組、片方のみ拡張可能、例 SN7450N）",
@@ -143,6 +332,25 @@
   {
     "PartNumber": "74x51",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ЛР11",
+      "533ЛР11",
+      "1531ЛР11",
+      "1533ЛР11",
+      "1554ЛР11",
+      "1564ЛР11",
+      "К531ЛР11",
+      "К555ЛР11",
+      "КР531ЛР11",
+      "КР1531ЛР11",
+      "КР1533ЛР11",
+      "КР1564ЛР11",
+      "КФ1531ЛР11",
+      "КФ1533ЛР11",
+      "М533ЛР11",
+      "Н530ЛР11",
+      "Н533ЛР11"
+    ],
     "Description": "Dual AND-OR-invert gate (SN74S51N has 2-2 and 2-2 inputs, SN74LS51N has 3-3 and 2-2)",
     "Description_JP": "積和反転ゲート2回路（SN74S51N は両回路とも2-2入力、SN74LS51N は3-3入力と2-2入力）",
     "Rarity": "Maniac(SR+)"
@@ -158,6 +366,8 @@
     "PartNumber": "74x53",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "130ЛР3",
+      "133ЛР3",
       "К131ЛР3",
       "К155ЛР3"
     ],
@@ -168,6 +378,19 @@
   {
     "PartNumber": "74x55",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "130ЛР4",
+      "133ЛР4",
+      "533ЛР4",
+      "533ЛР401",
+      "1533ЛР4",
+      "К131ЛР4",
+      "К155ЛР4",
+      "К555ЛР4",
+      "КР1533ЛР4",
+      "КФ1533ЛР4",
+      "М533ЛР4"
+    ],
     "Description": "AND-OR-invert gate with two 4-input terms (SN74LS55N is fixed, SN74H55N is expandable)",
     "Description_JP": "積和反転ゲート1回路（4入力の積項2組、SN74LS55N は拡張端子なし、SN74H55N は拡張可能）",
     "Rarity": "Maniac(SR+)"
@@ -188,6 +411,14 @@
   {
     "PartNumber": "74x64",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ЛР9",
+      "1531ЛР9",
+      "К531ЛР9",
+      "КР531ЛР9",
+      "КР1531ЛР9",
+      "М530ЛР9"
+    ],
     "Description": "4-2-3-2-input AND-OR-invert gate with totem-pole output (e.g., SN74S64N)",
     "Description_JP": "4-2-3-2入力の積和反転ゲート（トーテムポール出力、例 SN74S64N）",
     "Rarity": "Maniac(SR+)"
@@ -195,6 +426,11 @@
   {
     "PartNumber": "74x65",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ЛР10",
+      "К531ЛР10",
+      "КР531ЛР10"
+    ],
     "Description": "4-2-3-2-input AND-OR-invert gate with open-collector output (e.g., SN74S65N)",
     "Description_JP": "4-2-3-2入力の積和反転ゲート（オープンコレクタ出力、例 SN74S65N）",
     "Rarity": "Maniac(SR+)"
@@ -216,6 +452,15 @@
   {
     "PartNumber": "74x132",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "133ТЛ3",
+      "530ТЛ3",
+      "К155ТЛ3",
+      "К531ТЛ3",
+      "КР531ТЛ3",
+      "КР1594ТЛ3",
+      "КФ1594ТЛ3"
+    ],
     "Description": "Quad 2-input NAND gate with Schmitt-trigger inputs",
     "Description_JP": "4回路2入力NANDゲート（シュミットトリガ入力）",
     "Rarity": "Commons"
@@ -230,6 +475,10 @@
   {
     "PartNumber": "74x134",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К531ЛА19",
+      "КР531ЛА19"
+    ],
     "Description": "12-input NAND gate, tri-state outputs",
     "Description_JP": "12入力NANDゲート（3状態出力）",
     "Rarity": "Maniac(SR+)"

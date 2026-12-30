@@ -3,6 +3,7 @@
     "PartNumber": "74x81",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "133РУ1",
       "К155РУ1"
     ],
     "Description": "16-bit RAM",
@@ -12,6 +13,9 @@
   {
     "PartNumber": "74x84",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155РУ3"
+    ],
     "Description": "16-bit RAM",
     "Description_JP": "16ビットRAM",
     "Rarity": "ManiacRare(SSR)"
@@ -27,7 +31,10 @@
     "PartNumber": "74x89",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155РУ2"
+      "133РУ2",
+      "530РУ2",
+      "К155РУ2",
+      "К531РУ2"
     ],
     "Description": "64-bit RAM (16x4), inverted data outputs, open-collector",
     "Description_JP": "64ビットRAM（16×4、反転データ出力、オープンコレクタ）",
@@ -36,6 +43,18 @@
   {
     "PartNumber": "74x170",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "133ИР32",
+      "133РП1",
+      "533ИР32",
+      "1533ИР32",
+      "К155ИР32",
+      "К155РП1",
+      "К555ИР32",
+      "КМ555ИР32",
+      "КР1533ИР32",
+      "КФ1533ИР32"
+    ],
     "Description": "16-bit register file (4x4)",
     "Description_JP": "16ビットレジスタファイル（4×4）",
     "Rarity": "Maniac(SR+)"
@@ -43,6 +62,10 @@
   {
     "PartNumber": "74x172",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "133РП3",
+      "К155РП3"
+    ],
     "Description": "16-bit multiple-port register file (8x2), tri-state outputs",
     "Description_JP": "16ビットマルチポートレジスタファイル（8×2、3状態出力）",
     "Rarity": "VeryNerd(UR)"
@@ -74,6 +97,11 @@
   {
     "PartNumber": "74x189",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К531РУ8",
+      "КР531РУ8",
+      "КР1531РУ8"
+    ],
     "Description": "64-bit random access memory (RAM)",
     "Description_JP": "64ビットランダムアクセスメモリ（RAM）",
     "Rarity": "ManiacRare(SSR)"
@@ -192,6 +220,9 @@
   {
     "PartNumber": "74x224",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К555РУ12"
+    ],
     "Description": "64-bit FIFO memory (16x4), synchronous",
     "Description_JP": "64ビットFIFO（16×4、同期）",
     "Rarity": "VeryNerd(UR)"
@@ -199,6 +230,10 @@
   {
     "PartNumber": "74x225",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К531РУ10",
+      "КР531РУ10"
+    ],
     "Description": "80-bit FIFO memory (16x5), asynchronous",
     "Description_JP": "80ビットFIFO（16×5、非同期）",
     "Rarity": "ManiacRare(SSR)"
@@ -269,6 +304,10 @@
   {
     "PartNumber": "74x289",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К531РУ9",
+      "КР531РУ9"
+    ],
     "Description": "64-bit RAM (16x4), inverted outputs (open-collector)",
     "Description_JP": "64ビットRAM（16×4、反転出力、オープンコレクタ）",
     "Rarity": "Maniac(SR+)"
@@ -276,6 +315,9 @@
   {
     "PartNumber": "74x292",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К555ПЦ1"
+    ],
     "Description": "Programmable frequency divider/digital timer",
     "Description_JP": "プログラマブル周波数分周器/デジタルタイマ",
     "Rarity": "Maniac(SR+)"
@@ -637,6 +679,16 @@
   {
     "PartNumber": "74x670",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ИР26",
+      "1533ИР26",
+      "К555ИР26",
+      "К555ИР26В",
+      "КМ555ИР26",
+      "КР1533ИР26",
+      "КФ1533ИР26",
+      "Н533ИР26"
+    ],
     "Description": "4 x 4 register file",
     "Description_JP": "4×4レジスタファイル",
     "Rarity": "SuperRare"
@@ -792,7 +844,8 @@
     "PartNumber": "74x40105",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "40105"
+      "40105",
+      "564ИР16"
     ],
     "Description": "16-word by 4-bit asynchronous FIFO with three-state data outputs",
     "Description_JP": "16ワード×4ビット非同期FIFO（3状態データ出力）",

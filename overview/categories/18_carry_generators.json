@@ -2,6 +2,20 @@
   {
     "PartNumber": "74x182",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "133ИП4",
+      "530ИП4",
+      "533ИП4",
+      "1531ИП4",
+      "1533ИП4",
+      "К155ИП4",
+      "К531ИП4",
+      "К555ИП4",
+      "КР531ИП4",
+      "КР1531ИП4",
+      "КР1533ИП4",
+      "КФ1533ИП4"
+    ],
     "Description": "Lookahead carry generator",
     "Description_JP": "ルック・アヘッド・キャリー・ジェネレータ",
     "Rarity": "ManiacRare(SSR)"
@@ -23,6 +37,9 @@
   {
     "PartNumber": "74x882",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "КР1531ИП16"
+    ],
     "Description": "32-bit lookahead carry generator",
     "Description_JP": "32ビット 先行キャリ生成器",
     "Rarity": "VeryNerd(UR)"

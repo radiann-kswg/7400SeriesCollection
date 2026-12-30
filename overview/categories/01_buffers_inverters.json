@@ -3,8 +3,35 @@
     "PartNumber": "74x04",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "130ЛН1",
+      "133ЛН1",
+      "530ЛН1",
+      "533ЛН1",
+      "1531ЛН1",
+      "1533ЛН1",
+      "1564ЛН1",
+      "И133ЛН1",
+      "К131ЛН1",
       "К155ЛН1",
-      "К555ЛН1"
+      "К531ЛН1",
+      "К555ЛН1",
+      "КМ555ЛН1",
+      "КН533ЛН1",
+      "КР531ЛН1",
+      "КР1531ЛН1",
+      "КР1533ЛН1",
+      "КР1554ЛН1",
+      "КР1564ЛН1",
+      "КР1594ЛН1",
+      "КФ1531ЛН1",
+      "КФ1533ЛН1",
+      "КФ1554ЛН1",
+      "КФ1594ЛН1",
+      "М530ЛН1",
+      "М533ЛН1",
+      "Н530ЛН1",
+      "Н533ЛН1",
+      "Р531ЛН1"
     ],
     "Description": "Hex inverter",
     "Description_JP": "6回路NOTゲート / 6回路インバータ",
@@ -14,7 +41,23 @@
     "PartNumber": "74x05",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ЛН2"
+      "133ЛН2",
+      "530ЛН2",
+      "533ЛН2",
+      "1533ЛН2",
+      "К155ЛН2",
+      "К531ЛН2",
+      "К555ЛН2",
+      "К555ЛН2В",
+      "КМ555ЛН2",
+      "КР531ЛН2",
+      "КР1533ЛН2",
+      "КФ1533ЛН2",
+      "М530ЛН2",
+      "М533ЛН2",
+      "Н530ЛН2",
+      "Н533ЛН2",
+      "Р531ЛН2"
     ],
     "Description": "Hex inverter, open-collector (TTL) or open-drain (HC) outputs",
     "Description_JP": "6回路インバータ（TTLはオープンコレクタ、HCはオープンドレイン）",
@@ -24,6 +67,7 @@
     "PartNumber": "74x06",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "133ЛН3",
       "К155ЛН3"
     ],
     "Description": "Hex inverter buffer/driver with open-collector outputs",
@@ -34,7 +78,12 @@
     "PartNumber": "74x07",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ЛП9"
+      "133ЛП9",
+      "К155ЛП9",
+      "К155ЛП9А",
+      "К155ЛП9В",
+      "КМ155ЛП9",
+      "Н133ЛП9"
     ],
     "Description": "Hex buffer, open-collector (TTL) or open-drain (HC) outputs",
     "Description_JP": "6回路非反転バッファ（TTLはオープンコレクタ、HCはオープンドレイン）",
@@ -44,8 +93,26 @@
     "PartNumber": "74x14",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "133ТЛ2",
+      "533ТЛ2",
+      "1531ТЛ2",
+      "1533ТЛ2",
+      "1564ТЛ2",
       "К155ТЛ2",
-      "К555ТЛ2"
+      "К555ТЛ2",
+      "К555ТЛ2В",
+      "КМ555ТЛ2",
+      "КР1531ТЛ2",
+      "КР1533ТЛ2",
+      "КР1554ТЛ2",
+      "КР1564ТЛ2",
+      "КР1594ТЛ2",
+      "КФ1531ТЛ2",
+      "КФ1533ТЛ2",
+      "КФ1554ТЛ2",
+      "КФ1594ТЛ2",
+      "М533ТЛ2",
+      "Н533ТЛ2"
     ],
     "Description": "Hex Schmitt-trigger inverter",
     "Description_JP": "6回路シュミットトリガインバータ",
@@ -55,7 +122,10 @@
     "PartNumber": "74x16",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ЛН5"
+      "133ЛН5",
+      "К155ЛН5",
+      "К155ЛН5А",
+      "К155ЛН5В"
     ],
     "Description": "Hex inverter, open-collector (15 V / 40 mA)",
     "Description_JP": "6回路インバータ（オープンコレクタ、15V/40mA）",
@@ -65,7 +135,9 @@
     "PartNumber": "74x17",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ЛП4"
+      "133ЛП4",
+      "К155ЛП4",
+      "КР1533ЛП4"
     ],
     "Description": "Hex buffer, open-collector (15 V / 40 mA)",
     "Description_JP": "6回路バッファ（オープンコレクタ、15V/40mA）",
@@ -81,6 +153,13 @@
   {
     "PartNumber": "74x34",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "КР1554ЛИ5",
+      "КР1554ЛИ9",
+      "КР1594ЛИ9",
+      "КФ1554ЛИ9",
+      "КФ1594ЛИ9"
+    ],
     "Description": "hex buffer gate",
     "Description_JP": "6回路バッファゲート",
     "Rarity": "Abolition(R+)",
@@ -90,7 +169,19 @@
     "PartNumber": "74x37",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ЛА12"
+      "133ЛА12",
+      "530ЛА12",
+      "533ЛА12",
+      "И133ЛА12",
+      "К155ЛА12",
+      "К531ЛА12",
+      "К555ЛА12",
+      "К555ЛА12В",
+      "КМ555ЛА12",
+      "КР531ЛА12",
+      "КС531ЛА12",
+      "М533ЛА12",
+      "Н533ЛА12"
     ],
     "Description": "Quad 2-input NAND buffer",
     "Description_JP": "4回路2入力NANDバッファ",
@@ -100,7 +191,16 @@
     "PartNumber": "74x38",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ЛА13"
+      "530ЛА13",
+      "533ЛА13",
+      "1533ЛА13",
+      "К155ЛА13",
+      "К531ЛА13",
+      "К555ЛА13",
+      "К555ЛА13В",
+      "КМ555ЛА13",
+      "КР531ЛА13",
+      "Н533ЛА13"
     ],
     "Description": "Quad 2-input NAND buffer/driver with open-collector outputs",
     "Description_JP": "4回路2入力NANDバッファ/ドライバ（オープンコレクタ出力）",
@@ -117,7 +217,14 @@
     "PartNumber": "74x40",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ЛА6"
+      "130ЛА6",
+      "133ЛА6",
+      "533ЛА6",
+      "К131ЛА6",
+      "К155ЛА6",
+      "К555ЛА6",
+      "КМ155ЛА6",
+      "КР1533ЛА6"
     ],
     "Description": "Dual 4-input NAND buffer",
     "Description_JP": "2回路4入力NANDバッファ",
@@ -127,8 +234,17 @@
     "PartNumber": "74x125",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "133ЛП8",
+      "533ЛП8",
+      "1533ЛП8",
+      "1594ЛП8",
+      "К155ЛП8",
       "К555ЛП8",
-      "КМ155ЛП8"
+      "КМ155ЛП8",
+      "КР1533ЛП8",
+      "КР1554ЛП8",
+      "КФ1533ЛП8",
+      "КФ1554ЛП8"
     ],
     "Description": "Quad bus buffer, tri-state outputs",
     "Description_JP": "4回路バスバッファ（3状態出力）",
@@ -137,6 +253,9 @@
   {
     "PartNumber": "74x126",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К555ЛП14"
+    ],
     "Description": "Quad bus buffer, tri-state outputs",
     "Description_JP": "4回路バスバッファ（3状態出力）",
     "Rarity": "Commons"
@@ -145,6 +264,7 @@
     "PartNumber": "74x128",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "133ЛЕ6",
       "К155ЛЕ6"
     ],
     "Description": "Quad 2-input NOR gate, 50Ω driver outputs",
@@ -175,6 +295,26 @@
   {
     "PartNumber": "74x240",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530АП3",
+      "533АП3",
+      "1531АП3",
+      "1533АП3",
+      "1554АП3",
+      "1564АП3",
+      "К531АП3",
+      "К555АП3",
+      "КР531АП3",
+      "КР1531АП3",
+      "КР1533АП3",
+      "КР1554АП3",
+      "КР1564АП3",
+      "КР1594АП3",
+      "КФ1533АП3",
+      "КФ1554АП3",
+      "КФ1594АП3",
+      "Н533АП3"
+    ],
     "Description": "Octal buffer/line driver, inverting, 3-state outputs",
     "Description_JP": "8回路バッファ/ラインドライバ（反転、3状態出力）",
     "Rarity": "Normal"
@@ -182,6 +322,25 @@
   {
     "PartNumber": "74x241",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530АП4",
+      "533АП4",
+      "1531АП4",
+      "1533АП4",
+      "1564АП4",
+      "К531АП4",
+      "К555АП4",
+      "КР531АП4",
+      "КР1531АП4",
+      "КР1533АП4",
+      "КР1554АП4",
+      "КР1564АП4",
+      "КР1594АП4",
+      "КФ1533АП4",
+      "КФ1554АП4",
+      "КФ1594АП4",
+      "Н533АП4"
+    ],
     "Description": "Octal buffer/line driver, non-inverting, 3-state outputs",
     "Description_JP": "8回路バッファ/ラインドライバ（非反転、3状態出力）",
     "Rarity": "Normal"
@@ -189,6 +348,21 @@
   {
     "PartNumber": "74x244",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533АП5",
+      "1531АП5",
+      "1533АП5",
+      "К555АП5",
+      "КР1531АП5",
+      "КР1533АП5",
+      "КР1554АП5",
+      "КР1564АП5",
+      "КР1594АП5",
+      "КФ1533АП5",
+      "КФ1554АП5",
+      "КФ1594АП5",
+      "Н533АП5"
+    ],
     "Description": "Octal buffer/line driver, non-inverting, 3-state outputs",
     "Description_JP": "8回路バッファ/ラインドライバ（非反転、3状態出力）",
     "Rarity": "Commons"
@@ -252,6 +426,9 @@
   {
     "PartNumber": "74x365",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛП10"
+    ],
     "Description": "Hex buffer/line driver, 3-state outputs",
     "Description_JP": "6回路バッファ/ラインドライバ（3状態出力）",
     "Rarity": "Normal"
@@ -259,6 +436,9 @@
   {
     "PartNumber": "74x366",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К155ЛН6"
+    ],
     "Description": "Hex buffer/line driver, inverting, 3-state outputs",
     "Description_JP": "6回路バッファ/ラインドライバ（反転、3状態出力）",
     "Rarity": "Rare"
@@ -266,6 +446,13 @@
   {
     "PartNumber": "74x367",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ЛЛ11",
+      "533ЛП11",
+      "1564ЛП11",
+      "К155ЛЛ11",
+      "К155ЛП11"
+    ],
     "Description": "Hex buffer/line driver, non-inverting, 3-state outputs",
     "Description_JP": "6回路バッファ/ラインドライバ（非反転、3状態出力）",
     "Rarity": "Rare"
@@ -273,6 +460,13 @@
   {
     "PartNumber": "74x368",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ЛН7",
+      "1564ЛН7",
+      "К155ЛН7",
+      "КР1533ЛН7",
+      "КФ1533ЛН7"
+    ],
     "Description": "Hex buffer/line driver, inverting, 3-state outputs",
     "Description_JP": "6回路バッファ/ラインドライバ（反転、3状態出力）",
     "Rarity": "Normal"
@@ -294,6 +488,11 @@
   {
     "PartNumber": "74x465",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1533АП14",
+      "КР1533АП14",
+      "КФ1533АП14"
+    ],
     "Description": "Octal buffer/line driver, non-inverting, three-state",
     "Description_JP": "8回路バッファ/ラインドライバ（非反転、3状態）",
     "Rarity": "Normal"
@@ -301,6 +500,11 @@
   {
     "PartNumber": "74x466",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1533АП15",
+      "КР1533АП15",
+      "КФ1533АП15"
+    ],
     "Description": "Octal buffer/line driver, inverting, three-state",
     "Description_JP": "8回路バッファ/ラインドライバ（反転、3状態）",
     "Rarity": "Normal"
@@ -322,6 +526,9 @@
   {
     "PartNumber": "74x540",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К555АП12"
+    ],
     "Description": "Octal buffer/line driver, inverting, 3-state outputs",
     "Description_JP": "8回路バッファ/ラインドライバ（反転、3状態出力）",
     "Rarity": "Normal+"
@@ -329,6 +536,9 @@
   {
     "PartNumber": "74x541",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К555АП13"
+    ],
     "Description": "Octal buffer/line driver, non-inverting, 3-state outputs",
     "Description_JP": "8回路バッファ/ラインドライバ（非反転、3状態出力）",
     "Rarity": "Normal+"
@@ -406,6 +616,10 @@
   {
     "PartNumber": "74x804",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1530ЛА20",
+      "КР1530ЛА20"
+    ],
     "Description": "Hex 2-input NAND driver (AS804B, ALS804A)",
     "Description_JP": "6回路2入力NANDドライバ（AS804B・ALS804A）",
     "Rarity": "Normal"
@@ -455,6 +669,10 @@
   {
     "PartNumber": "74x1000",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "КР1533ЛА21",
+      "КФ1533ЛА21"
+    ],
     "Description": "quad 2-input NAND gate (driver series)",
     "Description_JP": "2入力NAND×4（ドライバ・シリーズ）",
     "Rarity": "ManiacRare(SSR)"
@@ -462,6 +680,11 @@
   {
     "PartNumber": "74x1002",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1533ЛЕ10",
+      "КР1533ЛЕ10",
+      "КФ1533ЛЕ10"
+    ],
     "Description": "quad 2-input NOR gate (driver series)",
     "Description_JP": "2入力NOR×4（ドライバ・シリーズ）",
     "Rarity": "ManiacRare(SSR)"
@@ -469,6 +692,10 @@
   {
     "PartNumber": "74x1003",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "КР1533ЛА23",
+      "КФ1533ЛА23"
+    ],
     "Description": "quad 2-input NAND gate, open-collector driver",
     "Description_JP": "2入力NAND×4（オープンコレクタ・ドライバ）",
     "Rarity": "ManiacRare(SSR)"
@@ -476,6 +703,11 @@
   {
     "PartNumber": "74x1004",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1533ЛН8",
+      "КР1533ЛН8",
+      "КФ1533ЛН8"
+    ],
     "Description": "hex inverting buffer (driver series)",
     "Description_JP": "反転バッファ×6（ドライバ・シリーズ）",
     "Rarity": "ManiacRare(SSR)"
@@ -483,6 +715,10 @@
   {
     "PartNumber": "74x1020",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "КР1533ЛА22",
+      "КФ1533ЛА22"
+    ],
     "Description": "dual 4-input NAND gate (driver series)",
     "Description_JP": "4入力NAND×2（ドライバ・シリーズ）",
     "Rarity": "ManiacRare(SSR)"
@@ -490,6 +726,11 @@
   {
     "PartNumber": "74x1032",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "1533ЛЛ4",
+      "КР1533ЛЛ4",
+      "КФ1533ЛЛ4"
+    ],
     "Description": "quad 2-input OR gate (driver series)",
     "Description_JP": "2入力OR×4（ドライバ・シリーズ）",
     "Rarity": "ManiacRare(SSR)"
@@ -505,7 +746,11 @@
     "PartNumber": "74x4049",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "4049"
+      "4049",
+      "564ЛН2",
+      "1526ЛН2",
+      "1564ПУ1",
+      "К561ЛН2"
     ],
     "Description": "hex inverting buffer with high-to-low level shifting",
     "Description_JP": "6回路反転バッファ（高レベル側から低レベル側へレベルシフト）",
@@ -515,7 +760,11 @@
     "PartNumber": "74x4050",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "4050"
+      "4050",
+      "564ПУ4",
+      "1564ПУ2",
+      "К561ПУ4",
+      "КР1561ПУ4"
     ],
     "Description": "hex non-inverting buffer with high-to-low level shifting",
     "Description_JP": "6回路非反転バッファ（高レベル側から低レベル側へレベルシフト）",

@@ -3,7 +3,10 @@
     "PartNumber": "74x180",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ИП2"
+      "133ИП2",
+      "1533ИП2",
+      "К155ИП2",
+      "КМ155ИП2"
     ],
     "Description": "9-bit odd/even parity generator/checker",
     "Description_JP": "9ビット奇偶パリティジェネレータ/チェッカ",
@@ -12,6 +15,21 @@
   {
     "PartNumber": "74x280",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "530ИП5",
+      "533ИП5",
+      "1531ИП5",
+      "1533ИП5",
+      "1564ИП5",
+      "1594ИП5",
+      "К531ИП5",
+      "К555ИП5",
+      "КР531ИП5",
+      "КР1531ИП5",
+      "КР1533ИП5",
+      "КР1554ИП5",
+      "КФ1533ИП5"
+    ],
     "Description": "9-bit parity generator/checker",
     "Description_JP": "9ビットパリティジェネレータ/チェッカ",
     "Rarity": "ManiacRare(SSR)"
@@ -59,6 +77,10 @@
   {
     "PartNumber": "74x630",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ВЖ1",
+      "К555ВЖ1"
+    ],
     "Description": "16-bit error detection and correction (EDAC), three-state",
     "Description_JP": "16ビットEDAC（3状態）",
     "Rarity": "Maniac(SR+)"

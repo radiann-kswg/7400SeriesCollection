@@ -9,7 +9,12 @@
   {
     "PartNumber": "74x416",
     "isDIP": true,
-    "CompatiblePartNumbers": ["8216"],
+    "CompatiblePartNumbers": [
+      "589АП16",
+      "К589АП16",
+      "КМ589АП16",
+      "8216"
+    ],
     "Description": "4-bit non-inverting bidirectional bus driver/receiver with three-state outputs (UCY74S416N)",
     "Description_JP": "4ビット非反転双方向バス送受信器（3ステート出力、UCY74S416N）",
     "Rarity": "VeryNerd(UR)"

@@ -3,8 +3,30 @@
     "PartNumber": "74x02",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "133ЛЕ1",
+      "530ЛЕ1",
+      "533ЛЕ1",
+      "1531ЛЕ1",
+      "1533ЛЕ1",
+      "1554ЛЕ1",
+      "1564ЛЕ1",
+      "И133ЛЕ1",
       "К155ЛЕ1",
-      "К555ЛЕ1"
+      "К531ЛЕ1",
+      "К555ЛЕ1",
+      "КР531ЛЕ1",
+      "КР1531ЛЕ1",
+      "КР1533ЛЕ1",
+      "КР1554ЛЕ1",
+      "КР1564ЛЕ1",
+      "КР1594ЛЕ1",
+      "КФ1531ЛЕ1",
+      "КФ1533ЛЕ1",
+      "КФ1554ЛЕ1",
+      "М533ЛЕ1",
+      "Н530ЛЕ1",
+      "Н533ЛЕ1",
+      "Р531ЛЕ1"
     ],
     "Description": "Quad 2-input NOR gate",
     "Description_JP": "4回路2入力NORゲート",
@@ -14,6 +36,7 @@
     "PartNumber": "74x23",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "133ЛЕ2",
       "К155ЛЕ2"
     ],
     "Description": "dual 4-input NOR gate with strobe, one gate expandable with 74x60",
@@ -24,7 +47,9 @@
     "PartNumber": "74x25",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ЛЕ3"
+      "133ЛЕ3",
+      "К155ЛЕ3",
+      "КМ155ЛЕ3"
     ],
     "Description": "Dual 4-input NOR gate with separate strobes (e.g., SN7425N)",
     "Description_JP": "4入力NORゲート2回路（各回路にストローブ入力、例 SN7425N）",
@@ -34,7 +59,12 @@
     "PartNumber": "74x26",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ЛА11"
+      "133ЛА11",
+      "533ЛА11",
+      "И133ЛА11",
+      "К155ЛА11",
+      "К555ЛА11",
+      "КМ555ЛА11"
     ],
     "Description": "Quad 2-input NAND gate with open-collector outputs",
     "Description_JP": "4回路2入力NANDゲート（オープンコレクタ出力）",
@@ -44,7 +74,20 @@
     "PartNumber": "74x27",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "К155ЛЕ4"
+      "533ЛЕ4",
+      "1533ЛЕ4",
+      "1564ЛЕ4",
+      "К155ЛЕ4",
+      "К555ЛЕ4",
+      "К555ЛЕ4В",
+      "КМ555ЛЕ4",
+      "КР1533ЛЕ4",
+      "КР1554ЛЕ4",
+      "КР1564ЛЕ4",
+      "КР1594ЛЕ4",
+      "КФ1533ЛЕ4",
+      "М533ЛЕ4",
+      "Н533ЛЕ4"
     ],
     "Description": "Triple 3-input NOR gate",
     "Description_JP": "3回路3入力NORゲート",
@@ -54,8 +97,28 @@
     "PartNumber": "74x32",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "133ЛЛ1",
+      "530ЛЛ1",
+      "533ЛЛ1",
+      "1531ЛЛ1",
+      "1533ЛЛ1",
+      "1564ЛЛ1",
+      "И133ЛЛ1",
       "К155ЛЛ1",
-      "К555ЛЛ1"
+      "К531ЛЛ1",
+      "К555ЛЛ1",
+      "КР531ЛЛ1",
+      "КР1531ЛЛ1",
+      "КР1533ЛЛ1",
+      "КР1554ЛЛ1",
+      "КР1564ЛЛ1",
+      "КР1594ЛЛ1",
+      "КФ1531ЛЛ1",
+      "КФ1533ЛЛ1",
+      "КФ1554ЛЛ1",
+      "КФ1594ЛЛ1",
+      "М533ЛЛ1",
+      "Н533ЛЛ1"
     ],
     "Description": "Quad 2-input OR gate",
     "Description_JP": "4回路2入力ORゲート",
@@ -72,6 +135,11 @@
   {
     "PartNumber": "74x260",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "К531ЛЕ7",
+      "КР531ЛЕ7",
+      "Р531ЛЕ7"
+    ],
     "Description": "Dual 5-input NOR gate",
     "Description_JP": "2回路5入力NORゲート",
     "Rarity": "Maniac(SR+)"
@@ -80,7 +148,13 @@
     "PartNumber": "74x4002",
     "isDIP": true,
     "CompatiblePartNumbers": [
-      "4002"
+      "4002",
+      "564ЛЕ6",
+      "1564ЛЕ9",
+      "К176ЛЕ6",
+      "К561ЛЕ6",
+      "КР1561ЛЕ6",
+      "КР1564ЛЕ9"
     ],
     "Description": "dual 4-input NOR gate",
     "Description_JP": "2回路4入力NORゲート",

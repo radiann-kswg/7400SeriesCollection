@@ -3,8 +3,27 @@
     "PartNumber": "74x86",
     "isDIP": true,
     "CompatiblePartNumbers": [
+      "133ЛП5",
+      "530ЛП5",
+      "533ЛП5",
+      "1531ЛП5",
+      "1533ЛП5",
+      "1564ЛП5",
       "К155ЛП5",
-      "К555ЛП5"
+      "К531ЛП5",
+      "К555ЛП5",
+      "К555ЛП5В",
+      "КМ555ЛП5",
+      "КР531ЛП5",
+      "КР1531ЛП5",
+      "КР1533ЛП5",
+      "КР1554ЛП5",
+      "КР1594ЛП5",
+      "КФ1533ЛП5",
+      "КФ1554ЛП5",
+      "М530ЛП5",
+      "М533ЛП5",
+      "Н530ЛП5"
     ],
     "Description": "Quad 2-input XOR gate",
     "Description_JP": "4回路2入力XORゲート",
@@ -20,6 +39,14 @@
   {
     "PartNumber": "74x136",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ЛП12",
+      "1533ЛП12",
+      "К555ЛП12",
+      "КМ555ЛП12",
+      "КР1533ЛП12",
+      "КФ1533ЛП12"
+    ],
     "Description": "Quad 2-input XOR gate with open-collector outputs",
     "Description_JP": "4回路2入力XORゲート（オープンコレクタ出力）",
     "Rarity": "Normal"
@@ -34,6 +61,11 @@
   {
     "PartNumber": "74x266",
     "isDIP": true,
+    "CompatiblePartNumbers": [
+      "533ЛП13",
+      "1564ЛП13",
+      "К555ЛП13"
+    ],
     "Description": "Quad 2-input XNOR gate (open-collector)",
     "Description_JP": "4回路2入力XNORゲート（オープンコレクタ）",
     "Rarity": "Rare"
