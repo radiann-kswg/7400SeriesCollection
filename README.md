@@ -18,10 +18,11 @@
 | 回路の中身を読む | 図鑑の全 744 型番から、資料で分かる範囲を確認できる。ゲートレベルの構造の型と、ロジックファミリ別のトランジスタレベルの構造（KiCAD の回路図と SVG） | [`structures/`](https://github.com/radiann-kswg/7400SeriesStructure)（サブモジュール） |
 | 仮想 IC で動かす | Unity・.NET・JavaScript で同じ動きをする仮想 IC 180 型番 | [仮想 IC の使い方](https://github.com/radiann-kswg/7400SeriesStructure/blob/main/unity/Documentation~/usage.md) |
 | 現物を動かして見せる | 展示基板 Specimen Tile の KiCad 設計 71 型番（共通基板を含む 72 設計）。ソケットに挿した現物の IC を、スイッチと LED で動かす | [設計・再開・検査手順](pcb-demo/SAMPLE_PCBA.md)、[キャリア仕様](pcb-demo/_carrier/README.md)、[目次](pcb-demo/index.md) |
+| 実機に挿す前に単体で確かめる | 手はんだ用の単体動作確認基板 BENCH R1 の KiCad 設計 20 型番（2026 年 12 月 31 日時点。対象の追加は制作中）。1 型番 1 枚で、既知の入力に対する各端子の応答を測る。7400sCCP8・7400sCCP16・X5Y2DP で使う DIP IC との対応表つき | [基板の一覧と手順](pcb-demo/_preflight/README.md)、[3 機種の DIP IC との対応表](pcb-demo/_preflight/CPU_DIP.md)、[対象と保留条件](pcb-demo/_preflight/PLAN.md) |
 | 仮想の展示に使う | タイルの接点の構成（名前・向き・部品）を機械で読める一覧。VRChat のショールーム（別のリポジトリ）がこれを読む | [`pcb-demo/_carrier/tiles/index.json`](pcb-demo/_carrier/tiles/index.json) |
 | 部品をそろえる | DIP IC を実際に入手できた店・時期・1 個の価格帯。詰め合わせとキットは型番指定不可として分けてある。7400sCCP8 の部品表から引ける表つき | [入手ルートの読み方](sourcing/README.md)、[一覧](sourcing/dip_ic_sourcing.md) |
 
-使用例・資料案内・展示基板は 2026 年 12 月 15 日時点、仮想 IC の件数は 2026 年 12 月 12 日時点です。PDF 本体は Git に含めません。展示基板は、試作した 3 型番（74x00・74x244・74x273）の外観とスイッチの切り替えまで確かめてあり、電気的な動作確認はこれからです。ほかのタイルは設計データまでで、次の発注はその確認のあとに見積もります（[Issue #5](https://github.com/radiann-kswg/7400SeriesCollection/issues/5)）。
+使用例・資料案内・展示基板は 2026 年 12 月 15 日時点、仮想 IC の件数は 2026 年 12 月 12 日時点です。PDF 本体は Git に含めません。展示基板は、試作した 3 型番（74x00・74x244・74x273）の外観とスイッチの切り替えまで確かめてあり、電気的な動作確認はこれからです。ほかのタイルは設計データまでで、次の発注はその確認のあとに見積もります（[Issue #5](https://github.com/radiann-kswg/7400SeriesCollection/issues/5)）。単体動作確認基板は 2026 年 12 月 31 日時点の試作設計です。電源と保護の審査、実装する部品の外形・電圧降下・負荷の確認が残っていて、発注と通電は保留しています。
 
 ## どこから触るか
 
@@ -29,6 +30,7 @@
 | --- | --- |
 | 型番の使い方を知りたい | [`usage/index.md`](usage/index.md) で分類から型番を選ぶ |
 | 展示基板の仕組みを知りたい | [`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md)、下の図3 |
+| 自作 CPU に挿す前に IC を単体で確かめたい | [`pcb-demo/_preflight/README.md`](pcb-demo/_preflight/README.md) の「組立前の確認」と「電源と操作」。型番は [対応表](pcb-demo/_preflight/CPU_DIP.md) から探す |
 | データをプログラムから使いたい | [`overview/7400_series_ic_overview.json`](overview/7400_series_ic_overview.json) と [`pcb-demo/_carrier/tiles/index.json`](pcb-demo/_carrier/tiles/index.json)。書式は「詳しく」の「データファイル」と [`pcb-demo/_carrier/README.md`](pcb-demo/_carrier/README.md) |
 | 仮想 IC を自分のプロジェクトに入れたい | [7400SeriesStructure](https://github.com/radiann-kswg/7400SeriesStructure) の README |
 | このリポジトリを直したい | [`AGENTS.md`](AGENTS.md)（Codex・Claude・Copilot 共通の規則の正本）と、下の「まず試す」 |
@@ -72,6 +74,7 @@ sh scripts/setup-dev.sh
 - **回路設計ナレッジベース**: 実際の使用例・回路設計情報の蓄積
 - **汎用型番チートシート**: `74xNN` ごとの要点・注意点・一次資料確認の導線
 - **現物の展示基板**: 収集した DIP IC を動いている状態で見せる Specimen Tile（`pcb-demo/`）
+- **単体動作確認基板**: 自作 CPU に挿す前に、IC を 1 個ずつ既知の入力で確かめる手はんだ用の基板（`pcb-demo/_preflight/`。試作設計）
 
 </details>
 
@@ -103,7 +106,7 @@ sh scripts/setup-dev.sh
 │   ├── 7400_series_ic_purchase_plan_maniac.json
 │   ├── 7400_series_ic_purchase_wishlist_very_nerd.json        # SSR・UR
 │   └── 7400_series_ic_purchase_wishlist_legendary_nerd.json   # LU
-├── pcb-demo/                             # デモ基板 Specimen Tile（要件・共通キャリア・型番別 KiCAD）
+├── pcb-demo/                             # デモ基板 Specimen Tile（要件・共通キャリア・型番別 KiCAD）、単体動作確認基板（_preflight/）
 ├── scripts/                              # 自動化スクリプト
 │   ├── autofill_gottenitems.py          # データシート情報自動同期
 │   ├── merge_fp.py                      # データ統合処理
@@ -497,6 +500,21 @@ python3 scripts/generate_usage_cheatsheets.py
 図8 は 12 月 15 日に追加した 14 型番（[検証記録](work-in-progress/2026-12-15_sample_pcba.md)）を含みます。残りは [未設計型番の一覧](pcb-demo/_carrier/remaining.md) を参照してください。
 
 ![図8　仮想 IC の型番のうち、タイルがあるもの・今の規則で作れるもの・規則の追加が要るもの](docs/design/images/tile_coverage.png)
+
+#### 単体動作確認基板 BENCH R1（`pcb-demo/_preflight/`）
+
+展示タイルとは別に、自作 CPU などの実機に挿す前の IC を 1 個ずつ確かめる基板です。1 型番 1 設計で、既知の入力に対する各端子の応答を測ります。全点スルーホールの手はんだを前提にしていて、部品実装つきの発注（PCBA）のデータは作っていません。配線も操作も展示タイルの共通キャリアとは異なります。
+
+今は試作設計の段階です。電源と保護の審査、実装する部品の外形・電圧降下・負荷の確認が残っていて、発注と通電は保留しています。対応表に型番があるだけでは通電してよいと判断しません。基板の合否と IC の真贋は別に扱います。
+
+| ドキュメント | 内容 |
+|---|---|
+| [`pcb-demo/_preflight/README.md`](pcb-demo/_preflight/README.md) | 基板の一覧（回路図・基板・BOM）、組立前の確認、電源と操作、負荷の見積もり |
+| [`pcb-demo/_preflight/CPU_DIP.md`](pcb-demo/_preflight/CPU_DIP.md) | 7400sCCP8・7400sCCP16・X5Y2DP で使う DIP IC と、専用の基板・展示タイルの対応表 |
+| [`pcb-demo/_preflight/CPU_SCOPE.md`](pcb-demo/_preflight/CPU_SCOPE.md) | 対応表の根拠と使用条件、既存タイルを使う前の確認 |
+| [`pcb-demo/_preflight/PLAN.md`](pcb-demo/_preflight/PLAN.md) | 高度 IC の試験計画と保留条件。SN74S508 は資料照合と要件までで、回路図と基板は未作成 |
+| [`pcb-demo/_preflight/CLOCK_DISPLAY.md`](pcb-demo/_preflight/CLOCK_DISPLAY.md)、[`CCP16.md`](pcb-demo/_preflight/CCP16.md) | 発振器と低圧の表示試験、7400sCCP16 向けの試験候補と外部治具の条件 |
+| [`pcb-demo/_preflight/pins.json`](pcb-demo/_preflight/pins.json) | 端子仕様と照合した資料 |
 
 </details>
 
