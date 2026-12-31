@@ -216,6 +216,10 @@ def schematic(part, parts, path, *, library=PARTS, fields=None):
                     dx, dy = 0, sign*21
                 if kind in ("r", "cap", "bulk", "fuse", "pmos"):
                     dx, dy = 6, sign*1.5
+                if smt and kind in ("pmos", "fuse", "bulk"):
+                    dx, dy = 10, sign*1.7
+                if smt and kind == "sw":
+                    dx, dy = 0, sign*5.5
                 if kind == "tp":
                     dx, dy = 3.81, -3.81 if sign < 0 else 1.27
                 if kind in ("link", "power"):
@@ -228,6 +232,10 @@ def schematic(part, parts, path, *, library=PARTS, fields=None):
             if label.startswith("NC"):
                 body.append(f'(no_connect (at {px:.3f} {py:.3f}) (uuid "{tile.uid(part, label)}"))\n')
             else:
+                if smt and kind in ("r", "pmos", "fuse", "bulk", "cap") and py > y:
+                    # 下側のネット名を部品本体やピン番号から離す。
+                    body.append(sg._wire(px, py, px, py+2.54))
+                    py += 2.54
                 body.append(sg._net_label(label, px, py, 180 if pin["x"] > 0 else 0))
     indicator = ("Z is biased to VCC/2. Check Q with a high impedance probe."
                  if any(pin["dir"] == "tri_state" for pin in SPECS[part]["pins"].values())
@@ -248,7 +256,7 @@ def schematic(part, parts, path, *, library=PARTS, fields=None):
             ("U1   /   TOP VIEW", 192, 100, 1.8),
             (manual, 15, 250, 1.65),
             ("TPk = U1.k   /   n prefix = active low   /   " + indicator, 15, 259, 1.65),
-            (("Top SMT / U1 by hand" if smt else "Hand assembly") +
+            (("Top SMT / U1 and J by hand" if smt else "Hand assembly") +
              "   |   Check socket and current limit before inserting a device. No live insertion.", 15, 268, 1.5)]:
         body.append(sg._sch_text(text, x, y, sz))
     path.write_text(f'(kicad_sch (version 20231120) (generator "preflight") (uuid "{sheet}") (paper "A3")\n'

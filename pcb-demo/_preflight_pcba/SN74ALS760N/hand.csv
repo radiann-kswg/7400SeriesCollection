@@ -1,0 +1,15 @@
+Designator,Description,Footprint
+J1,DC IN,TerminalBlock_CUI_TB007-508-02_1x02_P5.08mm_Horizontal
+J11,MAN,PinHeader_1x02_P2.54mm_Vertical
+J12,MAN,PinHeader_1x02_P2.54mm_Vertical
+J14,MAN,PinHeader_1x02_P2.54mm_Vertical
+J16,MAN,PinHeader_1x02_P2.54mm_Vertical
+J18,MAN,PinHeader_1x02_P2.54mm_Vertical
+J2,GND,PinHeader_1x02_P2.54mm_Vertical
+J21,MAN,PinHeader_1x02_P2.54mm_Vertical
+J23,MAN,PinHeader_1x02_P2.54mm_Vertical
+J25,MAN,PinHeader_1x02_P2.54mm_Vertical
+J27,MAN,PinHeader_1x02_P2.54mm_Vertical
+J29,MAN,PinHeader_1x02_P2.54mm_Vertical
+JP1,I LINK,PinHeader_1x02_P2.54mm_Vertical
+U1,socket only,DIP-20_W7.62mm_Socket
