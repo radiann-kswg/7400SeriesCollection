@@ -1,10 +1,48 @@
 """Check the saved R4 design independently of the board generator's file writer."""
 from pathlib import Path
+from collections import Counter
+import re
+from zipfile import ZipFile
 import pcbnew as pcb
 import audit_bench_pcba as check
 import generate_bank as bank
 
 ROOT = Path(__file__).resolve().parents[1]/"pcb-demo/_bank"
+
+
+def copper(board, archive, name, count):
+    """Resolve Gerber extent and low paste ratio alerts against actual copper."""
+    width, height = ((172,174) if count==6 else (280,174))
+    w,h = width*1000000, height*1000000
+    with ZipFile(archive) as z:
+        def layer(key):
+            data = z.read(f"{name}-{key}.gbr").decode()
+            if "%FSLAX46Y46*%" not in data or "%MOMM*%" not in data:
+                raise ValueError("unexpected Gerber units")
+            return data
+
+        outline = re.findall(r"X(-?\d+)Y(-?\d+)D02\*\s+X(-?\d+)Y(-?\d+)D01\*",layer("Edge_Cuts"))
+        edges = [frozenset(((int(x),int(y)),(int(u),int(v)))) for x,y,u,v in outline]
+        corners = [(0,0),(w,0),(w,-h),(0,-h)]
+        check.same(Counter(edges),Counter(frozenset((corners[i-1],corners[i])) for i in range(4)),name)
+        for side,idx in (("F",pcb.F_Cu),("B",pcb.B_Cu)):
+            data = layer(side+"_Cu")
+            expected = Counter()
+            for pad in board.GetPads():
+                if pad.IsOnLayer(idx) and pad.GetAttribute()!=pcb.PAD_ATTRIB_NPTH:
+                    pos = pad.GetPosition()
+                    expected[pos.x,-pos.y] += 1
+            for via in board.GetTracks():
+                if isinstance(via,pcb.PCB_VIA):
+                    pos = via.GetPosition()
+                    expected[pos.x,-pos.y] += 1
+            flashes = Counter((int(x),int(y)) for x,y in re.findall(r"X(-?\d+)Y(-?\d+)D03\*",data))
+            check.same(sum(flashes.values()),data.count("D03*"),name,side)
+            check.same(sum((expected-flashes).values())+sum((flashes-expected).values()),0,name,side)
+            points = [(int(x),int(y)) for x,y in re.findall(r"X(-?\d+)Y(-?\d+)D0[123]\*",data)]
+            xx,yy = zip(*points)
+            check.same((min(xx),w-max(xx),min(yy)+h,-max(yy)),(5500000,)*4,name,side)
+            print(name,side,"Cu centers",sum(flashes.values()),"outline and coordinate limits OK")
 
 
 def audit(count):
@@ -54,6 +92,7 @@ def audit(count):
         for j in (1,2,3,4):
             nets("D",j,f"K{j}","VCC")
             nets("R",40+j,f"A{j}",f"K{j}")
+    copper(board,folder/f"{name}-R4.zip",name,count)
     paste = check.fabrication(folder/f"{name}-R4.zip", name, board)
     print(name,"SMT",len(smt),"hand",len(hand),"top paste",paste,"pins, CPL and drills OK")
 
