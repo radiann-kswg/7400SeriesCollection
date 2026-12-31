@@ -30,7 +30,8 @@ class TestUNI32(unittest.TestCase):
         for i in range(1,33):
             self.assertEqual(refs[f"R{100+i}"], "0603WAF3900T5E")
             self.assertEqual(refs[f"R{200+i}"], "0603WAF2002T5E")
-        self.assertEqual(len(rows("UNI32/hand.csv")),12)
+        self.assertEqual(len(rows("UNI32/hand.csv")),17)
+        self.assertEqual(refs["R91"],"0603WAF2203T5E")
         self.assertEqual(refs["U3"],refs["U4"])
         self.assertEqual(refs["U3"],"TCA9535PWR")
         for r in cpl:
@@ -126,6 +127,17 @@ class TestUNI32(unittest.TestCase):
                     elif clk and not prev: q=(2*q+bits(v,10))%256
                     self.assertEqual(bits(v,7,9),2 if q>=128 else 1)
                 prev=clk
+
+    def test_corner_selection(self):
+        # Socket pin index is zero based here. Only reference geometry is checked.
+        rejected=set()
+        for m in rows("firmware/models.csv"):
+            n=int(m["pins"])
+            v,g=int(m["v"],16),int(m["g"],16)
+            fits=n//2 in (7,8,10,12,14,16) and v==1<<(n-1) and g==1<<(n//2-1)
+            if not fits:
+                rejected.add(m["name"])
+        self.assertEqual(rejected,{"SN74S124N","SN74141N","SN74LS93N"})
 
     def test_integrity(self):
         for line in read("sha256.txt").splitlines():

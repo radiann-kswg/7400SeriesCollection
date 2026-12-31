@@ -20,8 +20,6 @@ for n in [3, 8, 12, 16]:
                          f"Connector_PinSocket_2.54mm:PinSocket_1x{n:02}_P2.54mm_Vertical")
 LIB["bank"] = ("Connector_Generic:Conn_02x16_Odd_Even",
                "Connector_PinHeader_2.54mm:PinHeader_2x16_P2.54mm_Vertical")
-LIB["h8"] = ("Connector_Generic:Conn_01x08",
-             "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical")
 W, H = 120, 108
 
 
@@ -40,9 +38,11 @@ class Design:
         self.parts[ref] = kind, val, nets.split(), (x, y, angle), None
         if kind == "io":
             mpn, code = "TCA9535PWR", "C130204"
+        elif val == "220k 1%":
+            mpn, code = "0603WAF2203T5E", "C22961"
         elif val == "390 1%":
             mpn, code = "0603WAF3900T5E", "C23151"
-        elif kind.startswith("socket") or kind in ("bank", "h8"):
+        elif kind.startswith("socket") or kind == "bank":
             return
         else:
             self.fields.update(bank.fields_for({ref: self.parts[ref]}))
@@ -68,7 +68,7 @@ class Design:
         tag("SDA",44.45,28.6)
         tag("ESP32 S3   TFT   5691",24,15)
         tag("UNI32",67,30, pitch=.29)
-        tag("R1   HOLD",67,35)
+        tag("R2   HOLD",67,35)
         tag("POWER OFF TO PATCH",28,36,bank_silk.BODY)
         # Reuse R3 protection. EN is NOT tied to VP. Physical link in series with D5.
         _, old, traces, _, holes, _ = power.design("SN74S124N")
@@ -76,7 +76,7 @@ class Design:
             k,v,nets,(x,y,ang),_ = old[ref]
             if ref=="U2":
                 nets = ["VP","GND","EN","nFAULT","ILIM","VIC"]
-            put(ref,k,v," ".join(nets).replace("VM","VIC"),x+8,y,ang)
+            put(ref,k,"220k 1%" if ref=="R91" else v," ".join(nets).replace("VM","VIC"),x+8,y,ang)
         for net, pts, w in traces:
             if net in ("VIN","VF","VP","ILIM","nFAULT","VM","GND") and max(x for x,y in pts)<99 and max(y for x,y in pts)<16:
                 if net=="VP" and len(pts)<5:
@@ -89,8 +89,22 @@ class Design:
         put("R3","r","10k 1%","V33 nFAULT",96,19)
         put("R4","r","10k 1%","VIC GND",103,20)
         put("C1","bulk","47u 16V","VIC GND",103,10)
-        put("J5","h8","PATCH V"," ".join(["VIC"]*8),51.11,40,90)
-        put("J6","h8","PATCH G"," ".join(["GND"]*8),51.11,44,90)
+        # Only the top right corner can receive DUT power. Single ground selection.
+        put("J5","link","V32","VIC P32",67.62,42)
+        line("VIC",(67.62,40),(67.62,42),width=.85)
+        line("P32",(67.62,44.54),(67.62,50.95),width=.85)
+        for i,(ref,pin) in enumerate(zip(("J6","J13","J14","J15","J16","J17"),(7,8,10,12,14,16))):
+            x=29+4*i
+            y=50.95+(pin-1)*2.54
+            lane=46.3+.85*i
+            bend=90.9+.85*i
+            put(ref,"link","G"+str(pin),f"P{pin} GND",x,96.65)
+            line(f"P{pin}",(52.38,y),(lane+.7,y),(lane,y+.7),
+                 (lane,bend-.7),(lane-.7,bend),(x+.6,bend),(x,bend+.6),(x,96.65),
+                 width=.5,back=True)
+            tag(str(pin),x,102)
+        tag("GND",23,98)
+        tag("FIT ONE",39,105)
         put("TP1","tp","DUT","VIC",74,41)
         put("TP2","tp","0V","GND",74,44)
         put("C2","cap","100n","VIC GND",47,44)
@@ -103,8 +117,8 @@ class Design:
         tag("5V",62,19,bank_silk.VALUE,.16)
         tag("KEY",81,22)
         tag("FAULT",95,11)
-        tag("V",48,40)
-        tag("G",44,44)
+        tag("V32",62.5,43)
+        tag("CORNER POWER ONLY",31,42)
         tag("V",77,41)
         tag("G",77,44)
         tag("AUX   DATA G 3V FLT",95,27)
@@ -112,9 +126,9 @@ class Design:
         tag("P1",52.38,47.6)
         tag("300",60,47.6)
         tag("600",67.62,47.6)
-        tag("ONE DUT ONLY",60,94,bank_silk.BODY)
-        tag("32    24    20    16    14    8",60,99)
-        tag("5V MAX NOMINAL   EXT CC OVP",60,104)
+        tag("ONE DUT ONLY",69,94,bank_silk.BODY)
+        tag("G7  G8  G10  G12  G14  G16",83,99)
+        tag("5V MAX NOMINAL   EXT CC OVP",83,104)
         # Strips allow one 300 or 600 mil part, aligned to the top end.
         put("J8","socket16","TOP PIN 1"," ".join(f"P{i}" for i in range(1,17)),52.38,50.95)
         for j,x in enumerate((60,67.62)):
@@ -285,8 +299,8 @@ class Design:
             body.append(tile.sym_text("power:PWR_FLAG",x,y,ref,"PWR_FLAG","",tile.uid(NAME,ref),
                                       sheet,NAME,["1"],in_bom=False))
             body.extend([sg._wire(x,y,x,y+3.81),sg._net_label(net,x,y+3.81)])
-        for label,y in [("UNI32   /   ESP32-S3 TFT     +     5V DUT ONLY   /   OPEN KEY BEFORE PATCHING",18),
-                        ("SOCKET AND PATCH   /   P1 AT TOP LEFT   /   RIGHT ROW STARTS AT P32",284),
+        for label,y in [("UNI32   /   ESP32-S3 TFT     +     5V DUT ONLY   /   OPEN KEY BEFORE SETUP",18),
+                        ("P1 AT TOP LEFT   /   V32 ONLY   /   ONE GROUND LINK   /   NO FREE POWER PATCH",284),
                         ("SINK ONLY   /   390R TO PORT   /   FIT H-P LINK ONLY FOR 20k PULL-UP TO VIC",410)]:
             body.append(sg._sch_text(label,38,y,2.5))
         used={}
@@ -312,7 +326,7 @@ class Design:
                 if 'property "Reference"' in l or 'property "Value"' in l:
                     dy=-1.6 if '"Reference"' in l else 1.6
                     dx=8 if kind=="tp" else 6
-                    if kind in ("io","bank","limiter","power","pmos","link","h4","h8") or kind.startswith("socket"):
+                    if kind in ("io","bank","limiter","power","pmos","link","h4") or kind.startswith("socket"):
                         dx,dy=0,(max(abs(p["y"]) for p in pp)+7)*(1 if dy>0 else -1)
                     l=l.split("(at ")[0]+f"(at {x+dx:.3f} {y+dy:.3f} 0) (effects (font (size 1.1 1.1))))"
                 body.append(l+"\n")
@@ -327,7 +341,7 @@ class Design:
                         py+=2.54
                     body.append(sg._net_label(net,px,py,180 if pin["x"]>0 else 0))
         path.write_text(f'(kicad_sch (version 20231120) (generator "uni32") (uuid "{sheet}") (paper "A0")\n'
-                        '(title_block (title "UNI32   /   R1   /   HOLD") (rev "1"))\n'
+                        '(title_block (title "UNI32   /   R2   /   HOLD") (rev "2"))\n'
                         '(lib_symbols\n'+"\n".join(symbols.values())+')\n'+"".join(body)+
                         '(sheet_instances (path "/" (page "1"))))\n',encoding="utf8",newline="\n")
 

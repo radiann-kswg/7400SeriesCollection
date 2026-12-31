@@ -1,5 +1,6 @@
 """Check saved copper pad assignments independently of generator and ERC."""
 from pathlib import Path
+from collections import Counter
 import csv
 import pcbnew
 
@@ -35,10 +36,16 @@ for u in ("U3","U4"):
         pin(u,i,net)
 for ref,nets in {"J1":"VIN GND","F1":"VIN VF","Q1":"GND VP VF",
                  "U2":"VP GND EN nFAULT ILIM VIC","R1":"ARM REQ","J4":"REQ EN",
-                 "R2":"EN GND","R3":"V33 nFAULT","J5":"VIC "*8,"J6":"GND "*8,
+                 "R2":"EN GND","R3":"V33 nFAULT","J5":"VIC P32","J6":"P7 GND",
+                 "J13":"P8 GND","J14":"P10 GND","J15":"P12 GND",
+                 "J16":"P14 GND","J17":"P16 GND","C3":"VIC GND","R91":"ILIM GND",
                  "J7":"RGB GND V33 nFAULT","TP1":"VIC","TP2":"GND"}.items():
     for j,sig in enumerate(nets.split(),1):
         pin(ref,j,sig)
+assert fps["R91"].GetFieldText("MPN")=="0603WAF2203T5E"
+assert fps["R91"].GetFieldText("LCSC Part #")=="C22961"
+assert [(k,p.GetNumber()) for k,f in fps.items() if k.startswith("J")
+        for p in f.Pads() if p.GetNetname()=="/VIC"]==[("J5","1")]
 for i,k in enumerate("nFAULT RGB ARM SCL SDA".split(),8):
     pin("J3",i,k)
 for i,k in enumerate(["V33","V33","GND"],2):
@@ -58,4 +65,17 @@ with (root/"cpl.csv").open(encoding="utf8") as f:
         assert abs(fp.GetPosition().x/1e6-float(r["Mid X"]))<.000002
         assert abs(fp.GetPosition().y/1e6+float(r["Mid Y"]))<.000002
         assert fp.GetOrientationDegrees()%360==float(r["Rotation"])
+# Rail geometry in this revision. DRC minimum alone cannot detect a narrow reroute.
+widths=Counter((seg.GetNetname(),seg.GetWidth()) for seg in board.GetTracks()
+               if not isinstance(seg,pcbnew.PCB_VIA))
+for net,w,count in (("VIN",1,3),("VF",1,1),("VP",.7,4),("VIC",.85,12),("V33",.4,10),
+                    ("P32",.85,1),("P32",.5,1)):
+    assert widths["/"+net,round(w*1e6)]==count,(net,w,count)
+for n in (7,8,10,12,14,16):
+    assert widths[f"/P{n}",500000]==8,n
+# Published Eagle JP1 in reverse and JP3 in forward pad order, display face up.
+for ref,x,y,n in (("J2",6.35,5,16),("J3",16.51,25.32,12)):
+    for j in range(n):
+        v=fps[ref].FindPadByNumber(str(j+1)).GetPosition()
+        assert abs(v.x-round((x+2.54*j)*1e6))<=2 and abs(v.y-round(y*1e6))<=2
 print("UNI32: 32 contacts, 2 widths, ARM, rails, I2C, BOM and CPL matched.")
