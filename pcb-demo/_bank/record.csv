@@ -1,0 +1,1 @@
+date,private_id,marking,source_pages,package,pitch_mm,spacing_mm,orientation,board_revision,seat,mode,pin_map,patch_loop_mOhm,CC_mA,OVP_V,limits_review,unpowered_checks,Vmin_V,Vmax_V,I_peak_mA,I_static_mA,temperature_C,stimulus,expected,actual,fault,verdict,reviewer

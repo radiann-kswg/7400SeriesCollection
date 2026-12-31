@@ -1,0 +1,11 @@
+BANK R4 sensitivity - 50 mA allowance, J01 at 4.95 V, additional wire loop 100/200 mOhm
+Vj vin 0 4.95
+Rcommon vin vcc 0.500
+Iaux vcc 0 50m
+Rsense vcc vic 0.101
+Rpatch vic dut 0.100
+Idut dut 0 220m
+Bextra extra 0 V=V(dut)-(V(vic)-V(dut))
+.dc Idut 0 230m 1m
+.save v(dut) v(extra) v(vcc) v(vic)
+.end

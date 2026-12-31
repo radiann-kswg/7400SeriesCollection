@@ -1,0 +1,92 @@
+design,pins,VIC,GND,inputs,open_collector,fixture,scope
+74x00,14,P24,P7,P1 P2 P4 P5 P19 P20 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x02,14,P24,P7,P2 P3 P5 P6 P18 P19 P21 P22,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x04,14,P24,P7,P1 P3 P5 P19 P21 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x08,14,P24,P7,P1 P2 P4 P5 P19 P20 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x10,14,P24,P7,P1 P2 P3 P4 P5 P19 P20 P21 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x11,14,P24,P7,P1 P2 P3 P4 P5 P19 P20 P21 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x14,14,P24,P7,P1 P3 P5 P19 P21 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x20,14,P24,P7,P1 P2 P4 P5 P19 P20 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x21,14,P24,P7,P1 P2 P4 P5 P19 P20 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x23,16,P24,P8,P2 P3 P4 P5 P6 P18 P19 P20 P21 P22,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x27,14,P24,P7,P1 P2 P3 P4 P5 P19 P20 P21 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x30,14,P24,P7,P1 P2 P3 P4 P5 P6 P21 P22,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x32,14,P24,P7,P1 P2 P4 P5 P19 P20 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x42,16,P24,P8,P20 P21 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x74,14,P24,P7,P1 P2 P3 P4 P20 P21 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x85,16,P24,P8,P1 P2 P3 P4 P17 P18 P19 P20 P21 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x86,14,P24,P7,P1 P2 P4 P5 P19 P20 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x89,16,P24,P8,P1 P2 P3 P4 P6 P18 P20 P21 P22 P23,P5 P7 P17 P19,"HOLD: confirm exact family, package and electrical limits",TILE
+74x109,16,P24,P8,P1 P2 P3 P4 P5 P19 P20 P21 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x112,16,P24,P8,P1 P2 P3 P4 P18 P19 P20 P21 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x125,14,P24,P7,P1 P2 P4 P5 P19 P20 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x126,14,P24,P7,P1 P2 P4 P5 P19 P20 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x132,14,P24,P7,P1 P2 P4 P5 P19 P20 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x138,16,P24,P8,P1 P2 P3 P4 P5 P6,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x139,16,P24,P8,P1 P2 P3 P21 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x147,16,P24,P8,P1 P2 P3 P4 P5 P18 P19 P20 P21,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x148,16,P24,P8,P1 P2 P3 P4 P5 P18 P19 P20 P21,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x151,16,P24,P8,P1 P2 P3 P4 P7 P17 P18 P19 P20 P21 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x153,16,P24,P8,P1 P2 P3 P4 P5 P6 P18 P19 P20 P21 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x155,16,P24,P8,P1 P2 P3 P21 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x156,16,P24,P8,P1 P2 P3 P21 P22 P23,P4 P5 P6 P7 P17 P18 P19 P20,"HOLD: confirm exact family, package and electrical limits",TILE
+74x157,16,P24,P8,P1 P2 P3 P5 P6 P18 P19 P21 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x257,16,P24,P8,P1 P2 P3 P5 P6 P18 P19 P21 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x161,16,P24,P8,P1 P2 P3 P4 P5 P6 P7 P17 P18,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x163,16,P24,P8,P1 P2 P3 P4 P5 P6 P7 P17 P18,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x164,14,P24,P7,P1 P2 P18 P19,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x165,16,P24,P8,P1 P2 P3 P4 P5 P6 P18 P19 P20 P21 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x174,16,P24,P8,P1 P3 P4 P6 P17 P19 P21 P22,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x175,16,P24,P8,P1 P4 P5 P17 P20 P21,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x182,16,P24,P8,P1 P2 P3 P4 P5 P6 P21 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x189,16,P24,P8,P1 P2 P3 P4 P6 P18 P20 P21 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x227,20,P24,P10,P1 P2 P4 P5 P7 P8 P9 P15 P22 P23,P16 P17 P18 P20,"HOLD: confirm exact family, package and electrical limits",TILE
+74x238,16,P24,P8,P1 P2 P3 P4 P5 P6,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x240,20,P24,P10,P1 P2 P4 P6 P8 P15 P17 P19 P21 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x241,20,P24,P10,P1 P2 P4 P6 P8 P15 P17 P19 P21 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x244,20,P24,P10,P1 P2 P4 P6 P8 P15 P17 P19 P21 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x253,16,P24,P8,P1 P2 P3 P4 P5 P6 P18 P19 P20 P21 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x265,16,P24,P8,P1 P4 P5 P19 P20 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x273,20,P24,P10,P1 P3 P4 P7 P8 P15 P17 P18 P21 P22,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x279,16,P24,P8,P1 P2 P3 P5 P6 P18 P19 P20 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x280,14,P24,P7,P1 P2 P4 P18 P19 P20 P21 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x283,16,P24,P8,P2 P3 P5 P6 P7 P19 P20 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x284,16,P24,P8,P1 P2 P3 P4 P5 P6 P7 P21 P22 P23,P17 P18 P19 P20,"HOLD: confirm exact family, package and electrical limits",TILE
+74x285,16,P24,P8,P1 P2 P3 P4 P5 P6 P7 P21 P22 P23,P17 P18 P19 P20,"HOLD: confirm exact family, package and electrical limits",TILE
+74x295,14,P24,P7,P1 P2 P3 P4 P5 P6 P18 P19,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x354,20,P24,P10,P1 P2 P3 P4 P5 P6 P7 P8 P9 P15 P16 P17 P18 P19 P20 P21,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x373,20,P24,P10,P1 P3 P4 P7 P8 P15 P17 P18 P21 P22,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x374,20,P24,P10,P1 P3 P4 P7 P8 P15 P17 P18 P21 P22,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x377,20,P24,P10,P1 P3 P4 P7 P8 P15 P17 P18 P21 P22,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x381,20,P24,P10,P1 P2 P3 P4 P5 P6 P7 P19 P20 P21 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x385,20,P24,P10,P1 P3 P4 P5 P6 P7 P8 P15 P17 P18 P19 P20 P21 P22,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x393,14,P24,P7,P1 P2 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x540,20,P24,P10,P1 P2 P3 P4 P5 P6 P7 P8 P9 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x541,20,P24,P10,P1 P2 P3 P4 P5 P6 P7 P8 P9 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x573,20,P24,P10,P1 P2 P3 P4 P5 P6 P7 P8 P9 P15,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x574,20,P24,P10,P1 P2 P3 P4 P5 P6 P7 P8 P9 P15,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x595,16,P24,P8,P18 P19 P20 P21 P22,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x688,20,P24,P10,P1 P2 P3 P4 P5 P6 P7 P8 P9 P15 P16 P17 P18 P19 P20 P21 P22,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x1000,14,P24,P7,P1 P2 P4 P5 P19 P20 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x1002,14,P24,P7,P2 P3 P5 P6 P18 P19 P21 P22,,"HOLD: confirm exact family, package and electrical limits",TILE
+74x1032,14,P24,P7,P1 P2 P4 P5 P19 P20 P22 P23,,"HOLD: confirm exact family, package and electrical limits",TILE
+SN74ALS05AN,14,P24,P7,P1 P3 P5 P19 P21 P23,P2 P4 P6 P18 P20 P22,Static first. Verify actual device and loads,BENCH
+SN74LS93N,14,P5,P20,P1 P2 P3 P24,,Non-corner supply. Isolate NC and use clean clock,BENCH
+SN74S124N,16,P23 P24,P8 P17,P1 P2 P3 P6 P19 P22,,"HOLD: FC/RNG divider card, local CX 10/22 nF and extra 100 nF on 15-8. No CX probe or remote wires",BENCH
+SN74141N,16,P5,P20,P3 P4 P6 P7,P1 P2 P8 P17 P18 P19 P21 P22 P23 P24,5 V only. 10 x 3k3 dummy loads. No HV or tube,BENCH
+CD74HCT154E,24,P24,P12,P18 P19 P20 P21 P22 P23,,600 mil raised socket,BENCH
+SN74LS169BN,16,P24,P8,P1 P2 P3 P4 P5 P6 P7 P17 P18,,Static first. Verify actual device and loads,BENCH
+TC74HC173AP,16,P24,P8,P1 P2 P7 P17 P18 P19 P20 P21 P22 P23,,Static first. Verify actual device and loads,BENCH
+SN74S181NC,24,P24,P12,P1 P2 P3 P4 P5 P6 P7 P8 P18 P19 P20 P21 P22 P23,P14,"HOLD: confirm NC marking, 600 mil raised socket, lead drop, hot and startup tests",BENCH
+SN74S182N,16,P24,P8,P1 P2 P3 P4 P5 P6 P21 P22 P23,,Static first. Verify actual device and loads,BENCH
+SN74HC193N,16,P24,P8,P1 P4 P5 P17 P18 P19 P22 P23,,Static first. Verify actual device and loads,BENCH
+SN74ALS218,20,P24,P10,P1 P2 P3 P4 P5 P7 P8 P9,,HOLD: missing maximum ICC and write fixture. 330 ohms on 8 lines,BENCH
+SN74LS221N,16,P24,P8,P1 P2 P3 P17 P18 P19,,"HOLD: local C7-6 and C15-14 1 nF, R7 20k and R15 7k5 to supply. No CX probe",BENCH
+SN74HC245N,20,P24,P10,P1 P23,,HOLD: interlocked bidirectional fixture 680 ohms on 16 lines,BENCH
+SN74284N,16,P24,P8,P1 P2 P3 P4 P5 P6 P7 P21 P22 P23,P17 P18 P19 P20,Single DUT only. No common positive rail for pair,BENCH
+SN74285N,16,P24,P8,P1 P2 P3 P4 P5 P6 P7 P21 P22 P23,P17 P18 P19 P20,Single DUT only. No common positive rail for pair,BENCH
+SN74LS299N,20,P24,P10,P1 P2 P3 P9 P15 P16 P22 P23,,HOLD: interlocked bidirectional fixture 330 ohms on 8 lines,BENCH
+SN74ALS521N,20,P24,P10,P1 P2 P3 P4 P5 P6 P7 P8 P9 P15 P16 P17 P18 P19 P20 P21 P22,,Static first. Verify actual device and loads,BENCH
+74F582,24,P24,P12,P1 P2 P3 P4 P5 P18 P19 P20 P21 P22,P10,HOLD: verify exact suffix and 300 mil body,BENCH
+CD74HC670E,16,P24,P8,P1 P2 P3 P4 P5 P19 P20 P21 P22 P23,,Static first. Verify actual device and loads,BENCH
+SN74ALS760N,20,P24,P10,P1 P2 P4 P6 P8 P15 P17 P19 P21 P23,P3 P5 P7 P9 P16 P18 P20 P22,Static first. Verify actual device and loads,BENCH
