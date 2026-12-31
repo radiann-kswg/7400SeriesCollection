@@ -171,6 +171,32 @@ class PreflightTests(unittest.TestCase):
             driven = dict(zip(r["input_pins"].split(), r["drive"]))
             if any(driven[i] != "-" for i in "4 5 6 7 13 14 15 16".split()):
                 self.assertTrue(all(driven[i]=="1" for i in ("1","2","3","19")))
+    def test_comparison_options(self):
+        r = list(vectors("74F582"))
+        self.assertEqual(len(r), 406)
+        self.assertEqual(r[0]["output_pins"], "13 14 16 17")
+        self.assertEqual(r[-1]["expect"], "1001")  # 15 -> units 5, F2 F3 F1 F0
+        for row in r[:400]:
+            p = {int(i):int(v) for i,v in zip(row["input_pins"].split(),row["drive"])}
+            a = sum(p[k]<<i for i,k in enumerate((19,20,21,4)))
+            b = sum(p[k]<<i for i,k in enumerate((18,22,1,3)))
+            f = (a-b-1+p[5] if p[2] else a+b+p[5]) % 10
+            self.assertEqual(row["expect"], "".join(str(f>>i&1) for i in (2,3,1,0)))
+        cells = {}
+        for row in vectors("SN74ALS218"):
+            p = dict(zip(map(int,row["input_pins"].split()),row["drive"]))
+            word = row["drive"][-8:]
+            addr = row["drive"][:5]
+            if p[7]=="1":
+                self.assertEqual(word, "--------")
+            if p[8]==p[9]=="0":
+                if p[7]=="0":
+                    self.assertNotIn("-", word)
+                    cells[addr] = word
+                else:
+                    self.assertEqual(row["expect"], cells[addr])
+        self.assertEqual(len(cells), 32)
+
     def test_capture(self):
         rows = list(vectors("SN74284N"))
         self.assertEqual(len(rows), 256)

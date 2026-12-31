@@ -136,6 +136,26 @@ def cases(part):
                     yield sample(q, mode, **args)
         yield sample(0, clear=0)
         yield sample(0, enable=3, clear=0)
+    elif part == "SN74ALS218":
+        # 予備仕様の観察列。選択終了での書込み成立は保証されない。
+        free = {f"DQ{i}":"-" for i in range(8)}
+        for pattern in (0x55, 0xAA, 0, 255):
+            words = [pattern if pattern in (0x55,0xAA) else pattern^a for a in range(32)]
+            for a, word in enumerate(words):
+                for rw, inhibit, drive in [(1,1,0), (0,1,0), (0,1,1), (0,0,1),
+                                           (0,1,1), (0,1,0), (1,1,0)]:
+                    controls = dict(A=a, RW=rw, nS1=inhibit, nS2=inhibit)
+                    controls.update(dict(DQ=word) if drive else free)
+                    yield controls, dict(DQ=word if drive else 255)
+            for a, word in enumerate(words):
+                for s1, s2 in [(1,1), (0,1), (0,0), (1,0), (1,1)]:
+                    yield dict(A=a, RW=1, nS1=s1, nS2=s2, **free), dict(DQ=255 if s1 or s2 else word)
+    elif part == "74F582":
+        for sub, c, a, b in combinations(range(2), range(2), range(10), range(10)):
+            units = (a-b-1+c if sub else a+b+c) % 10
+            yield dict(SUB=sub, CBI=c, A=a, B=b), dict(F=units)
+        for a in range(10,16):
+            yield dict(SUB=0, CBI=0, A=a, B=0), dict(F=a-10)
     elif part == "SN74ALS05AN":
         for a in range(64):
             yield dict(A=a), dict(Y=a ^ 63)
@@ -186,6 +206,9 @@ def vectors(part):
     pins = SPECS[part]["pins"]
     inputs = [k for k, p in pins.items() if p["dir"] in ("input", "bidirectional") and not p["name"].startswith(("FC","RNG"))]
     outputs = [k for k, p in pins.items() if p["dir"] in ("output", "open_collector", "tri_state", "bidirectional")]
+    if part == "74F582":
+        # 採点は一の位だけ。桁信号と一致は電圧を別記する。
+        outputs = [k for k in outputs if pins[k]["name"].startswith("F")]
     for i, (signals, expected) in enumerate(cases(part), 1):
         yield dict(device=part, case=str(i), input_pins=" ".join(inputs),
                    drive="".join(level(signals, pins[k]["name"]) for k in inputs),

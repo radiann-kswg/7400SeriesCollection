@@ -1556,5 +1556,215 @@
       }
     },
     "candidate_for": "74x299"
+  },
+  "SN74ALS218": {
+    "source": {
+      "manufacturer": "TI",
+      "device": "SN74ALS218",
+      "package": "N-20 pin drawing, 300 mil socket candidate, production code not verified",
+      "doc": "1983 TI ALS AL Logic Circuits Data Book, SN74ALS218 April 1982 (advance information)",
+      "url": "https://ftpmirror.your.org/pub/misc/bitsavers/components/ti/_dataBooks/1983_TI_ALS_AL_Logic_Circuits_Data_Book.pdf#page=174",
+      "pages": "2-152 to 2-155 (PDF 174-177)",
+      "checked": "2026-12-31",
+      "confidence": 90,
+      "method": "DIP 端子図を画像で確認し機能と静特性を照合。信頼度は端子と方向のみ。現物外形・動作は別確認。"
+    },
+    "icc_max_test_mA": null,
+    "pins": {
+      "1": {
+        "name": "A0",
+        "dir": "input"
+      },
+      "2": {
+        "name": "A1",
+        "dir": "input"
+      },
+      "3": {
+        "name": "A2",
+        "dir": "input"
+      },
+      "4": {
+        "name": "A3",
+        "dir": "input"
+      },
+      "5": {
+        "name": "A4",
+        "dir": "input"
+      },
+      "6": {
+        "name": "NC6",
+        "dir": "nc"
+      },
+      "7": {
+        "name": "RW",
+        "dir": "input"
+      },
+      "8": {
+        "name": "nS1",
+        "dir": "input"
+      },
+      "9": {
+        "name": "nS2",
+        "dir": "input"
+      },
+      "10": {
+        "name": "GND",
+        "dir": "ground"
+      },
+      "11": {
+        "name": "NC11",
+        "dir": "nc"
+      },
+      "12": {
+        "name": "DQ0",
+        "dir": "bidirectional"
+      },
+      "13": {
+        "name": "DQ1",
+        "dir": "bidirectional"
+      },
+      "14": {
+        "name": "DQ2",
+        "dir": "bidirectional"
+      },
+      "15": {
+        "name": "DQ3",
+        "dir": "bidirectional"
+      },
+      "16": {
+        "name": "DQ4",
+        "dir": "bidirectional"
+      },
+      "17": {
+        "name": "DQ5",
+        "dir": "bidirectional"
+      },
+      "18": {
+        "name": "DQ6",
+        "dir": "bidirectional"
+      },
+      "19": {
+        "name": "DQ7",
+        "dir": "bidirectional"
+      },
+      "20": {
+        "name": "VCC",
+        "dir": "power"
+      }
+    },
+    "candidate_for": "74x218"
+  },
+  "74F582": {
+    "source": {
+      "manufacturer": "National Semiconductor",
+      "device": "74F582",
+      "package": "DIP-24 slim 300 mil, ordering suffix not verified",
+      "doc": "1988 FAST Advanced Schottky Databook, 54F/74F582",
+      "url": "https://archive.org/download/NationalSemiconductor1988FASTAdvancedSchottkyDatabook/National%20Semiconductor%201988%20FAST%20Advanced%20Schottky%20Databook.pdf#page=552",
+      "pages": "4-493 to 4-496 (PDF 552-555)",
+      "checked": "2026-12-31",
+      "confidence": 90,
+      "method": "DIP 端子図を画像で確認し機能と静特性を照合。信頼度は端子と方向のみ。現物外形・動作は別確認。"
+    },
+    "icc_max_test_mA": 80,
+    "pins": {
+      "1": {
+        "name": "B2",
+        "dir": "input"
+      },
+      "2": {
+        "name": "SUB",
+        "dir": "input"
+      },
+      "3": {
+        "name": "B3",
+        "dir": "input"
+      },
+      "4": {
+        "name": "A3",
+        "dir": "input"
+      },
+      "5": {
+        "name": "CBI",
+        "dir": "input"
+      },
+      "6": {
+        "name": "nG",
+        "dir": "output"
+      },
+      "7": {
+        "name": "nP",
+        "dir": "output"
+      },
+      "8": {
+        "name": "CBO",
+        "dir": "output"
+      },
+      "9": {
+        "name": "NC9",
+        "dir": "nc"
+      },
+      "10": {
+        "name": "EQ",
+        "dir": "open_collector"
+      },
+      "11": {
+        "name": "NC11",
+        "dir": "nc"
+      },
+      "12": {
+        "name": "GND",
+        "dir": "ground"
+      },
+      "13": {
+        "name": "F2",
+        "dir": "output"
+      },
+      "14": {
+        "name": "F3",
+        "dir": "output"
+      },
+      "15": {
+        "name": "NC15",
+        "dir": "nc"
+      },
+      "16": {
+        "name": "F1",
+        "dir": "output"
+      },
+      "17": {
+        "name": "F0",
+        "dir": "output"
+      },
+      "18": {
+        "name": "B0",
+        "dir": "input"
+      },
+      "19": {
+        "name": "A0",
+        "dir": "input"
+      },
+      "20": {
+        "name": "A1",
+        "dir": "input"
+      },
+      "21": {
+        "name": "A2",
+        "dir": "input"
+      },
+      "22": {
+        "name": "B1",
+        "dir": "input"
+      },
+      "23": {
+        "name": "NC23",
+        "dir": "nc"
+      },
+      "24": {
+        "name": "VCC",
+        "dir": "power"
+      }
+    },
+    "candidate_for": "74x582"
   }
 }

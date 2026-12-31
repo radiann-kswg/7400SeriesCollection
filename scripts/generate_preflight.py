@@ -26,6 +26,7 @@ PARTS = {
     "14": ("Connector_Generic:Conn_02x07_Counter_Clockwise", "Package_DIP:DIP-14_W7.62mm_Socket"),
     "20": ("Connector_Generic:Conn_02x10_Counter_Clockwise", "Package_DIP:DIP-20_W7.62mm_Socket"),
     "16": ("Connector_Generic:Conn_02x08_Counter_Clockwise", "Package_DIP:DIP-16_W7.62mm_Socket"),
+    "24S": ("Connector_Generic:Conn_02x12_Counter_Clockwise", "Package_DIP:DIP-24_W7.62mm_Socket"),
     "24": ("Connector_Generic:Conn_02x12_Counter_Clockwise", "Package_DIP:DIP-24_W15.24mm_Socket"),
 }
 
@@ -37,7 +38,7 @@ def design(part):
     vco = part == "SN74S124N"
     decimal = part == "SN74141N"
     mono = part == "SN74LS221N"
-    bus = part in ("SN74HC245N", "SN74LS299N")
+    bus = any(pin["dir"] == "bidirectional" for pin in pins.values())
     assert {pin["name"] for pin in pins.values() if pin["dir"] in ("power", "ground")} == (
         {"VCC", "GND", "OSCVCC", "OSCGND"} if vco else {"VCC", "GND"})
     socket = [pin["name"] if pin["dir"] not in ("power","ground")
@@ -47,7 +48,8 @@ def design(part):
     assert len({pin["name"] for pin in pins.values()}) == n
     h = max(104, 32 + 9 * (n // 2))
     tristate = any(pin["dir"] == "tri_state" for pin in pins.values())
-    gap = 7.62 if n == 24 else 3.81
+    socket_kind = "24S" if part == "74F582" else str(n)
+    gap = 7.62 if socket_kind == "24" else 3.81
     cy = h / 2 + 7
     top = cy - (n/2 - 1) * 1.27
     parts, traces, legend = {}, [], []
@@ -76,7 +78,7 @@ def design(part):
     trace("VM", (90, 8), (99, 8), width=1.2)
     if not center_feed:
         trace("VCC", (c1x, c1y), (70+gap, top), width=0.8)
-    add("U1", str(n), part, " ".join(socket),
+    add("U1", socket_kind, part, " ".join(socket),
         70-gap, top, 0, 165, 109)
     legend.extend([(part, 24, 8, 1.65), ("BENCH  /  R1", 24, 12, 1.05),
                    ("-    +", 50.46, 15, 1.2), ("F1  T0.5A", 66.54, 15, 1),
@@ -84,7 +86,8 @@ def design(part):
                    ("C2", 114, 14, 1), ("GND", 124, 14, 1),
                    ("U1   PIN 1", 69-gap, top-10, 1.12),
                    ("C1", 52 if center_feed else 74+gap, c1y, 1), ("BUS J = EXT   NO LINK" if bus else "SW ON = L    OPEN = H", 30, h-5, 1.1),
-                   ("OE OFF BEFORE DRIVE" if bus else "Q   SCOPE" if mono else "5V ONLY   NO HV" if decimal else "Y1 Y2   SCOPE" if vco else
+                   ("S1 S2 HIGH TO ISOLATE" if part == "SN74ALS218" else
+                    "OE OFF BEFORE DRIVE" if bus else "Q   SCOPE" if mono else "5V ONLY   NO HV" if decimal else "Y1 Y2   SCOPE" if vco else
                     "Z = VCC/2" if tristate else "LED ON = L", 110, h-5, 1.1), ("4.75-5.25V AT U1", 70, h-5, 1.05)])
     for k in range(1, n+1):
         pin = pins[str(k)]
@@ -206,7 +209,7 @@ def schematic(part, parts, path):
             if 'property "Reference"' in line or 'property "Value"' in line:
                 sign = -1 if '"Reference"' in line else 1
                 dx, dy = (0, sign*4.5)
-                if kind.isdigit():
+                if ref == "U1":
                     dx, dy = 0, sign*21
                 if kind in ("r", "cap", "bulk", "fuse"):
                     dx, dy = 6, sign*1.5
@@ -233,7 +236,7 @@ def schematic(part, parts, path):
     if part == "SN74141N":
         indicator = "5 V pull-ups only. No high voltage or tubes. Measure sink and release."
     manual = "MANUAL     Fit J(k+10). Close SWk for L, open for H.   |   EXTERNAL     Remove link first. Use pin 1 and GND."
-    if part in ("SN74HC245N", "SN74LS299N"):
+    if any(pin["dir"] == "bidirectional" for pin in SPECS[part]["pins"].values()):
         manual = "EXT headers: no links. Pin 1 via resistor, pin 2 GND. Release fixture outputs before enabling DUT."
         indicator = "Use interlocked fixture. TP is sense only. No hot plugging."
     for text, x, y, sz in [
@@ -378,7 +381,7 @@ def generate(part, root):
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["Reference", "Value", "Footprint", "Assembly"])
         for ref, (kind, value, *_) in parts.items():
-            method = "socket only" if kind.isdigit() else ("probe post" if kind == "tp" else "hand")
+            method = "socket only" if ref == "U1" else ("probe post" if kind == "tp" else "hand")
             writer.writerow([ref, value, PARTS[kind][1], method])
     print(part, len(parts), "schematic components", flush=True)
 

@@ -61,6 +61,12 @@ def audit(base, part, spec):
         check("R7", "RC2", "VCC", value="20k 1%")
         check("R15", "RC1", "VCC", value="7k5 1%")
     check("U1", *socket, value=part)
+    width = "15.24" if len(pins)==24 and part!="74F582" else "7.62"
+    fp = components["U1"]
+    span = fp.FindPadByNumber("1").GetPosition() - fp.FindPadByNumber(str(len(pins))).GetPosition()
+    if (str(fp.GetFPID().GetLibItemName()) != f"DIP-{len(pins)}_W{width}mm_Socket"
+            or abs(span.EuclideanNorm()/1e6 - float(width)) > 0.001):
+        raise ValueError((part, "socket", str(fp.GetFPID().GetLibItemName()), span.EuclideanNorm()/1e6))
     labels = {t.GetText() for t in board.GetDrawings()
               if isinstance(t, pcb.PCB_TEXT) and t.GetLayer() == pcb.F_SilkS}
     for key, pin in pins.items():
