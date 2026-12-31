@@ -61,6 +61,8 @@ CPU での採用は未決。**電源・保護の審査前。全板とも発注�
 
 ## SN74ALS218　32 語 × 8 bit の比較候補
 
+[TI ALS/AL 1983 版 p.2-154（PDF 176）](https://ftpmirror.your.org/pub/misc/bitsavers/components/ti/_dataBooks/1983_TI_ALS_AL_Logic_Circuits_Data_Book.pdf#page=176) の SN74 欄は **ICC 標準 46 mA、最大欄は空白**。ICC 行の条件は VCC=5.5 V、標準値の共通脚注は 5 V・25 ℃。条件の表記差を残し、どちらでも 46 mA を上限にしない。5 V × 46 mA = 230 mW は目安。隣の IO（短絡時）の数値を電源電流に使わない。BENCH の上限は 5.25 V のまま。JP1 には周辺電流も流れるので、単純に比較しない。
+
 [TI 1983 ALS AL Logic Circuits Data Book pp.2-152〜155](https://ftpmirror.your.org/pub/misc/bitsavers/components/ti/_dataBooks/1983_TI_ALS_AL_Logic_Circuits_Data_Book.pdf#page=174) の J/N 端子図のうち N を想定した観察用。1982 年 4 月の予備仕様で、量産品の注文型番、ICC 最大値、書込終了条件の保証は未確認。2026-12-31 に端子、機能と電気表を画像照合（90%、予備仕様の読み取りのみ）。**生産版の照合まで試験保留。既存データを保持する必要がある場合は書込み禁止。** 217 は別配列。NC は 6、11。
 
 - 外部治具が必要。バスは J22〜29、TP12〜19。各線の 10 kΩ と直列 330 Ω は 299 と同じ。DQ の L で 0.2 mA を仮定すると外部 0.2 V から約 0.45 V 以下。IOL 24 mA、IOH −2.6 mA。故障時の競合を許す定格ではない。駆動開始前後に 330 Ω 両端の電圧と電流制限を確認する。

@@ -12,6 +12,8 @@
       "method": "端子図と論理図・機能表または接続例、静特性を画像で照合。信頼度は端子と方向のみ。現物外形・動作は対象外。"
     },
     "icc_max_test_mA": 220,
+    "icc_typ_mA": 120,
+    "icc_note": "TI SDLS136 p.8 Note 3, outputs open. Two prescribed input sets only. MAX at recommended VCC max. TYP at 5 V, 25 C.",
     "pins": {
       "1": {
         "name": "B0",
@@ -1570,6 +1572,8 @@
       "method": "DIP 端子図を画像で確認し機能と静特性を照合。信頼度は端子と方向のみ。現物外形・動作は別確認。"
     },
     "icc_max_test_mA": null,
+    "icc_typ_mA": 46,
+    "icc_note": "TI 1983 ALS/AL p.2-154 (PDF 176), preliminary. ICC row VCC=5.5 V; TYP footnote VCC=5 V, TA=25 C. No MAX. Do not apply 5.5 V on BENCH.",
     "pins": {
       "1": {
         "name": "A0",

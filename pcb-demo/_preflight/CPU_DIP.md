@@ -2,7 +2,7 @@
 
 [試験基板](README.md)・[対象の読み方と別治具](CPU_SCOPE.md)・[高度 IC の要件](PLAN.md)
 
-設計元は `7400SeriesProcessor 2f987a9f`、`7400SeriesDecimalistProcessor 0286746d`、`BiQuinaryDecimalistStructure 47e6ab4d`。`python scripts/preflight_coverage.py --check` で照合する。生成元の設計判断を確認した後で `--write` を使う。
+設計元は `7400SeriesProcessor 8cd09954`、`7400SeriesDecimalistProcessor 0286746d`、`BiQuinaryDecimalistStructure 47e6ab4d`。`python scripts/preflight_coverage.py --check` で照合する。生成元の設計判断を確認した後で `--write` を使う。
 
 - 調査対象 **82 番号**の内訳は専用基板あり 20、既存タイルのみ 47、いずれもなし 15。機種をまたぐ同じ番号は一度だけ数える。比較・非 DIP・未確定も含む。個体の合否や、使用可能な実型番数を示す集計ではない。
 - **8** は 7400sCCP8 のカード 33 番号に加えて未実装の役割・表示案を記載。**16** は 7400sCCP16 の継承・換装・比較 53 番号。**X** は X5Y2DP の out と基底 5 カードで 13 番号、ほかに表示候補がある。括弧内はカード名。周辺案は採用の有無を表さない。
