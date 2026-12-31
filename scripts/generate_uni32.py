@@ -14,13 +14,14 @@ import kicad_sch_gen as sg
 NAME = "UNI32"
 BASE = Path(__file__).resolve().parents[1] / "pcb-demo/_uni"
 LIB = dict(bank.LIB)
-LIB["io"] = ("Interface_Expansion:TCA9535PWR", "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm")
+LIB["io"] = ("BenchPower:PCA9535CPW", "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm")
 for n in [3, 8, 12, 16]:
     LIB[f"socket{n}"] = (f"Connector_Generic:Conn_01x{n:02}",
                          f"Connector_PinSocket_2.54mm:PinSocket_1x{n:02}_P2.54mm_Vertical")
 LIB["bank"] = ("Connector_Generic:Conn_02x16_Odd_Even",
                "Connector_PinHeader_2.54mm:PinHeader_2x16_P2.54mm_Vertical")
 import uni32_protection as protection
+LIB["steer"]=("Device:D_Schottky","Diode_SMD:D_SOD-323")
 protection.register(LIB)
 W, H = 120, protection.HEIGHT
 
@@ -58,7 +59,9 @@ class Design:
             r,code=protection.R[val.split()[0]]
             mpn="0603WAF"+r+"T5E"
         elif kind == "io":
-            mpn, code = "TCA9535PWR", "C130204"
+            mpn, code = "PCA9535CPW,118", "C2652292"
+        elif kind=="steer":
+            mpn,code="BAS70WS","C77312"
         elif val == "220k 1%":
             mpn, code = "0603WAF2203T5E", "C22961"
         elif kind.startswith("socket") or kind == "bank":
@@ -80,7 +83,7 @@ class Design:
         put("J2","socket16","5691 LONG",
             "RST V33 V33 GND A0 A1 A2 A3 A4 A5 SCK MOSI MISO RX TX TXD0", 6.35,5,90)
         put("J3","socket12","5691 SHORT",
-            "BAT FEN USB D13 D12 D11 D10 nFAULT RGB ARM SCL SDA", 16.51,25.32,90)
+            "BAT FEN USB D13 D12 D11 D10 nFAULT RGB BEAT SCL SDA", 16.51,25.32,90)
         # The reference orientation is viewed from the display side.
         tag("USB",5,29)
         tag("RST",6.35,1.8)
@@ -149,7 +152,7 @@ class Design:
         channels = [start + (i^7) for i in range(16)]
         io = [f"S{p}" for p in channels]
         addr = "V33" if side else "GND"
-        put(f"U{3+side}","io","TCA9535PWR",
+        put(f"U{3+side}","io","PCA9535CPW",
             " ".join([f"IRQ{side}","GND","GND",*io[:8],"GND",*io[8:],addr,"SCL","SDA","V33"]),17,70,-90)
         put(f"C{4+side}","cap","100n","V33 GND",23,74.5)
         put(f"R{7+side}","r","10k 1%",f"IRQ{side} V33",23.5,65.5)
@@ -159,25 +162,27 @@ class Design:
             y = 50.95+2.54*i
             sign = -1 if i<8 else 1
             yy = y+sign*4.73
-            put(f"R{100+p}","r","330 1%",f"S{p} P{p}",30,yy)
-            put(f"R{200+p}","r","20k 1%",f"VIC H{p}",38,y)
-            line(f"P{p}",(30.825,yy),(31.5,yy),(34.96,y+sign*1.27),
+            put(f"R{100+p}","r","330 1%",f"S{p} P{p}",25.6,yy)
+            put(f"R{200+p}","r","20k 1%",f"HP{p} H{p}",38,y)
+            put(f"D{32+p}","steer","BAS70WS",f"HP{p} VIC",34.5,y,180)
+            line(f"P{p}",(26.425,yy),(27.05,yy),(30.51,y+sign*1.27),
                  (42.73,y+sign*1.27),(44,y))
             line(f"H{p}",(38.825,y),(41.46,y))
-            line("VIC",(37.175,y),(36,y),w=.4)
-            self.vias.append(("VIC",xy(36,y)))
+            line(f"HP{p}",(37.175,y),(35.55,y),w=.35)
+            line("VIC",(33.45,y),(31.65,y),w=.35)
+            self.vias.append(("VIC",xy(31.65,y)))
             if i:
-                line("VIC",(36,y-2.54),(36,y),w=.65,back=True)
+                line("VIC",(31.65,y-2.54),(31.65,y),w=.65,back=True)
             line(f"P{p}",(44,y),(60 if side else 52.38,y),w=.5)
             # TSSOP fan-out. Ports 0/1 are in opposing directions.
             x = 17 + (1.625 if i<8 else .975) - .65*(7-i if i<8 else i-8)
-            line(f"S{p}",(x,70+sign*2.8625),(x,yy-sign*.75),(x+.75,yy),(29.175,yy))
+            line(f"S{p}",(x,70+sign*2.8625),(x,yy-sign*.75),(x+.75,yy),(24.775,yy))
             self.tag(str(p),*xy(48,y))
         for x,name in [(41.46,"H"),(44,"P")]:
             self.tag(name,*xy(x,47.6))
             self.tag(name,*xy(x,92.4))
         self.tag(f"0x2{side}",*xy(8,70))
-        self.tag("330",*xy(30,70))
+        self.tag("330",*xy(25.6,70))
         self.tag("20k",*xy(38,46))
 
         line(f"IRQ{side}",(20.575,67.1375),(21.5,67.1375),(22.675,65.9625),(22.675,65.5))
@@ -198,7 +203,6 @@ class Design:
         def via(n,x,y):
             self.vias.append((n,(x,y)))
         a("EN",(80,18.54),(81.635,18.54),(84.175,16),(84.175,11.425),(85.7,9.9))
-        a("ARM",(39.37,25.32),(39.37,21),(43.37,17),(70.675,17))
         a("VIC",(95.45,6.5),(95.45,4.5),(99.5,4.5),(101.525,6.525),(101.525,10),
           (101.525,19.35),(102.175,20),(102.175,21.5),(106,25.325),(106,38),(104,40),(51.11,40),width=1.10)
         a("VIC",(74,40),(74,41),width=.65)
@@ -206,7 +210,8 @@ class Design:
         a("VIC",(72.225,48),(72.225,40),width=.45)
         for x in (36,84):
             via("VIC",x,40)
-            b("VIC",(x,40),(x,50.95),w=.65)
+            xx=31.65 if x==36 else 88.35
+            b("VIC",(x,40),(x,44),(xx,48.35),(xx,50.95),w=.65)
         a("VIC",(36,40),(48.225,40),width=.5)
         # D9 sees the open-drain fault only. Three logic lines run along the back.
         a("nFAULT",(94,14.5),(96.825,17.325),(96.825,19),(98.62,20.795),(98.62,31))
@@ -313,7 +318,7 @@ class Design:
             body.extend([sg._wire(x,y,x,y+3.81),sg._net_label(net,x,y+3.81)])
         for label,y in [("UNI32   /   ESP32-S3 TFT     +     5V DUT ONLY   /   OPEN KEY BEFORE SETUP",18),
                         ("P1 AT TOP LEFT   /   AUTOMATIC RAILS   /   LOCKED   /   NO FREE POWER PATCH",284),
-                        ("SINK ONLY   /   330R TO PORT   /   FIT H-P LINK ONLY FOR 20k PULL-UP TO VIC",410)]:
+                        ("SINK ONLY   /   330R TO PORT   /   FIT H-P LINK ONLY FOR 20k PULL-UP VIA DIODE",410)]:
             body.append(sg._sch_text(label,38,y,2.5))
         used={}
         for _,_,ns,_,_ in self.parts.values():
@@ -327,6 +332,9 @@ class Design:
             elif ref in self.added:
                 j=self.added.index(ref)
                 gx,gy=40+70*(j%12),164+(j//12)*23
+            elif kind=="steer":
+                j=int(ref[1:])-33
+                gx,gy=34+54*(j%16),630+25*(j//16)
             elif ref.startswith("D") or ref[0]=="C" and int(ref[1:])>=100:
                 j=int(ref[1:])-(1 if ref.startswith("D") else 101)
                 gx=34+54*(j%16)
@@ -363,7 +371,7 @@ class Design:
                         py+=2.54
                     body.append(sg._net_label(net,px,py,180 if pin["x"]>0 else 0))
         path.write_text(f'(kicad_sch (version 20231120) (generator "uni32") (uuid "{sheet}") (paper "User" 2130 1520)\n'
-                        '(title_block (title "UNI32   /   R4   /   HOLD") (rev "4"))\n'
+                        '(title_block (title "UNI32   /   R5   /   HOLD") (rev "5"))\n'
                         '(lib_symbols\n'+"\n".join(symbols.values())+')\n'+"".join(body)+
                         '(sheet_instances (path "/" (page "1"))))\n',encoding="utf8",newline="\n")
 

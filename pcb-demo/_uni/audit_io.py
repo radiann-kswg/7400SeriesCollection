@@ -21,7 +21,10 @@ for n in range(1,33):
     sig="P"+str(n)
     pin("R"+str(100+n),1,f"S{n}")
     pin("R"+str(100+n),2,sig)
-    pin("R"+str(200+n),1,"VIC")
+    pin("R"+str(200+n),1,f"HP{n}")
+    pin(f"D{32+n}",1,f"HP{n}")  # cathode faces individual pull-up
+    pin(f"D{32+n}",2,"VIC")
+    assert fps[f"D{32+n}"].GetFieldText("LCSC Part #")=="C77312"
     pin("R"+str(200+n),2,f"H{n}")
     pin(f"J{11+bank}",off*2+1,f"H{n}")
     a=pin(f"J{11+bank}",off*2+2,sig)
@@ -68,7 +71,11 @@ for ref,nets in {"J1":"CC1 VIN GND CC2 VIN GND GND","F1":"VIN VF","R40":"CC1 GND
                  "R58":"RGB LDIN","R59":"LDIN GND","R60":"DATA LED0",
                  "Q2":"AG0 VP AS0","Q3":"V33 GND AG0","Q4":"AG1 VIC AS1","Q5":"V33 GND AG1",
                  "R52":"AS0 A4","R53":"A4 GND","R55":"AS1 A5","R56":"A5 GND",
-                 "J7":"RGB GND V33 nFAULT","TP1":"VIC","TP2":"GND"}.items():
+                 "J7":"RGB GND V33 nFAULT","TP1":"VIC","TP2":"GND",
+                 "U12":"GND BEAT D13 GND ARM CT RT V33","R64":"BEAT GND","R65":"V33 RT",
+                 "C18":"V33 GND","C19":"RT CT","C20":"VF GND",
+                 "U13":"UV GND VIN_LO VIN_HI VF UV","R70":"VF VIN_LO","R71":"VIN_LO TAP0",
+                 "R72":"TAP0 GND","R73":"VF VIN_HI","R74":"VIN_HI TAP1","R75":"TAP1 GND"}.items():
     for j,sig in enumerate(nets.split(),1):
         if sig!="-":
             pin(ref,j,sig)
@@ -78,7 +85,7 @@ assert fps["R91"].GetFieldText("MPN")=="0603WAF2203T5E"
 assert fps["R91"].GetFieldText("LCSC Part #")=="C22961"
 assert [(k,p.GetNumber()) for k,f in fps.items() if k.startswith("J")
         for p in f.Pads() if p.GetNetname()=="/VIC"]==[]
-for i,k in enumerate("nFAULT RGB ARM SCL SDA".split(),8):
+for i,k in enumerate("nFAULT RGB BEAT SCL SDA".split(),8):
     pin("J3",i,k)
 for i,k in enumerate(["V33","V33","GND"],2):
     pin("J2",i,k)
@@ -122,7 +129,11 @@ for signal,expected in {
         expected_part="C15850" if ref in ("C1","C9","C17") else "C14663"
         assert fps[ref].GetFieldText("LCSC Part #")==expected_part
 # PG_OK must never include the gate of a contact MOSFET, even contact 5.
-for signal,ends in {"PG_OK": {"U5.3","Q6.1","R61.2","R62.1"},
+for signal,ends in {"ARM":{"U12.5","R1.1"}, "BEAT":{"U12.2","R64.1","J3.10"},
+                    "CT":{"U12.6","C19.2"}, "RT":{"U12.7","C19.1","R65.2"},
+                    "UV":{"U5.1","U13.1","U13.6","R43.2","R44.1"},
+                    "D13":{"J3.4","U12.3","R63.1","U8.3","U9.3","U10.3","U11.3"},
+                    "PG_OK": {"U5.3","Q6.1","R61.2","R62.1"},
                     "DRIVE": {"Q6.3","R1.2"}, "REQ": {"Q6.2","J4.1"},
                     "PGTH": {"U5.4","R49.2","R50.1"}}.items():
     found={ref+"."+p.GetNumber() for ref,fp in fps.items() for p in fp.Pads()

@@ -30,6 +30,20 @@ def summarize(raw):
             assert abs(v-expected)<.005
         print("parasitic VIC",cols["v(leak)"][-1])
         assert cols["v(leak)"][-1]>1.1
+        for k in ("v(qhigh)","v(qlow)","v(qclr)"):
+            assert max(span(k,0,.95))<.1
+            assert min(span(k,1.1,13.9))>3
+            print(k,"last H ms",max(t*1000 for t,v in zip(cols["time"],cols[k]) if v>3))
+        for k in ("v(qhigh)","v(qlow)","v(enable)"):
+            assert min(span(k,1.1,32.9))>1.1
+            assert max(span(k,33.2,500))<.66
+        assert max(span("v(qclr)",14.1,17.9))<.1
+        assert min(span("v(qclr)",18.1,39.9))>3  # hazardous re-trigger on reset release
+        assert max(span("v(qclr)",40.2,500))<.1
+        for t,expected in ((50,.043),(150,.0032),(500,.0032)):
+            v=span("v(residual)",t-.05,t)[-1]
+            print("32 reverse paths, mV at",t,"ms",v*1000)
+            assert abs(v-expected)<.0006
         assert max(span("v(new)",149.9,150))<.00001
         return
     for title,a,b in [("ramp",0,.8),("edge",.99,1.2),("reverse",8.99,9.2)]:

@@ -26,14 +26,14 @@ class TestUNI32(unittest.TestCase):
         cpl = rows("UNI32/cpl.csv")
         self.assertEqual(set(refs), {r["Designator"] for r in cpl})
         self.assertEqual(len(refs),len(cpl))
-        self.assertEqual(len(cpl),615)
+        self.assertEqual(len(cpl),660)
         for i in range(1,33):
             self.assertEqual(refs[f"R{100+i}"], "0603WAF3300T5E")
             self.assertEqual(refs[f"R{200+i}"], "0603WAF2002T5E")
         self.assertEqual(len(rows("UNI32/hand.csv")),10)
         self.assertEqual(refs["R91"],"0603WAF2203T5E")
         self.assertEqual(refs["U3"],refs["U4"])
-        self.assertEqual(refs["U3"],"TCA9535PWR")
+        self.assertEqual(refs["U3"],"PCA9535CPW,118")
         for r in cpl:
             self.assertEqual(r["Layer"],"Top")
 
@@ -57,9 +57,15 @@ class TestUNI32(unittest.TestCase):
         self.assertEqual(len(parts),sum(len(r["Designator"].split(",")) for r in bom))
         self.assertEqual(int(rows("assembly.csv")[0]["Qty per unit"]),len(parts))
         self.assertEqual([parts["D"+str(i)] for i in range(1,33)],["C52917434"]*32)
+        self.assertEqual([parts[f"D{i}"] for i in range(33,65)],["C77312"]*32)
         for ref,code in {"U5":"C2864845","Q6":"C20917","R48":"C4184","R49":"C667034",
                          "R50":"C667034","R61":"C25804","R62":"C4216","R4":"C21190",
-                         "R45":"C327457","R46":"C667034","R47":"C22808","C1":"C15850",
+                         "U12":"C352969","U13":"C33002","U3":"C2652292","U4":"C2652292",
+                         "R64":"C25804","R65":"C22961","R70":"C705720","R71":"C667034",
+                         "R72":"C21190","R73":"C861109","R74":"C667034","R75":"C23182",
+                         "C18":"C14663","C19":"C14663","C20":"C14663",
+                         "R52":"C667034","R53":"C667034","R55":"C667034","R56":"C667034",
+                         "R45":"C326727","R46":"C667034","R47":"C22808","C1":"C15850",
                          "C17":"C15850","R42":"C22995","U2":"C111738","U6":"C111738"}.items():
             self.assertEqual(parts[ref],code,ref)
 
@@ -67,8 +73,15 @@ class TestUNI32(unittest.TestCase):
         import rail_drop
         edges={(k,e):(lo,hi) for k,e,lo,hi in rail_drop.limits()}
         self.assertLess(edges["PGTH","rise"][1],5)
-        self.assertGreater(edges["OVLO","rise"][0],5)
-        self.assertLess(edges["OVLO","rise"][1],5.25)
+        self.assertGreater(edges["OVLO","rise"][0],5.1)
+        self.assertLess(edges["UV","rise"][1],5)
+        self.assertGreater(edges["OV","rise"][0],5.5)
+        self.assertGreater(edges["OVLO","rise"][0],5.5)
+        self.assertLess(edges["OV","rise"][1],5.7)
+        self.assertGreater(edges["OV","fall"][0],5.25)
+        self.assertLess(edges["OVLO","fall"][0],5.1)  # may need source removal
+        self.assertLess(rail_drop.pullup(4.75,60),.7*4.75)
+        self.assertGreater(rail_drop.pullup(4.75,1),.7*4.75)
         self.assertLess(rail_drop.drop(32,12,370)[0],157)
         for mil in (300,600):
             self.assertGreater(rail_drop.estimate_181(250,15.2,mil=mil),

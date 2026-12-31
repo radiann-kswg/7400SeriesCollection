@@ -31,22 +31,34 @@ def drop(v,g,ma,foil=18):
 
 
 def limits():
+    # U13 SBVS187G sec 6.5. Input currents are specified at 6.5/0.1 V.
+    # Apply these as sensitivity cases, not guaranteed limits at 400 mV.
     # TI SLVSFC9C table 6.5. Worst signs for divider tolerances and pin leakage.
     # Each physical resistor can vary independently. Values in ohms.
     for name,upper,lower,leaks in [
-            ("OVLO",[(33000,.001)],[(10000,.001),(150,.01)],(-1e-7,1e-7)),
+            ("UV",[(120000,.001)],[(10000,.001),(1000,.01)],(-25e-9,25e-9)),
+            ("OV",[(130000,.001)],[(10000,.001),(47,.01)],(-15e-9,15e-9)),
+            ("OVLO",[(37400,.001)],[(10000,.001),(150,.01)],(-1e-7,1e-7)),
             ("PGTH",[(20000,.01),(10000,.001)],[(10000,.001)],(-1e-7,3e-7))]:
         def bounds(resistors):
             return [sum(r*(1+sign*t) for r,t in resistors) for sign in (-1,1)]
-        for edge,thresholds in [("rise",(1.183,1.223)),("fall",(1.076,1.116))]:
+        edges=[("rise",(1.183,1.223)),("fall",(1.076,1.116))]
+        if name in ("UV","OV"):
+            edges=[("rise",(.396,.404)),("fall",(.387,.400))]
+        for edge,thresholds in edges:
             values=[v*(1+top/bottom)+top*leak for v,top,bottom,leak in
                     itertools.product(thresholds,bounds(upper),bounds(lower),leaks)]
             yield name,edge,min(values),max(values)
 
 
+def pullup(vic,load_ua,diode_v=.410):
+    """DC scenario. Total sinking leakage includes DUT, switch and signal port."""
+    return vic-diode_v-20200*load_ua*1e-6
+
+
 @lru_cache(maxsize=2)
 def supply_181(mil=600):
-    """R4 DIP24 at J8 with J9 or J10. Count one VIN contact and no via barrels, planes or sockets."""
+    """R5 DIP24 at J8 with J9 or J10. Count one VIN contact and no via barrels, planes or sockets."""
     spans=[]
     for block in board.split("(segment")[1:]:
         block=block.partition("(uuid")[0]
@@ -99,6 +111,8 @@ def estimate_181(ma,foil=18,ptc=.180,mil=600):
 if __name__=="__main__":
     for name,edge,lo,hi in limits():
         print(name,edge,round(lo,4),round(hi,4))
+    for ua in (1,10,40,60):
+        print("4.75 V H-link uA / V",ua,pullup(4.75,ua))
     for current in (.1,.4,1.6):
         print("IIL mA / pin V",current,round((.5/333.3+5.25/19800+current/1000)/(1/333.3+1/19800),5))
     for v,g in ((32,7),(32,10),(32,12),(5,28),(5,27)):

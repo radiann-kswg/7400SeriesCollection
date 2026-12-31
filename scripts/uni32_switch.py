@@ -1,4 +1,4 @@
-"""UNI32 R4. Mirror only the contact escape. Every switching cell is identical."""
+"""UNI32 R5. Mirror only the contact escape. Every switching cell is identical."""
 PITCH=5.5
 Y=130
 
@@ -51,7 +51,7 @@ def matrix(d):
         ports(d,j)
     d.tag("P1   TOP LEFT    /    MOS    /    POWER LOCKED",60,100)
     d.tag("5V   ONLY",124,15)
-    d.tag("UNI32   R4",128,22,pitch=.24)
+    d.tag("UNI32   R5",128,22,pitch=.24)
 
 
 def cell(d,n):

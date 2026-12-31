@@ -1,4 +1,4 @@
-"""UNI32 R4 ECO. Coordinates in mm relative to the original controller connector."""
+"""UNI32 R5 ECO. Coordinates in mm relative to the original controller connector."""
 import json
 import re
 import pcbnew as pcb
@@ -8,13 +8,16 @@ SHIFT=30
 HEIGHT=233
 # Local symbols use numeric aliases of GCT pads, defined in drawing order.
 CUSTOM={
+    "watch":("SN74LVC1G123DCUR","DCU0008A","A B nCLR GND Q Cext RC VCC","C352969"),
+    "window":("TPS3700DDCR","DDC0006A","OUTA GND INA INB VDD OUTB","C33002"),
     "port":("USB4125-GF-A","USB4125_6P","A5_CC1 A9_VBUS A12_GND B5_CC2 B9_VBUS B12_GND SH","C3151650"),
     "ef":("TPS259474LRPWR","RPW0010A","EN_UVLO OVLO PG PGTH IN OUT DVDT GND ILM ITIMER","C2864845"),
     "light":("WS2812B-2020-V6","LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm","DO GND DI VDD","C52917434"),
     "level":("SN74AHCT1G125DBVR","Package_TO_SOT_SMD:SOT-23-5","nOE A GND Y VCC","C7484"),
 }
-PRECISION={"33k":("TD03G3302BT","C327457"),"10k":("TD03G1002BT","C667034")}
-R={"150":("1500","C22808"),"330":("3300","C23138"),"5k1":("5101","C23186"),"33k":("3302","C4216"),
+PRECISION={"37k4":("RT0603BRD0737K4L","C326727"),
+           "130k":("RT0603BRD07130KL","C861109"),"120k":("RT0603BRD07120KL","C705720"),"10k":("TD03G1002BT","C667034")}
+R={"47":("470J","C23182"),"150":("1500","C22808"),"330":("3300","C23138"),"5k1":("5101","C23186"),"33k":("3302","C4216"),
    "120k":("1203","C25808"),"3k32":("3321","C22995"),"100k":("1003","C25803")}
 
 
@@ -56,6 +59,16 @@ def libraries(root,local,embedded,lib):
     for n,x,y,w,h in pads:
         rows.append(f'(pad "{n}" smd roundrect (at {x} {y}) (size {w} {h}) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.12))')
     (local/"RPW0010A.kicad_mod").write_text("\n".join(rows)+")\n",encoding="utf-8",newline="\n")
+    # TI DCU0008A (SCES586E p.27) and DDC0006A land pattern 4214841/E.
+    for name,n,x,pitch,w,h in [("DCU0008A",4,1.55,.5,.85,.3),("DDC0006A",3,1.35,.95,1.1,.6)]:
+        rows=[f'(footprint "{name}" (version 20260206) (generator "uni32") (layer "F.Cu") (attr smd)',
+              '(fp_rect (start -2.25 -1.8) (end 2.25 1.8) (stroke (width 0.05) (type default)) (fill none) (layer "F.CrtYd"))',
+              '(fp_circle (center -1.75 -1.58) (end -1.6 -1.58) (stroke (width 0.16) (type solid)) (fill yes) (layer "F.SilkS"))']
+        for j in range(n):
+            for pad,px in [(j+1,-x),(2*n-j,x)]:
+                y=pitch*(j-(n-1)/2)
+                rows.append(f'(pad "{pad}" smd roundrect (at {px} {y}) (size {w} {h}) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.1))')
+        (local/(name+".kicad_mod")).write_text("\n".join(rows)+")\n",encoding="utf8",newline="\n")
     sym=root/"BenchPower.kicad_sym"
     body=sym.read_text(encoding="utf-8").rstrip()[:-1]
     for kind,(dev,_,names,_) in CUSTOM.items():
@@ -69,6 +82,9 @@ def libraries(root,local,embedded,lib):
             a=j<(len(ports)+1)//2
             y=(2-(j if a else len(ports)-1-j))*2.54
             typ="passive"
+            if kind=="watch" and j==4: typ="output"
+            if kind=="watch" and j<3: typ="input"
+            if kind=="window" and j in (0,5): typ="open_collector"
             if kind=="light": typ=("output","passive","input","passive")[j]
             if kind=="level": typ=("input","input","passive","output","passive")[j]
             if kind=="ef" and j==2: typ="open_collector"
@@ -78,6 +94,12 @@ def libraries(root,local,embedded,lib):
         embedded["BenchPower:"+dev]=text.replace('(symbol "'+dev+'"','(symbol "BenchPower:'+dev+'"',1)
     import kicad_sch_gen as sg
     exp=sg.extract_sym_for_embed("Interface_Expansion","TCA9535PWR")
+    od=exp.replace('TCA9535PWR','PCA9535CPW').replace('Interface_Expansion:', 'BenchPower:')
+    od=od.replace('http://www.ti.com/lit/ds/symlink/tca9535.pdf','https://www.nxp.com/docs/en/data-sheet/PCA9535_PCA9535C.pdf')
+    od=od.replace('ti parallel port','nxp open-drain port')
+    od=od.replace('16-bit I/O expander','16-bit open-drain I/O expander')
+    embedded["BenchPower:PCA9535CPW"]=od
+    body+=od.replace('BenchPower:PCA9535CPW','PCA9535CPW')+"\n"
     assert exp.count('(name "A2"')==1
     exp=exp.replace('TCA9535','TCA9539').replace('tca9535','tca9539').replace('(name "A2"','(name "~{RESET}"')
     exp=exp.replace('Interface_Expansion:', 'BenchPower:')
@@ -87,13 +109,13 @@ def libraries(root,local,embedded,lib):
 
 
 def configure(path):
-    # Use 0.20 mm at U5 and its closely spaced pin escapes. Default 0.25 mm.
+    # Use 0.20 mm at U5/U12 and its closely spaced pin escapes. Default 0.25 mm.
     cfg=json.loads(path.read_text(encoding="utf-8"))
     cfg["board"]["design_settings"]["rules"]["min_clearance"]=.2
     path.write_text(json.dumps(cfg,indent=2)+"\n",encoding="utf-8",newline="\n")
     with path.with_suffix(".kicad_dru").open("a",encoding="utf-8",newline="\n") as f:
-        f.write("""(rule "TI RPW0010A pitch"
-    (condition "A.memberOfFootprint('U5') || B.memberOfFootprint('U5') || (A.NetName == '/GND' && B.NetName == '/LIM5') || (B.NetName == '/GND' && A.NetName == '/LIM5') || (A.NetName == '/UV' && B.NetName == '/OV') || (B.NetName == '/UV' && A.NetName == '/OV') || (A.NetName == '/PG_OK' && (B.NetName == '/OV' || B.NetName == '/PGTH')) || (B.NetName == '/PG_OK' && (A.NetName == '/OV' || A.NetName == '/PGTH'))")
+        f.write("""(rule "TI RPW0010A and DCU0008A pitch"
+    (condition "A.memberOfFootprint('U12') || B.memberOfFootprint('U12') || A.memberOfFootprint('U5') || B.memberOfFootprint('U5') || (A.NetName == '/GND' && B.NetName == '/LIM5') || (B.NetName == '/GND' && A.NetName == '/LIM5') || (A.NetName == '/UV' && B.NetName == '/OV') || (B.NetName == '/UV' && A.NetName == '/OV') || (A.NetName == '/PG_OK' && (B.NetName == '/OV' || B.NetName == '/PGTH')) || (B.NetName == '/PG_OK' && (A.NetName == '/OV' || A.NetName == '/PGTH'))")
     (constraint clearance (min 0.20mm)))
 """)
 
@@ -110,8 +132,8 @@ def extra(d):
     d.lines=[v for v in d.lines if v[0] not in ("VIN","VF") and v[1][0] not in [(71.9375,9.9),(85.7,8)]]
     d.lines=[v for v in d.lines if v[0]!="VP"]
     d.labels=[v for v in d.labels if v[0] not in ("-   +","DUT","5V","R2   HOLD","5V MAX NOMINAL   EXT CC OVP","NO LED POWER")]
-    tag("R4   HOLD",67,35)
-    tag("5V ONLY   NO PD",80,104)
+    tag("R5   HOLD",67,35)
+    tag("5V1   NO PD",80,104)
     tag("D6 LOGIC ONLY",95,35)
     # USB receptacle, viewed from component side. Top edge is -30.
     put("J1","port","USB4125-GF-A","CC1 VIN GND CC2 VIN GND GND",55,-26.6,180)
@@ -137,8 +159,8 @@ def extra(d):
     wire("LIM5",(70.9,-9.225),(73.175,-9.225),w=.25)
     wire("GND",(70.9,-8.775),(72,-8.775),(72.6,-8.175),w=.25)
     via("GND",72.6,-8.175)
-    # 10k/10k under-voltage enable, 33k/(10k+150) over-voltage monitor.
-    for i,(v,y,n) in enumerate([("10k",-14,"UV"),("33k",-6,"OV")]):
+    # 10k/10k under-voltage enable, 37.4k/(10k+150) over-voltage monitor.
+    for i,(v,y,n) in enumerate([("10k",-14,"UV"),("37k4",-6,"OV")]):
         tol=" 0.1%" if i else " 1%"
         put(f"R{43+2*i}","r",v+tol,"VF "+n,61,y-1.825,-90)
         put(f"R{44+2*i}","r","10k"+tol,n+(" GND" if i==0 else " OD"),61,y+1.825,-90)
@@ -185,7 +207,8 @@ def extra(d):
     wire("LIMS",(95.825,1),(95.825,-5))
     tag("HIGH  I",97,-9)
     tag("OPEN  LOW",106,-5)
-    tag("OFF TO SET",97,-14)
+    tag("OFF TO SET",100,-14)
+    supervisor(d,wire,via)
     sensors(d,wire,via)
     lamps(d,wire,via)
     from uni32_switch import matrix
@@ -196,6 +219,59 @@ def extra(d):
     d.labels=[(l,x+32,y+SHIFT,f,p) for l,x,y,f,p in d.labels]
     d.vias=[(n,(x+32,y+SHIFT)) for n,(x,y) in d.vias]
     d.tooling=[(4,4),(180,4),(180,229)]
+
+def supervisor(d,wire,via):
+    # TPS3700 DDC. Both open drains inhibit U5 via its existing divider.
+    put=d.put
+    put("U13","window","TPS3700DDCR","UV GND VIN_LO VIN_HI VF UV",85,-21)
+    wire("UV",(83.65,-21.95),(86.35,-21.95))
+    wire("UV",(83.65,-21.95),(81.5,-21.95))
+    via("UV",81.5,-21.95)
+    via("UV",62.7,-14)
+    wire("UV",(81.5,-21.95),(70.65,-21.95),(62.7,-14),b=2)
+    wire("GND",(83.65,-21),(82,-21))
+    via("GND",82,-21)
+    wire("VF",(69.75,-22.15),(69.75,-23),(73.35,-26.6),(94,-26.6),w=.4)
+    wire("VF",(89,-26.6),(89,-21),(86.35,-21),w=.4)
+    put("C20","cap","100n","VF GND",89.775,-21)
+    for i,(x,port,pad,tail) in enumerate([(78,"VIN_LO",83.65,"1k"),(94,"VIN_HI",86.35,"47")]):
+        j=70+3*i
+        put(f"R{j}","r",("120k" if i==0 else "130k")+" 0.1%","VF "+port,x,-24.4,-90)
+        wire("VF",(x,-26.6),(x,-25.225))
+        put(f"R{j+1}","r","10k 0.1%",port+f" TAP{i}",x,-18.225,-90)
+        wire(port,(x,-23.575),(x,-19.05))
+        wire(port,(x,-20.05),(pad,-20.05))
+        put(f"R{j+2}","r",tail+" 1%",f"TAP{i} GND",x,-14.8,-90)
+        wire(f"TAP{i}",(x,-17.4),(x,-15.625))
+    d.tag("5.6V   TRIP",85,-24.3)
+
+    # SN74LVC1G123. B is a software heartbeat, never free-running PWM.
+    # D13 low asynchronously clears Q and holds TCA9539s in reset.
+    put("U12","watch","SN74LVC1G123DCUR","GND BEAT D13 GND ARM CT RT V33",58,10)
+    wire("GND",(56.45,9.25),(55.45,9.25),(55,8.8),w=.25)
+    via("GND",55,8.8)
+    wire("GND",(56.45,10.75),(56.45,13.1),w=.25)
+    via("GND",56.45,13.1)
+    wire("D13",(56.45,10.25),(54,10.25),(53.55,10.7),w=.25)
+    via("D13",53.55,10.7)
+    via("D13",34,10.7)
+    wire("D13",(24.13,25.32),(24.13,14),(27.43,10.7),(34,10.7),w=.25)
+    wire("D13",(34,10.7),(53.55,10.7),w=.25,b=2)
+    put("R64","r","10k 1%","BEAT GND",50,8.925,90)
+    wire("BEAT",(39.37,25.32),(39.37,17),(46.62,9.75),(56.45,9.75),w=.25)
+    wire("ARM",(59.55,10.75),(59.95,10.75),(66.2,17),(70.675,17),w=.25)
+    put("C18","cap","100n","V33 GND",58.775,6.1,180)
+    wire("V33",(59.55,9.25),(59.55,6.1),w=.25)
+    via("V33",59.55,7.65)
+    wire("V33",(59.55,7.65),(59.55,12),w=.3,b=1)
+    put("R65","r","220k 1%","V33 RT",62,6.2,-90)
+    put("C19","cap","100n","RT CT",62,10.2,-90)
+    wire("V33",(59.55,6.1),(59.55,5.375),(62,5.375))
+    wire("RT",(62,7.025),(62,9.425))
+    wire("RT",(59.55,9.75),(61.675,9.75),(62,9.425),w=.25)
+    wire("CT",(59.55,10.25),(61.275,10.25),(62,10.975),w=.25)
+    d.tag("D5 PULSE",57,14.7)
+
 
 def sensors(d,wire,via):
     # Off-state isolation of the two ADC dividers. P-FET source to measured rail.
@@ -209,8 +285,8 @@ def sensors(d,wire,via):
         wire(net,(14+h,-12.3),(14+h,-11),(18.0625+h,-11),(18.0625+h,-12.05))
         via(net,14+h,-11)
         wire("V33",(9.0625+h,-14.9),(9.0625+h,-18))
-        d.put(f"R{52+3*i}","r","10k 1%",f"{raw} {pin}",23+h,-13)
-        d.put(f"R{53+3*i}","r","10k 1%",pin+" GND",27+h,-13)
+        d.put(f"R{52+3*i}","r","10k 0.1%",f"{raw} {pin}",23+h,-13)
+        d.put(f"R{53+3*i}","r","10k 0.1%",pin+" GND",27+h,-13)
         wire(raw,(19.9375+h,-13),(22.175+h,-13))
         wire(pin,(23.825+h,-13),(26.175+h,-13))
         d.put(f"C{12+i}","cap","100n",pin+" GND",25.775+h,-9)

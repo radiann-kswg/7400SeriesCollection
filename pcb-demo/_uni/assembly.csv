@@ -1,5 +1,5 @@
 Stage,Designator,Maker,Part or description,Qty per unit,Mount,Disposition
-PCBA,SMT,Various,UNI32/bom.csv + UNI32/cpl.csv,615,Top,Review only
+PCBA,SMT,Various,UNI32/bom.csv + UNI32/cpl.csv,660,Top,Review only
 Hand,J2,Unselected,16 position female strip,1,THT,2.54 pitch
 Hand,J3,Unselected,12 position female strip,1,THT,2.54 pitch
 Hand,J4,Unselected,2 position header,1,THT,Leave key open

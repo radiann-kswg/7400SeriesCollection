@@ -1,4 +1,4 @@
-UNI32 R4 isolated control and discharge examples, NOT a vendor macro-model
+UNI32 R4 controls and R5 isolated control and discharge examples, NOT a vendor macro-model
 * Open drain assumed low=15 ohms, high=1G. D5 is intentionally stuck high.
 Vd5 d5 0 3.3
 R1 d5 drive 1k
@@ -37,6 +37,36 @@ Derr pad leak clamp
 .model clamp D(is=1n n=1.5)
 Roff leak 0 1k
 Coff leak 0 10.3u ic=0
+* R5 sensitivity example: each of 32 reverse biased pull-up diodes leaks 100 nA.
+* No external path via the DUT or pads in this case, initial charge 5.1 V.
+Irev 0 residual 3.2u
+Rdis residual 0 1k
+Cdis residual 0 10.3u ic=5.1
+* Separate monostable abstraction. A rising B (or rising CLR with B high)
+* restarts an RC timer. Normalized threshold 1-exp(-1) for K=1.
+* Final B edge at 11 ms. Compare stuck-high, stuck-low and /CLR held low.
+Vkeep high 0 pwl(0 0 1m 0 1.001m 3.3 2m 3.3 2.001m 0 6m 0 6.001m 3.3 7m 3.3 7.001m 0 11m 0 11.001m 3.3)
+Vstop low 0 pwl(0 0 1m 0 1.001m 3.3 2m 3.3 2.001m 0 6m 0 6.001m 3.3 7m 3.3 7.001m 0 11m 0 11.001m 3.3 12m 3.3 12.001m 0)
+Vclr clr 0 pwl(0 3.3 14m 3.3 14.001m 0 18m 0 18.001m 3.3)
+.subckt timer b clr q
+Bcond cond 0 v=(v(b)>1.65 && v(clr)>1.65) ? 3.3 : 0
+Rdelay cond prev 10k
+Cdelay prev 0 10n ic=0
+Strig timing 0 cond prev edge
+.model edge sw(ron=2 roff=1e12 vt=1.65 vh=.01)
+Rext vcc timing 220k
+Vsrc vcc 0 3.3
+Cext timing 0 100n ic=3.3
+Bq q 0 v=(v(timing)<2.086 && v(clr)>1.65) ? 3.3 : 0
+.ends timer
+Xhigh high ext qhigh timer
+Xlow low ext qlow timer
+Xclr high clr qclr timer
+Rarm qhigh gate_in 1k
+Mwatch gate_in ext enable enable high_threshold
+Ren enable 0 10k
+Cen enable 0 100p
+.save v(residual) v(qhigh) v(qlow) v(qclr) v(enable)
 .save v(leak) v(vp) v(pg) v(en1) v(en2) v(old) v(new) v(one) v(allpins)
 .tran 30u 500m 0 30u uic
 .meas tran high_min find v(en2) at=2m
