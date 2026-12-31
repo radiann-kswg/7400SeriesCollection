@@ -1,0 +1,54 @@
+UNI32 R3 one contact screening. Approximate switches and fixed typical caps, no vendor models.
+* AO3400A gate 630p includes 50p reverse. AO3401A gate 645p includes 55p.
+* Check both directions, both requests, rail ramp and pin backdrive with rail low.
+.model ns sw(ron=0.048 roff=100meg vt=1.05 vh=0.01)
+.model ps sw(ron=0.060 roff=100meg vt=0.50 vh=0.01)
+.model body d(is=10n n=1.4 rs=0.08)
+Vv vic 0 pwl(0 0 0.7m 5 8m 5 8.7m 0)
+Vrv rv 0 pwl(0 0 2m 0 2.001m 3.3 4m 3.3 4.001m 0 6m 0 6.001m 3.3 6.7m 3.3 6.701m 0)
+Vrg rg 0 pwl(0 0 4m 0 4.001m 3.3 6.5m 3.3 6.501m 0)
+Rvr rv vr 50
+Rgr rg gr 50
+Rvp vr 0 10k
+Rgp gr 0 10k
+Rvt vr vg 4.7k
+Rgt gr gg 4.7k
+Cvt vg 0 100n
+Cgt gg 0 100n
+Siv vg 0 gr 0 ns
+Sig gg 0 vr 0 ns
+Sdr pg 0 vg 0 ns
+Cdr pg 0 75p
+Rpg src pg 4.7k
+Sp1 vic src src pg ps
+Sp2 pin src src pg ps
+Sn pin 0 gg 0 ns
+Dp1 vic src body
+Dp2 pin src body
+Dn 0 pin body
+Cp1 src pg 1180p
+Cp2 vic pg 55p
+Cp3 pin pg 55p
+Cp4 vic src 25p
+Cp5 pin src 25p
+Cn1 pin gg 50p
+Cn2 pin 0 25p
+Cload pin 0 35p
+Rload pin 0 50
+Vinj stim 0 pwl(0 0 1m 0 1.00001m 5 1.02m 5 1.02001m 0 9m 0 9.00001m 3.3 9.2m 3.3 9.21m 0)
+Sstim stim pin win 0 ns
+Vwin win 0 pwl(0 3.3 1.5m 3.3 1.501m 0 8.9m 0 8.901m 3.3)
+Bsg sg 0 V=V(src)-V(pg)
+Bboth both 0 V=(V(sg)>0.49) && (V(gg)>1.04)
+.options method=gear reltol=0.0001
+.tran 0.5u 9.4m
+.meas tran ramp_sg max v(sg) from=0 to=0.8m
+.meas tran edge_sg max v(sg) from=0.99m to=1.2m
+.meas tran reverse_sg max v(sg) from=8.99m to=9.2m
+.meas tran reverse_min min i(Vv) from=8.99m to=9.2m
+.meas tran first_v find v(pin) at=3m
+.meas tran cross max v(both) from=0 to=9.4m
+.meas tran g_enable find v(gg) at=5m
+.meas tran illegal_sg find v(sg) at=6.4m
+.meas tran illegal_gg find v(gg) at=6.4m
+.end
