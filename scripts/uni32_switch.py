@@ -1,4 +1,4 @@
-"""UNI32 R3. Mirror only the contact escape. Every switching cell is identical."""
+"""UNI32 R4. Mirror only the contact escape. Every switching cell is identical."""
 PITCH=5.5
 Y=130
 
@@ -42,16 +42,16 @@ def matrix(d):
         if i<13:
             wire(f"P{n}",*path[:3],b=2,w=.30)
             path=path[2:]
-        wire(f"P{n}",*path[:-2],b=2,w=.85)
+        wire(f"P{n}",*path[:-2],b=2,w=1.0 if i in (7,8) else 1.1)
         wire(f"P{n}",*path[-3:],b=2,w=.38)
     # Protected rail runs on the back from the right side of the board.
     via("VIC",104,40)
-    wire("VIC",(104,40),(149.5,40),(149.5,Y-4),(147,Y-1.5),(col(1)+.9375,Y-1.5),w=1.5,b=1)
+    wire("VIC",(104,40),(149.5,40),(149.5,Y-4),(147,Y-1.5),(col(1)+.9375,Y-1.5),w=1.8,b=1)
     for j in range(4):
         ports(d,j)
     d.tag("P1   TOP LEFT    /    MOS    /    POWER LOCKED",60,100)
     d.tag("5V   ONLY",124,15)
-    d.tag("UNI32   R3",128,22,pitch=.24)
+    d.tag("UNI32   R4",128,22,pitch=.24)
 
 
 def cell(d,n):

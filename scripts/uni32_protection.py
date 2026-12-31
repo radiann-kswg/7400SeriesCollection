@@ -1,4 +1,4 @@
-"""UNI32 R3 ECO. Coordinates in mm relative to the original controller connector."""
+"""UNI32 R4 ECO. Coordinates in mm relative to the original controller connector."""
 import json
 import re
 import pcbnew as pcb
@@ -9,11 +9,12 @@ HEIGHT=233
 # Local symbols use numeric aliases of GCT pads, defined in drawing order.
 CUSTOM={
     "port":("USB4125-GF-A","USB4125_6P","A5_CC1 A9_VBUS A12_GND B5_CC2 B9_VBUS B12_GND SH","C3151650"),
-    "ef":("TPS259470LRPWR","RPW0010A","EN_UVLO OVLO AUXOFF nFLT IN OUT DVDT GND ILM ITIMER","C3662793"),
-    "light":("WS2812B-2020","LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm","DO GND DI VDD","C965555"),
+    "ef":("TPS259474LRPWR","RPW0010A","EN_UVLO OVLO PG PGTH IN OUT DVDT GND ILM ITIMER","C2864845"),
+    "light":("WS2812B-2020-V6","LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm","DO GND DI VDD","C52917434"),
     "level":("SN74AHCT1G125DBVR","Package_TO_SOT_SMD:SOT-23-5","nOE A GND Y VCC","C7484"),
 }
-R={"330":("3300","C23138"),"5k1":("5101","C23186"),"33k":("3302","C4216"),
+PRECISION={"33k":("TD03G3302BT","C327457"),"10k":("TD03G1002BT","C667034")}
+R={"150":("1500","C22808"),"330":("3300","C23138"),"5k1":("5101","C23186"),"33k":("3302","C4216"),
    "120k":("1203","C25808"),"3k32":("3321","C22995"),"100k":("1003","C25803")}
 
 
@@ -70,7 +71,7 @@ def libraries(root,local,embedded,lib):
             typ="passive"
             if kind=="light": typ=("output","passive","input","passive")[j]
             if kind=="level": typ=("input","input","passive","output","passive")[j]
-            if kind=="ef" and j in (2,3): typ="open_collector"
+            if kind=="ef" and j==2: typ="open_collector"
             lines.append(f'(pin {typ} line (at {-12.7 if a else 12.7} {y} {0 if a else 180}) (length 2.54) (name "{name}" (effects (font (size 1.27 1.27)))) (number "{j+1}" (effects (font (size 1.27 1.27)))))')
         text="\n".join(lines)+"))\n"
         body+=text
@@ -92,7 +93,7 @@ def configure(path):
     path.write_text(json.dumps(cfg,indent=2)+"\n",encoding="utf-8",newline="\n")
     with path.with_suffix(".kicad_dru").open("a",encoding="utf-8",newline="\n") as f:
         f.write("""(rule "TI RPW0010A pitch"
-    (condition "A.memberOfFootprint('U5') || B.memberOfFootprint('U5') || (A.NetName == '/GND' && B.NetName == '/LIM5') || (B.NetName == '/GND' && A.NetName == '/LIM5') || (A.NetName == '/UV' && B.NetName == '/OV') || (B.NetName == '/UV' && A.NetName == '/OV')")
+    (condition "A.memberOfFootprint('U5') || B.memberOfFootprint('U5') || (A.NetName == '/GND' && B.NetName == '/LIM5') || (B.NetName == '/GND' && A.NetName == '/LIM5') || (A.NetName == '/UV' && B.NetName == '/OV') || (B.NetName == '/UV' && A.NetName == '/OV') || (A.NetName == '/PG_OK' && (B.NetName == '/OV' || B.NetName == '/PGTH')) || (B.NetName == '/PG_OK' && (A.NetName == '/OV' || A.NetName == '/PGTH'))")
     (constraint clearance (min 0.20mm)))
 """)
 
@@ -109,7 +110,7 @@ def extra(d):
     d.lines=[v for v in d.lines if v[0] not in ("VIN","VF") and v[1][0] not in [(71.9375,9.9),(85.7,8)]]
     d.lines=[v for v in d.lines if v[0]!="VP"]
     d.labels=[v for v in d.labels if v[0] not in ("-   +","DUT","5V","R2   HOLD","5V MAX NOMINAL   EXT CC OVP","NO LED POWER")]
-    tag("R3   HOLD",67,35)
+    tag("R4   HOLD",67,35)
     tag("5V ONLY   NO PD",80,104)
     tag("D6 LOGIC ONLY",95,35)
     # USB receptacle, viewed from component side. Top edge is -30.
@@ -123,7 +124,7 @@ def extra(d):
     tag("DUT",45,-25)
     tag("USB C  5V",52,-16)
     # Adjustable hardware cutoff and active reverse-current blocking.
-    put("U5","ef","TPS259470L","UV OV AUX5 FLT5 VF VP DV5 GND LIM5 TIMER5",70,-9)
+    put("U5","ef","TPS259474L","UV OV PG_OK PGTH VF VP DV5 GND LIM5 TIMER5",70,-9)
     put("C10","cap","100n","VF GND",72.525,-13)
     put("C11","cap","100n","VP GND",72.525,-5)
     wire("VF",(66.4,-25.5),(69.75,-22.15),(69.75,-11),w=.75)
@@ -136,17 +137,41 @@ def extra(d):
     wire("LIM5",(70.9,-9.225),(73.175,-9.225),w=.25)
     wire("GND",(70.9,-8.775),(72,-8.775),(72.6,-8.175),w=.25)
     via("GND",72.6,-8.175)
-    # 10k/10k under-voltage enable, 33k/(10k+330) over-voltage monitor.
+    # 10k/10k under-voltage enable, 33k/(10k+150) over-voltage monitor.
     for i,(v,y,n) in enumerate([("10k",-14,"UV"),("33k",-6,"OV")]):
-        put(f"R{43+2*i}","r",v+" 1%","VF "+n,61,y-1.825,-90)
-        put(f"R{44+2*i}","r","10k 1%",n+(" GND" if i==0 else " OD"),61,y+1.825,-90)
+        tol=" 0.1%" if i else " 1%"
+        put(f"R{43+2*i}","r",v+tol,"VF "+n,61,y-1.825,-90)
+        put(f"R{44+2*i}","r","10k"+tol,n+(" GND" if i==0 else " OD"),61,y+1.825,-90)
         wire(n,(61,y-1),(61,y+1))
     wire("VF",(69.75,-18),(61,-18),(61,-16.65),w=.4)
     wire("VF",(61,-16.65),(59,-16.65),(59,-8.65),(61,-8.65))
-    put("R47","r","330 1%","OD GND",61,-.825,-90)
+    put("R47","r","150 1%","OD GND",61,-.825,-90)
     wire("OD",(61,-3.35),(61,-1.65))
     wire("UV",(69.1,-9.7),(67,-9.7),(62.7,-14),(61,-14),w=.25)
     wire("OV",(69.1,-9.225),(66.225,-9.225),(63,-6),(61,-6),w=.25)
+    # 474L PG is open drain. Pull it up to VP, never to Feather 3V3.
+    # PGTH monitors VP, 30k / 10k. Q6 body diode points from KEY to DRIVE.
+    put("R48","r","20k 1%","VP PTOP",68.925,-3,180)
+    put("R49","r","10k 0.1%","PTOP PGTH",65.925,-3,180)
+    put("R50","r","10k 0.1%","PGTH GND",63.45,-4.40,90)
+    wire("VP",(70.25,-3),(69.75,-3))
+    wire("PTOP",(68.1,-3),(66.75,-3))
+    wire("PGTH",(69.1,-8.3),(68.35,-8.3),(68.35,-7.3),(65.1,-4.05),(65.1,-3),(63.45,-3),(63.45,-3.575),w=.25)
+    wire("PG_OK",(69.1,-8.775),(67.5,-8.775),(66.45,-7.725),w=.25)
+    via("PG_OK",66.45,-7.725)
+    put("R61","r","10k 1%","VP PG_OK",68,.2,180)
+    wire("VP",(70.25,.2),(68.825,.2))
+    wire("PG_OK",(67.175,.2),(66.45,.2))
+    # Keep PG below 5 V even at the top of the intended VP range.
+    put("R62","r","33k 1%","PG_OK GND",64.4,.2,180)
+    wire("PG_OK",(66.45,.2),(65.225,.2))
+    via("PG_OK",66.45,.2)
+    wire("PG_OK",(66.45,-7.725),(66.45,.2),(66.45,8.9125),(76.9375,19.4),b=2)
+    via("PG_OK",76.9375,19.4)
+    wire("PG_OK",(76.9375,19.4),(76.9375,17.9))
+    put("Q6","power_n","AO3400A","PG_OK REQ DRIVE",76,16.95,180)
+    wire("DRIVE",(72.325,17),(75.0125,17),(75.0625,16.95))
+    wire("REQ",(76.9375,16),(80,16))
     tag("OVLO   RCB",82,-12)
     # ILIM branch. Open = 220k. Closed = 220k || (120k + 10k).
     put("R92","r","120k 1%","ILIM LIMH",90.825,1)
@@ -208,6 +233,8 @@ def lamps(d,wire,via):
     put("U6","limiter","TPS2553DBVR-1","USB GND USB FLT6 USB VLED",9,97)
     put("C14","cap","100n","USB GND",7.7,92.775,90)
     put("C15","cap","100n","VLED GND",14.775,96.05)
+    # Reuse the 0805 10u part at the beginning of the LED distribution.
+    put("C17",*d.parts["C9"][:2],"VLED GND",15,99.45)
     put("U7","level","74AHCT1G125","GND LDIN GND DATA VLED",9,104)
     put("C16","cap","100n","VLED GND",14.775,103.05)
     put("R58","r","1k 1%","RGB LDIN",4.8,104)
@@ -237,7 +264,7 @@ def lamps(d,wire,via):
         upper=i<16
         x,y=11+6.5*(i if upper else 31-i),113 if upper else 125
         sign=1 if upper else -1
-        put(f"D{i+1}","light","WS2812B-2020",f"LED{i+1} GND LED{i} VLED",x,y,180 if upper else 0)
+        put(f"D{i+1}","light","WS2812B-2020-V6",f"LED{i+1} GND LED{i} VLED",x,y,180 if upper else 0)
         put(f"C{101+i}","cap","100n","VLED GND",x-.14*sign,y+2.55*sign,0 if upper else 180)
         din=(x-sign*.915,y-sign*.55)
         if i==0:

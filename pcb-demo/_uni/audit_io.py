@@ -57,10 +57,12 @@ for i in range(4):
         pin(f"U{i+8}",j,name)
 assert board.GetCopperLayerCount()==4
 for ref,nets in {"J1":"CC1 VIN GND CC2 VIN GND GND","F1":"VIN VF","R40":"CC1 GND","R41":"CC2 GND",
-                 "U2":"VP GND EN nFAULT ILIM VIC","R1":"ARM REQ","J4":"REQ EN",
+                 "U2":"VP GND EN nFAULT ILIM VIC","R1":"ARM DRIVE","J4":"REQ EN",
                  "R2":"EN GND","R3":"V33 nFAULT","R4":"VIC GND","R63":"D13 GND",
                  "R91":"ILIM GND","R92":"ILIM LIMH","R93":"LIMH LIMS","J18":"LIMS GND",
-                 "U5":"UV OV - - VF VP - GND LIM5 -","R42":"LIM5 GND","R43":"VF UV",
+                 "U5":"UV OV PG_OK PGTH VF VP - GND LIM5 -","R42":"LIM5 GND","R43":"VF UV",
+                 "Q6":"PG_OK REQ DRIVE","R61":"VP PG_OK","R62":"PG_OK GND",
+                 "R48":"VP PTOP","R49":"PTOP PGTH","R50":"PGTH GND","C17":"VLED GND",
                  "R44":"UV GND","R45":"VF OV","R46":"OV OD","R47":"OD GND",
                  "U6":"USB GND USB - USB VLED","U7":"GND LDIN GND DATA VLED",
                  "R58":"RGB LDIN","R59":"LDIN GND","R60":"DATA LED0",
@@ -98,12 +100,30 @@ with (root/"cpl.csv").open(encoding="utf8") as f:
 # Rail geometry in this revision. DRC minimum alone cannot detect a narrow reroute.
 widths=Counter((seg.GetNetname(),seg.GetWidth()) for seg in board.GetTracks()
                if not isinstance(seg,pcbnew.PCB_VIA))
-for net,w,count in (("VIN",.6,2),("VF",.75,2),("VP",.7,3),("VIC",.85,11),
-                    ("VIC",1.5,4),("VIC",.55,32),("V33",.4,14)):
+for net,w,count in (("VIN",.6,2),("VF",.75,2),("VP",.7,3),("VIC",1.1,11),
+                    ("VIC",1.8,4),("VIC",.55,32),("V33",.4,14)):
     assert widths["/"+net,round(w*1e6)]==count,(net,w,count)
 for n in range(1,33):
     assert widths[f"/P{n}",500000]>=6,n
-    assert widths[f"/P{n}",850000] and widths[f"/P{n}",380000]==2,n
+    trunk=1000000 if n in (8,9,24,25) else 1100000
+    assert widths[f"/P{n}",trunk] and widths[f"/P{n}",380000]==2,n
+# PG_OK must never include the gate of a contact MOSFET, even contact 5.
+for signal,ends in {"PG_OK": {"U5.3","Q6.1","R61.2","R62.1"},
+                    "DRIVE": {"Q6.3","R1.2"}, "REQ": {"Q6.2","J4.1"},
+                    "PGTH": {"U5.4","R49.2","R50.1"}}.items():
+    found={ref+"."+p.GetNumber() for ref,fp in fps.items() for p in fp.Pads()
+           if p.GetNetname()=="/"+signal}
+    assert found==ends,(signal,found)
+# Worldsemi V1.4, p.2. KiCad local zero uses pin 1 at upper left.
+for i in range(1,33):
+    led=fps[f"D{i}"]
+    sign=-1 if i<=16 else 1
+    assert led.GetOrientationDegrees()%360==(180 if sign==-1 else 0)
+    for k,(x,y) in enumerate([(-915,-550),(-915,550),(915,550),(915,-550)],1):
+        pad=led.FindPadByNumber(str(k))
+        pos=pad.GetPosition()-led.GetPosition()
+        assert (pos.x,pos.y)==(sign*x*1000,sign*y*1000)
+        assert (pad.GetSize().x,pad.GetSize().y)==(700000,700000)
 # Published Eagle JP1 in reverse and JP3 in forward pad order, display face up.
 for ref,x,y,n in (("J2",38.35,35,16),("J3",48.51,55.32,12)):
     for j in range(n):

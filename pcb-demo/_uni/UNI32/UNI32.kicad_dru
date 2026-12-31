@@ -3,5 +3,5 @@
     (condition "A.Type == 'Pad' || B.Type == 'Pad'")
     (constraint silk_clearance (min 0.15mm)))
 (rule "TI RPW0010A pitch"
-    (condition "A.memberOfFootprint('U5') || B.memberOfFootprint('U5') || (A.NetName == '/GND' && B.NetName == '/LIM5') || (B.NetName == '/GND' && A.NetName == '/LIM5') || (A.NetName == '/UV' && B.NetName == '/OV') || (B.NetName == '/UV' && A.NetName == '/OV')")
+    (condition "A.memberOfFootprint('U5') || B.memberOfFootprint('U5') || (A.NetName == '/GND' && B.NetName == '/LIM5') || (B.NetName == '/GND' && A.NetName == '/LIM5') || (A.NetName == '/UV' && B.NetName == '/OV') || (B.NetName == '/UV' && A.NetName == '/OV') || (A.NetName == '/PG_OK' && (B.NetName == '/OV' || B.NetName == '/PGTH')) || (B.NetName == '/PG_OK' && (A.NetName == '/OV' || A.NetName == '/PGTH'))")
     (constraint clearance (min 0.20mm)))

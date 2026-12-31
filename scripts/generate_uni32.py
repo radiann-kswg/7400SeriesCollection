@@ -46,6 +46,8 @@ class Design:
         self.parts[ref] = kind, val, nets.split(), (x, y, angle), None
         if kind in protection.CUSTOM:
             mpn,_,_,code=protection.CUSTOM[kind]
+        elif kind=="r" and val.endswith(" 0.1%"):
+            mpn,code=protection.PRECISION[val.split()[0]]
         elif kind=="rail_io":
             mpn,code="TCA9539PWR","C131972"
         elif kind=="power_n":
@@ -101,11 +103,11 @@ class Design:
                 line("VIC" if net=="VM" else net,*[(x+8,y) for x,y in pts],width=w)
         self.vias += [("GND",(x+8,y)) for x,y in holes if 60<x<100 and y<11]
         put("J4","link","ARM KEY","REQ EN",80,16)
-        put("R1","r","1k 1%","ARM REQ",73,17)
+        put("R1","r","1k 1%","ARM DRIVE",71.5,17)
         put("R2","r","10k 1%","EN GND",85,16)
         put("R3","r","10k 1%","V33 nFAULT",96,19)
-        put("R4","r","10k 1%","VIC GND",103,20)
-        put("C1","bulk","47u 16V","VIC GND",103,10)
+        put("R4","r","1k 1%","VIC GND",103,20)
+        put("C1",*self.parts["C9"][:2],"VIC GND",102.475,10)
         put("TP1","tp","DUT","VIC",74,41)
         put("TP2","tp","0V","GND",74,44)
         put("C2","cap","100n","VIC GND",47,44)
@@ -195,11 +197,10 @@ class Design:
             a(n,*p,width=w,back=True)
         def via(n,x,y):
             self.vias.append((n,(x,y)))
-        a("REQ",(73.825,17),(79,17),(80,16))
         a("EN",(80,18.54),(81.635,18.54),(84.175,16),(84.175,11.425),(85.7,9.9))
-        a("ARM",(39.37,25.32),(39.37,21),(43.37,17),(72.175,17))
+        a("ARM",(39.37,25.32),(39.37,21),(43.37,17),(70.675,17))
         a("VIC",(95.45,6.5),(95.45,4.5),(99.5,4.5),(101.525,6.525),(101.525,10),
-          (101.525,19.35),(102.175,20),(102.175,21.5),(106,25.325),(106,38),(104,40),(51.11,40),width=.85)
+          (101.525,19.35),(102.175,20),(102.175,21.5),(106,25.325),(106,38),(104,40),(51.11,40),width=1.10)
         a("VIC",(74,40),(74,41),width=.65)
         a("VIC",(46.225,44),(46.225,42),(48.225,40),(51.11,40),width=.6)
         a("VIC",(72.225,48),(72.225,40),width=.45)
@@ -362,7 +363,7 @@ class Design:
                         py+=2.54
                     body.append(sg._net_label(net,px,py,180 if pin["x"]>0 else 0))
         path.write_text(f'(kicad_sch (version 20231120) (generator "uni32") (uuid "{sheet}") (paper "User" 2130 1520)\n'
-                        '(title_block (title "UNI32   /   R3   /   HOLD") (rev "3"))\n'
+                        '(title_block (title "UNI32   /   R4   /   HOLD") (rev "4"))\n'
                         '(lib_symbols\n'+"\n".join(symbols.values())+')\n'+"".join(body)+
                         '(sheet_instances (path "/" (page "1"))))\n',encoding="utf8",newline="\n")
 

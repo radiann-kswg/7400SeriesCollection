@@ -17,6 +17,21 @@ def summarize(raw):
     assert int(header.split("No. Points:")[1].split()[0])==len(cols["time"])
     assert all(y>=x for x,y in zip(cols["time"],cols["time"][1:]))
     print("points",len(cols["time"]))
+    if "v(en1)" in cols:
+        for k in ("v(en1)","v(en2)"):
+            assert max(span(k,0,1.18))<.66
+            assert min(span(k,1.5,2.45))>1.1
+            assert max(span(k,2.7,3.5))<.66
+            print(k,"high min",min(span(k,1.5,2.45)),"blocked max",max(span(k,2.7,3.5)))
+        for k,t,expected in (("old",150,3.639),("new",150,0.),
+                             ("one",500,3.3/21),("allpins",500,3.3/1.625)):
+            v=span("v("+k+")",t-.04,t)[-1]
+            print(k,t,v)
+            assert abs(v-expected)<.005
+        print("parasitic VIC",cols["v(leak)"][-1])
+        assert cols["v(leak)"][-1]>1.1
+        assert max(span("v(new)",149.9,150))<.00001
+        return
     for title,a,b in [("ramp",0,.8),("edge",.99,1.2),("reverse",8.99,9.2)]:
         print(title,max(span("v(sg)",a,b)),min(span("i(vv)",a,b)))
     print("reverse injection peak A",max(span("i(vv)",8.99,9.2)))

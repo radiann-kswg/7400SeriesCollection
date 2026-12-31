@@ -26,7 +26,7 @@ class TestUNI32(unittest.TestCase):
         cpl = rows("UNI32/cpl.csv")
         self.assertEqual(set(refs), {r["Designator"] for r in cpl})
         self.assertEqual(len(refs),len(cpl))
-        self.assertEqual(len(cpl),608)
+        self.assertEqual(len(cpl),615)
         for i in range(1,33):
             self.assertEqual(refs[f"R{100+i}"], "0603WAF3300T5E")
             self.assertEqual(refs[f"R{200+i}"], "0603WAF2002T5E")
@@ -45,11 +45,34 @@ class TestUNI32(unittest.TestCase):
             base=1000+20*n
             self.assertEqual([refs[f"Q{base+j}"] for j in range(6)],
                              ["AO3401A"]*2+["AO3400A"]*4)
-            self.assertEqual(refs[f"D{n}"], "WS2812B-2020")
-        self.assertEqual(refs["U5"],"TPS259470LRPWR")
+            self.assertEqual(refs[f"D{n}"], "WS2812B-2020-V6")
+        self.assertEqual(refs["U5"],"TPS259474LRPWR")
         self.assertEqual(refs["J1"],"USB4125-GF-A")
         self.assertFalse({"J5","J6","J13","J14","J15","J16","J17"} &
                          {r["Designator"] for r in rows("UNI32/hand.csv")})
+
+    def test_interlock(self):
+        bom = rows("UNI32/bom.csv")
+        parts = {k:r["LCSC Part #"] for r in bom for k in r["Designator"].split(",")}
+        self.assertEqual(len(parts),sum(len(r["Designator"].split(",")) for r in bom))
+        self.assertEqual(int(rows("assembly.csv")[0]["Qty per unit"]),len(parts))
+        self.assertEqual([parts["D"+str(i)] for i in range(1,33)],["C52917434"]*32)
+        for ref,code in {"U5":"C2864845","Q6":"C20917","R48":"C4184","R49":"C667034",
+                         "R50":"C667034","R61":"C25804","R62":"C4216","R4":"C21190",
+                         "R45":"C327457","R46":"C667034","R47":"C22808","C1":"C15850",
+                         "C17":"C15850","R42":"C22995","U2":"C111738","U6":"C111738"}.items():
+            self.assertEqual(parts[ref],code,ref)
+
+    def test_rail_budget(self):
+        import rail_drop
+        edges={(k,e):(lo,hi) for k,e,lo,hi in rail_drop.limits()}
+        self.assertLess(edges["PGTH","rise"][1],5)
+        self.assertGreater(edges["OVLO","rise"][0],5)
+        self.assertLess(edges["OVLO","rise"][1],5.25)
+        self.assertLess(rail_drop.drop(32,12,370)[0],157)
+        for mil in (300,600):
+            # Even heavy copper cannot clear the 250 mV budget at this test point.
+            self.assertGreater(rail_drop.estimate_181(370,35,mil=mil),250)
 
     def test_catalog(self):
         items = rows("firmware/catalog.csv")
