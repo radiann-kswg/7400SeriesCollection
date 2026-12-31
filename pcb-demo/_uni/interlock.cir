@@ -66,6 +66,32 @@ Rarm qhigh gate_in 1k
 Mwatch gate_in ext enable enable high_threshold
 Ren enable 0 10k
 Cen enable 0 100p
+* R5 EN recovery, J4 closed. Forced PG sink, not a prediction of U5 timing.
+* No new D5 edges after 11 ms on the high and CLR branches.
+Vbus5 bus5 0 5.1
+Vdip dip 0 pwl(0 0 15m 0 15.001m 1 18m 1 18.001m 0)
+Sdip pg5 0 dip 0 open_drain
+R61b bus5 pg5 10k
+R62b pg5 0 33k
+Cpg5 pg5 0 1n
+Rbeat qhigh via5 1k
+Mpg5 via5 pg5 enpg enpg high_threshold
+Rpd5 enpg 0 10k
+Cpd5 enpg 0 100p
+Rclr qclr viac 1k
+* Separate CLR-only case: keep PG high throughout the reset pulse.
+R61c bus5 pgok 10k
+R62c pgok 0 33k
+Mclr viac pgok encl encl high_threshold
+Rpdc encl 0 10k
+Cpdc encl 0 100p
+* Test inputs for an ideal two-stage authorization model in check_switch.py.
+* ACK held across PG loss, then a fresh ACK and pulse, then a late pulse.
+Vack ack 0 pwl(0 0 3m 0 3.001m 3.3 21m 3.3 21.001m 0 25m 0 25.001m 3.3 26m 3.3 26.001m 0)
+Vagain again 0 pwl(0 0 22m 0 22.001m 3.3 23m 3.3 23.001m 0 27m 0 27.001m 3.3 28m 3.3 28.001m 0 53m 0 53.001m 3.3 54m 3.3 54.001m 0)
+Btest train 0 v=max(v(low),v(again))
+Xtest train ext qtest timer
+.save v(pg5) v(pgok) v(enpg) v(encl) v(high) v(clr) v(ack) v(train) v(qtest)
 .save v(residual) v(qhigh) v(qlow) v(qclr) v(enable)
 .save v(leak) v(vp) v(pg) v(en1) v(en2) v(old) v(new) v(one) v(allpins)
 .tran 30u 500m 0 30u uic

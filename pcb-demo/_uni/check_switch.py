@@ -3,6 +3,55 @@ import sys
 from pathlib import Path
 
 
+def check_restart(cols, span):
+    # U2 input levels from SLVS841G. VP is held constant and PG is forced.
+    for k in ("v(enpg)", "v(encl)"):
+        assert min(span(k, 6.2, 13.8)) > 1.1
+        assert max(span(k, 15.2, 17.8)) < .66
+        restored = min(span(k, 18.2, 32.8))
+        assert restored > 1.1
+        print(k, "uncommanded return, minimum V", restored)
+    assert max(span("v(encl)", 14.2, 14.8)) < .66
+    assert min(span("v(enpg)", 14.2, 14.8)) > 1.1
+    assert min(span("v(high)", 11.1, 45)) > 3
+    assert max(span("v(enpg)", 33.3, 500)) < .66
+    assert min(span("v(encl)", 33.3, 39.8)) > 1.1
+    assert max(span("v(encl)", 40.3, 500)) < .66
+
+    # Proposal only. Independent ACK is an edge, never a maintained permission.
+    # Clear BOTH memories on loss of PG, CLR or Q. Require a new B edge after ACK.
+    # 1.65 V is an ideal decision level, not a GPIO connection or a real threshold.
+    def compare(b, q, pg="v(pg5)", clear=None):
+        armed = run = False
+        ack_prev = beat_prev = True
+        for i, t in enumerate(cols["time"]):
+            ack = cols["v(ack)"][i] > 1.65
+            beat = cols[b][i] > 1.65
+            healthy = cols[pg][i] > 1.65 and cols[q][i] > 1.65
+            if not healthy or (clear and cols[clear][i] <= 1.65):
+                armed = run = False
+            elif ack and not ack_prev and not beat:
+                armed = True
+            elif beat and not beat_prev and armed:
+                run = True
+            ack_prev, beat_prev = ack, beat
+            yield t*1000, run
+
+    # Cover every plateau, allowing 0.2 ms at each modeled transition.
+    def expect(events, windows):
+        for t, on in events:
+            if all(abs(t-x) > .2 for pair in windows for x in pair):
+                assert on == any(lo < t < hi for lo, hi in windows), (t, on, windows)
+
+    assert max(b-a for a, b in zip(cols["time"], cols["time"][1:])) < 40e-6
+    expect(compare("v(high)", "v(qhigh)"), [(6, 15)])
+    expect(compare("v(high)", "v(qclr)", "v(pgok)", "v(clr)"), [(6, 14)])
+    # A held ACK must not reopen at 22 ms. New ACK at 25 ms, heartbeat at 27 ms.
+    # A lone new heartbeat at 53 ms cannot restart the expired authorization.
+    assert min(span("v(qtest)", 53.2, 54.8)) > 3
+    expect(compare("v(train)", "v(qtest)"), [(6, 15), (27, 49)])
+
+
 def summarize(raw):
     header, values=Path(raw).read_text(encoding="ascii").split("Values:",1)
     keys=[line.split()[1] for line in header.split("Variables:")[-1].splitlines() if line.strip()]
@@ -45,6 +94,7 @@ def summarize(raw):
             print("32 reverse paths, mV at",t,"ms",v*1000)
             assert abs(v-expected)<.0006
         assert max(span("v(new)",149.9,150))<.00001
+        check_restart(cols, span)
         return
     for title,a,b in [("ramp",0,.8),("edge",.99,1.2),("reverse",8.99,9.2)]:
         print(title,max(span("v(sg)",a,b)),min(span("i(vv)",a,b)))
