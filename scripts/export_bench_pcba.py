@@ -1,4 +1,4 @@
-"""BENCH R2〜R4 の検査用製造データを新規ディレクトリのコピーから出力する。"""
+"""BENCH R2〜R5 の検査用製造データを新規ディレクトリのコピーから出力する。"""
 import argparse
 import shutil
 import subprocess
@@ -33,7 +33,7 @@ def export(cli, source, dest, name, revision):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--cli", default="kicad-cli")
-    ap.add_argument("--revision", type=int, choices=[2, 3, 4], default=2)
+    ap.add_argument("--revision", type=int, choices=[2, 3, 4, 5], default=2)
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("root", type=Path)
     ap.add_argument("out", type=Path)

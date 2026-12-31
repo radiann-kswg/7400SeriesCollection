@@ -45,19 +45,20 @@ def copper(board, archive, name, count):
             print(name,side,"Cu centers",sum(flashes.values()),"outline and coordinate limits OK")
 
 
-def audit(count):
-    name = f"BANK{count}"
+def audit(count,ccp8=False):
+    name = "BANK6C" if ccp8 else f"BANK{count}"
+    archive = f"{name}-R5.zip" if ccp8 else f"{name}-R4.zip"
     folder = ROOT/name
     board = pcb.LoadBoard(str(folder/(name+".kicad_pcb")))
     parts = list(board.GetFootprints())
     fps = {fp.GetReference():fp for fp in parts if not fp.GetAttributes() & pcb.FP_BOARD_ONLY}
-    spec = bank.design(count)[0]
+    spec = bank.design(count,ccp8)[0]
     fields = bank.fields_for(spec)
     check.same(len(parts), len({fp.GetReference() for fp in parts}), name, "unique references")
     check.same(set(fps),set(spec),name,"parts")
     smt = {r:fps[r] for r in fields}
     hand = {r:fp for r,fp in fps.items() if r.startswith("J")}
-    check.same((len(smt),len(hand)), (count*50,count*12),name)
+    check.same((len(smt),len(hand)), (279,65) if ccp8 else (count*50,count*12),name)
     check.check_tables(folder,smt,hand,fields)
     for ref, (_, value, nets, _, _) in spec.items():
         check.same(check.pins(fps[ref]),dict(enumerate(("/"+n for n in nets),1)),ref)
@@ -70,6 +71,23 @@ def audit(count):
 
         nets("J",1,"VIN","GND")
         nets("J",2,"VM","VCC")
+        if ccp8:
+            check.same(fps[f"R{index}91"].GetValue(),"60k4 1%" if index==1 else "82k 1%","ILIM")
+            if index==1:
+                nets("J",13,"VIC","P24")
+                nets("J",14,"P12","GND")
+            if index==2:
+                nets("J",4,*"FC2 FC1 RNG1 CX1A CX1B B1 Y1 GND GND Y2 B2 CX2A CX2B RNG2 VIC VIC".split())
+                nets("C",4,"CX1A","CX1B")
+                nets("C",5,"CX2A","CX2B")
+                for seq,net in [(7,"Y1"),(10,"Y2"),(8,"GND"),(9,"GND")]:
+                    nets("TP",seq,net)
+                for seq in (1,3):
+                    nets("C",seq,"VIC","GND")
+                for j in (1,2):
+                    nets("SW",j,f"W{j}",f"W{j}","GND")
+                    nets("R",32+j,f"W{j}",f"B{j}")
+                continue
         nets("J",3,"VIC","VIC","GND","GND")
         nets("R",93,"VCC","VIC")
         nets("C",1,"VIC","GND")
@@ -92,11 +110,12 @@ def audit(count):
         for j in (1,2,3,4):
             nets("D",j,f"K{j}","VCC")
             nets("R",40+j,f"A{j}",f"K{j}")
-    copper(board,folder/f"{name}-R4.zip",name,count)
-    paste = check.fabrication(folder/f"{name}-R4.zip", name, board)
+    copper(board,folder/archive,name,count)
+    paste = check.fabrication(folder/archive, name, board)
     print(name,"SMT",len(smt),"hand",len(hand),"top paste",paste,"pins, CPL and drills OK")
 
 
 if __name__ == "__main__":
     for size in (6,10):
         audit(size)
+    audit(6,ccp8=True)
