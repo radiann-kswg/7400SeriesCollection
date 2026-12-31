@@ -39,6 +39,38 @@ int main() {
             total++;
         }
     }
+    int editable=0;
+    for(int j=1;j<modelCount;j++) {
+        const Model &m=models[j];
+        Frame f,a;
+        assert(getFrame(m,0,buf,size,f));
+        if(!keyBanks(m,f)) {
+            uint32_t i=0;
+            assert(!switchTrial(m,buf,size,0,i) && i==0);
+            continue;
+        }
+        ++editable;
+        // Including the third page (G and 16 P/Q bits of the comparator).
+        uint32_t covered=0;
+        for(unsigned slot=0;slot<=24;slot++) {
+            uint32_t bit=switchPin(f.drive,slot);
+            assert(!(covered&bit));
+            covered|=bit;
+            const uint32_t ends[]={0,m.count-1};
+            for(uint32_t start:ends) {
+                uint32_t i=start;
+                assert(switchTrial(m,buf,size,slot,i)==bool(bit));
+                assert(getFrame(m,start,buf,size,a));
+                Frame b;
+                assert(getFrame(m,i,buf,size,b));
+                assert(a.drive==b.drive && ((a.high^b.high)&a.drive)==bit);
+                if(bit) assert(switchTrial(m,buf,size,slot,i));
+                assert(i==start);
+            }
+        }
+        assert(covered==f.drive);
+    }
+    assert(editable==29);
     int armed=0;
     for(const Item &it:items) {
         assert(it.profile<modelCount);

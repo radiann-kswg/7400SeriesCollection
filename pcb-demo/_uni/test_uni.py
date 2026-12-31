@@ -139,6 +139,27 @@ class TestUNI32(unittest.TestCase):
                 rejected.add(m["name"])
         self.assertEqual(rejected,{"SN74S124N","SN74141N","SN74LS93N"})
 
+    def test_panel(self):
+        src=read("firmware/src/main.cpp")
+        self.assertIn("panelPins[]={A0,A1,A2,A3,RX,TX,10,11,12}",src)
+        self.assertNotIn("UNI32_REVIEW_BUILD",src)
+        self.assertEqual(re.findall(r"digitalWrite\(armPin,([^)]+)\)",src),["LOW"])
+        for m in rows("firmware/models.csv"):
+            if m["kind"]!="REF":
+                continue
+            blob=(FW/"frames.bin").read_bytes()
+            start=int(m["start"])
+            count=int(m["stored"])
+            mask=struct.unpack_from("<I",blob,start*12)[0]
+            if 1<<mask.bit_count()!=count:
+                continue
+            values=set()
+            for i in range(start,start+count):
+                d,_,h=struct.unpack_from("<III",blob,i*12)
+                self.assertEqual(d,mask)
+                values.add(h&d)
+            self.assertEqual(len(values),count)
+
     def test_integrity(self):
         for line in read("sha256.txt").splitlines():
             sha,path=line.split("  ")

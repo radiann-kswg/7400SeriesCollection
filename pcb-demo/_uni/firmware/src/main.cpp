@@ -1,7 +1,6 @@
 #include <Arduino.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7789.h>
-#include <Wire.h>
 #include <cJSON.h>
 #include "engine.h"
 #include "font.h"
@@ -17,6 +16,9 @@ uint32_t step=0;
 bool detail=false;
 bool remote=false;
 bool custom=false;
+// Normally-open momentary switches to controller ground. No DUT connections.
+const uint8_t panelPins[]={A0,A1,A2,A3,RX,TX,10,11,12};
+int pageKeys=-1;
 Frame customFrame;
 Model customModel={"USER","USER",0,0,0,0,1};
 
@@ -64,84 +66,43 @@ void paint(const char *result=nullptr, uint32_t measured=0) {
             if(f.drive&b) view.drawFastHLine(x+2,y+14,9,c);
         }
         snprintf(text,sizeof(text),"1>%d  %d>%d   _IN  .SKIP",m.pins/2,m.pins,m.pins/2+1);
-        label(4,103,text,dim);
+        if(pageKeys>=0) {
+            snprintf(text,sizeof(text),"SW%d",pageKeys+1);
+            label(4,103,text,amber);
+            for(int i=0;i<8;i++) {
+                uint32_t b=switchPin(f.drive,8*pageKeys+i);
+                if(!b) continue;
+                snprintf(text,sizeof(text),"%02d",1+__builtin_ctz(b));
+                label(42+24*i,103,text,(b&f.high)?mint:blue);
+            }
+        } else label(4,103,text,dim);
     } else {
         label(4,50,it.nonDip?"NOT DIP":*it.logic?"LOGIC":"NO LINK",dim);
         label(86,50,it.logic,ink,true);
         label(4,69,"REFERENCE",dim);
         label(86,69,m.name,it.profile?mint:amber,true);
-        label(4,95,detail?"NO VECTOR / POWER OFF":"POWER OFF   /   D0 VIEW",amber);
+        if(detail || !valid) label(4,95,"NO VECTOR / POWER OFF",amber);
+        else {
+            // Geometry only. Never recommend the high current setting.
+            bool corner=m.v==(1UL<<(m.pins-1)) && m.g==(1UL<<(m.pins/2-1));
+            if(corner) snprintf(text,sizeof(text),"REF V32 G%d  OFF  HI:LOCK",m.pins/2);
+            else snprintf(text,sizeof(text),"SPECIAL / DO NOT INSERT");
+            label(4,95,text,amber);
+        }
     }
-    label(4,120,detail?"D1/D2 STEP     D0 BACK":"D1/D2 SELECT   HOLD D0 GROUP",ink);
+    label(4,120,pageKeys>=0?"S1-8 TOGGLE  BANK NEXT  D0 <":detail?"D1/D2 STEP     D0 BACK":"D1/D2 SELECT   HOLD D0 GROUP",ink);
     lcd.drawRGBBitmap(0,0,view.getBuffer(),240,135);
 }
 
-// The normal build never enables DUT power. The lab path requires both an
-// independently reviewed build and a specific physical part, not an alias.
-#ifdef UNI32_REVIEW_BUILD
-bool writePair(uint8_t addr,uint8_t reg,uint16_t v) {
-    Wire.beginTransmission(addr);
-    Wire.write(reg); Wire.write(uint8_t(v)); Wire.write(uint8_t(v>>8));
-    return Wire.endTransmission()==0;
-}
-bool readPair(uint8_t addr,uint8_t reg,uint16_t &v) {
-    Wire.beginTransmission(addr);
-    Wire.write(reg);
-    if(Wire.endTransmission(false)!=0 || Wire.requestFrom(addr,uint8_t(2))!=2) return false;
-    uint8_t lo=Wire.read();
-    v=lo|(uint16_t(Wire.read())<<8);
-    return true;
-}
-bool cycle(const Model &m,const Frame &f,uint32_t &sample) {
-    uint32_t sink=ports(contacts(f.drive&~f.high,m.pins));
-    for(int j=0;j<2;j++) {
-        uint8_t addr=0x20+j;
-        uint16_t dirs=~(sink>>(16*j)),v;
-        if(!writePair(addr,6,0xffff) || !writePair(addr,2,0) || !writePair(addr,4,0) ||
-           !readPair(addr,2,v) || v || !readPair(addr,4,v) || v ||
-           !writePair(addr,6,dirs) || !readPair(addr,6,v) || v!=dirs) return false;
-    }
-    if(!digitalRead(faultPin)) return false;
-    digitalWrite(armPin,HIGH);
-    delay(12);
-    uint16_t a,b;
-    if(!digitalRead(faultPin) || !readPair(0x20,0,a) || !readPair(0x21,0,b) || !digitalRead(faultPin))
-        return false;
-    sample=ports(a|(uint32_t(b)<<16));
-    return (sample&contacts(m.v|m.g,m.pins))==contacts(m.v,m.pins);
-}
-void lab() {
-    digitalWrite(armPin,LOW);
-    const Item &it=items[selected];
-    const Model &m=models[it.profile];
-    Frame f;
-    if(remote || custom || !detail || !getFrame(m,step,startFrames,endFrames-startFrames,f) || !labFrame(it,m,f)) {
-        paint("LOCKED"); return;
-    }
-    uint32_t actual=0;
-    bool ok=cycle(m,f,actual);
-    digitalWrite(armPin,LOW);
-    bool left=writePair(0x20,6,0xffff);
-    bool right=writePair(0x21,6,0xffff);
-    if(!ok || !left || !right) { paint("FAULT"); return; }
-    uint32_t diff=(actual^contacts(f.high,m.pins)) & contacts(f.drive|f.sense,m.pins);
-    Serial.printf("%s,%lu,actual=%08lx,diff=%08lx\n",it.name,(unsigned long)step+1,
-                  (unsigned long)actual,(unsigned long)diff);
-    paint("SAMPLE",actual);
-}
-#endif
-
+// No enable path in R2, including builds made with legacy review flags.
 void setup() {
+    for(uint8_t pin:panelPins) pinMode(pin,INPUT_PULLUP);
     pinMode(armPin,OUTPUT); digitalWrite(armPin,LOW);
     pinMode(faultPin,INPUT);
     pinMode(0,INPUT_PULLUP); pinMode(1,INPUT_PULLDOWN); pinMode(2,INPUT_PULLDOWN);
     pinMode(TFT_I2C_POWER,OUTPUT); digitalWrite(TFT_I2C_POWER,HIGH);
     pinMode(TFT_BACKLITE,OUTPUT); digitalWrite(TFT_BACKLITE,HIGH);
     Serial.begin(115200);
-#ifdef UNI32_REVIEW_BUILD
-    Wire.begin(SDA,SCL,100000);
-    Wire.setTimeOut(10);
-#endif
     lcd.init(135,240);
     lcd.setRotation(3);
     for(int i=0;i<itemCount;i++) if(!strcmp(items[i].source,edition)) { selected=i; break; }
@@ -149,6 +110,7 @@ void setup() {
 }
 
 void key(int b,bool held) {
+    pageKeys=-1;
     const Item &now=items[selected];
     if(b==1) {
         custom=false;
@@ -166,13 +128,12 @@ void key(int b,bool held) {
             step=(int(step)+count+delta%count)%count;
         }
     }
-#ifdef UNI32_REVIEW_BUILD
-    else if(b==6 && held) { lab(); return; }
-#endif
+    else if(b==6 && held) { paint("LOCKED"); return; }
     paint();
 }
 
 bool selectName(const char *name) {
+    pageKeys=-1;
     remote=true; detail=false; custom=false;
     for(int i=0;name && i<itemCount;i++) if(!strcmp(name,items[i].name)) {
         selected=i; step=0; detail=true; paint(); return true;
@@ -183,6 +144,7 @@ bool selectName(const char *name) {
 // Read-only serial protocol. A number means one external observation in DIP order.
 // No remote operation changes the physical mapping, ARM pin or port directions.
 void packet(const char *data) {
+    pageKeys=-1;
     cJSON *j=cJSON_ParseWithOpts(data,nullptr,1);
     auto field=[&](const char *n){return cJSON_GetObjectItemCaseSensitive(j,n);};
     auto jsonText=[&](const char *n){return cJSON_GetStringValue(field(n));};
@@ -239,6 +201,34 @@ void packet(const char *data) {
     cJSON_Delete(j);
 }
 
+
+// Require a full debounced release before a new event. Ignore chords and
+// held-at-boot keys, including overlap with any of the built-in buttons.
+void panelTick(uint32_t now,bool onboard) {
+    static uint16_t old=0;
+    static uint32_t since=0;
+    static bool ready=false;
+    uint16_t state=0;
+    for(unsigned j=0;j<9;j++) if(!digitalRead(panelPins[j])) state|=1U<<j;
+    if(state!=old) { old=state; since=now; }
+    if(onboard || (state & (state-1))) { ready=false; return; }
+    if(now-since<35) return;
+    if(!state) { ready=true; return; }
+    if(!ready) return;
+    ready=false;
+    if(!detail || custom) return;
+    const Model &m=models[items[selected].profile];
+    Frame f;
+    unsigned banks=getFrame(m,step,startFrames,endFrames-startFrames,f)?keyBanks(m,f):0;
+    if(!banks) { paint("LOCKED"); return; }
+    if(state==256) pageKeys=(pageKeys+1)%banks;
+    else {
+        if(pageKeys<0) pageKeys=0;
+        switchTrial(m,startFrames,endFrames-startFrames,8*pageKeys+__builtin_ctz(state),step);
+    }
+    paint();
+}
+
 void loop() {
     static uint32_t changed=0,repeat=0;
     static int raw=0,down=0;
@@ -253,6 +243,7 @@ void loop() {
     if(down && raw==down && now-repeat>=(held?180:750) && (!held || down==2 || down==4)) {
         key(down,true); held=true; repeat=now;
     }
+    panelTick(now,b || down);
     static String query;
     static bool framed=false,bad=false;
     for(int i=0;i<32 && Serial.available();i++) {

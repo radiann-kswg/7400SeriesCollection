@@ -66,3 +66,44 @@ inline bool labFrame(const Item &item,const Model &m,const Frame &f) {
                f.drive==0x1b1b && f.sense==0x4a4;
     return false;
 }
+
+// S1..S8 address drive pins in ascending DIP order. Never expose supply,
+// output or unspecified pins as switches. Only complete static decks qualify.
+inline uint32_t switchPin(uint32_t inputs,unsigned slot) {
+    while(inputs && slot) { inputs&=inputs-1; --slot; }
+    return inputs & (0U-inputs);
+}
+inline unsigned keyBanks(const Model &m,const Frame &f) {
+    if(!m.pins || !f.drive || (strcmp(m.kind,"REF") && strcmp(m.kind,"EQ"))) return 0;
+    if(m.v!=(1UL<<(m.pins-1)) || m.g!=(1UL<<(m.pins/2-1))) return 0;
+    unsigned n=0;
+    for(uint32_t w=f.drive;w;w&=w-1) ++n;
+    if(n>17 || (1UL<<n)!=m.count) return 0;
+    return (n+7)/8;
+}
+// Return the selected trial number. On any error leave the old row intact.
+inline bool switchTrial(const Model &m,const uint8_t *data,size_t size,
+                         unsigned slot,uint32_t &index) {
+    Frame f;
+    if(!getFrame(m,index,data,size,f) || slot>=8*keyBanks(m,f)) return false;
+    uint32_t bit=switchPin(f.drive,slot);
+    if(!bit) return false;
+    uint32_t wanted=(f.high&f.drive)^bit;
+    if(!strcmp(m.kind,"EQ")) {
+        uint32_t k=(wanted&1)<<16;
+        for(unsigned j=0;j<8;j++) {
+            unsigned pos=1+2*j+(j>=4);
+            k|=((wanted>>pos)&1)<<(8+j);
+            k|=((wanted>>(pos+1))&1)<<j;
+        }
+        if(k>=m.count || (compare521(k).high&f.drive)!=wanted) return false;
+        index=k;
+        return true;
+    }
+    Frame test;
+    for(uint32_t k=0;k<m.count;k++) {
+        if(!getFrame(m,k,data,size,test) || test.drive!=f.drive) return false;
+        if((test.high&test.drive)==wanted) { index=k; return true; }
+    }
+    return false;
+}
