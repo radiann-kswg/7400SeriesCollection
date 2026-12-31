@@ -22,8 +22,12 @@ for n in range(1,33):
     pin("R"+str(100+n),1,f"S{n}")
     pin("R"+str(100+n),2,sig)
     pin("R"+str(200+n),1,f"HP{n}")
-    pin(f"D{32+n}",1,f"HP{n}")  # cathode faces individual pull-up
-    pin(f"D{32+n}",2,"VIC")
+    cathode=pin(f"D{32+n}",1,f"HP{n}")
+    anode=pin(f"D{32+n}",2,"VIC")
+    assert cathode.y==anode.y and (cathode.x-anode.x)*(1 if n<=16 else -1)>0,n
+    assert fps[f"D{32+n}"].GetFieldText("MPN")=="BAS70WS"
+    assert fps[f"R{100+n}"].GetFieldText("MPN")=="0603WAF3300T5E"
+    assert fps[f"R{200+n}"].GetFieldText("MPN")=="0603WAF2002T5E"
     assert fps[f"D{32+n}"].GetFieldText("LCSC Part #")=="C77312"
     pin("R"+str(200+n),2,f"H{n}")
     pin(f"J{11+bank}",off*2+1,f"H{n}")
@@ -33,7 +37,9 @@ for n in range(1,33):
     if bank:
         assert pin("J9",33-n,sig).y==b.y
     pin("U"+str(3+bank),(11 if off<8 else 28)-off,f"S{n}")
+assert fps["R4"].GetFieldText("MPN")=="0603WAF1001T5E"
 for u in ("U3","U4"):
+    assert fps[u].GetFieldText("MPN")=="PCA9535CPW,118"
     for i,net in {2:"GND",3:"GND",12:"GND",21:"V33" if u=="U4" else "GND",
                   22:"SCL",23:"SDA",24:"V33"}.items():
         pin(u,i,net)
@@ -91,19 +97,28 @@ for i,k in enumerate(["V33","V33","GND"],2):
     pin("J2",i,k)
 assert abs(pin("J2",2,"V33").y-pin("J3",12,"SDA").y)==20320000
 assert pin("J3",12,"SDA").x==76450000
+bom_refs,cpl_refs=Counter(),Counter()
 with (root/"bom.csv").open(encoding="utf8") as f:
     for row in csv.DictReader(f):
         for ref in row["Designator"].split(","):
+            bom_refs[ref]+=1
             fp=fps[ref]
             assert fp.GetFieldText("MPN")==row["Comment"]
             assert fp.GetFieldText("LCSC Part #")==row["LCSC Part #"]
             assert str(fp.GetFPID().GetLibItemName())==row["Footprint"]
 with (root/"cpl.csv").open(encoding="utf8") as f:
     for r in csv.DictReader(f):
+        cpl_refs[r["Designator"]]+=1
         fp=fps[r["Designator"]]
         assert abs(fp.GetPosition().x/1e6-float(r["Mid X"]))<.000002
         assert abs(fp.GetPosition().y/1e6+float(r["Mid Y"]))<.000002
         assert fp.GetOrientationDegrees()%360==float(r["Rotation"])
+        assert r["Layer"]=="Top" and fp.GetLayer()==pcbnew.F_Cu,r["Designator"]
+smd_refs=Counter(fp.GetReference() for fp in board.GetFootprints() if fp.GetAttributes() & pcbnew.FP_SMD)
+assert bom_refs==cpl_refs==smd_refs and all(n==1 for n in smd_refs.values()),"PCB/BOM/CPL multiplicity"
+for n in range(33,65):
+    ref=f"D{n}"
+    assert cpl_refs[ref]==1 and fps[ref].GetOrientationDegrees()%360==(180 if n<=48 else 0),ref
 # Rail geometry in this revision. DRC minimum alone cannot detect a narrow reroute.
 widths=Counter((seg.GetNetname(),seg.GetWidth()) for seg in board.GetTracks()
                if not isinstance(seg,pcbnew.PCB_VIA))

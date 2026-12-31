@@ -66,6 +66,21 @@ def summarize(raw):
     assert int(header.split("No. Points:")[1].split()[0])==len(cols["time"])
     assert all(y>=x for x,y in zip(cols["time"],cols["time"][1:]))
     print("points",len(cols["time"]))
+    if "v(h32)" in cols:
+        assert abs(cols['time'][-1]-.150)<1e-7
+        # The forcing currents only make sense while the diode is reverse biased.
+        for source, node, end in [("h32", "hot", .128), ("h8", "part", .032),
+                                  ("h25", "cool", .0032)]:
+            cathode,rail=cols[f"v({source})"],cols[f"v({node})"]
+            assert all(k>a for k,a in zip(cathode,rail))
+            assert abs(rail[-1]-end)<.0001
+            print(node, "V at 150 ms", rail[-1])
+        for node,r in [("shorted",1000), ("smaller",680)]:
+            rail=cols[f"v({node})"]
+            assert abs(rail[-1]-5.25*r/(20000+r))<.0001
+            assert min(span(f"v({node})",50,150))>.100
+            print(node, "V at 150 ms",rail[-1])
+        return
     if "v(adc)" in cols:
         # Forced 100 us plateaus. Even continuous ideal reads miss both violations.
         assert min(span("v(rail)", 1.01, 1.09)) < 4.25

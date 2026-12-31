@@ -1,0 +1,27 @@
+UNI32 R5 off-state sensitivity only, forced pin voltages, no vendor diode model
+* Deliberate fault: all H-P links installed and externally held at 5.25 V.
+* 20k paths in parallel. Current sources assume reverse bias throughout.
+* 0.1 uA is a test-point comparison; 4 uA is a stress assumption, not a limit.
+Vtop pins 0 5.25
+Rbank pins h32 625
+Ihot h32 hot 128u
+Roff hot 0 1k
+Coff hot 0 10.3u ic=5.1
+Rpart pins h8 2.5k
+Ipart h8 part 32u
+Rpartoff part 0 1k
+Cpart part 0 10.3u ic=5.1
+Rcool pins h25 625
+Icool h25 cool 3.2u
+Rcooloff cool 0 1k
+Ccool cool 0 10.3u ic=5.1
+* One shorted D33..64 with its 20k path alone. Compare a lower bleed.
+Rshort pins shorted 20k
+Rbleed shorted 0 1k
+Cshort shorted 0 10.3u ic=0
+Rtry pins smaller 20k
+Rbleed2 smaller 0 680
+Ctry smaller 0 10.3u ic=0
+.save v(h32) v(h8) v(h25) v(hot) v(part) v(cool) v(shorted) v(smaller)
+.tran 20u 150m 0 20u uic
+.end
