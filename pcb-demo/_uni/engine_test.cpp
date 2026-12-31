@@ -70,7 +70,7 @@ int main() {
         }
         assert(covered==f.drive);
     }
-    assert(editable==29);
+    assert(editable==57);
     int armed=0;
     for(const Item &it:items) {
         assert(it.profile<modelCount);

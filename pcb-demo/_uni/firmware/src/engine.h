@@ -74,7 +74,7 @@ inline uint32_t switchPin(uint32_t inputs,unsigned slot) {
     return inputs & (0U-inputs);
 }
 inline unsigned keyBanks(const Model &m,const Frame &f) {
-    if(!m.pins || !f.drive || (strcmp(m.kind,"REF") && strcmp(m.kind,"EQ"))) return 0;
+    if(!m.pins || !f.drive || (strcmp(m.kind,"REF") && strcmp(m.kind,"TRI") && strcmp(m.kind,"EQ"))) return 0;
     if(m.v!=(1UL<<(m.pins-1)) || m.g!=(1UL<<(m.pins/2-1))) return 0;
     unsigned n=0;
     for(uint32_t w=f.drive;w;w&=w-1) ++n;

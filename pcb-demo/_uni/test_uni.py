@@ -108,6 +108,80 @@ class TestUNI32(unittest.TestCase):
     def setUpClass(cls):
         cls.catalog=read("firmware/src/catalog.h")
 
+    def test_first_release(self):
+        import first_release
+        self.assertEqual(read("first_release.csv"), first_release.render())
+        selected=rows("first_release.csv")
+        self.assertNotIn("Maniac(SR+)",first_release.TIERS)
+        self.assertIn("Abolition(R+)",first_release.TIERS)
+        self.assertIn("SuperRare",first_release.TIERS)
+        self.assertTrue(selected and all(r["release"]=="HOLD" for r in selected))
+        self.assertTrue(all(r["next_check"]=="NON_DIP" for r in selected if r["dip"]=="NO"))
+
+    def test_new_combinational_models(self):
+        deck=(FW/"frames.bin").read_bytes()
+        profiles={m["name"]:m for m in rows("firmware/models.csv")}
+        def trials(name,count):
+            m=profiles[name]
+            self.assertEqual(int(m["stored"]),count)
+            seen=set()
+            for i in range(count):
+                drive,sense,h=struct.unpack_from("<III",deck,12*(int(m["start"])+i))
+                self.assertNotIn(h&drive,seen)
+                seen.add(h&drive)
+                yield ({j for j in range(1,21) if h&drive&(1<<(j-1))},
+                       {j:bool(h&(1<<(j-1))) for j in range(1,21) if sense&(1<<(j-1))})
+        for names,groups,patterns in [
+            ("4001 4011 4070 4071 4077 4081",{3:{1,2},4:{5,6},10:{8,9},11:{12,13}},
+             ["100","110","010","011","101","001"]),
+            ("4002 4012 4072 4082",{1:{2,3,4,5},13:{9,10,11,12}},
+             ["10000","11110","01111","00001"]),
+            ("4023 4025 4073 4075",{6:{3,4,5},9:{1,2,8},10:{11,12,13}},
+             ["1110","1000","0001","0111"]),
+            ("4069",{2:{1},4:{3},6:{5},8:{9},10:{11},12:{13}},["10"])]:
+            for n,pattern in zip(names.split(),patterns):
+                for ones,outputs in trials(n,1<<sum(map(len,groups.values()))):
+                    self.assertEqual(outputs,{o:pattern[len(ones&g)]=="1" for o,g in groups.items()})
+        def value(ones,*lsb):
+            return sum(1<<i for i,p in enumerate(lsb) if p in ones)
+        for n in ("138","238"):
+            for ones,out in trials("74x"+n,64):
+                y=[15,14,13,12,11,10,9,7][value(ones,1,2,3)]
+                self.assertEqual(len(out),8)
+                self.assertEqual([p for p in out if out[p]==(n=="238")],
+                                 [y] if ones&{4,5,6}=={6} else [])
+        for ones,out in trials("74x42",16):
+            code=value(ones,15,14,13,12)
+            self.assertEqual([p for p in out if not out[p]],[1,2,3,4,5,6,7,9,10,11][code:code+1])
+        for ones,out in trials("74x85",256):
+            self.assertEqual(ones&{2,3,4},{3})
+            delta=value(ones,10,12,13,15)-value(ones,9,11,14,1)
+            self.assertEqual(out,{5:delta>0,6:delta==0,7:delta<0})
+        for ones,out in trials("74x280",512):
+            self.assertNotIn(3,ones)
+            self.assertEqual(out,{5:len(ones)%2==0,6:len(ones)%2==1})
+        for ones,out in trials("74x283",512):
+            self.assertEqual(value({p for p in out if out[p]},4,1,13,10,9),
+                             value(ones,5,3,14,12)+value(ones,6,2,15,11)+(7 in ones))
+        for n in ("125","126","240","241","244","540","541"):
+            small=n in ("125","126")
+            for ones,out in trials("74x"+n,256 if small else 1024):
+                if small:
+                    groups=[([e],[a],[y]) for e,a,y in [(1,2,3),(4,5,6),(10,9,8),(13,12,11)]]
+                elif n[0]=="5":
+                    groups=[([1,19],range(2,10),range(18,10,-1))]
+                else:
+                    groups=[([1],[2,4,6,8],[18,16,14,12]),([19],[11,13,15,17],[9,7,5,3])]
+                wanted={}
+                for en,inputs,outputs in groups:
+                    positive=n=="126" or (n=="241" and en==[19])
+                    if all((e in ones)==positive for e in en):
+                        for a,y in zip(inputs,outputs):
+                            wanted[y]=(a in ones) != (n in ("240","540"))
+                self.assertEqual(out,wanted)
+        self.assertEqual(profiles["74x688"]["kind"],"EQ")
+        self.assertEqual(profiles["74x688"]["steps"],"131072")
+
     def test_frames(self):
         deck=(FW/"frames.bin").read_bytes()
         off=0

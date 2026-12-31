@@ -44,7 +44,7 @@ def gate_cases(groups, op):
         for *xs,y in groups:
             levels = [inputs[p] for p in xs]
             state = {"AND":all(levels),"NAND":not all(levels),"NOR":not any(levels),
-                     "OR":any(levels),"XOR":sum(levels)%2,"NOT":not levels[0]}[op]
+                     "OR":any(levels),"XOR":sum(levels)%2,"XNOR":1-sum(levels)%2,"NOT":not levels[0]}[op]
             hi |= int(state)*bit(y)
         yield sum(map(bit,pins)),sum(bit(g[-1]) for g in groups),hi
 
@@ -119,6 +119,75 @@ def selected_cases(num):
         yield frame(x,y)
 
 
+def first_release(add):
+    # TI CD4001B, CD4011B, CD4071B, CD4073B and CD4069UB p.1,
+    # CD4070B/CD4077B p.2. All groups are listed in DIP pin order.
+    quad=[[1,2,3],[5,6,4],[8,9,10],[12,13,11]]
+    triple=[[1,2,8,9],[3,4,5,6],[11,12,13,10]]
+    dual=[[2,3,4,5,1],[9,10,11,12,13]]
+    for groups,numbers in (
+        (quad,{"4001":"NOR","4011":"NAND","4070":"XOR","4071":"OR","4077":"XNOR","4081":"AND"}),
+        (triple,{"4023":"NAND","4025":"NOR","4073":"AND","4075":"OR"}),
+        (dual,{"4002":"NOR","4012":"NAND","4072":"OR","4082":"AND"}),
+        ([[1,2],[3,4],[5,6],[9,8],[11,10],[13,12]],{"4069":"NOT"}),
+    ):
+        for name,op in numbers.items():
+            add(name,name,14,bit(14),bit(7),gate_cases(groups,op))
+
+    for num in ("42","85","125","126","138","238","240","241","244","280","283","540","541","688"):
+        name="74x"+num
+        spec=json.loads(read(A/"pcb-demo/_carrier/pinspec"/(name+".json")))
+        def pins(*roles):
+            return sorted(int(i) for i,r in spec["pins"].items() if r["dir"] in roles)
+        n=len(spec["pins"])
+        assert pins("power")==[n] and pins("ground")==[n//2]
+        ins=pins("input")
+        outs=pins("output","tri_state")
+        kind="TRI" if pins("tri_state") else "REF"
+        if num=="688":
+            # Same active-low truth table and physical order as compare521.
+            assert ins==[1,*range(2,10),*range(11,19)] and outs==[19]
+            add(name,name,n,bit(n),bit(n//2),[],"EQ")
+            continue
+        if num=="85":
+            kind="PART"  # A=B cascade input asserted, standalone comparison
+        def rows():
+            for x in range(1<<len(ins)):
+                a={p:(x>>i)&1 for i,p in enumerate(ins)}
+                def word(*ps):
+                    return sum(a[p]<<i for i,p in enumerate(ps))
+                if num=="42":
+                    val=word(15,14,13,12)
+                    y={p:i!=val for i,p in enumerate(outs)}
+                elif num=="85":
+                    if word(2,3,4)!=2:
+                        continue
+                    left,right=word(10,12,13,15),word(9,11,14,1)
+                    y={5:left>right,6:left==right,7:left<right}
+                elif num in ("138","238"):
+                    val=word(1,2,3) if word(4,5,6)==4 else -1
+                    y={p:(i==val)^(num=="138") for i,p in enumerate(reversed(outs))}
+                elif num=="280":
+                    odd=sum(a.values())%2
+                    y={5:1-odd,6:odd}
+                elif num=="283":
+                    total=word(5,3,14,12)+word(6,2,15,11)+a[7]
+                    y={p:(total>>j)&1 for j,p in enumerate((4,1,13,10,9))}
+                elif num in ("125","126"):
+                    y={o:a[i] for en,i,o in [(1,2,3),(4,5,6),(10,9,8),(13,12,11)]
+                       if a[en]==(num=="126")}
+                elif num in ("540","541"):
+                    y={} if a[1] or a[19] else {20-i:a[i]^(num=="540") for i in range(2,10)}
+                else:
+                    y={}
+                    for en,group,level in ((1,[2,4,6,8],0),(19,[11,13,15,17],int(num=="241"))):
+                        if a[en]==level:
+                            y.update({20-i:a[i]^(num=="240") for i in group})
+                assert set(y)<=set(outs) and (kind=="TRI" or sorted(y)==outs)
+                yield (sum(map(bit,a)),sum(map(bit,y)),sum(bit(p) for p,v in (a|y).items() if v))
+        add(name,name,n,bit(n),bit(n//2),rows(),kind)
+
+
 def references(folder):
     deck=bytearray()
     meta=[("name","logic","pins","v","g","start","stored","steps","kind")]
@@ -168,6 +237,8 @@ def references(folder):
               "SN74LS299N":"BUS","SN74HC245N":"BUS","SN74ALS218":"BUS","CD74HC670E":"BUS",
               "TC74HC173AP":"BUS","74F582":"PART"}.get(name,"REF")
         add(name,logic,len(pins),v,g,[] if kind=="EQ" else frames(name),kind)
+    first_release(add)
+    assert len(deck)==12*sum(row[6] for row in meta[1:])
     (folder/"frames.bin").write_bytes(deck)
     write_csv(folder/"models.csv",meta)
     return meta[1:]
@@ -227,6 +298,9 @@ def generate(out,ttf):
                     continue
                 assert len(match)<=1
                 logic=next(iter(match),name if k in ("74","4000") else "")
+                # Keep the native CD4xxx reference when a 74x4xxx alias has no deck.
+                if k=="4000" and name in ids:
+                    logic=name
                 put(name,k,logic,ids.get(logic,0),str(part.get("isDIP","unknown")))
         assert len(set(r[0] for r in records))==len(records)
         assert all(len(r[0])<=15 and all(32<=ord(c)<127 or 'А'<=c<='я' or c in "Ёё" for c in r[0]) for r in records)
