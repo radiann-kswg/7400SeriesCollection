@@ -1,0 +1,354 @@
+{
+  "SN74S181NC": {
+    "source": {
+      "manufacturer": "TI",
+      "device": "SN74S181NC",
+      "package": "N-24 candidate; 600 mil row spacing measured (2026-12-31), NC marking to verify",
+      "doc": "TI SDLS136, rev. 1988-03",
+      "url": "https://www.ti.com/lit/ds/symlink/sn54s181.pdf",
+      "pages": "1,2,4,5,8",
+      "checked": "2026-12-31",
+      "confidence": 95,
+      "method": "端子図と論理図・機能表または接続例、静特性を画像で照合。信頼度は端子と方向のみ。現物外形・動作は対象外。"
+    },
+    "icc_max_test_mA": 220,
+    "pins": {
+      "1": {
+        "name": "B0",
+        "dir": "input"
+      },
+      "2": {
+        "name": "A0",
+        "dir": "input"
+      },
+      "3": {
+        "name": "S3",
+        "dir": "input"
+      },
+      "4": {
+        "name": "S2",
+        "dir": "input"
+      },
+      "5": {
+        "name": "S1",
+        "dir": "input"
+      },
+      "6": {
+        "name": "S0",
+        "dir": "input"
+      },
+      "7": {
+        "name": "nCN",
+        "dir": "input"
+      },
+      "8": {
+        "name": "M",
+        "dir": "input"
+      },
+      "9": {
+        "name": "F0",
+        "dir": "output"
+      },
+      "10": {
+        "name": "F1",
+        "dir": "output"
+      },
+      "11": {
+        "name": "F2",
+        "dir": "output"
+      },
+      "12": {
+        "name": "GND",
+        "dir": "ground"
+      },
+      "13": {
+        "name": "F3",
+        "dir": "output"
+      },
+      "14": {
+        "name": "EQ",
+        "dir": "open_collector"
+      },
+      "15": {
+        "name": "X",
+        "dir": "output"
+      },
+      "16": {
+        "name": "nCO",
+        "dir": "output"
+      },
+      "17": {
+        "name": "Y",
+        "dir": "output"
+      },
+      "18": {
+        "name": "B3",
+        "dir": "input"
+      },
+      "19": {
+        "name": "A3",
+        "dir": "input"
+      },
+      "20": {
+        "name": "B2",
+        "dir": "input"
+      },
+      "21": {
+        "name": "A2",
+        "dir": "input"
+      },
+      "22": {
+        "name": "B1",
+        "dir": "input"
+      },
+      "23": {
+        "name": "A1",
+        "dir": "input"
+      },
+      "24": {
+        "name": "VCC",
+        "dir": "power"
+      }
+    }
+  },
+  "SN74S182N": {
+    "source": {
+      "manufacturer": "TI",
+      "device": "SN74S182N",
+      "package": "N-16",
+      "doc": "TI SDLS206, rev. 1988-03",
+      "url": "https://www.ti.com/lit/ds/symlink/sn54s182.pdf",
+      "pages": "1,2,3,4",
+      "checked": "2026-12-31",
+      "confidence": 95,
+      "method": "端子図と論理図・機能表または接続例、静特性を画像で照合。信頼度は端子と方向のみ。現物外形・動作は対象外。"
+    },
+    "icc_max_test_mA": 109,
+    "pins": {
+      "1": {
+        "name": "Y1",
+        "dir": "input"
+      },
+      "2": {
+        "name": "X1",
+        "dir": "input"
+      },
+      "3": {
+        "name": "Y0",
+        "dir": "input"
+      },
+      "4": {
+        "name": "X0",
+        "dir": "input"
+      },
+      "5": {
+        "name": "Y3",
+        "dir": "input"
+      },
+      "6": {
+        "name": "X3",
+        "dir": "input"
+      },
+      "7": {
+        "name": "X",
+        "dir": "output"
+      },
+      "8": {
+        "name": "GND",
+        "dir": "ground"
+      },
+      "9": {
+        "name": "CZ",
+        "dir": "output"
+      },
+      "10": {
+        "name": "Y",
+        "dir": "output"
+      },
+      "11": {
+        "name": "CY",
+        "dir": "output"
+      },
+      "12": {
+        "name": "CX",
+        "dir": "output"
+      },
+      "13": {
+        "name": "CN",
+        "dir": "input"
+      },
+      "14": {
+        "name": "Y2",
+        "dir": "input"
+      },
+      "15": {
+        "name": "X2",
+        "dir": "input"
+      },
+      "16": {
+        "name": "VCC",
+        "dir": "power"
+      }
+    }
+  },
+  "SN74284N": {
+    "source": {
+      "manufacturer": "TI",
+      "device": "SN74284N",
+      "package": "N-16",
+      "doc": "TI SN74284/SN74285, rev. 1983-12",
+      "url": "https://sapr.asvcorp.ru/datasheets/34/03/00000000334.pdf",
+      "pages": "1,2,4 (3-922,3-923,3-925)",
+      "checked": "2026-12-31",
+      "confidence": 95,
+      "method": "端子図と論理図・機能表または接続例、静特性を画像で照合。信頼度は端子と方向のみ。現物外形・動作は対象外。"
+    },
+    "icc_max_test_mA": 130,
+    "pins": {
+      "1": {
+        "name": "B2",
+        "dir": "input"
+      },
+      "2": {
+        "name": "B1",
+        "dir": "input"
+      },
+      "3": {
+        "name": "B0",
+        "dir": "input"
+      },
+      "4": {
+        "name": "A3",
+        "dir": "input"
+      },
+      "5": {
+        "name": "A0",
+        "dir": "input"
+      },
+      "6": {
+        "name": "A1",
+        "dir": "input"
+      },
+      "7": {
+        "name": "A2",
+        "dir": "input"
+      },
+      "8": {
+        "name": "GND",
+        "dir": "ground"
+      },
+      "9": {
+        "name": "Y7",
+        "dir": "open_collector"
+      },
+      "10": {
+        "name": "Y6",
+        "dir": "open_collector"
+      },
+      "11": {
+        "name": "Y5",
+        "dir": "open_collector"
+      },
+      "12": {
+        "name": "Y4",
+        "dir": "open_collector"
+      },
+      "13": {
+        "name": "nGB",
+        "dir": "input"
+      },
+      "14": {
+        "name": "nGA",
+        "dir": "input"
+      },
+      "15": {
+        "name": "B3",
+        "dir": "input"
+      },
+      "16": {
+        "name": "VCC",
+        "dir": "power"
+      }
+    }
+  },
+  "SN74285N": {
+    "source": {
+      "manufacturer": "TI",
+      "device": "SN74285N",
+      "package": "N-16",
+      "doc": "TI SN74284/SN74285, rev. 1983-12",
+      "url": "https://sapr.asvcorp.ru/datasheets/34/03/00000000334.pdf",
+      "pages": "1,2,4 (3-922,3-923,3-925)",
+      "checked": "2026-12-31",
+      "confidence": 95,
+      "method": "端子図と論理図・機能表または接続例、静特性を画像で照合。信頼度は端子と方向のみ。現物外形・動作は対象外。"
+    },
+    "icc_max_test_mA": 130,
+    "pins": {
+      "1": {
+        "name": "B2",
+        "dir": "input"
+      },
+      "2": {
+        "name": "B1",
+        "dir": "input"
+      },
+      "3": {
+        "name": "B0",
+        "dir": "input"
+      },
+      "4": {
+        "name": "A3",
+        "dir": "input"
+      },
+      "5": {
+        "name": "A0",
+        "dir": "input"
+      },
+      "6": {
+        "name": "A1",
+        "dir": "input"
+      },
+      "7": {
+        "name": "A2",
+        "dir": "input"
+      },
+      "8": {
+        "name": "GND",
+        "dir": "ground"
+      },
+      "9": {
+        "name": "Y3",
+        "dir": "open_collector"
+      },
+      "10": {
+        "name": "Y2",
+        "dir": "open_collector"
+      },
+      "11": {
+        "name": "Y1",
+        "dir": "open_collector"
+      },
+      "12": {
+        "name": "Y0",
+        "dir": "open_collector"
+      },
+      "13": {
+        "name": "nGB",
+        "dir": "input"
+      },
+      "14": {
+        "name": "nGA",
+        "dir": "input"
+      },
+      "15": {
+        "name": "B3",
+        "dir": "input"
+      },
+      "16": {
+        "name": "VCC",
+        "dir": "power"
+      }
+    }
+  }
+}
