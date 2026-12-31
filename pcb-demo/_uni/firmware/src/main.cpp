@@ -11,7 +11,7 @@ extern const uint8_t endFrames[] asm("_binary_frames_bin_end");
 Adafruit_ST7789 lcd(TFT_CS,TFT_DC,TFT_RST);
 GFXcanvas16 view(240,135);
 constexpr uint16_t bg=0x0863, ink=0xe73d, mint=0x674f, blue=0x65bf, amber=0xfdea, dim=0x8cf3, red=0xfaea;
-constexpr int armPin=5, faultPin=9;
+constexpr int beatPin=5, faultPin=9;
 int selected=0;
 uint32_t step=0;
 bool detail=false;
@@ -120,17 +120,21 @@ void paint(const char *result=nullptr, uint32_t measured=0) {
     }
     label(4,120,pageKeys>=0?"S1-8 TOGGLE  BANK NEXT  D0 <":detail?"D1/D2 STEP     D0 BACK":"D1/D2 SELECT   HOLD D0 GROUP",ink);
     if(!detail && !result) {
-        snprintf(text,sizeof(text),"VP~%umV VIC~%umV %s",2U*analogReadMilliVolts(A4),
-                 2U*analogReadMilliVolts(A5),digitalRead(faultPin)?"OFF":"FLT");
-        label(4,106,text,dim);
+        // No calibration record exists. Raw observations can only inhibit.
+        const rails::Sample s={2U*analogReadMilliVolts(A4),2U*analogReadMilliVolts(A5),
+                               0,false,true,digitalRead(faultPin)==HIGH};
+        if(!s.accept(false)) digitalWrite(13,LOW);
+        const char *status=!s.faultFree?"FLT":(s.vp<4750 || s.vp>5250 || s.vic>100)?"BLOCK":"UNCAL";
+        snprintf(text,sizeof(text),"VP~%umV VIC~%umV %s",unsigned(s.vp),unsigned(s.vic),status);
+        label(4,106,text,amber);
     }
     rgbShow(m,f,detail && valid && !custom && !result);
     lcd.drawRGBBitmap(0,0,view.getBuffer(),240,135);
 }
 
-// No enable path in R4, including builds made with legacy review flags.
+// No enable path in R5, including builds made with legacy review flags.
 void setup() {
-    pinMode(armPin,OUTPUT); digitalWrite(armPin,LOW);
+    pinMode(beatPin,OUTPUT); digitalWrite(beatPin,LOW);
     pinMode(13,OUTPUT); digitalWrite(13,LOW); // U8..11 RESET asserted
     pinMode(faultPin,INPUT);
     for(uint8_t pin:panelPins) pinMode(pin,INPUT_PULLUP);
@@ -183,7 +187,7 @@ bool selectName(const char *name) {
 }
 
 // Read-only serial protocol. A number means one external observation in DIP order.
-// No remote operation changes the physical mapping, ARM pin or port directions.
+// No remote operation changes the physical mapping, heartbeat pin or port directions.
 void packet(const char *data) {
     pageKeys=-1;
     cJSON *j=cJSON_ParseWithOpts(data,nullptr,1);

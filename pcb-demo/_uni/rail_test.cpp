@@ -25,17 +25,35 @@ struct Spy {
         return pass() && ioDir[k]==0xffff && ioLatch[k]==0;
     }
     bool pass(){return calls++!=cut;}
-    void arm(bool value) {
-        if(value)for(int k=0;k<2;k++) assert(ioDir[k]==65535 && !ioLatch[k]);
-        on=value;
+    bool high=false, late=false, badV=false;
+    int pulses=0, changed=-1;
+    void beatLow() {}
+    bool beatIsLow(){return pass() && !high;}
+    bool beforeDeadline(){return pass() && on && !late;}
+    bool verifyAll(Plan p) {
+        for(int i=0;i<4;i++)
+            if(!pass() || i==changed || config[i] || word[i]!=p.word(i)) return false;
+        return true;
+    }
+    rails::Sample measure() {
+        return {5100,on ? (badV?5300U:5000U) : 10U,80,true,pass(),true};
+    }
+    bool singlePulse() {
+        assert(!inhibit && !high);
+        for(int k=0;k<2;k++) assert(ioDir[k]==65535 && !ioLatch[k]);
+        if(!pass())return false;
+        ++pulses;
+        on=true;
+        return true;
     }
     void reset(bool active) {
+        if(active)on=false;
+        else assert(!high);
         inhibit=active;
         if(active) for(int k=0;k<4;k++){word[k]=65535;config[k]=65535;}
     }
     bool interlocks(Plan){return pass();}
     bool discharged(){assert(!on);return pass();}
-    bool voltageOK(){assert(on);return pass();}
     bool ready(){return pass();}
     bool writeVerify(int a,int reg,uint16_t val){
         assert(!inhibit && !on && a>=0x74 && a<=0x77);
@@ -58,6 +76,40 @@ struct Spy {
 };
 int main(){
     int successes=0, failures=0;
+    rails::Sample v={5100,20,80,true,true,true};
+    for(unsigned mv=0;mv<=6000;mv++) {
+        v.vp=mv;
+        assert(v.accept(false)==(mv>=4830 && mv<=5170));
+        v.vp=5100;v.vic=mv;
+        assert(v.accept(true)==(mv>=4830 && mv<=5170));
+        assert(v.accept(false)==(mv<=20));
+        v.vic=20;
+    }
+    for(unsigned err : {0U,101U,0xffffffffU}) {v.error=err;assert(!v.accept(false));}
+    v.error=80;v.calibrated=false;assert(!v.accept(false));
+    v.calibrated=true;v.fresh=false;assert(!v.accept(false));
+    v.fresh=true;v.faultFree=false;assert(!v.accept(false));
+    Plan pair={1u<<31,1u<<11};
+    Spy stuck;stuck.high=true;
+    assert(!rails::route(stuck,pair,true) && stuck.inhibit && !stuck.pulses);
+    Spy ok;
+    assert(rails::route(ok,pair,true));
+    int first=ok.calls;
+    assert(rails::renew(ok,pair,true) && ok.pulses==2);
+    for(int fault=first;fault<ok.calls;fault++){
+        Spy b;b.cut=fault;
+        assert(rails::route(b,pair,true));
+        assert(!rails::renew(b,pair,true) && b.inhibit && !b.on && b.pulses==1);
+    }
+    for(int fault=0;fault<8;fault++){
+        Spy b;
+        assert(rails::route(b,pair,true));
+        if(fault<4)b.changed=fault;
+        b.high=fault==4;b.badV=fault==5;b.late=fault==6;
+        assert(!rails::renew(b,pair,fault!=7) && b.inhibit && !b.on && b.pulses==1);
+        b.high=b.badV=b.late=false;b.changed=-1;
+        assert(!rails::renew(b,pair,true) && b.pulses==1);
+    }
     for(int chip=0;chip<2;chip++) for(int reg : {2,6}) for(int bit=0;bit<16;bit++) {
         Spy s;s.stuck=chip;s.stuckReg=reg;s.stuckBit=bit;
         assert(!rails::route(s,{1U<<31,1U<<11},true));

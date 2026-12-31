@@ -195,13 +195,18 @@ class TestUNI32(unittest.TestCase):
         src=read("firmware/src/main.cpp")
         self.assertIn("panelPins[]={A0,A1,A2,A3,RX,TX,10,11,12}",src)
         self.assertNotIn("UNI32_REVIEW_BUILD",src)
-        self.assertEqual(re.findall(r"digitalWrite\(13,([^)]+)\)",src),["LOW"])
+        self.assertEqual(re.findall(r"digitalWrite\(13,([^)]+)\)",src),["LOW","LOW"])
         self.assertNotIn("Wire.",src)
         self.assertIn("rails::preview",src)
         self.assertNotIn("rails::route",src)
         self.assertIn("inline bool released(const Item &,Plan) { return false; }",
                       read("firmware/src/rails.h"))
-        self.assertEqual(re.findall(r"digitalWrite\(armPin,([^)]+)\)",src),["LOW"])
+        self.assertEqual(re.findall(r"digitalWrite\(beatPin,([^)]+)\)",src),["LOW"])
+        self.assertEqual(src.count("beatPin"),3)
+        self.assertNotIn("rails::renew",src)
+        self.assertIn("if(!s.accept(false)) digitalWrite(13,LOW)",src)
+        self.assertIn("0,false,true,digitalRead(faultPin)==HIGH",src)
+        self.assertNotRegex(src,r"(?:digitalWrite|analogWrite|ledcAttachPin)\(\s*5\s*,")
         for m in rows("firmware/models.csv"):
             if m["kind"]!="REF":
                 continue

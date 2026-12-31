@@ -24,12 +24,26 @@ inline Plan preview(const Model &m,const Frame &f) {
     return {contacts(m.v,m.pins),contacts(m.g,m.pins)};
 }
 
+// Units are mV referred to the measured rail. Treat all invalid data as unsafe.
+// error includes the calibrated ADC, divider, switch and dynamic uncertainty.
+struct Sample {
+    uint32_t vp,vic,error;
+    bool calibrated,fresh,faultFree;
+    bool inside(uint32_t mv) const {
+        return error>0 && error<=100 && mv>=4750+error && mv<=5250-error;
+    }
+    bool accept(bool active) const {
+        if(!fresh || !faultFree || !calibrated || !inside(vp)) return false;
+        return active ? inside(vic) : vic<=100-error;
+    }
+};
+
 // Pure transaction model. Only dry-run clients exist in this release.
 // writeVerify writes register pair (low, high), then reads back BOTH bytes.
 // reset(true) asserts hardware RESET. An ACK alone cannot authorize a route.
 template<class Bus> bool route(Bus &bus,Plan p,bool released) {
-    bus.arm(false);
     bus.reset(true);
+    bus.beatLow();
     if(!released || !p.single() || !bus.interlocks(p) || !bus.discharged()) return false;
     // The rail RESET line cannot reset U3/U4. Verify inputs first, then
     // clear output latches so a later output selection can only sink.
@@ -39,7 +53,9 @@ template<class Bus> bool route(Bus &bus,Plan p,bool released) {
     }
     auto quiet=[&](){return bus.signalsQuiet(0x20) && bus.signalsQuiet(0x21);};
     if(!quiet() || !bus.discharged()) return false;
-    auto fail=[&](){bus.arm(false);bus.reset(true);return false;};
+    auto fail=[&](){bus.reset(true);bus.beatLow();return false;};
+    // CLR rising with B high is itself a trigger. Read back the pad first.
+    if(!bus.beatIsLow() || !bus.measure().accept(false)) return fail();
     bus.reset(false);
     if(!bus.ready()) return fail();
     for(int k=0;k<4;k++) {
@@ -53,9 +69,22 @@ template<class Bus> bool route(Bus &bus,Plan p,bool released) {
         if(!bus.settled(stage)) return fail();
     }
     if(!bus.interlocks(p) || !quiet() || !bus.discharged()) return fail();
-    bus.arm(true);
-    if(!bus.voltageOK() || !quiet() || !bus.interlocks(p)) return fail();
+    if(!bus.verifyAll(p) || !bus.beatIsLow() || !bus.measure().accept(false)) return fail();
+    if(!bus.singlePulse() || !bus.measure().accept(true) || !quiet() || !bus.interlocks(p))
+        return fail();
     return true;
+}
+
+// Only an already active, still healthy transaction may be renewed.
+// No retry after a missed deadline, fault or reset. No periodic peripheral.
+template<class Bus> bool renew(Bus &bus,Plan p,bool released) {
+    if(released && p.single() && bus.interlocks(p) &&
+       bus.signalsQuiet(0x20) && bus.signalsQuiet(0x21) && bus.verifyAll(p) &&
+       bus.beatIsLow() && bus.measure().accept(true) && bus.beforeDeadline() &&
+       bus.singlePulse()) return true;
+    bus.reset(true);
+    bus.beatLow();
+    return false;
 }
 
 // The embedded build holds both GPIOs low. No field upgrade, link, serial
