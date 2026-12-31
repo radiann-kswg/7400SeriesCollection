@@ -1,0 +1,15 @@
+Stage,Designator,Maker,Part or description,Qty per unit,Mount,Disposition
+PCBA,SMT,Various,UNI32/bom.csv + UNI32/cpl.csv,86,Top,Review only
+Hand,J1,CUI,TB007-508-02 or mechanically verified equivalent,1,THT,Pitch 5.08
+Hand,J2,Unselected,16 position female strip,1,THT,2.54 pitch
+Hand,J3,Unselected,12 position female strip,1,THT,2.54 pitch
+Hand,J4,Unselected,2 position header,1,THT,Leave key open
+Hand,J5 J6,Unselected,8 position header,2,THT,Power patches
+Hand,J7,Unselected,4 position header,1,THT,Logic only
+Hand,J8 J9 J10,Unselected,DIP compatible 16 position strip,3,THT,Confirm fit and body clearance
+Hand,J11 J12,Unselected,2x16 header,2,THT,Patch field
+Controller,M1,Adafruit Industries,5691 ESP32-S3 Reverse TFT Feather,1,Socket J2+J3,Separate procurement
+Controller,M1-header,Unselected,Male headers 16+12 positions 2.54 pitch,1,Module,Check kit contents
+Fixture,KEY,Unselected,Removable 2.54 shunt,1,Loose,Normally absent
+Fixture,HP,Unselected,2.54 shunt,32,Loose,Fit only specified links
+Fixture,POWER,Unselected,Insulated female jumper pair,1,Loose,Verify contacts before use
