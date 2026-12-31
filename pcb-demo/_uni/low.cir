@@ -1,0 +1,9 @@
+UNI32 bounded low-side screening only; not device or transient models
+Vlim low 0 0.5
+Vdd dut 0 5.25
+Rmin dut pin 19800
+Rmax pin low 393.9
+Ittl 0 pin 0
+.dc Ittl 0 2m 0.1m
+.print dc v(pin)
+.end
