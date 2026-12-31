@@ -1,0 +1,140 @@
+"""Run from the containing folder with ordinary Python, no board required."""
+from pathlib import Path
+import csv
+import hashlib
+import json
+import re
+import struct
+import unittest
+
+HERE = Path(__file__).resolve().parent
+FW = HERE / "firmware"
+
+
+def read(name):
+    return (HERE/name).read_text(encoding="utf-8-sig")
+
+
+def rows(path):
+    return list(csv.DictReader(read(path).splitlines()))
+
+
+class TestUNI32(unittest.TestCase):
+    def test_io(self):
+        bom = rows("UNI32/bom.csv")
+        refs = {k:r["Comment"] for r in bom for k in r["Designator"].split(",")}
+        cpl = rows("UNI32/cpl.csv")
+        self.assertEqual(set(refs), {r["Designator"] for r in cpl})
+        self.assertEqual(len(refs),len(cpl))
+        self.assertEqual(len(cpl),86)
+        for i in range(1,33):
+            self.assertEqual(refs[f"R{100+i}"], "0603WAF3900T5E")
+            self.assertEqual(refs[f"R{200+i}"], "0603WAF2002T5E")
+        self.assertEqual(len(rows("UNI32/hand.csv")),12)
+        self.assertEqual(refs["U3"],refs["U4"])
+        self.assertEqual(refs["U3"],"TCA9535PWR")
+        for r in cpl:
+            self.assertEqual(r["Layer"],"Top")
+
+    def test_catalog(self):
+        items = rows("firmware/catalog.csv")
+        self.assertTrue(all(r["release"]=="HOLD" for r in items))
+        own = read("firmware/edition.txt").strip()
+        master, = (HERE.parents[1]/"overview").glob("*_series_ic_overview.json")
+        expected = {r["PartNumber"] for r in json.loads(master.read_text(encoding="utf-8-sig"))}
+        self.assertEqual(expected,{r["name"] for r in items if r["source"]==own})
+        self.assertEqual(len(items),len({r["name"] for r in items}))
+        self.assertEqual(len(items),read("firmware/src/catalog.h").count('{"'))
+        for row in items:
+            self.assertIn('"'+row["name"]+'"',self.catalog)
+        if own=="74":
+            self.assertIn("К155ЛА3",self.catalog)
+            self.assertIn("MH7400",self.catalog)
+
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog=read("firmware/src/catalog.h")
+
+    def test_frames(self):
+        deck=(FW/"frames.bin").read_bytes()
+        off=0
+        for meta in rows("firmware/models.csv"):
+            n=int(meta["pins"])
+            self.assertTrue(0<n<=32 and n%2==0)
+            rails=int(meta["v"],16)|int(meta["g"],16)
+            self.assertFalse(int(meta["v"],16)&int(meta["g"],16))
+            self.assertEqual(off,12*int(meta["start"]))
+            for i in range(int(meta["stored"])):
+                drive,sense,high=struct.unpack_from("<III",deck,off)
+                off+=12
+                self.assertFalse((drive|sense|high)>>n)
+                self.assertFalse(drive&sense or rails&(drive|sense) or high&~(drive|sense))
+                if meta["name"]=="74x00":
+                    for a,b,c in [(1,2,3),(4,5,6),(9,10,8),(12,13,11)]:
+                        self.assertEqual(bool(high&(1<<(c-1))),not (high&(1<<(a-1)) and high&(1<<(b-1))))
+        self.assertEqual(off,len(deck))
+        self.assertGreater(off,0)
+
+    def test_previous_vectors(self):
+        frames=(FW/"frames.bin").read_bytes()
+        profiles={r["name"]:r for r in rows("firmware/models.csv")}
+        def value(n,i):
+            return struct.unpack_from("<III",frames,12*(int(profiles["74x"+n]["start"])+i))[2]
+        def bits(v,*ps):
+            return sum(((v>>(p-1))&1)<<k for k,p in enumerate(ps))
+        for i in range(256):
+            v=value("02",i)
+            for y,a,b in ((1,2,3),(4,5,6),(10,8,9),(13,11,12)):
+                self.assertEqual(bits(v,y),int(bits(v,a,b)==0))
+        for i in range(64):
+            v=value("139",i)
+            for e,a,b,outs in [(1,2,3,[4,5,6,7]),(15,14,13,[12,11,10,9])]:
+                expected=15 if bits(v,e) else 15-(1<<bits(v,a,b))
+                self.assertEqual(bits(v,*outs),expected)
+        for i in range(512):
+            v=value("148",i)
+            active=[j for j,p in enumerate([10,11,12,13,1,2,3,4]) if not bits(v,p)]
+            if bits(v,5):
+                self.assertEqual(bits(v,9,7,6,14,15),31)
+            elif active:
+                self.assertEqual(bits(v,9,7,6,14,15),16+7-max(active))
+            else:
+                self.assertEqual(bits(v,9,7,6,14,15),15)
+        for i in range(1024):
+            v=value("157",i)
+            for a,b,y in [(2,3,4),(5,6,7),(11,10,9),(14,13,12)]:
+                self.assertEqual(bits(v,y),0 if bits(v,15) else bits(v,b if bits(v,1) else a))
+        for i in range(4096):
+            v=value("151",i)
+            y=0 if bits(v,7) else bits(v,[4,3,2,1,15,14,13,12][bits(v,11,10,9)])
+            self.assertEqual(bits(v,5,6),1 if y else 2)
+            v=value("153",i)
+            for e,ps,y in [(1,[6,5,4,3],7),(15,[10,11,12,13],9)]:
+                self.assertEqual(bits(v,y),0 if bits(v,e) else bits(v,ps[bits(v,14,2)]))
+        for n in ("164","165"):
+            q=prev=0
+            for i in range(int(profiles["74x"+n]["stored"])):
+                v=value(n,i)
+                if n=="164":
+                    clk=bits(v,8)
+                    if not bits(v,9): q=0
+                    elif clk and not prev: q=(2*q+int(bits(v,1,2)==3))%256
+                    self.assertEqual(q,bits(v,3,4,5,6,10,11,12,13))
+                else:
+                    clk=bool(bits(v,2,15))
+                    if not bits(v,1): q=bits(v,11,12,13,14,3,4,5,6)
+                    elif clk and not prev: q=(2*q+bits(v,10))%256
+                    self.assertEqual(bits(v,7,9),2 if q>=128 else 1)
+                prev=clk
+
+    def test_integrity(self):
+        for line in read("sha256.txt").splitlines():
+            sha,path=line.split("  ")
+            payload=(HERE/path).read_bytes()
+            if not path.endswith(".bin"):
+                payload=payload.replace(b"\r\n",b"\n")
+            self.assertEqual(sha,hashlib.sha256(payload).hexdigest(),path)
+
+
+if __name__=="__main__":
+    unittest.main()
