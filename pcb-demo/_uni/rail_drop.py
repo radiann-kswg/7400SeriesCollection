@@ -30,13 +30,13 @@ def drop(v,g,ma,foil=18):
     return round(pos+neg,2),round(neg,2)
 
 
-def limits():
+def limits(*, r72=1000):
     # U13 SBVS187G sec 6.5. Input currents are specified at 6.5/0.1 V.
     # Apply these as sensitivity cases, not guaranteed limits at 400 mV.
     # TI SLVSFC9C table 6.5. Worst signs for divider tolerances and pin leakage.
     # Each physical resistor can vary independently. Values in ohms.
     for name,upper,lower,leaks in [
-            ("UV",[(120000,.001)],[(10000,.001),(1000,.01)],(-25e-9,25e-9)),
+            ("UV",[(120000,.001)],[(10000,.001),(r72,.01)],(-25e-9,25e-9)),
             ("OV",[(130000,.001)],[(10000,.001),(47,.01)],(-15e-9,15e-9)),
             ("OVLO",[(37400,.001)],[(10000,.001),(150,.01)],(-1e-7,1e-7)),
             ("PGTH",[(20000,.01),(10000,.001)],[(10000,.001)],(-1e-7,3e-7))]:

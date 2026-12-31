@@ -66,6 +66,20 @@ def summarize(raw):
     assert int(header.split("No. Points:")[1].split()[0])==len(cols["time"])
     assert all(y>=x for x,y in zip(cols["time"],cols["time"][1:]))
     print("points",len(cols["time"]))
+    if "v(adc)" in cols:
+        # Forced 100 us plateaus. Even continuous ideal reads miss both violations.
+        assert min(span("v(rail)", 1.01, 1.09)) < 4.25
+        assert max(span("v(rail)", 7.01, 7.09)) > 5.35
+        lo, hi = 2*min(cols["v(adc)"]), 2*max(cols["v(adc)"])
+        print("rail-referred ADC min/max V", lo, hi)
+        assert 4.83 < lo < 5.1 < hi < 5.17
+        assert abs(lo-4.937) < .002 and abs(hi-5.154) < .002
+        # Unclamped series C: an early CLR release still sees high, then undershoot.
+        assert min(span("v(ac)", 1.001, 1.003)) > 2
+        assert max(span("v(ac)", 1.020, 1.190)) < .8
+        print("unclamped B minimum V", min(cols["v(ac)"]))
+        assert min(span("v(ac)", 1.2, 1.201)) < -3
+        return
     if "v(en1)" in cols:
         for k in ("v(en1)","v(en2)"):
             assert max(span(k,0,1.18))<.66

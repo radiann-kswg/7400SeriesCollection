@@ -69,6 +69,22 @@ class TestUNI32(unittest.TestCase):
                          "C17":"C15850","R42":"C22995","U2":"C111738","U6":"C111738"}.items():
             self.assertEqual(parts[ref],code,ref)
 
+    def test_uv_alternative(self):
+        import rail_drop
+        def bounds(r72):
+            return {(k,e):(lo,hi) for k,e,lo,hi in rail_drop.limits(r72=r72)}
+        board, candidate = bounds(1000), bounds(2700)
+        for k in board:
+            if k[0] != "UV":
+                self.assertEqual(board[k], candidate[k])
+        # With 370 mA extra input current, 4.95 V at rest need not prevent UV.
+        loaded = 4.95 - .370*.5
+        self.assertGreater(4.95, board["PGTH","rise"][1])
+        self.assertLess(loaded, board["UV","fall"][1])
+        self.assertGreater(5.1 - .370*.5, board["UV","fall"][1])
+        self.assertLess(candidate["UV","fall"][1], board["PGTH","fall"][0])
+        self.assertLess(candidate["UV","rise"][1], board["PGTH","rise"][0])
+
     def test_rail_budget(self):
         import rail_drop
         edges={(k,e):(lo,hi) for k,e,lo,hi in rail_drop.limits()}

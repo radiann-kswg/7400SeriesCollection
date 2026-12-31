@@ -1,0 +1,15 @@
+UNI32 R5 passive sensitivity, external test sources only, no U5/U2 switching model
+* A4/A5 divider referred to rail by multiplying the signal by two.
+* Assume the divider switches conduct ideally. No ADC sampling or pin protection.
+Vrail rail 0 PWL(0 5.1 1m 5.1 1.00001m 4.2 1.10001m 4.2 1.10002m 5.1
++ 7m 5.1 7.00001m 5.4 7.10001m 5.4 7.10002m 5.1)
+Ra rail adc 10k
+Rb adc 0 10k
+Ca adc 0 100n
+* Hypothetical single series capacitor. No clamp, pad capacitance or driver R.
+Vbeat beat 0 PWL(0 0 1m 0 1.00001m 3.3 1.2m 3.3 1.20001m 0)
+Ctest beat ac 1n
+R64 ac 0 10k
+.save v(rail) v(adc) v(ac)
+.tran 1u 8m 0 1u
+.end
