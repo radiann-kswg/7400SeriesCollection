@@ -1,6 +1,6 @@
 # 単体動作確認基板 BENCH R1
 
-実機に挿す前に、既知の入力に対する各端子の応答を測る。1 型番 1 設計。演算器は単体で確認した後に短い線で組にする。[3 機種の DIP 対応表](CPU_DIP.md)・[基板の選び方](CPU_SCOPE.md)・[対象と保留条件](PLAN.md)・[端子と資料](pins.json)・[検証記録](../../work-in-progress/2026-12-31_advanced_preflight.md)
+実機に挿す前に、既知の入力に対する各端子の応答を測る。1 型番 1 設計。演算器は単体で確認した後に短い線で組にする。[3 機種の DIP 対応表](CPU_DIP.md)・[基板の選び方](CPU_SCOPE.md)・[対象と保留条件](PLAN.md)・[端子と資料](pins.json)・[初回検証記録](../../work-in-progress/2026-12-31_advanced_preflight.md)・[発振・復号と CCP16 の検証記録](../../work-in-progress/2026-12-31_preflight_clock_and_ccp16.md)
 
 **手はんだ用の試作設計。発注・通電は保留。** 電源と保護の審査、実装する部品の外形・電圧降下・負荷の確認が残る。展示用の共通キャリアとは配線も操作も異なる。
 
@@ -140,4 +140,4 @@ $parts = (Get-Content pcb-demo/_preflight/pins.json -Raw -Encoding utf8 | Conver
 & $kp -X utf8 scripts/audit_preflight.py "$run/rebuild"
 ```
 
-検査用コピーにはローカルライブラリも含める。各型番で ERC・DRC の警告、除外、未配線、回路図との差を読み、BOM と現物パッドのネット、極性、文字と実装図を確認する。生成物の手直しを避け、設計変更は端子仕様・生成元・ベクタを更新して再検査する。
+`audit_preflight.py` はソケット列間と、表面信号の中心線直下に保存済み裏面 GND があるかも調べる。パッド近傍などの対象外は[監査範囲](../../work-in-progress/2026-12-31_preflight_clock_and_ccp16.md#保存版の裏面銅箔と検査範囲)を参照。検査用コピーにはローカルライブラリも含める。各型番で ERC・DRC の警告、除外、未配線、回路図との差を読み、BOM と現物パッドのネット、極性、文字と実装図を確認する。生成物の手直しを避け、設計変更は端子仕様・生成元・ベクタを更新して再検査する。

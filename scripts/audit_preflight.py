@@ -1,11 +1,44 @@
 """KiCad 同梱 Python。保存済み単体のパッド・表示と手実装 BOM を端子仕様に照合する。"""
 import csv
 import json
+from math import ceil
 from pathlib import Path
 import sys
 import pcbnew as pcb
 
 ROOT = Path(__file__).resolve().parents[1] / "pcb-demo/_preflight"
+
+
+def check_reference_plane(board, part):
+    """2 層 BENCH 用。表面信号の中心線直下を保存済みの裏面 GND 面と比較する。"""
+    planes = [z for z in board.Zones() if z.GetLayer() == pcb.B_Cu and z.GetNetname() == "/GND"]
+    if len(planes) != 1:
+        raise ValueError((part, "B.Cu GND plane count", len(planes)))
+    fill = planes[0].GetFilledPolysList(pcb.B_Cu)
+    # 同じネットの挿入部品のパッド周辺だけは、表裏の銅箔の間に離隔が必要。
+    boxes = {}
+    for pad in board.GetPads():
+        box = pad.GetBoundingBox()
+        box.Inflate(pcb.FromMM(0.4))
+        boxes.setdefault(pad.GetNetname(), []).append(box)
+    count = 0
+    for track in board.GetTracks():
+        name = track.GetNetname()
+        if name in ("/VIN", "/VF", "/VM", "/VCC", "/GND"):
+            continue
+        if track.GetLayer() != pcb.F_Cu or not isinstance(track, pcb.PCB_TRACK):
+            raise ValueError((part, name, "expected F.Cu segment"))
+        start = track.GetStart()
+        delta = track.GetEnd() - start
+        steps = max(1, ceil(delta.EuclideanNorm() / pcb.FromMM(0.1)))
+        for i in range(steps+1):
+            pos = pcb.VECTOR2I(round(start.x + delta.x*i/steps), round(start.y + delta.y*i/steps))
+            count += 1
+            if not fill.Contains(pos) and not any(box.Contains(pos) for box in boxes.get(name, [])):
+                raise ValueError((part, name, "inspect B.Cu below", pos.x/1e6, pos.y/1e6))
+    if not count:
+        raise ValueError((part, "no signal traces"))
+    return count
 
 
 def audit(base, part, spec):
@@ -111,7 +144,8 @@ def audit(base, part, spec):
         dist = (supply-cap).EuclideanNorm()/1e6
         if dist > 6.01:
             raise ValueError((part, k, dist))
-    print(part, len(seen), "components, VCC pins", feeds, "OK")
+    samples = check_reference_plane(board, part)
+    print(part, len(seen), "components, VCC pins", feeds, "samples", samples, "OK")
 
 
 if __name__ == "__main__":
