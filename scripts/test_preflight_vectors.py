@@ -64,6 +64,54 @@ class PreflightTests(unittest.TestCase):
                         self.assertEqual(low["F"], (arith[s]+1-n) & 15)
                         self.assertEqual(low["nCO"], cla(low["X"],low["Y"],n)["CX"])
 
+    def test_extra_boards(self):
+        for part, count, first in [
+            ("SN74ALS05AN", 64, "111111"), ("CD74HCT154E", 64, "0"+"1"*15),
+            ("SN74ALS521N", 131072, "0"), ("SN74ALS760N", 1024, "00000000"),
+            ("SN74HC193N", 97, "000011"), ("TC74HC173AP", 129, "0000"),
+        ]:
+            rows = vectors(part)
+            self.assertEqual(next(rows)["expect"], first)
+            self.assertEqual(1+sum(1 for _ in rows), count)
+
+    def test_clock_sequences(self):
+        state = None
+        for row in vectors("SN74HC193N"):
+            d = dict(zip(map(int, row["input_pins"].split()), map(int, row["drive"])))
+            if d[14]:
+                state = 0
+            elif not d[11]:
+                state = sum(d[k] << i for i, k in enumerate([15, 1, 10, 9]))
+            elif not prev[5] and d[5]:
+                state = (state + 1) % 16
+            elif not prev[4] and d[4]:
+                state = (state - 1) % 16
+            prev = d
+            self.assertTrue(d[4] or d[5])
+            co = int(state != 15 or d[5])
+            bo = int(bool(state) or d[4])
+            self.assertEqual(row["expect"], "".join(str(state >> i & 1) for i in [1,0,2,3])+str(co)+str(bo))
+        for row in vectors("TC74HC173AP"):
+            d = dict(zip(map(int, row["input_pins"].split()), map(int, row["drive"])))
+            if d[15]:
+                state = "0000"
+            elif d[7] and not prev[7] and not (d[9] or d[10]):
+                state = "".join(str(d[k]) for k in [14,13,12,11])
+            self.assertEqual(row["expect"], "ZZZZ" if d[1] or d[2] else state)
+            prev = d
+
+    def test_output_order_and_enable(self):
+        decode = list(vectors("CD74HCT154E"))
+        for i, row in enumerate(decode):
+            self.assertEqual(row["expect"].count("0"), int(i < 16))
+            if i < 16:
+                self.assertEqual(row["expect"][i], "0")
+        drivers = list(vectors("SN74ALS760N"))
+        self.assertEqual(drivers[1]["expect"], "00000001")
+        self.assertEqual(drivers[256]["expect"], "11110000")
+        self.assertEqual(drivers[512]["expect"], "00001111")
+        self.assertEqual(sum(r["expect"]=="0" for r in vectors("SN74ALS521N")), 256)
+
     def test_capture(self):
         rows = list(vectors("SN74284N"))
         self.assertEqual(len(rows), 256)

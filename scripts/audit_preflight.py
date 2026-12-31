@@ -55,8 +55,10 @@ def audit(base, part, spec):
         if f"{k:02} {name}" not in labels:
             raise ValueError((part, k, name))
         check(f"TP{k}", name)
-        if kind in ("input", "open_collector"):
+        if kind in ("input", "open_collector", "tri_state"):
             check(f"R{k}", name, "VCC", value="3k3 1%")
+        if kind == "tri_state":
+            check(f"R{k+30}", name, "GND", value="3k3 1%")
         if kind == "input":
             check(f"J{k+10}", name, f"SW{k}")
             check(f"SW{k}", f"SW{k}", "GND")
@@ -74,6 +76,7 @@ def audit(base, part, spec):
 
 
 if __name__ == "__main__":
-    folder = Path(sys.argv[1]) if len(sys.argv) == 2 else ROOT
-    for part, spec in json.loads((ROOT/"pins.json").read_text(encoding="utf-8")).items():
-        audit(folder, part, spec)
+    folder = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT
+    specs = json.loads((ROOT/"pins.json").read_text(encoding="utf-8"))
+    for part in sys.argv[2:] or specs:
+        audit(folder, part, specs[part])

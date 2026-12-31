@@ -1,4 +1,4 @@
-"""測定器は駆動しない。ピン番号順の静的ベクタを生成し、実測 CSV の全行を照合する。"""
+"""測定器は駆動しない。ピン番号順の静的・順序ベクタを生成し、実測 CSV の全行を照合する。"""
 import argparse
 import csv
 from itertools import product as combinations, zip_longest
@@ -43,10 +43,44 @@ def cases(part):
     elif part == "SN74S182N":
         for x, y, c in combinations(range(16), range(16), range(2)):
             yield dict(X=x, Y=y, CN=c), cla(x, y, c)
+    elif part == "SN74ALS05AN":
+        for a in range(64):
+            yield dict(A=a), dict(Y=a ^ 63)
+    elif part == "CD74HCT154E":
+        for e1, e2, a in combinations(range(2), range(2), range(16)):
+            select = 0 if e1 or e2 else 1 << a
+            yield dict(A=a, nE1=e1, nE2=e2), {f"nY{i}": 1-(select >> i & 1) for i in range(16)}
+    elif part == "SN74ALS521N":
+        for g, p, q in combinations(range(2), range(256), range(256)):
+            yield dict(nG=g, P=p, Q=q), dict(nEQ=int(g or p != q))
+    elif part == "SN74ALS760N":
+        for e1, e2, a in combinations(range(2), range(2), range(256)):
+            # OC 出力解放時は基板側プルアップにより H。
+            yield dict(nOE1=e1, nOE2=e2, A=a), dict(Y=a | (15*e1) | (240*e2))
+    elif part == "SN74HC193N":
+        yield dict(D=0, CLR=1, nLOAD=1, UP=1, DOWN=1), dict(Q=0, nCO=1, nBO=1)
+        for d in range(16):
+            up = (d + 1) & 15
+            for load, u, dn, q in [(0,1,1,d), (1,1,1,d), (1,0,1,d),
+                                   (1,1,1,up), (1,1,0,up), (1,1,1,d)]:
+                yield (dict(D=d, CLR=0, nLOAD=load, UP=u, DOWN=dn),
+                       dict(Q=q, nCO=int(u or q != 15), nBO=int(dn or q != 0)))
+    elif part == "TC74HC173AP":
+        yield dict(D=0, CLR=1, CK=0, nG1=0, nG2=0, nM=0, nN=0), dict(Q=0)
+        for d in range(16):
+            for g1, g2 in [(0,0), (1,0), (0,1)]:
+                data = 15-d if g1 or g2 else d
+                for ck in (0,1):
+                    q = d if ck or g1 or g2 else max(0, d-1)
+                    yield dict(D=data, CLR=0, CK=ck, nG1=g1, nG2=g2, nM=0, nN=0), dict(Q=q)
+            for m, n in [(1,0), (0,1)]:
+                yield dict(D=15-d, CLR=0, CK=1, nG1=0, nG2=1, nM=m, nN=n), {f"Q{i}":"Z" for i in range(4)}
     elif part in ("SN74284N", "SN74285N"):
         for a, b in combinations(range(16), repeat=2):
             hi, lo = product(a, b)
             yield dict(A=a, B=b, nGA=0, nGB=0), dict(Y=16*hi+lo)
+    else:
+        raise ValueError(part)
 
 
 def level(signals, name):
@@ -58,7 +92,7 @@ def level(signals, name):
 def vectors(part):
     pins = SPECS[part]["pins"]
     inputs = [k for k, p in pins.items() if p["dir"] == "input"]
-    outputs = [k for k, p in pins.items() if p["dir"] in ("output", "open_collector")]
+    outputs = [k for k, p in pins.items() if p["dir"] in ("output", "open_collector", "tri_state")]
     for i, (signals, expected) in enumerate(cases(part), 1):
         yield dict(device=part, case=str(i), input_pins=" ".join(inputs),
                    drive="".join(level(signals, pins[k]["name"]) for k in inputs),
@@ -97,4 +131,4 @@ if __name__ == "__main__":
             failure = mismatch(args.part, reader)
         if failure:
             raise SystemExit(f"{args.part} case {failure}: 欠落・不一致または未測定")
-        print(f"{args.part}: 全行一致（入力された静的な測定値のみ）")
+        print(f"{args.part}: 全行一致（入力された測定値のみ）")

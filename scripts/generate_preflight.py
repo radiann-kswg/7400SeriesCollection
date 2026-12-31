@@ -23,6 +23,8 @@ PARTS = {
     "led": ("Device:LED", "Bench:LED_D5.0mm_Outline"),
     "r": ("Device:R", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"),
     "tp": ("Connector:TestPoint", "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"),
+    "14": ("Connector_Generic:Conn_02x07_Counter_Clockwise", "Package_DIP:DIP-14_W7.62mm_Socket"),
+    "20": ("Connector_Generic:Conn_02x10_Counter_Clockwise", "Package_DIP:DIP-20_W7.62mm_Socket"),
     "16": ("Connector_Generic:Conn_02x08_Counter_Clockwise", "Package_DIP:DIP-16_W7.62mm_Socket"),
     "24": ("Connector_Generic:Conn_02x12_Counter_Clockwise", "Package_DIP:DIP-24_W15.24mm_Socket"),
 }
@@ -31,10 +33,11 @@ PARTS = {
 def design(part):
     pins = SPECS[part]["pins"]
     n = len(pins)
-    assert n in (16, 24) and set(pins) == set(map(str, range(1, n + 1)))
+    assert n in (14, 16, 20, 24) and set(pins) == set(map(str, range(1, n + 1)))
     assert pins[str(n)]["name"] == "VCC" and pins[str(n//2)]["name"] == "GND"
     assert len({pin["name"] for pin in pins.values()}) == n
-    h = 140 if n == 24 else 104
+    h = max(104, 32 + 9 * (n // 2))
+    tristate = any(pin["dir"] == "tri_state" for pin in pins.values())
     gap = 7.62 if n == 24 else 3.81
     cy = h / 2 + 7
     top = cy - (n/2 - 1) * 1.27
@@ -67,7 +70,7 @@ def design(part):
                    ("C2", 114, 14, 1), ("GND", 124, 14, 1),
                    ("U1   PIN 1", 69-gap, top-10, 1.12),
                    ("C1", 74+gap, top-6, 1), ("SW ON = L    OPEN = H", 30, h-5, 1.1),
-                   ("LED ON = L", 110, h-5, 1.1), ("4.75-5.25V AT U1", 70, h-5, 1.05)])
+                   ("Z = VCC/2" if tristate else "LED ON = L", 110, h-5, 1.1), ("4.75-5.25V AT U1", 70, h-5, 1.05)])
     for k in range(1, n+1):
         pin = pins[str(k)]
         name, kind = pin["name"], pin["dir"]
@@ -89,7 +92,7 @@ def design(part):
         add(f"TP{k}", "tp", name, name, x(31), y, 0, sx(0), sy)
         trace(name, (x(gap), yp), (x(gap+1.6), yp), (x(28), y), (x(31), y))
         legend.append((f"{k:02} {name}", x(24), y, 1.05))
-        if kind in ("input", "open_collector"):
+        if kind in ("input", "open_collector", "tri_state"):
             add(f"R{k}", "r", "3k3 1%", name+" VCC", x(36), y-4.25, a, sx(1), sy)
             trace(name, (x(36), y), (x(36), y-4.25))
             legend.append((f"R{k}", x(50), y-4.25, 1))
@@ -99,6 +102,11 @@ def design(part):
             trace(name, (x(31), y), (x(36), y))
             trace(f"SW{k}", (x(38.54), y), (x(50), y))
             legend.extend([(f"J{k+10}", x(43), y, 1), (f"SW{k}", x(63), y, 1.1)])
+        elif kind == "tri_state":
+            # 同値の上下抵抗で開放時だけ中間電位。LED は接続しない。
+            add(f"R{k+30}", "r", "3k3 1%", name+" GND", x(43), y, a, sx(2), sy)
+            trace(name, (x(31), y), (x(36), y), (x(43), y))
+            legend.append((f"R{k+30}", x(39), y, 1))
         elif kind in ("output", "open_collector"):
             add(f"R{k+30}", "r", "4k7 1%", f"{name} K{k}", x(43), y, a, sx(2), sy)
             add(f"D{k+10}", "led", "BLUE", f"K{k} VCC", x(59), y, a, sx(3), sy)
@@ -129,7 +137,7 @@ def schematic(part, parts, path):
             if 'property "Reference"' in line or 'property "Value"' in line:
                 sign = -1 if '"Reference"' in line else 1
                 dx, dy = (0, sign*4.5)
-                if kind in ("16", "24"):
+                if kind.isdigit():
                     dx, dy = 0, sign*21
                 if kind in ("r", "cap", "bulk", "fuse"):
                     dx, dy = 6, sign*1.5
@@ -142,12 +150,15 @@ def schematic(part, parts, path):
         for pin in pins:
             px, py = sg.pin_abs(x, y, pin["x"], pin["y"])
             body.append(sg._net_label(nets[int(pin["num"])-1], px, py, 180 if pin["x"] > 0 else 0))
+    indicator = ("Z is biased to VCC/2. Check Q with a high impedance probe."
+                 if any(pin["dir"] == "tri_state" for pin in SPECS[part]["pins"].values())
+                 else "LED indicates LOW. Verify voltage with a probe.")
     for text, x, y, sz in [
             (part+"   /   SINGLE DEVICE CHECK     R1", 15, 16, 2.5),
             ("POWER   |   J1.1 positive   /   JP1 link or series ammeter   /   measure VCC at socket", 15, 22, 1.5),
             ("U1   /   TOP VIEW", 192, 100, 1.8),
             ("MANUAL     Fit J(k+10). Close SWk for L, open for H.   |   EXTERNAL     Remove link first. Use pin 1 and GND.", 15, 250, 1.65),
-            ("TPk = U1.k   /   n prefix = active low   /   LED indicates LOW. Verify voltage with a probe.", 15, 259, 1.65),
+            ("TPk = U1.k   /   n prefix = active low   /   " + indicator, 15, 259, 1.65),
             ("Hand assembly   |   Check socket and current limit before inserting a device. No live insertion.", 15, 268, 1.5)]:
         body.append(sg._sch_text(text, x, y, sz))
     path.write_text(f'(kicad_sch (version 20231120) (generator "preflight") (uuid "{sheet}") (paper "A3")\n'
@@ -282,7 +293,7 @@ def generate(part, root):
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["Reference", "Value", "Footprint", "Assembly"])
         for ref, (kind, value, *_) in parts.items():
-            method = {"tp": "probe post", "16": "socket only", "24": "socket only"}.get(kind, "hand")
+            method = "socket only" if kind.isdigit() else ("probe post" if kind == "tp" else "hand")
             writer.writerow([ref, value, PARTS[kind][1], method])
     print(part, len(parts), "schematic components", flush=True)
 

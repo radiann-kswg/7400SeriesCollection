@@ -350,5 +350,541 @@
         "dir": "power"
       }
     }
+  },
+  "SN74ALS05AN": {
+    "source": {
+      "manufacturer": "TI",
+      "device": "SN74ALS05AN",
+      "package": "N-14",
+      "doc": "SDAS190A, 1994-12",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74als05a.pdf",
+      "pages": "1,2",
+      "checked": "2026-12-31",
+      "confidence": 95,
+      "method": "端子図・機能・静特性の画像とカード端子仕様を照合。信頼度は端子と方向。信号は基板用の別名、ビットは 0 起点。"
+    },
+    "icc_max_test_mA": 4.2,
+    "pins": {
+      "1": {
+        "name": "A0",
+        "dir": "input"
+      },
+      "2": {
+        "name": "Y0",
+        "dir": "open_collector"
+      },
+      "3": {
+        "name": "A1",
+        "dir": "input"
+      },
+      "4": {
+        "name": "Y1",
+        "dir": "open_collector"
+      },
+      "5": {
+        "name": "A2",
+        "dir": "input"
+      },
+      "6": {
+        "name": "Y2",
+        "dir": "open_collector"
+      },
+      "7": {
+        "name": "GND",
+        "dir": "ground"
+      },
+      "8": {
+        "name": "Y3",
+        "dir": "open_collector"
+      },
+      "9": {
+        "name": "A3",
+        "dir": "input"
+      },
+      "10": {
+        "name": "Y4",
+        "dir": "open_collector"
+      },
+      "11": {
+        "name": "A4",
+        "dir": "input"
+      },
+      "12": {
+        "name": "Y5",
+        "dir": "open_collector"
+      },
+      "13": {
+        "name": "A5",
+        "dir": "input"
+      },
+      "14": {
+        "name": "VCC",
+        "dir": "power"
+      }
+    }
+  },
+  "CD74HCT154E": {
+    "source": {
+      "manufacturer": "TI",
+      "device": "CD74HCT154E",
+      "package": "E-24 (600 mil)",
+      "doc": "SCHS152D, 2004-06",
+      "url": "https://www.ti.com/lit/ds/symlink/cd74hc154.pdf",
+      "pages": "1-4",
+      "checked": "2026-12-31",
+      "confidence": 95,
+      "method": "端子図・機能・静特性の画像とカード端子仕様を照合。信頼度は端子と方向。信号は基板用の別名、ビットは 0 起点。"
+    },
+    "icc_max_test_mA": 0.16,
+    "pins": {
+      "1": {
+        "name": "nY0",
+        "dir": "output"
+      },
+      "2": {
+        "name": "nY1",
+        "dir": "output"
+      },
+      "3": {
+        "name": "nY2",
+        "dir": "output"
+      },
+      "4": {
+        "name": "nY3",
+        "dir": "output"
+      },
+      "5": {
+        "name": "nY4",
+        "dir": "output"
+      },
+      "6": {
+        "name": "nY5",
+        "dir": "output"
+      },
+      "7": {
+        "name": "nY6",
+        "dir": "output"
+      },
+      "8": {
+        "name": "nY7",
+        "dir": "output"
+      },
+      "9": {
+        "name": "nY8",
+        "dir": "output"
+      },
+      "10": {
+        "name": "nY9",
+        "dir": "output"
+      },
+      "11": {
+        "name": "nY10",
+        "dir": "output"
+      },
+      "12": {
+        "name": "GND",
+        "dir": "ground"
+      },
+      "13": {
+        "name": "nY11",
+        "dir": "output"
+      },
+      "14": {
+        "name": "nY12",
+        "dir": "output"
+      },
+      "15": {
+        "name": "nY13",
+        "dir": "output"
+      },
+      "16": {
+        "name": "nY14",
+        "dir": "output"
+      },
+      "17": {
+        "name": "nY15",
+        "dir": "output"
+      },
+      "18": {
+        "name": "nE1",
+        "dir": "input"
+      },
+      "19": {
+        "name": "nE2",
+        "dir": "input"
+      },
+      "20": {
+        "name": "A3",
+        "dir": "input"
+      },
+      "21": {
+        "name": "A2",
+        "dir": "input"
+      },
+      "22": {
+        "name": "A1",
+        "dir": "input"
+      },
+      "23": {
+        "name": "A0",
+        "dir": "input"
+      },
+      "24": {
+        "name": "VCC",
+        "dir": "power"
+      }
+    }
+  },
+  "SN74ALS521N": {
+    "source": {
+      "manufacturer": "TI",
+      "device": "SN74ALS521N",
+      "package": "N-20",
+      "doc": "SDAS224B, 1995-11",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74als521.pdf",
+      "pages": "1,2,4,6,7",
+      "checked": "2026-12-31",
+      "confidence": 95,
+      "method": "端子図・機能・静特性の画像とカード端子仕様を照合。信頼度は端子と方向。信号は基板用の別名、ビットは 0 起点。"
+    },
+    "icc_max_test_mA": 19,
+    "pins": {
+      "1": {
+        "name": "nG",
+        "dir": "input"
+      },
+      "2": {
+        "name": "P0",
+        "dir": "input"
+      },
+      "3": {
+        "name": "Q0",
+        "dir": "input"
+      },
+      "4": {
+        "name": "P1",
+        "dir": "input"
+      },
+      "5": {
+        "name": "Q1",
+        "dir": "input"
+      },
+      "6": {
+        "name": "P2",
+        "dir": "input"
+      },
+      "7": {
+        "name": "Q2",
+        "dir": "input"
+      },
+      "8": {
+        "name": "P3",
+        "dir": "input"
+      },
+      "9": {
+        "name": "Q3",
+        "dir": "input"
+      },
+      "10": {
+        "name": "GND",
+        "dir": "ground"
+      },
+      "11": {
+        "name": "P4",
+        "dir": "input"
+      },
+      "12": {
+        "name": "Q4",
+        "dir": "input"
+      },
+      "13": {
+        "name": "P5",
+        "dir": "input"
+      },
+      "14": {
+        "name": "Q5",
+        "dir": "input"
+      },
+      "15": {
+        "name": "P6",
+        "dir": "input"
+      },
+      "16": {
+        "name": "Q6",
+        "dir": "input"
+      },
+      "17": {
+        "name": "P7",
+        "dir": "input"
+      },
+      "18": {
+        "name": "Q7",
+        "dir": "input"
+      },
+      "19": {
+        "name": "nEQ",
+        "dir": "output"
+      },
+      "20": {
+        "name": "VCC",
+        "dir": "power"
+      }
+    }
+  },
+  "SN74ALS760N": {
+    "source": {
+      "manufacturer": "TI",
+      "device": "SN74ALS760N",
+      "package": "N-20",
+      "doc": "SDAS141A, 1995-01",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74als760.pdf",
+      "pages": "1-3",
+      "checked": "2026-12-31",
+      "confidence": 95,
+      "method": "端子図・機能・静特性の画像とカード端子仕様を照合。信頼度は端子と方向。信号は基板用の別名、ビットは 0 起点。"
+    },
+    "icc_max_test_mA": 19,
+    "pins": {
+      "1": {
+        "name": "nOE1",
+        "dir": "input"
+      },
+      "2": {
+        "name": "A0",
+        "dir": "input"
+      },
+      "3": {
+        "name": "Y7",
+        "dir": "open_collector"
+      },
+      "4": {
+        "name": "A1",
+        "dir": "input"
+      },
+      "5": {
+        "name": "Y6",
+        "dir": "open_collector"
+      },
+      "6": {
+        "name": "A2",
+        "dir": "input"
+      },
+      "7": {
+        "name": "Y5",
+        "dir": "open_collector"
+      },
+      "8": {
+        "name": "A3",
+        "dir": "input"
+      },
+      "9": {
+        "name": "Y4",
+        "dir": "open_collector"
+      },
+      "10": {
+        "name": "GND",
+        "dir": "ground"
+      },
+      "11": {
+        "name": "A4",
+        "dir": "input"
+      },
+      "12": {
+        "name": "Y3",
+        "dir": "open_collector"
+      },
+      "13": {
+        "name": "A5",
+        "dir": "input"
+      },
+      "14": {
+        "name": "Y2",
+        "dir": "open_collector"
+      },
+      "15": {
+        "name": "A6",
+        "dir": "input"
+      },
+      "16": {
+        "name": "Y1",
+        "dir": "open_collector"
+      },
+      "17": {
+        "name": "A7",
+        "dir": "input"
+      },
+      "18": {
+        "name": "Y0",
+        "dir": "open_collector"
+      },
+      "19": {
+        "name": "nOE2",
+        "dir": "input"
+      },
+      "20": {
+        "name": "VCC",
+        "dir": "power"
+      }
+    }
+  },
+  "SN74HC193N": {
+    "source": {
+      "manufacturer": "TI",
+      "device": "SN74HC193N",
+      "package": "N-16",
+      "doc": "SCLS122D, Revised October 2003",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc193.pdf",
+      "pages": "1,2,5,6",
+      "checked": "2026-12-31",
+      "confidence": 95,
+      "method": "端子図・機能・静特性の画像とカード端子仕様を照合。信頼度は端子と方向。信号は基板用の別名、ビットは 0 起点。"
+    },
+    "icc_max_test_mA": 0.08,
+    "pins": {
+      "1": {
+        "name": "D1",
+        "dir": "input"
+      },
+      "2": {
+        "name": "Q1",
+        "dir": "output"
+      },
+      "3": {
+        "name": "Q0",
+        "dir": "output"
+      },
+      "4": {
+        "name": "DOWN",
+        "dir": "input"
+      },
+      "5": {
+        "name": "UP",
+        "dir": "input"
+      },
+      "6": {
+        "name": "Q2",
+        "dir": "output"
+      },
+      "7": {
+        "name": "Q3",
+        "dir": "output"
+      },
+      "8": {
+        "name": "GND",
+        "dir": "ground"
+      },
+      "9": {
+        "name": "D3",
+        "dir": "input"
+      },
+      "10": {
+        "name": "D2",
+        "dir": "input"
+      },
+      "11": {
+        "name": "nLOAD",
+        "dir": "input"
+      },
+      "12": {
+        "name": "nCO",
+        "dir": "output"
+      },
+      "13": {
+        "name": "nBO",
+        "dir": "output"
+      },
+      "14": {
+        "name": "CLR",
+        "dir": "input"
+      },
+      "15": {
+        "name": "D0",
+        "dir": "input"
+      },
+      "16": {
+        "name": "VCC",
+        "dir": "power"
+      }
+    }
+  },
+  "TC74HC173AP": {
+    "source": {
+      "manufacturer": "Toshiba",
+      "device": "TC74HC173AP",
+      "package": "DIP16-P-300-2.54A",
+      "doc": "TC74HC173AP/AF, 2014-03-01",
+      "url": "https://toshiba.semicon-storage.com/info/TC74HC173AF_datasheet_en_20140301.pdf?did=11706&prodName=TC74HC173AF",
+      "pages": "1,2,4,5",
+      "checked": "2026-12-31",
+      "confidence": 95,
+      "method": "端子図・機能・静特性の画像とカード端子仕様を照合。信頼度は端子と方向。信号は基板用の別名、ビットは 0 起点。"
+    },
+    "icc_max_test_mA": 0.04,
+    "pins": {
+      "1": {
+        "name": "nM",
+        "dir": "input"
+      },
+      "2": {
+        "name": "nN",
+        "dir": "input"
+      },
+      "3": {
+        "name": "Q0",
+        "dir": "tri_state"
+      },
+      "4": {
+        "name": "Q1",
+        "dir": "tri_state"
+      },
+      "5": {
+        "name": "Q2",
+        "dir": "tri_state"
+      },
+      "6": {
+        "name": "Q3",
+        "dir": "tri_state"
+      },
+      "7": {
+        "name": "CK",
+        "dir": "input"
+      },
+      "8": {
+        "name": "GND",
+        "dir": "ground"
+      },
+      "9": {
+        "name": "nG1",
+        "dir": "input"
+      },
+      "10": {
+        "name": "nG2",
+        "dir": "input"
+      },
+      "11": {
+        "name": "D3",
+        "dir": "input"
+      },
+      "12": {
+        "name": "D2",
+        "dir": "input"
+      },
+      "13": {
+        "name": "D1",
+        "dir": "input"
+      },
+      "14": {
+        "name": "D0",
+        "dir": "input"
+      },
+      "15": {
+        "name": "CLR",
+        "dir": "input"
+      },
+      "16": {
+        "name": "VCC",
+        "dir": "power"
+      }
+    }
   }
 }
