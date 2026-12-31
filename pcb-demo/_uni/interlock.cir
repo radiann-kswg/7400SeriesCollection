@@ -19,8 +19,8 @@ R2b en2 0 10k
 C1a en1 0 100p
 C1b en2 0 100p
 * The following VIC nodes are independent. Initial conditions use UIC.
-Cbefore old 0 47.2u ic=5
-Cafter new 0 10.2u ic=5
+Cbefore old 0 47.3u ic=5
+Cafter new 0 10.3u ic=5
 Rbefore old 0 10k
 Rafter new 0 1k
 Vext ext 0 3.3
@@ -28,15 +28,15 @@ Rh1 ext one 20k
 Rh32 ext allpins 625
 Rone one 0 1k
 Rmany allpins 0 1k
-Cone one 0 10.2u ic=0
-Cmany allpins 0 10.2u ic=0
+Cone one 0 10.3u ic=0
+Cmany allpins 0 10.3u ic=0
 * Abnormal 3.3 V push-pull output to a diode-protected input, with VIC off.
 * Generic diode and ideal logic supply. Does not predict any particular DUT.
 Rerr ext pad 330
 Derr pad leak clamp
 .model clamp D(is=1n n=1.5)
 Roff leak 0 1k
-Coff leak 0 10.2u ic=0
+Coff leak 0 10.3u ic=0
 .save v(leak) v(vp) v(pg) v(en1) v(en2) v(old) v(new) v(one) v(allpins)
 .tran 30u 500m 0 30u uic
 .meas tran high_min find v(en2) at=2m

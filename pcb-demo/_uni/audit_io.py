@@ -107,6 +107,20 @@ for n in range(1,33):
     assert widths[f"/P{n}",500000]>=6,n
     trunk=1000000 if n in (8,9,24,25) else 1100000
     assert widths[f"/P{n}",trunk] and widths[f"/P{n}",380000]==2,n
+# Check capacitance against the discharge model, including the limiter bypass.
+for signal,expected in {
+    "VIC": {"C1","C2","C3","C8"},
+    "VP": {"C7","C9","C11"},
+    "VLED": {"C15","C16","C17"} | {f"C{i}" for i in range(101,133)}
+}.items():
+    caps={k for k,f in fps.items() if k.startswith("C") and
+          any(p.GetNetname()=="/"+signal for p in f.Pads())}
+    assert caps==expected,(signal,caps)
+    for ref in caps:
+        pin(ref,1,signal)
+        pin(ref,2,"GND")
+        expected_part="C15850" if ref in ("C1","C9","C17") else "C14663"
+        assert fps[ref].GetFieldText("LCSC Part #")==expected_part
 # PG_OK must never include the gate of a contact MOSFET, even contact 5.
 for signal,ends in {"PG_OK": {"U5.3","Q6.1","R61.2","R62.1"},
                     "DRIVE": {"Q6.3","R1.2"}, "REQ": {"Q6.2","J4.1"},

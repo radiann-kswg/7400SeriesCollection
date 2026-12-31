@@ -107,5 +107,5 @@ if __name__=="__main__":
                                        for func in (min,max)])
     print("DIP24 outer copper mOhm: before U2, VIC, cell",*[round(1000*r,2) for r in supply_181()])
     for ma in (80,100,200,250,285,370):
-        for foil in (18,35):
+        for foil in (15.2,18,30,35):
             print("P32/P12 mA, um, partial, 600/300 mil extended mV",ma,foil,drop(32,12,ma,foil)[0],estimate_181(ma,foil),estimate_181(ma,foil,mil=300))

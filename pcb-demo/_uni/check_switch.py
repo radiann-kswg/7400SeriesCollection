@@ -23,7 +23,7 @@ def summarize(raw):
             assert min(span(k,1.5,2.45))>1.1
             assert max(span(k,2.7,3.5))<.66
             print(k,"high min",min(span(k,1.5,2.45)),"blocked max",max(span(k,2.7,3.5)))
-        for k,t,expected in (("old",150,3.639),("new",150,0.),
+        for k,t,expected in (("old",150,3.641),("new",150,0.),
                              ("one",500,3.3/21),("allpins",500,3.3/1.625)):
             v=span("v("+k+")",t-.04,t)[-1]
             print(k,t,v)

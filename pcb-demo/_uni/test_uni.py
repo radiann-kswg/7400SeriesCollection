@@ -71,6 +71,8 @@ class TestUNI32(unittest.TestCase):
         self.assertLess(edges["OVLO","rise"][1],5.25)
         self.assertLess(rail_drop.drop(32,12,370)[0],157)
         for mil in (300,600):
+            self.assertGreater(rail_drop.estimate_181(250,15.2,mil=mil),
+                               rail_drop.estimate_181(250,18,mil=mil))
             # Even heavy copper cannot clear the 250 mV budget at this test point.
             self.assertGreater(rail_drop.estimate_181(370,35,mil=mil),250)
 
