@@ -6,7 +6,7 @@ import generate_bench_pcba as r2
 import generate_preflight as r1
 import generate_specimen_tile as tile
 
-PARTS = ("SN74S181NC", "SN74ALS218")
+PARTS = ("SN74S181NC", "SN74ALS218", "SN74S124N")
 DEVICE = "TPS2553DBVR-1"
 SYMBOL = "BenchPower:" + DEVICE
 DBV = "SOT-23-6_DBV0006A"
@@ -14,7 +14,8 @@ LIB = dict(r2.LIB, limiter=(SYMBOL, "BenchSMT:"+DBV),
            reserve=("Device:C", "Capacitor_SMD:C_0805_2012Metric"),
            sense=("Device:R", "Resistor_SMD:R_1206_3216Metric"))
 LIMIT = {"SN74S181NC": ("60k4 1%", "0603WAF6042T5E", "C23089"),
-         "SN74ALS218": ("120k 1%", "0603WAF1203T5E", "C25808")}
+         "SN74ALS218": ("120k 1%", "0603WAF1203T5E", "C25808"),
+         "SN74S124N": ("82k 1%", "0603WAF8202T5E", "C23254")}
 FUSE = "Fuse_1206L075SL"
 LIB["fuse"] = "Device:Polyfuse", "BenchSMT:"+FUSE
 NEW = {"F1": ("1206L075SLYR", "C315894"), "U2": (DEVICE, "C111738"), "C9": ("CL21A106KAYNNNE", "C15850"),
@@ -131,17 +132,26 @@ def design(part):
     # R93 は DUT 分岐だけに挿入。C1 と元の TP は負荷側。S+ の縁まで面を切る。
     _, _, socket, (ux, top, _), _ = parts["U1"]
     n = len(socket)
-    if [i for i, v in enumerate(socket, 1) if v == "VCC"] != [n]:
-        raise ValueError("Only corner-fed devices")
-    for ref in ("U1", f"TP{n}", "C1"):
-        nets = parts[ref][2]
-        nets[nets.index("VCC")] = "VIC"
+    vco = part == "SN74S124N"
+    feeds = [15, 16] if vco else [n]
+    if [i for i, v in enumerate(socket, 1) if v == "VCC"] != feeds:
+        raise ValueError("Check supply pins")
+    for ref in ["U1", "C1", *(f"TP{i}" for i in feeds)] + (["C3"] if vco else []):
+        kind, value, nets, pos, sheet = parts[ref]
+        parts[ref] = (kind, value, ["VIC" if net == "VCC" else net for net in nets],
+                      pos, (329, 25) if ref == "C3" else sheet)
     x, y = 140-ux, top-10.5
     left = x-2.925
     put("R93", "sense", "0R1 1%", "VCC VIC", (x-1.4625, y), (165, 62))
     put("TP92", "tp", "S+", "VCC", (left-1, y-6), (149, 62))
     put("TP93", "tp", "S-", "VIC", (x+1, y-6), (181, 62))
     wire("VIC", .85, (x, y), (x, top-4.7))
+    if vco:
+        # TI SDLS201A p.1 単電源。C1 と C3 は各端子直近、両給電とも R93 の後。
+        # TP15 は R2 で面接続。面から切り離したので測定パッドまで明示配線する。
+        wire("VIC", .85, (x, top), (x, top+2.54))
+        wire("VIC", .35, (x, top+2.54), (x+1.6, top+2.54),
+             (x+1.6+top+2.54-36.5, 36.5), (101, 36.5))
     wire("VCC", .3, (left, y), (left, y-5), (left-1, y-6))
     wire("VIC", .3, (x, y), (x, y-5), (x+1, y-6))
     labels += [("U1  PIN 1", ux-2, top-6.5, 1), ("S+", left-1, y-9, 1),
