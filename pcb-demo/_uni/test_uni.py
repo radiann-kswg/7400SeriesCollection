@@ -26,16 +26,30 @@ class TestUNI32(unittest.TestCase):
         cpl = rows("UNI32/cpl.csv")
         self.assertEqual(set(refs), {r["Designator"] for r in cpl})
         self.assertEqual(len(refs),len(cpl))
-        self.assertEqual(len(cpl),86)
+        self.assertEqual(len(cpl),608)
         for i in range(1,33):
-            self.assertEqual(refs[f"R{100+i}"], "0603WAF3900T5E")
+            self.assertEqual(refs[f"R{100+i}"], "0603WAF3300T5E")
             self.assertEqual(refs[f"R{200+i}"], "0603WAF2002T5E")
-        self.assertEqual(len(rows("UNI32/hand.csv")),17)
+        self.assertEqual(len(rows("UNI32/hand.csv")),10)
         self.assertEqual(refs["R91"],"0603WAF2203T5E")
         self.assertEqual(refs["U3"],refs["U4"])
         self.assertEqual(refs["U3"],"TCA9535PWR")
         for r in cpl:
             self.assertEqual(r["Layer"],"Top")
+
+    def test_switches(self):
+        refs={k:r["Comment"] for r in rows("UNI32/bom.csv") for k in r["Designator"].split(",")}
+        for i in range(8,12):
+            self.assertEqual(refs[f"U{i}"], "TCA9539PWR")
+        for n in range(1,33):
+            base=1000+20*n
+            self.assertEqual([refs[f"Q{base+j}"] for j in range(6)],
+                             ["AO3401A"]*2+["AO3400A"]*4)
+            self.assertEqual(refs[f"D{n}"], "WS2812B-2020")
+        self.assertEqual(refs["U5"],"TPS259470LRPWR")
+        self.assertEqual(refs["J1"],"USB4125-GF-A")
+        self.assertFalse({"J5","J6","J13","J14","J15","J16","J17"} &
+                         {r["Designator"] for r in rows("UNI32/hand.csv")})
 
     def test_catalog(self):
         items = rows("firmware/catalog.csv")
@@ -128,7 +142,7 @@ class TestUNI32(unittest.TestCase):
                     self.assertEqual(bits(v,7,9),2 if q>=128 else 1)
                 prev=clk
 
-    def test_corner_selection(self):
+    def test_legacy_corner_selection(self):
         # Socket pin index is zero based here. Only reference geometry is checked.
         rejected=set()
         for m in rows("firmware/models.csv"):
@@ -143,6 +157,12 @@ class TestUNI32(unittest.TestCase):
         src=read("firmware/src/main.cpp")
         self.assertIn("panelPins[]={A0,A1,A2,A3,RX,TX,10,11,12}",src)
         self.assertNotIn("UNI32_REVIEW_BUILD",src)
+        self.assertEqual(re.findall(r"digitalWrite\(13,([^)]+)\)",src),["LOW"])
+        self.assertNotIn("Wire.",src)
+        self.assertIn("rails::preview",src)
+        self.assertNotIn("rails::route",src)
+        self.assertIn("inline bool released(const Item &,Plan) { return false; }",
+                      read("firmware/src/rails.h"))
         self.assertEqual(re.findall(r"digitalWrite\(armPin,([^)]+)\)",src),["LOW"])
         for m in rows("firmware/models.csv"):
             if m["kind"]!="REF":

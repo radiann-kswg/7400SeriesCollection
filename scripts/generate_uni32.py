@@ -20,7 +20,9 @@ for n in [3, 8, 12, 16]:
                          f"Connector_PinSocket_2.54mm:PinSocket_1x{n:02}_P2.54mm_Vertical")
 LIB["bank"] = ("Connector_Generic:Conn_02x16_Odd_Even",
                "Connector_PinHeader_2.54mm:PinHeader_2x16_P2.54mm_Vertical")
-W, H = 120, 108
+import uni32_protection as protection
+protection.register(LIB)
+W, H = 120, protection.HEIGHT
 
 
 class Design:
@@ -32,16 +34,31 @@ class Design:
         self.side(0)
         self.side(1)
         self.control()
+        self.added=set()
+        first=set(self.parts)-{"J1","F1"}
+        self.matrix={}
+        protection.extra(self)
+        self.added=[ref for ref in self.parts if ref not in first and not ref.startswith("D")
+                    and not (ref.startswith("C") and int(ref[1:])>=100)]
 
     def put(self, ref, kind, val, nets, x, y, angle=0):
         assert ref not in self.parts
         self.parts[ref] = kind, val, nets.split(), (x, y, angle), None
-        if kind == "io":
+        if kind in protection.CUSTOM:
+            mpn,_,_,code=protection.CUSTOM[kind]
+        elif kind=="rail_io":
+            mpn,code="TCA9539PWR","C131972"
+        elif kind=="power_n":
+            mpn,code="AO3400A","C20917"
+        elif kind=="nmos":
+            mpn, code="2N7002","C8545"
+        elif kind=="r" and val.split()[0] in protection.R:
+            r,code=protection.R[val.split()[0]]
+            mpn="0603WAF"+r+"T5E"
+        elif kind == "io":
             mpn, code = "TCA9535PWR", "C130204"
         elif val == "220k 1%":
             mpn, code = "0603WAF2203T5E", "C22961"
-        elif val == "390 1%":
-            mpn, code = "0603WAF3900T5E", "C23151"
         elif kind.startswith("socket") or kind == "bank":
             return
         else:
@@ -69,7 +86,7 @@ class Design:
         tag("ESP32 S3   TFT   5691",24,15)
         tag("UNI32",67,30, pitch=.29)
         tag("R2   HOLD",67,35)
-        tag("POWER OFF TO PATCH",28,36,bank_silk.BODY)
+        tag("POWER OFF TO SET",28,36,bank_silk.BODY)
         # Reuse R3 protection. EN is NOT tied to VP. Physical link in series with D5.
         _, old, traces, _, holes, _ = power.design("SN74S124N")
         for ref in ("J1","F1","Q1","U2","C7","C8","C9","R91","TP91"):
@@ -89,22 +106,6 @@ class Design:
         put("R3","r","10k 1%","V33 nFAULT",96,19)
         put("R4","r","10k 1%","VIC GND",103,20)
         put("C1","bulk","47u 16V","VIC GND",103,10)
-        # Only the top right corner can receive DUT power. Single ground selection.
-        put("J5","link","V32","VIC P32",67.62,42)
-        line("VIC",(67.62,40),(67.62,42),width=.85)
-        line("P32",(67.62,44.54),(67.62,50.95),width=.85)
-        for i,(ref,pin) in enumerate(zip(("J6","J13","J14","J15","J16","J17"),(7,8,10,12,14,16))):
-            x=29+4*i
-            y=50.95+(pin-1)*2.54
-            lane=46.3+.85*i
-            bend=90.9+.85*i
-            put(ref,"link","G"+str(pin),f"P{pin} GND",x,96.65)
-            line(f"P{pin}",(52.38,y),(lane+.7,y),(lane,y+.7),
-                 (lane,bend-.7),(lane-.7,bend),(x+.6,bend),(x,bend+.6),(x,96.65),
-                 width=.5,back=True)
-            tag(str(pin),x,102)
-        tag("GND",23,98)
-        tag("FIT ONE",39,105)
         put("TP1","tp","DUT","VIC",74,41)
         put("TP2","tp","0V","GND",74,44)
         put("C2","cap","100n","VIC GND",47,44)
@@ -117,8 +118,8 @@ class Design:
         tag("5V",62,19,bank_silk.VALUE,.16)
         tag("KEY",81,22)
         tag("FAULT",95,11)
-        tag("V32",62.5,43)
-        tag("CORNER POWER ONLY",31,42)
+
+
         tag("V",77,41)
         tag("G",77,44)
         tag("AUX   DATA G 3V FLT",95,27)
@@ -127,7 +128,7 @@ class Design:
         tag("300",60,47.6)
         tag("600",67.62,47.6)
         tag("ONE DUT ONLY",69,94,bank_silk.BODY)
-        tag("G7  G8  G10  G12  G14  G16",83,99)
+
         tag("5V MAX NOMINAL   EXT CC OVP",83,104)
         # Strips allow one 300 or 600 mil part, aligned to the top end.
         put("J8","socket16","TOP PIN 1"," ".join(f"P{i}" for i in range(1,17)),52.38,50.95)
@@ -156,7 +157,7 @@ class Design:
             y = 50.95+2.54*i
             sign = -1 if i<8 else 1
             yy = y+sign*4.73
-            put(f"R{100+p}","r","390 1%",f"S{p} P{p}",30,yy)
+            put(f"R{100+p}","r","330 1%",f"S{p} P{p}",30,yy)
             put(f"R{200+p}","r","20k 1%",f"VIC H{p}",38,y)
             line(f"P{p}",(30.825,yy),(31.5,yy),(34.96,y+sign*1.27),
                  (42.73,y+sign*1.27),(44,y))
@@ -174,7 +175,7 @@ class Design:
             self.tag(name,*xy(x,47.6))
             self.tag(name,*xy(x,92.4))
         self.tag(f"0x2{side}",*xy(8,70))
-        self.tag("390",*xy(30,70))
+        self.tag("330",*xy(30,70))
         self.tag("20k",*xy(38,46))
 
         line(f"IRQ{side}",(20.575,67.1375),(21.5,67.1375),(22.675,65.9625),(22.675,65.5))
@@ -236,17 +237,27 @@ class Design:
 
     def finish(self, board, nets, traces, notes, path):
         mm = pcb.FromMM
+        board.SetCopperLayerCount(4)
         for ref in ("J2","J3"):
             for i,n in enumerate(self.parts[ref][2],1):
                 if sum(ns.count(n) for _,_,ns,_,_ in self.parts.values())==1:
                     nets[n].SetNetname(f"unconnected-({ref}-Pin_{i}-Pad{i})")
+        for ref in ("U8","U9","U10","U11"):
+            if ref not in self.parts: continue
+            name=self.parts[ref][2][0]
+            nets[name].SetNetname("unconnected-(%s-~{INT}-Pad1)"%ref)
+        for ref in ("U5","U6","D32"):
+            for n in self.parts[ref][2]:
+                if sum(ns.count(n) for _,_,ns,_,_ in self.parts.values())==1:
+                    num=self.parts[ref][2].index(n)+1
+                    nets[n].SetNetname("unconnected-(%s-%s-Pad%s)"%(ref,protection.CUSTOM[self.parts[ref][0]][2].split()[num-1] if ref!="U6" else "~{FAULT}",num))
         for net,points,w,back in traces:
             for a,b in zip(points,points[1:]):
                 t=pcb.PCB_TRACK(board)
                 t.SetStart(tile.V(*a))
                 t.SetEnd(tile.V(*b))
                 t.SetWidth(mm(w))
-                t.SetLayer(pcb.B_Cu if back else pcb.F_Cu)
+                t.SetLayer(pcb.In2_Cu if back==2 else pcb.B_Cu if back else pcb.F_Cu)
                 t.SetNet(nets[net])
                 board.Add(t)
         for text,x,y,font,pitch in notes:
@@ -259,7 +270,7 @@ class Design:
                 s.SetFilled(True)
                 s.SetWidth(0)
                 board.Add(s)
-        corners=[(0,0),(W,0),(W,H),(0,H)]
+        corners=[(0,0),(184,0),(184,H),(0,H)]
         for p,q in zip(corners,corners[1:]+corners[:1]):
             e=pcb.PCB_SHAPE(board)
             e.SetShape(pcb.SHAPE_T_SEGMENT)
@@ -268,7 +279,7 @@ class Design:
             e.SetStart(tile.V(*p))
             e.SetEnd(tile.V(*q))
             board.Add(e)
-        for layer in [pcb.B_Cu,pcb.F_Cu]:
+        for layer in [pcb.B_Cu,pcb.F_Cu,pcb.In1_Cu]:
             z=pcb.ZONE(board)
             z.SetLayer(layer)
             z.SetNet(nets["GND"])
@@ -277,7 +288,7 @@ class Design:
             z.SetMinThickness(mm(.25))
             poly=z.Outline()
             poly.NewOutline()
-            for x,y in corners:
+            for x,y in ([(11,0),(173,0),(184,11),(184,H-11),(173,H),(11,H),(0,H-11),(0,11)] if layer==pcb.In1_Cu else corners):
                 poly.Append(mm(x+.6 if not x else x-.6),mm(y+.6 if not y else y-.6))
             board.Add(z)
         pcb.ZONE_FILLER(board).Fill(board.Zones())
@@ -293,15 +304,15 @@ class Design:
                 symbols[key] = sg.extract_sym_for_embed(lib,item)
             if key!="power:PWR_FLAG":
                 pins[key] = sg.parse_pins_by_unit(symbols[key],item)[1]
-        for j,net in enumerate(("GND","VP","V33"),1):
+        for j,net in enumerate(("GND","VP","V33","USB"),1):
             ref=f"#FLG{j:03}"
             x,y=1.27*(40+35*j),1.27*66
             body.append(tile.sym_text("power:PWR_FLAG",x,y,ref,"PWR_FLAG","",tile.uid(NAME,ref),
                                       sheet,NAME,["1"],in_bom=False))
             body.extend([sg._wire(x,y,x,y+3.81),sg._net_label(net,x,y+3.81)])
         for label,y in [("UNI32   /   ESP32-S3 TFT     +     5V DUT ONLY   /   OPEN KEY BEFORE SETUP",18),
-                        ("P1 AT TOP LEFT   /   V32 ONLY   /   ONE GROUND LINK   /   NO FREE POWER PATCH",284),
-                        ("SINK ONLY   /   390R TO PORT   /   FIT H-P LINK ONLY FOR 20k PULL-UP TO VIC",410)]:
+                        ("P1 AT TOP LEFT   /   AUTOMATIC RAILS   /   LOCKED   /   NO FREE POWER PATCH",284),
+                        ("SINK ONLY   /   330R TO PORT   /   FIT H-P LINK ONLY FOR 20k PULL-UP TO VIC",410)]:
             body.append(sg._sch_text(label,38,y,2.5))
         used={}
         for _,_,ns,_,_ in self.parts.values():
@@ -309,7 +320,17 @@ class Design:
                 used[n]=used.get(n,0)+1
         for i,(ref,(kind,value,nets,_,_)) in enumerate(self.parts.items()):
             key,fp = LIB[kind]
-            if ref[0]=="R" and int(ref[1:])>=100:
+            if ref in self.matrix:
+                group,j=self.matrix[ref]
+                gx,gy=46+49*group,680+32*j
+            elif ref in self.added:
+                j=self.added.index(ref)
+                gx,gy=40+70*(j%12),164+(j//12)*23
+            elif ref.startswith("D") or ref[0]=="C" and int(ref[1:])>=100:
+                j=int(ref[1:])-(1 if ref.startswith("D") else 101)
+                gx=34+54*(j%16)
+                gy=492+(j//16)*72+(0 if ref.startswith("D") else 35)
+            elif ref[0]=="R" and int(ref[1:])>=100:
                 row,p=divmod(int(ref[1:])-1,100)
                 gx,gy=44+42*(p%8)*2,355+(p//8)*63+(row-1)*26
             elif ref in ["J8","J9","J10","J11","J12","U3","U4","C4","C5","R7","R8"]:
@@ -319,14 +340,14 @@ class Design:
                 gx,gy=45+80*(i%8),39+49*(i//8)
             x,y=gx*1.27,gy*1.27
             pp=pins[key]
-            assert {int(p["num"]) for p in pp}==set(range(1,len(nets)+1))
+            assert {int(p["num"]) for p in pp}==set(range(1,len(nets)+1)), (key,ref,pp,nets)
             text=tile.sym_text(key,x,y,ref,value,fp,tile.uid(NAME,ref),sheet,NAME,
                                [p["num"] for p in pp],extra=self.fields.get(ref,()),in_bom=kind!="tp")
             for l in text.splitlines():
                 if 'property "Reference"' in l or 'property "Value"' in l:
                     dy=-1.6 if '"Reference"' in l else 1.6
                     dx=8 if kind=="tp" else 6
-                    if kind in ("io","bank","limiter","power","pmos","link","h4") or kind.startswith("socket"):
+                    if kind in protection.CUSTOM or kind in ("io","bank","limiter","power","power_n","nmos","pmos","link","h4") or kind.startswith("socket"):
                         dx,dy=0,(max(abs(p["y"]) for p in pp)+7)*(1 if dy>0 else -1)
                     l=l.split("(at ")[0]+f"(at {x+dx:.3f} {y+dy:.3f} 0) (effects (font (size 1.1 1.1))))"
                 body.append(l+"\n")
@@ -340,8 +361,8 @@ class Design:
                         body.append(sg._wire(px,py,px,py+2.54))
                         py+=2.54
                     body.append(sg._net_label(net,px,py,180 if pin["x"]>0 else 0))
-        path.write_text(f'(kicad_sch (version 20231120) (generator "uni32") (uuid "{sheet}") (paper "A0")\n'
-                        '(title_block (title "UNI32   /   R2   /   HOLD") (rev "2"))\n'
+        path.write_text(f'(kicad_sch (version 20231120) (generator "uni32") (uuid "{sheet}") (paper "User" 2130 1520)\n'
+                        '(title_block (title "UNI32   /   R3   /   HOLD") (rev "3"))\n'
                         '(lib_symbols\n'+"\n".join(symbols.values())+')\n'+"".join(body)+
                         '(sheet_instances (path "/" (page "1"))))\n',encoding="utf8",newline="\n")
 
@@ -350,11 +371,13 @@ def generate(root):
     target=root/NAME
     target.mkdir(parents=True)
     local,embedded=power.libraries(root)
+    protection.libraries(root,local,embedded,LIB)
     for table in ("fp-lib-table","sym-lib-table"):
         (target/table).write_bytes((BASE.parent/"_bank/BANK6C"/table).read_bytes())
     d=Design()
     stem=target/NAME
     tile.write_pro(stem.with_suffix(".kicad_pro"))
+    protection.configure(stem.with_suffix(".kicad_pro"))
     d.schematic(stem.with_suffix(".kicad_sch"),embedded)
     smt.layout(NAME,H,d.parts,d.lines,d.labels,d.vias,stem.with_suffix(".kicad_pcb"),
                d.fields,local,library=LIB,bank=d)

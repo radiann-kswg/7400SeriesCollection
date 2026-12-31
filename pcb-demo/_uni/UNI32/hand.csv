@@ -1,18 +1,11 @@
 Designator,Description,Footprint
-J1,DC IN,TerminalBlock_CUI_TB007-508-02_1x02_P5.08mm_Horizontal
 J10,600,PinSocket_1x16_P2.54mm_Vertical
 J11,H P,PinHeader_2x16_P2.54mm_Vertical
 J12,H P,PinHeader_2x16_P2.54mm_Vertical
-J13,G8,PinHeader_1x02_P2.54mm_Vertical
-J14,G10,PinHeader_1x02_P2.54mm_Vertical
-J15,G12,PinHeader_1x02_P2.54mm_Vertical
-J16,G14,PinHeader_1x02_P2.54mm_Vertical
-J17,G16,PinHeader_1x02_P2.54mm_Vertical
+J18,HI ONLY,PinHeader_1x02_P2.54mm_Vertical
 J2,5691 LONG,PinSocket_1x16_P2.54mm_Vertical
 J3,5691 SHORT,PinSocket_1x12_P2.54mm_Vertical
 J4,ARM KEY,PinHeader_1x02_P2.54mm_Vertical
-J5,V32,PinHeader_1x02_P2.54mm_Vertical
-J6,G7,PinHeader_1x02_P2.54mm_Vertical
 J7,RGB AUX,PinHeader_1x04_P2.54mm_Vertical
 J8,TOP PIN 1,PinSocket_1x16_P2.54mm_Vertical
 J9,300,PinSocket_1x16_P2.54mm_Vertical

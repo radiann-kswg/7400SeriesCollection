@@ -2,7 +2,8 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7789.h>
 #include <cJSON.h>
-#include "engine.h"
+#include "rails.h"
+#include <driver/rmt.h>
 #include "font.h"
 
 extern const uint8_t startFrames[] asm("_binary_frames_bin_start");
@@ -21,6 +22,33 @@ const uint8_t panelPins[]={A0,A1,A2,A3,RX,TX,10,11,12};
 int pageKeys=-1;
 Frame customFrame;
 Model customModel={"USER","USER",0,0,0,0,1};
+
+// Reference monitor only. One PWM count on one colour per contact, off at boot.
+static bool rgbReady=false, rgbOn=false;
+static rmt_item32_t pixelBits[32*24];
+void rgbBegin() {
+    rmt_config_t c=RMT_DEFAULT_CONFIG_TX(GPIO_NUM_6,RMT_CHANNEL_0);
+    c.clk_div=2;
+    rgbReady=(rmt_config(&c)==ESP_OK && rmt_driver_install(c.channel,0,0)==ESP_OK);
+}
+void rgbShow(const Model &m,const Frame &f,bool valid) {
+    if(!rgbReady) return;
+    uint32_t pixels[32]={};
+    if(rgbOn && valid) for(int i=0;i<m.pins;i++) {
+        unsigned p=__builtin_ctz(contact(i+1,m.pins));
+        uint32_t bit=1UL<<i;
+        if((m.v|m.g)&bit) pixels[p]=0x000100; // red = rail role
+        else if((f.drive|f.sense)&bit) pixels[p]=(f.high&bit)?0x010000:0x000001;
+    }
+    for(int i=0;i<32*24;i++) {
+        auto &b=pixelBits[i];
+        b.level0=1; b.level1=0;
+        b.duration0=(pixels[i/24]&(1UL<<(23-i%24)))?26:12;
+        b.duration1=50-b.duration0;
+    }
+    if(rmt_write_items(RMT_CHANNEL_0,pixelBits,32*24,true)!=ESP_OK) rgbReady=false;
+    delayMicroseconds(320);
+}
 
 void label(int x,int y,const char *s,uint16_t color,bool part=false,int zoom=1) {
     const uint8_t *p=(const uint8_t*)s;
@@ -83,22 +111,30 @@ void paint(const char *result=nullptr, uint32_t measured=0) {
         label(86,69,m.name,it.profile?mint:amber,true);
         if(detail || !valid) label(4,95,"NO VECTOR / POWER OFF",amber);
         else {
-            // Geometry only. Never recommend the high current setting.
-            bool corner=m.v==(1UL<<(m.pins-1)) && m.g==(1UL<<(m.pins/2-1));
-            if(corner) snprintf(text,sizeof(text),"REF V32 G%d  OFF  HI:LOCK",m.pins/2);
-            else snprintf(text,sizeof(text),"SPECIAL / DO NOT INSERT");
+            rails::Plan p=rails::preview(m,f);
+            if(p.single()) snprintf(text,sizeof(text),"REF P%02d+ P%02d- / LOCKED",
+                                    1+__builtin_ctz(p.v),1+__builtin_ctz(p.g));
+            else snprintf(text,sizeof(text),"MULTI / INVALID   LOCKED");
             label(4,95,text,amber);
         }
     }
     label(4,120,pageKeys>=0?"S1-8 TOGGLE  BANK NEXT  D0 <":detail?"D1/D2 STEP     D0 BACK":"D1/D2 SELECT   HOLD D0 GROUP",ink);
+    if(!detail && !result) {
+        snprintf(text,sizeof(text),"VP~%umV VIC~%umV %s",2U*analogReadMilliVolts(A4),
+                 2U*analogReadMilliVolts(A5),digitalRead(faultPin)?"OFF":"FLT");
+        label(4,106,text,dim);
+    }
+    rgbShow(m,f,detail && valid && !custom && !result);
     lcd.drawRGBBitmap(0,0,view.getBuffer(),240,135);
 }
 
-// No enable path in R2, including builds made with legacy review flags.
+// No enable path in R3, including builds made with legacy review flags.
 void setup() {
-    for(uint8_t pin:panelPins) pinMode(pin,INPUT_PULLUP);
     pinMode(armPin,OUTPUT); digitalWrite(armPin,LOW);
+    pinMode(13,OUTPUT); digitalWrite(13,LOW); // U8..11 RESET asserted
     pinMode(faultPin,INPUT);
+    for(uint8_t pin:panelPins) pinMode(pin,INPUT_PULLUP);
+    rgbBegin();
     pinMode(0,INPUT_PULLUP); pinMode(1,INPUT_PULLDOWN); pinMode(2,INPUT_PULLDOWN);
     pinMode(TFT_I2C_POWER,OUTPUT); digitalWrite(TFT_I2C_POWER,HIGH);
     pinMode(TFT_BACKLITE,OUTPUT); digitalWrite(TFT_BACKLITE,HIGH);
@@ -112,6 +148,11 @@ void setup() {
 void key(int b,bool held) {
     pageKeys=-1;
     const Item &now=items[selected];
+    if(b==6 && held && rgbReady) {
+        rgbOn=!rgbOn;
+        paint();
+        return;
+    }
     if(b==1) {
         custom=false;
         if(!detail) remote=false;
@@ -161,6 +202,16 @@ void packet(const char *data) {
     if(cmd && !strcmp(cmd,"set")) {
         if(selectName(jsonText("ic"))) {
             Serial.printf(R"({"ok":true,"ic":"%s","mode":"REF","power":false})",items[selected].name);
+            reply=true;
+        }
+    } else if(cmd && !strcmp(cmd,"rails") && detail && !custom) {
+        const Item &it=items[selected];
+        const Model &m=models[it.profile];
+        Frame f;
+        if(getFrame(m,step,startFrames,endFrames-startFrames,f)) {
+            rails::Plan p=rails::preview(m,f);
+            Serial.printf(R"({"power":false,"mode":"REF","v":%lu,"g":%lu,"ports":[%u,%u,%u,%u]})",
+                          (unsigned long)p.v,(unsigned long)p.g,p.word(0),p.word(1),p.word(2),p.word(3));
             reply=true;
         }
     } else if(cmd && detail && !strcmp(cmd,"vector")) {

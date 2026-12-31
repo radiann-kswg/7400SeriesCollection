@@ -26,7 +26,7 @@ for n in range(1,33):
     pin(f"J{11+bank}",off*2+1,f"H{n}")
     a=pin(f"J{11+bank}",off*2+2,sig)
     b=pin("J8" if n<=16 else "J10",n if n<=16 else 33-n,sig)
-    assert abs(a.y-b.y)<=2 and abs(b.y-pcbnew.FromMM(50.95+min(n-1,32-n)*2.54))<=2
+    assert abs(a.y-b.y)<=2 and abs(b.y-pcbnew.FromMM(80.95+min(n-1,32-n)*2.54))<=2
     if bank:
         assert pin("J9",33-n,sig).y==b.y
     pin("U"+str(3+bank),(11 if off<8 else 28)-off,f"S{n}")
@@ -34,24 +34,54 @@ for u in ("U3","U4"):
     for i,net in {2:"GND",3:"GND",12:"GND",21:"V33" if u=="U4" else "GND",
                   22:"SCL",23:"SDA",24:"V33"}.items():
         pin(u,i,net)
-for ref,nets in {"J1":"VIN GND","F1":"VIN VF","Q1":"GND VP VF",
+# Requests and clamps are traced by pad number, independently of the BOM.
+for n in range(1,33):
+    u=f"U{8+(n-1)//8}"
+    j=(n-1)%8
+    pin(u,11-j,f"VR{n}")
+    pin(u,13+j,f"GR{n}")
+    for j,names in enumerate(("PG PS VIC","PG PS P","GG GND P","VG GND PG",
+                              "VR GND GG","GR GND VG","PG PS","VG GND","GND GG",
+                              "VG VR","GR GG","VR GND","GND GR")):
+        ref=("Q" if j<6 else "C" if j in (7,8) else "R")+str(1000+20*n+j)
+        for k,name in enumerate(names.split(),1):
+            pin(ref,k,name if name in ("GND","VIC") else name+str(n))
+    for k,name in enumerate([None,"GND",f"LED{n-1}","VLED"],1):
+        if name:
+            pin(f"D{n}",k,name)
+    if n<32:
+        pin(f"D{n}",1,f"LED{n}")
+for i in range(4):
+    for j,name in {2:"V33" if i>=2 else "GND",3:"D13",12:"GND",21:"V33" if i%2 else "GND",
+                   22:"SCL",23:"SDA",24:"V33"}.items():
+        pin(f"U{i+8}",j,name)
+assert board.GetCopperLayerCount()==4
+for ref,nets in {"J1":"CC1 VIN GND CC2 VIN GND GND","F1":"VIN VF","R40":"CC1 GND","R41":"CC2 GND",
                  "U2":"VP GND EN nFAULT ILIM VIC","R1":"ARM REQ","J4":"REQ EN",
-                 "R2":"EN GND","R3":"V33 nFAULT","J5":"VIC P32","J6":"P7 GND",
-                 "J13":"P8 GND","J14":"P10 GND","J15":"P12 GND",
-                 "J16":"P14 GND","J17":"P16 GND","C3":"VIC GND","R91":"ILIM GND",
+                 "R2":"EN GND","R3":"V33 nFAULT","R4":"VIC GND","R63":"D13 GND",
+                 "R91":"ILIM GND","R92":"ILIM LIMH","R93":"LIMH LIMS","J18":"LIMS GND",
+                 "U5":"UV OV - - VF VP - GND LIM5 -","R42":"LIM5 GND","R43":"VF UV",
+                 "R44":"UV GND","R45":"VF OV","R46":"OV OD","R47":"OD GND",
+                 "U6":"USB GND USB - USB VLED","U7":"GND LDIN GND DATA VLED",
+                 "R58":"RGB LDIN","R59":"LDIN GND","R60":"DATA LED0",
+                 "Q2":"AG0 VP AS0","Q3":"V33 GND AG0","Q4":"AG1 VIC AS1","Q5":"V33 GND AG1",
+                 "R52":"AS0 A4","R53":"A4 GND","R55":"AS1 A5","R56":"A5 GND",
                  "J7":"RGB GND V33 nFAULT","TP1":"VIC","TP2":"GND"}.items():
     for j,sig in enumerate(nets.split(),1):
-        pin(ref,j,sig)
+        if sig!="-":
+            pin(ref,j,sig)
+for ref,i,k in [("J2",9,"A4"),("J2",10,"A5"),("J3",3,"USB"),("J3",4,"D13")]:
+    pin(ref,i,k)
 assert fps["R91"].GetFieldText("MPN")=="0603WAF2203T5E"
 assert fps["R91"].GetFieldText("LCSC Part #")=="C22961"
 assert [(k,p.GetNumber()) for k,f in fps.items() if k.startswith("J")
-        for p in f.Pads() if p.GetNetname()=="/VIC"]==[("J5","1")]
+        for p in f.Pads() if p.GetNetname()=="/VIC"]==[]
 for i,k in enumerate("nFAULT RGB ARM SCL SDA".split(),8):
     pin("J3",i,k)
 for i,k in enumerate(["V33","V33","GND"],2):
     pin("J2",i,k)
 assert abs(pin("J2",2,"V33").y-pin("J3",12,"SDA").y)==20320000
-assert pin("J3",12,"SDA").x==44450000
+assert pin("J3",12,"SDA").x==76450000
 with (root/"bom.csv").open(encoding="utf8") as f:
     for row in csv.DictReader(f):
         for ref in row["Designator"].split(","):
@@ -68,13 +98,14 @@ with (root/"cpl.csv").open(encoding="utf8") as f:
 # Rail geometry in this revision. DRC minimum alone cannot detect a narrow reroute.
 widths=Counter((seg.GetNetname(),seg.GetWidth()) for seg in board.GetTracks()
                if not isinstance(seg,pcbnew.PCB_VIA))
-for net,w,count in (("VIN",1,3),("VF",1,1),("VP",.7,4),("VIC",.85,12),("V33",.4,10),
-                    ("P32",.85,1),("P32",.5,1)):
+for net,w,count in (("VIN",.6,2),("VF",.75,2),("VP",.7,3),("VIC",.85,11),
+                    ("VIC",1.5,4),("VIC",.55,32),("V33",.4,14)):
     assert widths["/"+net,round(w*1e6)]==count,(net,w,count)
-for n in (7,8,10,12,14,16):
-    assert widths[f"/P{n}",500000]==8,n
+for n in range(1,33):
+    assert widths[f"/P{n}",500000]>=6,n
+    assert widths[f"/P{n}",850000] and widths[f"/P{n}",380000]==2,n
 # Published Eagle JP1 in reverse and JP3 in forward pad order, display face up.
-for ref,x,y,n in (("J2",6.35,5,16),("J3",16.51,25.32,12)):
+for ref,x,y,n in (("J2",38.35,35,16),("J3",48.51,55.32,12)):
     for j in range(n):
         v=fps[ref].FindPadByNumber(str(j+1)).GetPosition()
         assert abs(v.x-round((x+2.54*j)*1e6))<=2 and abs(v.y-round(y*1e6))<=2
