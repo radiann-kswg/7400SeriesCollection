@@ -1,0 +1,1109 @@
+part,pin,name,role,maker,source,page,checked,file_or_url
+74x00,1,1A,input,XBLW,XBLW SN74HC00 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC00N.pdf
+74x00,2,1B,input,XBLW,XBLW SN74HC00 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC00N.pdf
+74x00,3,1Y,output,XBLW,XBLW SN74HC00 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC00N.pdf
+74x00,4,2A,input,XBLW,XBLW SN74HC00 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC00N.pdf
+74x00,5,2B,input,XBLW,XBLW SN74HC00 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC00N.pdf
+74x00,6,2Y,output,XBLW,XBLW SN74HC00 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC00N.pdf
+74x00,7,GND,ground,XBLW,XBLW SN74HC00 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC00N.pdf
+74x00,8,3Y,output,XBLW,XBLW SN74HC00 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC00N.pdf
+74x00,9,3A,input,XBLW,XBLW SN74HC00 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC00N.pdf
+74x00,10,3B,input,XBLW,XBLW SN74HC00 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC00N.pdf
+74x00,11,4Y,output,XBLW,XBLW SN74HC00 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC00N.pdf
+74x00,12,4A,input,XBLW,XBLW SN74HC00 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC00N.pdf
+74x00,13,4B,input,XBLW,XBLW SN74HC00 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC00N.pdf
+74x00,14,VCC,power,XBLW,XBLW SN74HC00 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC00N.pdf
+74x02,1,1Y,output,TI(TexasInstruments),SCLS076G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC02.PDF
+74x02,2,1A,input,TI(TexasInstruments),SCLS076G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC02.PDF
+74x02,3,1B,input,TI(TexasInstruments),SCLS076G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC02.PDF
+74x02,4,2Y,output,TI(TexasInstruments),SCLS076G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC02.PDF
+74x02,5,2A,input,TI(TexasInstruments),SCLS076G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC02.PDF
+74x02,6,2B,input,TI(TexasInstruments),SCLS076G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC02.PDF
+74x02,7,GND,ground,TI(TexasInstruments),SCLS076G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC02.PDF
+74x02,8,3A,input,TI(TexasInstruments),SCLS076G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC02.PDF
+74x02,9,3B,input,TI(TexasInstruments),SCLS076G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC02.PDF
+74x02,10,3Y,output,TI(TexasInstruments),SCLS076G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC02.PDF
+74x02,11,4A,input,TI(TexasInstruments),SCLS076G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC02.PDF
+74x02,12,4B,input,TI(TexasInstruments),SCLS076G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC02.PDF
+74x02,13,4Y,output,TI(TexasInstruments),SCLS076G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC02.PDF
+74x02,14,VCC,power,TI(TexasInstruments),SCLS076G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC02.PDF
+74x04,1,1A,input,XBLW,XBLW SN74HC04 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC04N.pdf
+74x04,2,1Y,output,XBLW,XBLW SN74HC04 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC04N.pdf
+74x04,3,2A,input,XBLW,XBLW SN74HC04 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC04N.pdf
+74x04,4,2Y,output,XBLW,XBLW SN74HC04 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC04N.pdf
+74x04,5,3A,input,XBLW,XBLW SN74HC04 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC04N.pdf
+74x04,6,3Y,output,XBLW,XBLW SN74HC04 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC04N.pdf
+74x04,7,GND,ground,XBLW,XBLW SN74HC04 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC04N.pdf
+74x04,8,4Y,output,XBLW,XBLW SN74HC04 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC04N.pdf
+74x04,9,4A,input,XBLW,XBLW SN74HC04 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC04N.pdf
+74x04,10,5Y,output,XBLW,XBLW SN74HC04 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC04N.pdf
+74x04,11,5A,input,XBLW,XBLW SN74HC04 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC04N.pdf
+74x04,12,6Y,output,XBLW,XBLW SN74HC04 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC04N.pdf
+74x04,13,6A,input,XBLW,XBLW SN74HC04 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC04N.pdf
+74x04,14,VCC,power,XBLW,XBLW SN74HC04 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC04N.pdf
+74x05,1,A0,input,TI,"SDAS190A, 1994-12","1,2",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als05a.pdf
+74x05,2,Y0,open_collector,TI,"SDAS190A, 1994-12","1,2",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als05a.pdf
+74x05,3,A1,input,TI,"SDAS190A, 1994-12","1,2",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als05a.pdf
+74x05,4,Y1,open_collector,TI,"SDAS190A, 1994-12","1,2",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als05a.pdf
+74x05,5,A2,input,TI,"SDAS190A, 1994-12","1,2",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als05a.pdf
+74x05,6,Y2,open_collector,TI,"SDAS190A, 1994-12","1,2",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als05a.pdf
+74x05,7,GND,ground,TI,"SDAS190A, 1994-12","1,2",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als05a.pdf
+74x05,8,Y3,open_collector,TI,"SDAS190A, 1994-12","1,2",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als05a.pdf
+74x05,9,A3,input,TI,"SDAS190A, 1994-12","1,2",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als05a.pdf
+74x05,10,Y4,open_collector,TI,"SDAS190A, 1994-12","1,2",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als05a.pdf
+74x05,11,A4,input,TI,"SDAS190A, 1994-12","1,2",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als05a.pdf
+74x05,12,Y5,open_collector,TI,"SDAS190A, 1994-12","1,2",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als05a.pdf
+74x05,13,A5,input,TI,"SDAS190A, 1994-12","1,2",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als05a.pdf
+74x05,14,VCC,power,TI,"SDAS190A, 1994-12","1,2",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als05a.pdf
+74x08,1,1A,input,XBLW,XBLW SN74HC08 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC08N.pdf
+74x08,2,1B,input,XBLW,XBLW SN74HC08 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC08N.pdf
+74x08,3,1Y,output,XBLW,XBLW SN74HC08 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC08N.pdf
+74x08,4,2A,input,XBLW,XBLW SN74HC08 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC08N.pdf
+74x08,5,2B,input,XBLW,XBLW SN74HC08 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC08N.pdf
+74x08,6,2Y,output,XBLW,XBLW SN74HC08 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC08N.pdf
+74x08,7,GND,ground,XBLW,XBLW SN74HC08 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC08N.pdf
+74x08,8,3Y,output,XBLW,XBLW SN74HC08 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC08N.pdf
+74x08,9,3A,input,XBLW,XBLW SN74HC08 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC08N.pdf
+74x08,10,3B,input,XBLW,XBLW SN74HC08 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC08N.pdf
+74x08,11,4Y,output,XBLW,XBLW SN74HC08 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC08N.pdf
+74x08,12,4A,input,XBLW,XBLW SN74HC08 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC08N.pdf
+74x08,13,4B,input,XBLW,XBLW SN74HC08 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC08N.pdf
+74x08,14,VCC,power,XBLW,XBLW SN74HC08 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC08N.pdf
+74x10,1,1A,input,XBLW,XBLW SN74HC10 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC10N.pdf
+74x10,2,1B,input,XBLW,XBLW SN74HC10 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC10N.pdf
+74x10,3,2A,input,XBLW,XBLW SN74HC10 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC10N.pdf
+74x10,4,2B,input,XBLW,XBLW SN74HC10 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC10N.pdf
+74x10,5,2C,input,XBLW,XBLW SN74HC10 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC10N.pdf
+74x10,6,2Y,output,XBLW,XBLW SN74HC10 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC10N.pdf
+74x10,7,GND,ground,XBLW,XBLW SN74HC10 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC10N.pdf
+74x10,8,3Y,output,XBLW,XBLW SN74HC10 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC10N.pdf
+74x10,9,3A,input,XBLW,XBLW SN74HC10 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC10N.pdf
+74x10,10,3B,input,XBLW,XBLW SN74HC10 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC10N.pdf
+74x10,11,3C,input,XBLW,XBLW SN74HC10 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC10N.pdf
+74x10,12,1Y,output,XBLW,XBLW SN74HC10 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC10N.pdf
+74x10,13,1C,input,XBLW,XBLW SN74HC10 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC10N.pdf
+74x10,14,VCC,power,XBLW,XBLW SN74HC10 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC10N.pdf
+74x11,1,1A,input,TI(TexasInstruments),SCLS084E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC11.PDF
+74x11,2,1B,input,TI(TexasInstruments),SCLS084E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC11.PDF
+74x11,3,2A,input,TI(TexasInstruments),SCLS084E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC11.PDF
+74x11,4,2B,input,TI(TexasInstruments),SCLS084E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC11.PDF
+74x11,5,2C,input,TI(TexasInstruments),SCLS084E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC11.PDF
+74x11,6,2Y,output,TI(TexasInstruments),SCLS084E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC11.PDF
+74x11,7,GND,ground,TI(TexasInstruments),SCLS084E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC11.PDF
+74x11,8,3Y,output,TI(TexasInstruments),SCLS084E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC11.PDF
+74x11,9,3A,input,TI(TexasInstruments),SCLS084E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC11.PDF
+74x11,10,3B,input,TI(TexasInstruments),SCLS084E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC11.PDF
+74x11,11,3C,input,TI(TexasInstruments),SCLS084E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC11.PDF
+74x11,12,1Y,output,TI(TexasInstruments),SCLS084E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC11.PDF
+74x11,13,1C,input,TI(TexasInstruments),SCLS084E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC11.PDF
+74x11,14,VCC,power,TI(TexasInstruments),SCLS084E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC11.PDF
+74x14,1,1A,input,XBLW,XBLW SN74HC14 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC14N.pdf
+74x14,2,1Y,output,XBLW,XBLW SN74HC14 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC14N.pdf
+74x14,3,2A,input,XBLW,XBLW SN74HC14 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC14N.pdf
+74x14,4,2Y,output,XBLW,XBLW SN74HC14 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC14N.pdf
+74x14,5,3A,input,XBLW,XBLW SN74HC14 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC14N.pdf
+74x14,6,3Y,output,XBLW,XBLW SN74HC14 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC14N.pdf
+74x14,7,GND,ground,XBLW,XBLW SN74HC14 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC14N.pdf
+74x14,8,4Y,output,XBLW,XBLW SN74HC14 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC14N.pdf
+74x14,9,4A,input,XBLW,XBLW SN74HC14 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC14N.pdf
+74x14,10,5Y,output,XBLW,XBLW SN74HC14 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC14N.pdf
+74x14,11,5A,input,XBLW,XBLW SN74HC14 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC14N.pdf
+74x14,12,6Y,output,XBLW,XBLW SN74HC14 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC14N.pdf
+74x14,13,6A,input,XBLW,XBLW SN74HC14 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC14N.pdf
+74x14,14,VCC,power,XBLW,XBLW SN74HC14 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC14N.pdf
+74x20,1,1A,input,TI(TexasInstruments),SDLS079,1,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS20.PDF
+74x20,2,1B,input,TI(TexasInstruments),SDLS079,1,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS20.PDF
+74x20,3,NC,nc,TI(TexasInstruments),SDLS079,1,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS20.PDF
+74x20,4,1C,input,TI(TexasInstruments),SDLS079,1,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS20.PDF
+74x20,5,1D,input,TI(TexasInstruments),SDLS079,1,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS20.PDF
+74x20,6,1Y,output,TI(TexasInstruments),SDLS079,1,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS20.PDF
+74x20,7,GND,ground,TI(TexasInstruments),SDLS079,1,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS20.PDF
+74x20,8,2Y,output,TI(TexasInstruments),SDLS079,1,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS20.PDF
+74x20,9,2A,input,TI(TexasInstruments),SDLS079,1,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS20.PDF
+74x20,10,2B,input,TI(TexasInstruments),SDLS079,1,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS20.PDF
+74x20,11,NC,nc,TI(TexasInstruments),SDLS079,1,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS20.PDF
+74x20,12,2C,input,TI(TexasInstruments),SDLS079,1,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS20.PDF
+74x20,13,2D,input,TI(TexasInstruments),SDLS079,1,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS20.PDF
+74x20,14,VCC,power,TI(TexasInstruments),SDLS079,1,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS20.PDF
+74x21,1,1A,input,XBLW,XBLW SN74HC21 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC21N.pdf
+74x21,2,1B,input,XBLW,XBLW SN74HC21 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC21N.pdf
+74x21,3,NC,nc,XBLW,XBLW SN74HC21 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC21N.pdf
+74x21,4,1C,input,XBLW,XBLW SN74HC21 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC21N.pdf
+74x21,5,1D,input,XBLW,XBLW SN74HC21 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC21N.pdf
+74x21,6,1Y,output,XBLW,XBLW SN74HC21 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC21N.pdf
+74x21,7,GND,ground,XBLW,XBLW SN74HC21 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC21N.pdf
+74x21,8,2Y,output,XBLW,XBLW SN74HC21 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC21N.pdf
+74x21,9,2A,input,XBLW,XBLW SN74HC21 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC21N.pdf
+74x21,10,2B,input,XBLW,XBLW SN74HC21 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC21N.pdf
+74x21,11,NC,nc,XBLW,XBLW SN74HC21 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC21N.pdf
+74x21,12,2C,input,XBLW,XBLW SN74HC21 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC21N.pdf
+74x21,13,2D,input,XBLW,XBLW SN74HC21 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC21N.pdf
+74x21,14,VCC,power,XBLW,XBLW SN74HC21 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC21N.pdf
+74x27,1,1A,input,Texas Instruments,SCLS088E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC27.PDF
+74x27,2,1B,input,Texas Instruments,SCLS088E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC27.PDF
+74x27,3,2A,input,Texas Instruments,SCLS088E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC27.PDF
+74x27,4,2B,input,Texas Instruments,SCLS088E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC27.PDF
+74x27,5,2C,input,Texas Instruments,SCLS088E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC27.PDF
+74x27,6,2Y,output,Texas Instruments,SCLS088E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC27.PDF
+74x27,7,GND,ground,Texas Instruments,SCLS088E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC27.PDF
+74x27,8,3Y,output,Texas Instruments,SCLS088E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC27.PDF
+74x27,9,3A,input,Texas Instruments,SCLS088E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC27.PDF
+74x27,10,3B,input,Texas Instruments,SCLS088E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC27.PDF
+74x27,11,3C,input,Texas Instruments,SCLS088E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC27.PDF
+74x27,12,1Y,output,Texas Instruments,SCLS088E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC27.PDF
+74x27,13,1C,input,Texas Instruments,SCLS088E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC27.PDF
+74x27,14,VCC,power,Texas Instruments,SCLS088E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC27.PDF
+74x30,1,A,input,PHILIPS(NXPSemiconductors),Philips 74HC/HCT30 Product specification (December 1990),3,2026-11-28,datasheets/_download/PHILIPS(NXPSemiconductors)/74HC30.PDF
+74x30,2,B,input,PHILIPS(NXPSemiconductors),Philips 74HC/HCT30 Product specification (December 1990),3,2026-11-28,datasheets/_download/PHILIPS(NXPSemiconductors)/74HC30.PDF
+74x30,3,C,input,PHILIPS(NXPSemiconductors),Philips 74HC/HCT30 Product specification (December 1990),3,2026-11-28,datasheets/_download/PHILIPS(NXPSemiconductors)/74HC30.PDF
+74x30,4,D,input,PHILIPS(NXPSemiconductors),Philips 74HC/HCT30 Product specification (December 1990),3,2026-11-28,datasheets/_download/PHILIPS(NXPSemiconductors)/74HC30.PDF
+74x30,5,E,input,PHILIPS(NXPSemiconductors),Philips 74HC/HCT30 Product specification (December 1990),3,2026-11-28,datasheets/_download/PHILIPS(NXPSemiconductors)/74HC30.PDF
+74x30,6,F,input,PHILIPS(NXPSemiconductors),Philips 74HC/HCT30 Product specification (December 1990),3,2026-11-28,datasheets/_download/PHILIPS(NXPSemiconductors)/74HC30.PDF
+74x30,7,GND,ground,PHILIPS(NXPSemiconductors),Philips 74HC/HCT30 Product specification (December 1990),3,2026-11-28,datasheets/_download/PHILIPS(NXPSemiconductors)/74HC30.PDF
+74x30,8,Y,output,PHILIPS(NXPSemiconductors),Philips 74HC/HCT30 Product specification (December 1990),3,2026-11-28,datasheets/_download/PHILIPS(NXPSemiconductors)/74HC30.PDF
+74x30,9,NC,nc,PHILIPS(NXPSemiconductors),Philips 74HC/HCT30 Product specification (December 1990),3,2026-11-28,datasheets/_download/PHILIPS(NXPSemiconductors)/74HC30.PDF
+74x30,10,NC,nc,PHILIPS(NXPSemiconductors),Philips 74HC/HCT30 Product specification (December 1990),3,2026-11-28,datasheets/_download/PHILIPS(NXPSemiconductors)/74HC30.PDF
+74x30,11,G,input,PHILIPS(NXPSemiconductors),Philips 74HC/HCT30 Product specification (December 1990),3,2026-11-28,datasheets/_download/PHILIPS(NXPSemiconductors)/74HC30.PDF
+74x30,12,H,input,PHILIPS(NXPSemiconductors),Philips 74HC/HCT30 Product specification (December 1990),3,2026-11-28,datasheets/_download/PHILIPS(NXPSemiconductors)/74HC30.PDF
+74x30,13,NC,nc,PHILIPS(NXPSemiconductors),Philips 74HC/HCT30 Product specification (December 1990),3,2026-11-28,datasheets/_download/PHILIPS(NXPSemiconductors)/74HC30.PDF
+74x30,14,VCC,power,PHILIPS(NXPSemiconductors),Philips 74HC/HCT30 Product specification (December 1990),3,2026-11-28,datasheets/_download/PHILIPS(NXPSemiconductors)/74HC30.PDF
+74x32,1,1A,input,TI(TexasInstruments),SCLS200F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC32.PDF
+74x32,2,1B,input,TI(TexasInstruments),SCLS200F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC32.PDF
+74x32,3,1Y,output,TI(TexasInstruments),SCLS200F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC32.PDF
+74x32,4,2A,input,TI(TexasInstruments),SCLS200F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC32.PDF
+74x32,5,2B,input,TI(TexasInstruments),SCLS200F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC32.PDF
+74x32,6,2Y,output,TI(TexasInstruments),SCLS200F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC32.PDF
+74x32,7,GND,ground,TI(TexasInstruments),SCLS200F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC32.PDF
+74x32,8,3Y,output,TI(TexasInstruments),SCLS200F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC32.PDF
+74x32,9,3A,input,TI(TexasInstruments),SCLS200F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC32.PDF
+74x32,10,3B,input,TI(TexasInstruments),SCLS200F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC32.PDF
+74x32,11,4Y,output,TI(TexasInstruments),SCLS200F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC32.PDF
+74x32,12,4A,input,TI(TexasInstruments),SCLS200F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC32.PDF
+74x32,13,4B,input,TI(TexasInstruments),SCLS200F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC32.PDF
+74x32,14,VCC,power,TI(TexasInstruments),SCLS200F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC32.PDF
+74x42,1,~{Y0},output,TOSHIBA,TC74HC42AP/AF/AFN（2014-03-01）,1,2026-12-11,datasheets/_download/TOSHIBA/TC74HC42AP.PDF
+74x42,2,~{Y1},output,TOSHIBA,TC74HC42AP/AF/AFN（2014-03-01）,1,2026-12-11,datasheets/_download/TOSHIBA/TC74HC42AP.PDF
+74x42,3,~{Y2},output,TOSHIBA,TC74HC42AP/AF/AFN（2014-03-01）,1,2026-12-11,datasheets/_download/TOSHIBA/TC74HC42AP.PDF
+74x42,4,~{Y3},output,TOSHIBA,TC74HC42AP/AF/AFN（2014-03-01）,1,2026-12-11,datasheets/_download/TOSHIBA/TC74HC42AP.PDF
+74x42,5,~{Y4},output,TOSHIBA,TC74HC42AP/AF/AFN（2014-03-01）,1,2026-12-11,datasheets/_download/TOSHIBA/TC74HC42AP.PDF
+74x42,6,~{Y5},output,TOSHIBA,TC74HC42AP/AF/AFN（2014-03-01）,1,2026-12-11,datasheets/_download/TOSHIBA/TC74HC42AP.PDF
+74x42,7,~{Y6},output,TOSHIBA,TC74HC42AP/AF/AFN（2014-03-01）,1,2026-12-11,datasheets/_download/TOSHIBA/TC74HC42AP.PDF
+74x42,8,GND,ground,TOSHIBA,TC74HC42AP/AF/AFN（2014-03-01）,1,2026-12-11,datasheets/_download/TOSHIBA/TC74HC42AP.PDF
+74x42,9,~{Y7},output,TOSHIBA,TC74HC42AP/AF/AFN（2014-03-01）,1,2026-12-11,datasheets/_download/TOSHIBA/TC74HC42AP.PDF
+74x42,10,~{Y8},output,TOSHIBA,TC74HC42AP/AF/AFN（2014-03-01）,1,2026-12-11,datasheets/_download/TOSHIBA/TC74HC42AP.PDF
+74x42,11,~{Y9},output,TOSHIBA,TC74HC42AP/AF/AFN（2014-03-01）,1,2026-12-11,datasheets/_download/TOSHIBA/TC74HC42AP.PDF
+74x42,12,D,input,TOSHIBA,TC74HC42AP/AF/AFN（2014-03-01）,1,2026-12-11,datasheets/_download/TOSHIBA/TC74HC42AP.PDF
+74x42,13,C,input,TOSHIBA,TC74HC42AP/AF/AFN（2014-03-01）,1,2026-12-11,datasheets/_download/TOSHIBA/TC74HC42AP.PDF
+74x42,14,B,input,TOSHIBA,TC74HC42AP/AF/AFN（2014-03-01）,1,2026-12-11,datasheets/_download/TOSHIBA/TC74HC42AP.PDF
+74x42,15,A,input,TOSHIBA,TC74HC42AP/AF/AFN（2014-03-01）,1,2026-12-11,datasheets/_download/TOSHIBA/TC74HC42AP.PDF
+74x42,16,VCC,power,TOSHIBA,TC74HC42AP/AF/AFN（2014-03-01）,1,2026-12-11,datasheets/_download/TOSHIBA/TC74HC42AP.PDF
+74x74,1,~{1CLR},input,XBLW,XBLW SN74HC74 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC74N.pdf
+74x74,2,1D,input,XBLW,XBLW SN74HC74 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC74N.pdf
+74x74,3,1CLK,input,XBLW,XBLW SN74HC74 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC74N.pdf
+74x74,4,~{1PRE},input,XBLW,XBLW SN74HC74 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC74N.pdf
+74x74,5,1Q,output,XBLW,XBLW SN74HC74 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC74N.pdf
+74x74,6,~{1Q},output,XBLW,XBLW SN74HC74 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC74N.pdf
+74x74,7,GND,ground,XBLW,XBLW SN74HC74 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC74N.pdf
+74x74,8,~{2Q},output,XBLW,XBLW SN74HC74 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC74N.pdf
+74x74,9,2Q,output,XBLW,XBLW SN74HC74 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC74N.pdf
+74x74,10,~{2PRE},input,XBLW,XBLW SN74HC74 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC74N.pdf
+74x74,11,2CLK,input,XBLW,XBLW SN74HC74 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC74N.pdf
+74x74,12,2D,input,XBLW,XBLW SN74HC74 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC74N.pdf
+74x74,13,~{2CLR},input,XBLW,XBLW SN74HC74 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC74N.pdf
+74x74,14,VCC,power,XBLW,XBLW SN74HC74 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC74N.pdf
+74x85,1,B3,input,TI(TexasInstruments),SDLS123,1,2026-12-11,"datasheets/_download/TI(TexasInstruments)/SN74S/SN7485,SN74LS85,SN74S85.PDF"
+74x85,2,A<Bi,input,TI(TexasInstruments),SDLS123,1,2026-12-11,"datasheets/_download/TI(TexasInstruments)/SN74S/SN7485,SN74LS85,SN74S85.PDF"
+74x85,3,A=Bi,input,TI(TexasInstruments),SDLS123,1,2026-12-11,"datasheets/_download/TI(TexasInstruments)/SN74S/SN7485,SN74LS85,SN74S85.PDF"
+74x85,4,A>Bi,input,TI(TexasInstruments),SDLS123,1,2026-12-11,"datasheets/_download/TI(TexasInstruments)/SN74S/SN7485,SN74LS85,SN74S85.PDF"
+74x85,5,A>Bo,output,TI(TexasInstruments),SDLS123,1,2026-12-11,"datasheets/_download/TI(TexasInstruments)/SN74S/SN7485,SN74LS85,SN74S85.PDF"
+74x85,6,A=Bo,output,TI(TexasInstruments),SDLS123,1,2026-12-11,"datasheets/_download/TI(TexasInstruments)/SN74S/SN7485,SN74LS85,SN74S85.PDF"
+74x85,7,A<Bo,output,TI(TexasInstruments),SDLS123,1,2026-12-11,"datasheets/_download/TI(TexasInstruments)/SN74S/SN7485,SN74LS85,SN74S85.PDF"
+74x85,8,GND,ground,TI(TexasInstruments),SDLS123,1,2026-12-11,"datasheets/_download/TI(TexasInstruments)/SN74S/SN7485,SN74LS85,SN74S85.PDF"
+74x85,9,B0,input,TI(TexasInstruments),SDLS123,1,2026-12-11,"datasheets/_download/TI(TexasInstruments)/SN74S/SN7485,SN74LS85,SN74S85.PDF"
+74x85,10,A0,input,TI(TexasInstruments),SDLS123,1,2026-12-11,"datasheets/_download/TI(TexasInstruments)/SN74S/SN7485,SN74LS85,SN74S85.PDF"
+74x85,11,B1,input,TI(TexasInstruments),SDLS123,1,2026-12-11,"datasheets/_download/TI(TexasInstruments)/SN74S/SN7485,SN74LS85,SN74S85.PDF"
+74x85,12,A1,input,TI(TexasInstruments),SDLS123,1,2026-12-11,"datasheets/_download/TI(TexasInstruments)/SN74S/SN7485,SN74LS85,SN74S85.PDF"
+74x85,13,A2,input,TI(TexasInstruments),SDLS123,1,2026-12-11,"datasheets/_download/TI(TexasInstruments)/SN74S/SN7485,SN74LS85,SN74S85.PDF"
+74x85,14,B2,input,TI(TexasInstruments),SDLS123,1,2026-12-11,"datasheets/_download/TI(TexasInstruments)/SN74S/SN7485,SN74LS85,SN74S85.PDF"
+74x85,15,A3,input,TI(TexasInstruments),SDLS123,1,2026-12-11,"datasheets/_download/TI(TexasInstruments)/SN74S/SN7485,SN74LS85,SN74S85.PDF"
+74x85,16,VCC,power,TI(TexasInstruments),SDLS123,1,2026-12-11,"datasheets/_download/TI(TexasInstruments)/SN74S/SN7485,SN74LS85,SN74S85.PDF"
+74x86,1,1A,input,TI(TexasInstruments),SCLS100F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC86.PDF
+74x86,2,1B,input,TI(TexasInstruments),SCLS100F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC86.PDF
+74x86,3,1Y,output,TI(TexasInstruments),SCLS100F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC86.PDF
+74x86,4,2A,input,TI(TexasInstruments),SCLS100F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC86.PDF
+74x86,5,2B,input,TI(TexasInstruments),SCLS100F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC86.PDF
+74x86,6,2Y,output,TI(TexasInstruments),SCLS100F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC86.PDF
+74x86,7,GND,ground,TI(TexasInstruments),SCLS100F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC86.PDF
+74x86,8,3Y,output,TI(TexasInstruments),SCLS100F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC86.PDF
+74x86,9,3A,input,TI(TexasInstruments),SCLS100F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC86.PDF
+74x86,10,3B,input,TI(TexasInstruments),SCLS100F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC86.PDF
+74x86,11,4Y,output,TI(TexasInstruments),SCLS100F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC86.PDF
+74x86,12,4A,input,TI(TexasInstruments),SCLS100F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC86.PDF
+74x86,13,4B,input,TI(TexasInstruments),SCLS100F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC86.PDF
+74x86,14,VCC,power,TI(TexasInstruments),SCLS100F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC86.PDF
+74x109,1,~{1CLR},input,Texas Instruments,SCLS470C,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC109.PDF
+74x109,2,1J,input,Texas Instruments,SCLS470C,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC109.PDF
+74x109,3,~{1K},input,Texas Instruments,SCLS470C,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC109.PDF
+74x109,4,1CLK,input,Texas Instruments,SCLS470C,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC109.PDF
+74x109,5,~{1PRE},input,Texas Instruments,SCLS470C,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC109.PDF
+74x109,6,1Q,output,Texas Instruments,SCLS470C,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC109.PDF
+74x109,7,~{1Q},output,Texas Instruments,SCLS470C,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC109.PDF
+74x109,8,GND,ground,Texas Instruments,SCLS470C,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC109.PDF
+74x109,9,~{2Q},output,Texas Instruments,SCLS470C,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC109.PDF
+74x109,10,2Q,output,Texas Instruments,SCLS470C,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC109.PDF
+74x109,11,~{2PRE},input,Texas Instruments,SCLS470C,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC109.PDF
+74x109,12,2CLK,input,Texas Instruments,SCLS470C,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC109.PDF
+74x109,13,~{2K},input,Texas Instruments,SCLS470C,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC109.PDF
+74x109,14,2J,input,Texas Instruments,SCLS470C,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC109.PDF
+74x109,15,~{2CLR},input,Texas Instruments,SCLS470C,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC109.PDF
+74x109,16,VCC,power,Texas Instruments,SCLS470C,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC109.PDF
+74x112,1,1CLK,input,Texas Instruments,SCLS099I,2,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC112.PDF
+74x112,2,1K,input,Texas Instruments,SCLS099I,2,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC112.PDF
+74x112,3,1J,input,Texas Instruments,SCLS099I,2,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC112.PDF
+74x112,4,~{1PRE},input,Texas Instruments,SCLS099I,2,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC112.PDF
+74x112,5,1Q,output,Texas Instruments,SCLS099I,2,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC112.PDF
+74x112,6,~{1Q},output,Texas Instruments,SCLS099I,2,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC112.PDF
+74x112,7,~{2Q},output,Texas Instruments,SCLS099I,2,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC112.PDF
+74x112,8,GND,ground,Texas Instruments,SCLS099I,2,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC112.PDF
+74x112,9,2Q,output,Texas Instruments,SCLS099I,2,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC112.PDF
+74x112,10,~{2PRE},input,Texas Instruments,SCLS099I,2,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC112.PDF
+74x112,11,2J,input,Texas Instruments,SCLS099I,2,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC112.PDF
+74x112,12,2K,input,Texas Instruments,SCLS099I,2,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC112.PDF
+74x112,13,2CLK,input,Texas Instruments,SCLS099I,2,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC112.PDF
+74x112,14,~{2CLR},input,Texas Instruments,SCLS099I,2,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC112.PDF
+74x112,15,~{1CLR},input,Texas Instruments,SCLS099I,2,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC112.PDF
+74x112,16,VCC,power,Texas Instruments,SCLS099I,2,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC112.PDF
+74x125,1,1OE,input,TI(TexasInstruments),SCLS104F,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC125.PDF
+74x125,2,1A,input,TI(TexasInstruments),SCLS104F,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC125.PDF
+74x125,3,1Y,tri_state,TI(TexasInstruments),SCLS104F,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC125.PDF
+74x125,4,2OE,input,TI(TexasInstruments),SCLS104F,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC125.PDF
+74x125,5,2A,input,TI(TexasInstruments),SCLS104F,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC125.PDF
+74x125,6,2Y,tri_state,TI(TexasInstruments),SCLS104F,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC125.PDF
+74x125,7,GND,ground,TI(TexasInstruments),SCLS104F,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC125.PDF
+74x125,8,3Y,tri_state,TI(TexasInstruments),SCLS104F,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC125.PDF
+74x125,9,3A,input,TI(TexasInstruments),SCLS104F,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC125.PDF
+74x125,10,3OE,input,TI(TexasInstruments),SCLS104F,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC125.PDF
+74x125,11,4Y,tri_state,TI(TexasInstruments),SCLS104F,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC125.PDF
+74x125,12,4A,input,TI(TexasInstruments),SCLS104F,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC125.PDF
+74x125,13,4OE,input,TI(TexasInstruments),SCLS104F,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC125.PDF
+74x125,14,VCC,power,TI(TexasInstruments),SCLS104F,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC125.PDF
+74x126,1,1OE,input,XBLW,XBLW SN74HC126,4,2026-12-15,datasheets/_download/XBLW/SN74HC126N.pdf
+74x126,2,1A,input,XBLW,XBLW SN74HC126,4,2026-12-15,datasheets/_download/XBLW/SN74HC126N.pdf
+74x126,3,1Y,tri_state,XBLW,XBLW SN74HC126,4,2026-12-15,datasheets/_download/XBLW/SN74HC126N.pdf
+74x126,4,2OE,input,XBLW,XBLW SN74HC126,4,2026-12-15,datasheets/_download/XBLW/SN74HC126N.pdf
+74x126,5,2A,input,XBLW,XBLW SN74HC126,4,2026-12-15,datasheets/_download/XBLW/SN74HC126N.pdf
+74x126,6,2Y,tri_state,XBLW,XBLW SN74HC126,4,2026-12-15,datasheets/_download/XBLW/SN74HC126N.pdf
+74x126,7,GND,ground,XBLW,XBLW SN74HC126,4,2026-12-15,datasheets/_download/XBLW/SN74HC126N.pdf
+74x126,8,3Y,tri_state,XBLW,XBLW SN74HC126,4,2026-12-15,datasheets/_download/XBLW/SN74HC126N.pdf
+74x126,9,3A,input,XBLW,XBLW SN74HC126,4,2026-12-15,datasheets/_download/XBLW/SN74HC126N.pdf
+74x126,10,3OE,input,XBLW,XBLW SN74HC126,4,2026-12-15,datasheets/_download/XBLW/SN74HC126N.pdf
+74x126,11,4Y,tri_state,XBLW,XBLW SN74HC126,4,2026-12-15,datasheets/_download/XBLW/SN74HC126N.pdf
+74x126,12,4A,input,XBLW,XBLW SN74HC126,4,2026-12-15,datasheets/_download/XBLW/SN74HC126N.pdf
+74x126,13,4OE,input,XBLW,XBLW SN74HC126,4,2026-12-15,datasheets/_download/XBLW/SN74HC126N.pdf
+74x126,14,VCC,power,XBLW,XBLW SN74HC126,4,2026-12-15,datasheets/_download/XBLW/SN74HC126N.pdf
+74x132,1,1A,input,TI(TexasInstruments),SCLS034H,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC132.PDF
+74x132,2,1B,input,TI(TexasInstruments),SCLS034H,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC132.PDF
+74x132,3,1Y,output,TI(TexasInstruments),SCLS034H,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC132.PDF
+74x132,4,2A,input,TI(TexasInstruments),SCLS034H,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC132.PDF
+74x132,5,2B,input,TI(TexasInstruments),SCLS034H,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC132.PDF
+74x132,6,2Y,output,TI(TexasInstruments),SCLS034H,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC132.PDF
+74x132,7,GND,ground,TI(TexasInstruments),SCLS034H,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC132.PDF
+74x132,8,3Y,output,TI(TexasInstruments),SCLS034H,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC132.PDF
+74x132,9,3A,input,TI(TexasInstruments),SCLS034H,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC132.PDF
+74x132,10,3B,input,TI(TexasInstruments),SCLS034H,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC132.PDF
+74x132,11,4Y,output,TI(TexasInstruments),SCLS034H,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC132.PDF
+74x132,12,4A,input,TI(TexasInstruments),SCLS034H,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC132.PDF
+74x132,13,4B,input,TI(TexasInstruments),SCLS034H,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC132.PDF
+74x132,14,VCC,power,TI(TexasInstruments),SCLS034H,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC132.PDF
+74x138,1,A,input,TI(TexasInstruments),SCLS107G,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC138.PDF
+74x138,2,B,input,TI(TexasInstruments),SCLS107G,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC138.PDF
+74x138,3,C,input,TI(TexasInstruments),SCLS107G,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC138.PDF
+74x138,4,~{G2A},input,TI(TexasInstruments),SCLS107G,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC138.PDF
+74x138,5,~{G2B},input,TI(TexasInstruments),SCLS107G,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC138.PDF
+74x138,6,G1,input,TI(TexasInstruments),SCLS107G,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC138.PDF
+74x138,7,~{Y7},output,TI(TexasInstruments),SCLS107G,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC138.PDF
+74x138,8,GND,ground,TI(TexasInstruments),SCLS107G,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC138.PDF
+74x138,9,~{Y6},output,TI(TexasInstruments),SCLS107G,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC138.PDF
+74x138,10,~{Y5},output,TI(TexasInstruments),SCLS107G,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC138.PDF
+74x138,11,~{Y4},output,TI(TexasInstruments),SCLS107G,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC138.PDF
+74x138,12,~{Y3},output,TI(TexasInstruments),SCLS107G,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC138.PDF
+74x138,13,~{Y2},output,TI(TexasInstruments),SCLS107G,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC138.PDF
+74x138,14,~{Y1},output,TI(TexasInstruments),SCLS107G,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC138.PDF
+74x138,15,~{Y0},output,TI(TexasInstruments),SCLS107G,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC138.PDF
+74x138,16,VCC,power,TI(TexasInstruments),SCLS107G,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC138.PDF
+74x139,1,~{1G},input,TI(TexasInstruments),SCLS108E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC139.PDF
+74x139,2,1A,input,TI(TexasInstruments),SCLS108E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC139.PDF
+74x139,3,1B,input,TI(TexasInstruments),SCLS108E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC139.PDF
+74x139,4,~{1Y0},output,TI(TexasInstruments),SCLS108E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC139.PDF
+74x139,5,~{1Y1},output,TI(TexasInstruments),SCLS108E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC139.PDF
+74x139,6,~{1Y2},output,TI(TexasInstruments),SCLS108E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC139.PDF
+74x139,7,~{1Y3},output,TI(TexasInstruments),SCLS108E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC139.PDF
+74x139,8,GND,ground,TI(TexasInstruments),SCLS108E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC139.PDF
+74x139,9,~{2Y3},output,TI(TexasInstruments),SCLS108E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC139.PDF
+74x139,10,~{2Y2},output,TI(TexasInstruments),SCLS108E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC139.PDF
+74x139,11,~{2Y1},output,TI(TexasInstruments),SCLS108E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC139.PDF
+74x139,12,~{2Y0},output,TI(TexasInstruments),SCLS108E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC139.PDF
+74x139,13,2B,input,TI(TexasInstruments),SCLS108E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC139.PDF
+74x139,14,2A,input,TI(TexasInstruments),SCLS108E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC139.PDF
+74x139,15,~{2G},input,TI(TexasInstruments),SCLS108E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC139.PDF
+74x139,16,VCC,power,TI(TexasInstruments),SCLS108E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC139.PDF
+74x147,1,~{I4},input,TI(TexasInstruments),SCHS149G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC147.PDF
+74x147,2,~{I5},input,TI(TexasInstruments),SCHS149G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC147.PDF
+74x147,3,~{I6},input,TI(TexasInstruments),SCHS149G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC147.PDF
+74x147,4,~{I7},input,TI(TexasInstruments),SCHS149G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC147.PDF
+74x147,5,~{I8},input,TI(TexasInstruments),SCHS149G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC147.PDF
+74x147,6,~{Y2},output,TI(TexasInstruments),SCHS149G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC147.PDF
+74x147,7,~{Y1},output,TI(TexasInstruments),SCHS149G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC147.PDF
+74x147,8,GND,ground,TI(TexasInstruments),SCHS149G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC147.PDF
+74x147,9,~{Y0},output,TI(TexasInstruments),SCHS149G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC147.PDF
+74x147,10,~{I9},input,TI(TexasInstruments),SCHS149G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC147.PDF
+74x147,11,~{I1},input,TI(TexasInstruments),SCHS149G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC147.PDF
+74x147,12,~{I2},input,TI(TexasInstruments),SCHS149G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC147.PDF
+74x147,13,~{I3},input,TI(TexasInstruments),SCHS149G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC147.PDF
+74x147,14,~{Y3},output,TI(TexasInstruments),SCHS149G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC147.PDF
+74x147,15,NC,nc,TI(TexasInstruments),SCHS149G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC147.PDF
+74x147,16,VCC,power,TI(TexasInstruments),SCHS149G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC147.PDF
+74x148,1,~{4},input,TI(TexasInstruments),SCLS109H,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC148.PDF
+74x148,2,~{5},input,TI(TexasInstruments),SCLS109H,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC148.PDF
+74x148,3,~{6},input,TI(TexasInstruments),SCLS109H,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC148.PDF
+74x148,4,~{7},input,TI(TexasInstruments),SCLS109H,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC148.PDF
+74x148,5,~{EI},input,TI(TexasInstruments),SCLS109H,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC148.PDF
+74x148,6,~{A2},output,TI(TexasInstruments),SCLS109H,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC148.PDF
+74x148,7,~{A1},output,TI(TexasInstruments),SCLS109H,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC148.PDF
+74x148,8,GND,ground,TI(TexasInstruments),SCLS109H,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC148.PDF
+74x148,9,~{A0},output,TI(TexasInstruments),SCLS109H,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC148.PDF
+74x148,10,~{0},input,TI(TexasInstruments),SCLS109H,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC148.PDF
+74x148,11,~{1},input,TI(TexasInstruments),SCLS109H,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC148.PDF
+74x148,12,~{2},input,TI(TexasInstruments),SCLS109H,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC148.PDF
+74x148,13,~{3},input,TI(TexasInstruments),SCLS109H,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC148.PDF
+74x148,14,~{GS},output,TI(TexasInstruments),SCLS109H,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC148.PDF
+74x148,15,~{EO},output,TI(TexasInstruments),SCLS109H,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC148.PDF
+74x148,16,VCC,power,TI(TexasInstruments),SCLS109H,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC148.PDF
+74x151,1,D3,input,TI(TexasInstruments),SCLS110F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC151.PDF
+74x151,2,D2,input,TI(TexasInstruments),SCLS110F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC151.PDF
+74x151,3,D1,input,TI(TexasInstruments),SCLS110F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC151.PDF
+74x151,4,D0,input,TI(TexasInstruments),SCLS110F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC151.PDF
+74x151,5,Y,output,TI(TexasInstruments),SCLS110F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC151.PDF
+74x151,6,W,output,TI(TexasInstruments),SCLS110F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC151.PDF
+74x151,7,~{G},input,TI(TexasInstruments),SCLS110F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC151.PDF
+74x151,8,GND,ground,TI(TexasInstruments),SCLS110F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC151.PDF
+74x151,9,C,input,TI(TexasInstruments),SCLS110F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC151.PDF
+74x151,10,B,input,TI(TexasInstruments),SCLS110F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC151.PDF
+74x151,11,A,input,TI(TexasInstruments),SCLS110F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC151.PDF
+74x151,12,D7,input,TI(TexasInstruments),SCLS110F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC151.PDF
+74x151,13,D6,input,TI(TexasInstruments),SCLS110F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC151.PDF
+74x151,14,D5,input,TI(TexasInstruments),SCLS110F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC151.PDF
+74x151,15,D4,input,TI(TexasInstruments),SCLS110F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC151.PDF
+74x151,16,VCC,power,TI(TexasInstruments),SCLS110F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC151.PDF
+74x153,1,~{1G},input,TI(TexasInstruments),SCLS112E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC153.PDF
+74x153,2,B,input,TI(TexasInstruments),SCLS112E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC153.PDF
+74x153,3,1C3,input,TI(TexasInstruments),SCLS112E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC153.PDF
+74x153,4,1C2,input,TI(TexasInstruments),SCLS112E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC153.PDF
+74x153,5,1C1,input,TI(TexasInstruments),SCLS112E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC153.PDF
+74x153,6,1C0,input,TI(TexasInstruments),SCLS112E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC153.PDF
+74x153,7,1Y,output,TI(TexasInstruments),SCLS112E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC153.PDF
+74x153,8,GND,ground,TI(TexasInstruments),SCLS112E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC153.PDF
+74x153,9,2Y,output,TI(TexasInstruments),SCLS112E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC153.PDF
+74x153,10,2C0,input,TI(TexasInstruments),SCLS112E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC153.PDF
+74x153,11,2C1,input,TI(TexasInstruments),SCLS112E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC153.PDF
+74x153,12,2C2,input,TI(TexasInstruments),SCLS112E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC153.PDF
+74x153,13,2C3,input,TI(TexasInstruments),SCLS112E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC153.PDF
+74x153,14,A,input,TI(TexasInstruments),SCLS112E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC153.PDF
+74x153,15,~{2G},input,TI(TexasInstruments),SCLS112E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC153.PDF
+74x153,16,VCC,power,TI(TexasInstruments),SCLS112E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC153.PDF
+74x154,1,nY0,output,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,2,nY1,output,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,3,nY2,output,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,4,nY3,output,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,5,nY4,output,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,6,nY5,output,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,7,nY6,output,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,8,nY7,output,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,9,nY8,output,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,10,nY9,output,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,11,nY10,output,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,12,GND,ground,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,13,nY11,output,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,14,nY12,output,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,15,nY13,output,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,16,nY14,output,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,17,nY15,output,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,18,nE1,input,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,19,nE2,input,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,20,A3,input,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,21,A2,input,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,22,A1,input,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,23,A0,input,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x154,24,VCC,power,TI,"SCHS152D, 2004-06",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc154.pdf
+74x155,1,1C,input,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x155,2,~{1G},input,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x155,3,B,input,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x155,4,~{1Y3},output,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x155,5,~{1Y2},output,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x155,6,~{1Y1},output,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x155,7,~{1Y0},output,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x155,8,GND,ground,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x155,9,~{2Y0},output,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x155,10,~{2Y1},output,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x155,11,~{2Y2},output,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x155,12,~{2Y3},output,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x155,13,A,input,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x155,14,~{2G},input,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x155,15,~{2C},input,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x155,16,VCC,power,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x156,1,1C,input,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x156,2,~{1G},input,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x156,3,B,input,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x156,4,~{1Y3},open_collector,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x156,5,~{1Y2},open_collector,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x156,6,~{1Y1},open_collector,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x156,7,~{1Y0},open_collector,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x156,8,GND,ground,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x156,9,~{2Y0},open_collector,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x156,10,~{2Y1},open_collector,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x156,11,~{2Y2},open_collector,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x156,12,~{2Y3},open_collector,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x156,13,A,input,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x156,14,~{2G},input,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x156,15,~{2C},input,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x156,16,VCC,power,TI(TexasInstruments),SDLS057,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS155A,SN74LS156.PDF"
+74x157,1,~{A}/B,input,TI(TexasInstruments),SCLS113F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC157.PDF
+74x157,2,1A,input,TI(TexasInstruments),SCLS113F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC157.PDF
+74x157,3,1B,input,TI(TexasInstruments),SCLS113F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC157.PDF
+74x157,4,1Y,output,TI(TexasInstruments),SCLS113F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC157.PDF
+74x157,5,2A,input,TI(TexasInstruments),SCLS113F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC157.PDF
+74x157,6,2B,input,TI(TexasInstruments),SCLS113F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC157.PDF
+74x157,7,2Y,output,TI(TexasInstruments),SCLS113F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC157.PDF
+74x157,8,GND,ground,TI(TexasInstruments),SCLS113F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC157.PDF
+74x157,9,3Y,output,TI(TexasInstruments),SCLS113F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC157.PDF
+74x157,10,3B,input,TI(TexasInstruments),SCLS113F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC157.PDF
+74x157,11,3A,input,TI(TexasInstruments),SCLS113F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC157.PDF
+74x157,12,4Y,output,TI(TexasInstruments),SCLS113F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC157.PDF
+74x157,13,4B,input,TI(TexasInstruments),SCLS113F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC157.PDF
+74x157,14,4A,input,TI(TexasInstruments),SCLS113F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC157.PDF
+74x157,15,~{G},input,TI(TexasInstruments),SCLS113F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC157.PDF
+74x157,16,VCC,power,TI(TexasInstruments),SCLS113F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC157.PDF
+74x161,1,~{CLR},input,TI(TexasInstruments),SCLS297D,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC161.PDF
+74x161,2,CLK,input,TI(TexasInstruments),SCLS297D,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC161.PDF
+74x161,3,A,input,TI(TexasInstruments),SCLS297D,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC161.PDF
+74x161,4,B,input,TI(TexasInstruments),SCLS297D,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC161.PDF
+74x161,5,C,input,TI(TexasInstruments),SCLS297D,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC161.PDF
+74x161,6,D,input,TI(TexasInstruments),SCLS297D,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC161.PDF
+74x161,7,ENP,input,TI(TexasInstruments),SCLS297D,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC161.PDF
+74x161,8,GND,ground,TI(TexasInstruments),SCLS297D,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC161.PDF
+74x161,9,~{LOAD},input,TI(TexasInstruments),SCLS297D,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC161.PDF
+74x161,10,ENT,input,TI(TexasInstruments),SCLS297D,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC161.PDF
+74x161,11,QD,output,TI(TexasInstruments),SCLS297D,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC161.PDF
+74x161,12,QC,output,TI(TexasInstruments),SCLS297D,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC161.PDF
+74x161,13,QB,output,TI(TexasInstruments),SCLS297D,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC161.PDF
+74x161,14,QA,output,TI(TexasInstruments),SCLS297D,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC161.PDF
+74x161,15,RCO,output,TI(TexasInstruments),SCLS297D,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC161.PDF
+74x161,16,VCC,power,TI(TexasInstruments),SCLS297D,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC161.PDF
+74x163,1,~{MR},input,XBLW,XBLW SN74HC163,5,2026-12-15,datasheets/_download/XBLW/SN74HC163N.pdf
+74x163,2,CP,input,XBLW,XBLW SN74HC163,5,2026-12-15,datasheets/_download/XBLW/SN74HC163N.pdf
+74x163,3,D0,input,XBLW,XBLW SN74HC163,5,2026-12-15,datasheets/_download/XBLW/SN74HC163N.pdf
+74x163,4,D1,input,XBLW,XBLW SN74HC163,5,2026-12-15,datasheets/_download/XBLW/SN74HC163N.pdf
+74x163,5,D2,input,XBLW,XBLW SN74HC163,5,2026-12-15,datasheets/_download/XBLW/SN74HC163N.pdf
+74x163,6,D3,input,XBLW,XBLW SN74HC163,5,2026-12-15,datasheets/_download/XBLW/SN74HC163N.pdf
+74x163,7,CEP,input,XBLW,XBLW SN74HC163,5,2026-12-15,datasheets/_download/XBLW/SN74HC163N.pdf
+74x163,8,GND,ground,XBLW,XBLW SN74HC163,5,2026-12-15,datasheets/_download/XBLW/SN74HC163N.pdf
+74x163,9,~{PE},input,XBLW,XBLW SN74HC163,5,2026-12-15,datasheets/_download/XBLW/SN74HC163N.pdf
+74x163,10,CET,input,XBLW,XBLW SN74HC163,5,2026-12-15,datasheets/_download/XBLW/SN74HC163N.pdf
+74x163,11,Q3,output,XBLW,XBLW SN74HC163,5,2026-12-15,datasheets/_download/XBLW/SN74HC163N.pdf
+74x163,12,Q2,output,XBLW,XBLW SN74HC163,5,2026-12-15,datasheets/_download/XBLW/SN74HC163N.pdf
+74x163,13,Q1,output,XBLW,XBLW SN74HC163,5,2026-12-15,datasheets/_download/XBLW/SN74HC163N.pdf
+74x163,14,Q0,output,XBLW,XBLW SN74HC163,5,2026-12-15,datasheets/_download/XBLW/SN74HC163N.pdf
+74x163,15,TC,output,XBLW,XBLW SN74HC163,5,2026-12-15,datasheets/_download/XBLW/SN74HC163N.pdf
+74x163,16,VCC,power,XBLW,XBLW SN74HC163,5,2026-12-15,datasheets/_download/XBLW/SN74HC163N.pdf
+74x164,1,DSA,input,XBLW,XBLW SN74HC164,4,2026-12-15,datasheets/_download/XBLW/SN74HC164N.pdf
+74x164,2,DSB,input,XBLW,XBLW SN74HC164,4,2026-12-15,datasheets/_download/XBLW/SN74HC164N.pdf
+74x164,3,Q0,output,XBLW,XBLW SN74HC164,4,2026-12-15,datasheets/_download/XBLW/SN74HC164N.pdf
+74x164,4,Q1,output,XBLW,XBLW SN74HC164,4,2026-12-15,datasheets/_download/XBLW/SN74HC164N.pdf
+74x164,5,Q2,output,XBLW,XBLW SN74HC164,4,2026-12-15,datasheets/_download/XBLW/SN74HC164N.pdf
+74x164,6,Q3,output,XBLW,XBLW SN74HC164,4,2026-12-15,datasheets/_download/XBLW/SN74HC164N.pdf
+74x164,7,GND,ground,XBLW,XBLW SN74HC164,4,2026-12-15,datasheets/_download/XBLW/SN74HC164N.pdf
+74x164,8,CP,input,XBLW,XBLW SN74HC164,4,2026-12-15,datasheets/_download/XBLW/SN74HC164N.pdf
+74x164,9,~{MR},input,XBLW,XBLW SN74HC164,4,2026-12-15,datasheets/_download/XBLW/SN74HC164N.pdf
+74x164,10,Q4,output,XBLW,XBLW SN74HC164,4,2026-12-15,datasheets/_download/XBLW/SN74HC164N.pdf
+74x164,11,Q5,output,XBLW,XBLW SN74HC164,4,2026-12-15,datasheets/_download/XBLW/SN74HC164N.pdf
+74x164,12,Q6,output,XBLW,XBLW SN74HC164,4,2026-12-15,datasheets/_download/XBLW/SN74HC164N.pdf
+74x164,13,Q7,output,XBLW,XBLW SN74HC164,4,2026-12-15,datasheets/_download/XBLW/SN74HC164N.pdf
+74x164,14,VCC,power,XBLW,XBLW SN74HC164,4,2026-12-15,datasheets/_download/XBLW/SN74HC164N.pdf
+74x165,1,~{PL},input,XBLW,XBLW SN74HC165,4,2026-12-15,datasheets/_download/XBLW/SN74HC165N.pdf
+74x165,2,CP,input,XBLW,XBLW SN74HC165,4,2026-12-15,datasheets/_download/XBLW/SN74HC165N.pdf
+74x165,3,D4,input,XBLW,XBLW SN74HC165,4,2026-12-15,datasheets/_download/XBLW/SN74HC165N.pdf
+74x165,4,D5,input,XBLW,XBLW SN74HC165,4,2026-12-15,datasheets/_download/XBLW/SN74HC165N.pdf
+74x165,5,D6,input,XBLW,XBLW SN74HC165,4,2026-12-15,datasheets/_download/XBLW/SN74HC165N.pdf
+74x165,6,D7,input,XBLW,XBLW SN74HC165,4,2026-12-15,datasheets/_download/XBLW/SN74HC165N.pdf
+74x165,7,~{Q7},output,XBLW,XBLW SN74HC165,4,2026-12-15,datasheets/_download/XBLW/SN74HC165N.pdf
+74x165,8,GND,ground,XBLW,XBLW SN74HC165,4,2026-12-15,datasheets/_download/XBLW/SN74HC165N.pdf
+74x165,9,Q7,output,XBLW,XBLW SN74HC165,4,2026-12-15,datasheets/_download/XBLW/SN74HC165N.pdf
+74x165,10,DS,input,XBLW,XBLW SN74HC165,4,2026-12-15,datasheets/_download/XBLW/SN74HC165N.pdf
+74x165,11,D0,input,XBLW,XBLW SN74HC165,4,2026-12-15,datasheets/_download/XBLW/SN74HC165N.pdf
+74x165,12,D1,input,XBLW,XBLW SN74HC165,4,2026-12-15,datasheets/_download/XBLW/SN74HC165N.pdf
+74x165,13,D2,input,XBLW,XBLW SN74HC165,4,2026-12-15,datasheets/_download/XBLW/SN74HC165N.pdf
+74x165,14,D3,input,XBLW,XBLW SN74HC165,4,2026-12-15,datasheets/_download/XBLW/SN74HC165N.pdf
+74x165,15,~{CE},input,XBLW,XBLW SN74HC165,4,2026-12-15,datasheets/_download/XBLW/SN74HC165N.pdf
+74x165,16,VCC,power,XBLW,XBLW SN74HC165,4,2026-12-15,datasheets/_download/XBLW/SN74HC165N.pdf
+74x169,1,UP,input,TI,"The TTL Data Book Vol. 2 (1985), SN74LS169B rev. 1983-05","3-651,652,654,657–659 (PDF 702,703,705,708–710)",2026-12-31,https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=702
+74x169,2,CK,input,TI,"The TTL Data Book Vol. 2 (1985), SN74LS169B rev. 1983-05","3-651,652,654,657–659 (PDF 702,703,705,708–710)",2026-12-31,https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=702
+74x169,3,D0,input,TI,"The TTL Data Book Vol. 2 (1985), SN74LS169B rev. 1983-05","3-651,652,654,657–659 (PDF 702,703,705,708–710)",2026-12-31,https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=702
+74x169,4,D1,input,TI,"The TTL Data Book Vol. 2 (1985), SN74LS169B rev. 1983-05","3-651,652,654,657–659 (PDF 702,703,705,708–710)",2026-12-31,https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=702
+74x169,5,D2,input,TI,"The TTL Data Book Vol. 2 (1985), SN74LS169B rev. 1983-05","3-651,652,654,657–659 (PDF 702,703,705,708–710)",2026-12-31,https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=702
+74x169,6,D3,input,TI,"The TTL Data Book Vol. 2 (1985), SN74LS169B rev. 1983-05","3-651,652,654,657–659 (PDF 702,703,705,708–710)",2026-12-31,https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=702
+74x169,7,nENP,input,TI,"The TTL Data Book Vol. 2 (1985), SN74LS169B rev. 1983-05","3-651,652,654,657–659 (PDF 702,703,705,708–710)",2026-12-31,https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=702
+74x169,8,GND,ground,TI,"The TTL Data Book Vol. 2 (1985), SN74LS169B rev. 1983-05","3-651,652,654,657–659 (PDF 702,703,705,708–710)",2026-12-31,https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=702
+74x169,9,nLOAD,input,TI,"The TTL Data Book Vol. 2 (1985), SN74LS169B rev. 1983-05","3-651,652,654,657–659 (PDF 702,703,705,708–710)",2026-12-31,https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=702
+74x169,10,nENT,input,TI,"The TTL Data Book Vol. 2 (1985), SN74LS169B rev. 1983-05","3-651,652,654,657–659 (PDF 702,703,705,708–710)",2026-12-31,https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=702
+74x169,11,Q3,output,TI,"The TTL Data Book Vol. 2 (1985), SN74LS169B rev. 1983-05","3-651,652,654,657–659 (PDF 702,703,705,708–710)",2026-12-31,https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=702
+74x169,12,Q2,output,TI,"The TTL Data Book Vol. 2 (1985), SN74LS169B rev. 1983-05","3-651,652,654,657–659 (PDF 702,703,705,708–710)",2026-12-31,https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=702
+74x169,13,Q1,output,TI,"The TTL Data Book Vol. 2 (1985), SN74LS169B rev. 1983-05","3-651,652,654,657–659 (PDF 702,703,705,708–710)",2026-12-31,https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=702
+74x169,14,Q0,output,TI,"The TTL Data Book Vol. 2 (1985), SN74LS169B rev. 1983-05","3-651,652,654,657–659 (PDF 702,703,705,708–710)",2026-12-31,https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=702
+74x169,15,nRCO,output,TI,"The TTL Data Book Vol. 2 (1985), SN74LS169B rev. 1983-05","3-651,652,654,657–659 (PDF 702,703,705,708–710)",2026-12-31,https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=702
+74x169,16,VCC,power,TI,"The TTL Data Book Vol. 2 (1985), SN74LS169B rev. 1983-05","3-651,652,654,657–659 (PDF 702,703,705,708–710)",2026-12-31,https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1985_TI_The_TTL_Data_Book_Vol_2.pdf#page=702
+74x173,1,nM,input,Toshiba,"TC74HC173AP/AF, 2014-03-01","1,2,4,5",2026-12-31,https://toshiba.semicon-storage.com/info/TC74HC173AF_datasheet_en_20140301.pdf?did=11706&prodName=TC74HC173AF
+74x173,2,nN,input,Toshiba,"TC74HC173AP/AF, 2014-03-01","1,2,4,5",2026-12-31,https://toshiba.semicon-storage.com/info/TC74HC173AF_datasheet_en_20140301.pdf?did=11706&prodName=TC74HC173AF
+74x173,3,Q0,tri_state,Toshiba,"TC74HC173AP/AF, 2014-03-01","1,2,4,5",2026-12-31,https://toshiba.semicon-storage.com/info/TC74HC173AF_datasheet_en_20140301.pdf?did=11706&prodName=TC74HC173AF
+74x173,4,Q1,tri_state,Toshiba,"TC74HC173AP/AF, 2014-03-01","1,2,4,5",2026-12-31,https://toshiba.semicon-storage.com/info/TC74HC173AF_datasheet_en_20140301.pdf?did=11706&prodName=TC74HC173AF
+74x173,5,Q2,tri_state,Toshiba,"TC74HC173AP/AF, 2014-03-01","1,2,4,5",2026-12-31,https://toshiba.semicon-storage.com/info/TC74HC173AF_datasheet_en_20140301.pdf?did=11706&prodName=TC74HC173AF
+74x173,6,Q3,tri_state,Toshiba,"TC74HC173AP/AF, 2014-03-01","1,2,4,5",2026-12-31,https://toshiba.semicon-storage.com/info/TC74HC173AF_datasheet_en_20140301.pdf?did=11706&prodName=TC74HC173AF
+74x173,7,CK,input,Toshiba,"TC74HC173AP/AF, 2014-03-01","1,2,4,5",2026-12-31,https://toshiba.semicon-storage.com/info/TC74HC173AF_datasheet_en_20140301.pdf?did=11706&prodName=TC74HC173AF
+74x173,8,GND,ground,Toshiba,"TC74HC173AP/AF, 2014-03-01","1,2,4,5",2026-12-31,https://toshiba.semicon-storage.com/info/TC74HC173AF_datasheet_en_20140301.pdf?did=11706&prodName=TC74HC173AF
+74x173,9,nG1,input,Toshiba,"TC74HC173AP/AF, 2014-03-01","1,2,4,5",2026-12-31,https://toshiba.semicon-storage.com/info/TC74HC173AF_datasheet_en_20140301.pdf?did=11706&prodName=TC74HC173AF
+74x173,10,nG2,input,Toshiba,"TC74HC173AP/AF, 2014-03-01","1,2,4,5",2026-12-31,https://toshiba.semicon-storage.com/info/TC74HC173AF_datasheet_en_20140301.pdf?did=11706&prodName=TC74HC173AF
+74x173,11,D3,input,Toshiba,"TC74HC173AP/AF, 2014-03-01","1,2,4,5",2026-12-31,https://toshiba.semicon-storage.com/info/TC74HC173AF_datasheet_en_20140301.pdf?did=11706&prodName=TC74HC173AF
+74x173,12,D2,input,Toshiba,"TC74HC173AP/AF, 2014-03-01","1,2,4,5",2026-12-31,https://toshiba.semicon-storage.com/info/TC74HC173AF_datasheet_en_20140301.pdf?did=11706&prodName=TC74HC173AF
+74x173,13,D1,input,Toshiba,"TC74HC173AP/AF, 2014-03-01","1,2,4,5",2026-12-31,https://toshiba.semicon-storage.com/info/TC74HC173AF_datasheet_en_20140301.pdf?did=11706&prodName=TC74HC173AF
+74x173,14,D0,input,Toshiba,"TC74HC173AP/AF, 2014-03-01","1,2,4,5",2026-12-31,https://toshiba.semicon-storage.com/info/TC74HC173AF_datasheet_en_20140301.pdf?did=11706&prodName=TC74HC173AF
+74x173,15,CLR,input,Toshiba,"TC74HC173AP/AF, 2014-03-01","1,2,4,5",2026-12-31,https://toshiba.semicon-storage.com/info/TC74HC173AF_datasheet_en_20140301.pdf?did=11706&prodName=TC74HC173AF
+74x173,16,VCC,power,Toshiba,"TC74HC173AP/AF, 2014-03-01","1,2,4,5",2026-12-31,https://toshiba.semicon-storage.com/info/TC74HC173AF_datasheet_en_20140301.pdf?did=11706&prodName=TC74HC173AF
+74x174,1,~{CLR},input,Texas Instruments,SCLS119E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC174.PDF
+74x174,2,1Q,output,Texas Instruments,SCLS119E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC174.PDF
+74x174,3,1D,input,Texas Instruments,SCLS119E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC174.PDF
+74x174,4,2D,input,Texas Instruments,SCLS119E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC174.PDF
+74x174,5,2Q,output,Texas Instruments,SCLS119E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC174.PDF
+74x174,6,3D,input,Texas Instruments,SCLS119E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC174.PDF
+74x174,7,3Q,output,Texas Instruments,SCLS119E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC174.PDF
+74x174,8,GND,ground,Texas Instruments,SCLS119E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC174.PDF
+74x174,9,CLK,input,Texas Instruments,SCLS119E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC174.PDF
+74x174,10,4Q,output,Texas Instruments,SCLS119E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC174.PDF
+74x174,11,4D,input,Texas Instruments,SCLS119E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC174.PDF
+74x174,12,5Q,output,Texas Instruments,SCLS119E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC174.PDF
+74x174,13,5D,input,Texas Instruments,SCLS119E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC174.PDF
+74x174,14,6D,input,Texas Instruments,SCLS119E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC174.PDF
+74x174,15,6Q,output,Texas Instruments,SCLS119E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC174.PDF
+74x174,16,VCC,power,Texas Instruments,SCLS119E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC174.PDF
+74x175,1,~{CLR},input,TOSHIBA,TC74HC175AP/AF,1,2026-12-15,datasheets/_download/TOSHIBA/TC74HC175AP.PDF
+74x175,2,1Q,output,TOSHIBA,TC74HC175AP/AF,1,2026-12-15,datasheets/_download/TOSHIBA/TC74HC175AP.PDF
+74x175,3,~{1Q},output,TOSHIBA,TC74HC175AP/AF,1,2026-12-15,datasheets/_download/TOSHIBA/TC74HC175AP.PDF
+74x175,4,1D,input,TOSHIBA,TC74HC175AP/AF,1,2026-12-15,datasheets/_download/TOSHIBA/TC74HC175AP.PDF
+74x175,5,2D,input,TOSHIBA,TC74HC175AP/AF,1,2026-12-15,datasheets/_download/TOSHIBA/TC74HC175AP.PDF
+74x175,6,~{2Q},output,TOSHIBA,TC74HC175AP/AF,1,2026-12-15,datasheets/_download/TOSHIBA/TC74HC175AP.PDF
+74x175,7,2Q,output,TOSHIBA,TC74HC175AP/AF,1,2026-12-15,datasheets/_download/TOSHIBA/TC74HC175AP.PDF
+74x175,8,GND,ground,TOSHIBA,TC74HC175AP/AF,1,2026-12-15,datasheets/_download/TOSHIBA/TC74HC175AP.PDF
+74x175,9,CK,input,TOSHIBA,TC74HC175AP/AF,1,2026-12-15,datasheets/_download/TOSHIBA/TC74HC175AP.PDF
+74x175,10,3Q,output,TOSHIBA,TC74HC175AP/AF,1,2026-12-15,datasheets/_download/TOSHIBA/TC74HC175AP.PDF
+74x175,11,~{3Q},output,TOSHIBA,TC74HC175AP/AF,1,2026-12-15,datasheets/_download/TOSHIBA/TC74HC175AP.PDF
+74x175,12,3D,input,TOSHIBA,TC74HC175AP/AF,1,2026-12-15,datasheets/_download/TOSHIBA/TC74HC175AP.PDF
+74x175,13,4D,input,TOSHIBA,TC74HC175AP/AF,1,2026-12-15,datasheets/_download/TOSHIBA/TC74HC175AP.PDF
+74x175,14,~{4Q},output,TOSHIBA,TC74HC175AP/AF,1,2026-12-15,datasheets/_download/TOSHIBA/TC74HC175AP.PDF
+74x175,15,4Q,output,TOSHIBA,TC74HC175AP/AF,1,2026-12-15,datasheets/_download/TOSHIBA/TC74HC175AP.PDF
+74x175,16,VCC,power,TOSHIBA,TC74HC175AP/AF,1,2026-12-15,datasheets/_download/TOSHIBA/TC74HC175AP.PDF
+74x193,1,D1,input,TI,"SCLS122D, Revised October 2003","1,2,5,6",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc193.pdf
+74x193,2,Q1,output,TI,"SCLS122D, Revised October 2003","1,2,5,6",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc193.pdf
+74x193,3,Q0,output,TI,"SCLS122D, Revised October 2003","1,2,5,6",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc193.pdf
+74x193,4,DOWN,input,TI,"SCLS122D, Revised October 2003","1,2,5,6",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc193.pdf
+74x193,5,UP,input,TI,"SCLS122D, Revised October 2003","1,2,5,6",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc193.pdf
+74x193,6,Q2,output,TI,"SCLS122D, Revised October 2003","1,2,5,6",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc193.pdf
+74x193,7,Q3,output,TI,"SCLS122D, Revised October 2003","1,2,5,6",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc193.pdf
+74x193,8,GND,ground,TI,"SCLS122D, Revised October 2003","1,2,5,6",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc193.pdf
+74x193,9,D3,input,TI,"SCLS122D, Revised October 2003","1,2,5,6",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc193.pdf
+74x193,10,D2,input,TI,"SCLS122D, Revised October 2003","1,2,5,6",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc193.pdf
+74x193,11,nLOAD,input,TI,"SCLS122D, Revised October 2003","1,2,5,6",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc193.pdf
+74x193,12,nCO,output,TI,"SCLS122D, Revised October 2003","1,2,5,6",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc193.pdf
+74x193,13,nBO,output,TI,"SCLS122D, Revised October 2003","1,2,5,6",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc193.pdf
+74x193,14,CLR,input,TI,"SCLS122D, Revised October 2003","1,2,5,6",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc193.pdf
+74x193,15,D0,input,TI,"SCLS122D, Revised October 2003","1,2,5,6",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc193.pdf
+74x193,16,VCC,power,TI,"SCLS122D, Revised October 2003","1,2,5,6",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc193.pdf
+74x221,1,A1,input,TI,"SDLS213B, 2004-11","1-4,7-9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls221.pdf
+74x221,2,B1,input,TI,"SDLS213B, 2004-11","1-4,7-9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls221.pdf
+74x221,3,nCLR1,input,TI,"SDLS213B, 2004-11","1-4,7-9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls221.pdf
+74x221,4,nQ1,output,TI,"SDLS213B, 2004-11","1-4,7-9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls221.pdf
+74x221,5,Q2,output,TI,"SDLS213B, 2004-11","1-4,7-9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls221.pdf
+74x221,6,C2X,passive,TI,"SDLS213B, 2004-11","1-4,7-9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls221.pdf
+74x221,7,RC2,passive,TI,"SDLS213B, 2004-11","1-4,7-9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls221.pdf
+74x221,8,GND,ground,TI,"SDLS213B, 2004-11","1-4,7-9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls221.pdf
+74x221,9,A2,input,TI,"SDLS213B, 2004-11","1-4,7-9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls221.pdf
+74x221,10,B2,input,TI,"SDLS213B, 2004-11","1-4,7-9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls221.pdf
+74x221,11,nCLR2,input,TI,"SDLS213B, 2004-11","1-4,7-9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls221.pdf
+74x221,12,nQ2,output,TI,"SDLS213B, 2004-11","1-4,7-9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls221.pdf
+74x221,13,Q1,output,TI,"SDLS213B, 2004-11","1-4,7-9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls221.pdf
+74x221,14,C1X,passive,TI,"SDLS213B, 2004-11","1-4,7-9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls221.pdf
+74x221,15,RC1,passive,TI,"SDLS213B, 2004-11","1-4,7-9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls221.pdf
+74x221,16,VCC,power,TI,"SDLS213B, 2004-11","1-4,7-9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls221.pdf
+74x238,1,A0,input,TI(TexasInstruments),SCHS147J,3,2026-12-11,"datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC138,CD74HC238.PDF"
+74x238,2,A1,input,TI(TexasInstruments),SCHS147J,3,2026-12-11,"datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC138,CD74HC238.PDF"
+74x238,3,A2,input,TI(TexasInstruments),SCHS147J,3,2026-12-11,"datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC138,CD74HC238.PDF"
+74x238,4,~{G0},input,TI(TexasInstruments),SCHS147J,3,2026-12-11,"datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC138,CD74HC238.PDF"
+74x238,5,~{G1},input,TI(TexasInstruments),SCHS147J,3,2026-12-11,"datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC138,CD74HC238.PDF"
+74x238,6,G2,input,TI(TexasInstruments),SCHS147J,3,2026-12-11,"datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC138,CD74HC238.PDF"
+74x238,7,Y7,output,TI(TexasInstruments),SCHS147J,3,2026-12-11,"datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC138,CD74HC238.PDF"
+74x238,8,GND,ground,TI(TexasInstruments),SCHS147J,3,2026-12-11,"datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC138,CD74HC238.PDF"
+74x238,9,Y6,output,TI(TexasInstruments),SCHS147J,3,2026-12-11,"datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC138,CD74HC238.PDF"
+74x238,10,Y5,output,TI(TexasInstruments),SCHS147J,3,2026-12-11,"datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC138,CD74HC238.PDF"
+74x238,11,Y4,output,TI(TexasInstruments),SCHS147J,3,2026-12-11,"datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC138,CD74HC238.PDF"
+74x238,12,Y3,output,TI(TexasInstruments),SCHS147J,3,2026-12-11,"datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC138,CD74HC238.PDF"
+74x238,13,Y2,output,TI(TexasInstruments),SCHS147J,3,2026-12-11,"datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC138,CD74HC238.PDF"
+74x238,14,Y1,output,TI(TexasInstruments),SCHS147J,3,2026-12-11,"datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC138,CD74HC238.PDF"
+74x238,15,Y0,output,TI(TexasInstruments),SCHS147J,3,2026-12-11,"datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC138,CD74HC238.PDF"
+74x238,16,VCC,power,TI(TexasInstruments),SCHS147J,3,2026-12-11,"datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC138,CD74HC238.PDF"
+74x240,1,~{1G},input,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,2,1A1,input,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,3,~{2Y4},tri_state,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,4,1A2,input,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,5,~{2Y3},tri_state,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,6,1A3,input,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,7,~{2Y2},tri_state,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,8,1A4,input,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,9,~{2Y1},tri_state,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,10,GND,ground,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,11,2A1,input,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,12,~{1Y4},tri_state,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,13,2A2,input,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,14,~{1Y3},tri_state,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,15,2A3,input,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,16,~{1Y2},tri_state,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,17,2A4,input,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,18,~{1Y1},tri_state,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,19,~{2G},input,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x240,20,VCC,power,TOSHIBA,"TOSHIBA TC74HC240,244AP/AF,241AP/AF (2014-03-01)",2,2026-11-28,"datasheets/_download/TOSHIBA/TC74HC240AP,TC74HC241AP,TC74HC244AP.PDF"
+74x241,1,~{1OE},input,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,2,1A1,input,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,3,2Y4,tri_state,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,4,1A2,input,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,5,2Y3,tri_state,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,6,1A3,input,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,7,2Y2,tri_state,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,8,1A4,input,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,9,2Y1,tri_state,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,10,GND,ground,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,11,2A1,input,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,12,1Y4,tri_state,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,13,2A2,input,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,14,1Y3,tri_state,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,15,2A3,input,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,16,1Y2,tri_state,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,17,2A4,input,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,18,1Y1,tri_state,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,19,2OE,input,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x241,20,VCC,power,TI(TexasInstruments),SCLS300E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC241.PDF
+74x244,1,1OE,input,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,2,1A1,input,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,3,2Y4,tri_state,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,4,1A2,input,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,5,2Y3,tri_state,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,6,1A3,input,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,7,2Y2,tri_state,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,8,1A4,input,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,9,2Y1,tri_state,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,10,GND,ground,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,11,2A1,input,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,12,1Y4,tri_state,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,13,2A2,input,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,14,1Y3,tri_state,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,15,2A3,input,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,16,1Y2,tri_state,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,17,2A4,input,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,18,1Y1,tri_state,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,19,2OE,input,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x244,20,VCC,power,XBLW,XBLW SN74HC244 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC244N.pdf
+74x245,1,DIR,input,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,2,A0,bidirectional,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,3,A1,bidirectional,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,4,A2,bidirectional,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,5,A3,bidirectional,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,6,A4,bidirectional,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,7,A5,bidirectional,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,8,A6,bidirectional,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,9,A7,bidirectional,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,10,GND,ground,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,11,B7,bidirectional,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,12,B6,bidirectional,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,13,B5,bidirectional,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,14,B4,bidirectional,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,15,B3,bidirectional,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,16,B2,bidirectional,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,17,B1,bidirectional,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,18,B0,bidirectional,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,19,nOE,input,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x245,20,VCC,power,TI,"SCLS131F, 2022-08","3-5,9",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+74x253,1,~{1OE},input,TI(TexasInstruments),SCHS170B,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC253.PDF
+74x253,2,S1,input,TI(TexasInstruments),SCHS170B,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC253.PDF
+74x253,3,1I3,input,TI(TexasInstruments),SCHS170B,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC253.PDF
+74x253,4,1I2,input,TI(TexasInstruments),SCHS170B,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC253.PDF
+74x253,5,1I1,input,TI(TexasInstruments),SCHS170B,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC253.PDF
+74x253,6,1I0,input,TI(TexasInstruments),SCHS170B,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC253.PDF
+74x253,7,1Y,tri_state,TI(TexasInstruments),SCHS170B,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC253.PDF
+74x253,8,GND,ground,TI(TexasInstruments),SCHS170B,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC253.PDF
+74x253,9,2Y,tri_state,TI(TexasInstruments),SCHS170B,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC253.PDF
+74x253,10,2I0,input,TI(TexasInstruments),SCHS170B,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC253.PDF
+74x253,11,2I1,input,TI(TexasInstruments),SCHS170B,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC253.PDF
+74x253,12,2I2,input,TI(TexasInstruments),SCHS170B,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC253.PDF
+74x253,13,2I3,input,TI(TexasInstruments),SCHS170B,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC253.PDF
+74x253,14,S0,input,TI(TexasInstruments),SCHS170B,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC253.PDF
+74x253,15,~{2OE},input,TI(TexasInstruments),SCHS170B,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC253.PDF
+74x253,16,VCC,power,TI(TexasInstruments),SCHS170B,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC253.PDF
+74x257,1,~{A}/B,input,TI(TexasInstruments),SCLS224B,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC257,SN74HC258.PDF"
+74x257,2,1A,input,TI(TexasInstruments),SCLS224B,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC257,SN74HC258.PDF"
+74x257,3,1B,input,TI(TexasInstruments),SCLS224B,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC257,SN74HC258.PDF"
+74x257,4,1Y,tri_state,TI(TexasInstruments),SCLS224B,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC257,SN74HC258.PDF"
+74x257,5,2A,input,TI(TexasInstruments),SCLS224B,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC257,SN74HC258.PDF"
+74x257,6,2B,input,TI(TexasInstruments),SCLS224B,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC257,SN74HC258.PDF"
+74x257,7,2Y,tri_state,TI(TexasInstruments),SCLS224B,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC257,SN74HC258.PDF"
+74x257,8,GND,ground,TI(TexasInstruments),SCLS224B,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC257,SN74HC258.PDF"
+74x257,9,3Y,tri_state,TI(TexasInstruments),SCLS224B,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC257,SN74HC258.PDF"
+74x257,10,3B,input,TI(TexasInstruments),SCLS224B,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC257,SN74HC258.PDF"
+74x257,11,3A,input,TI(TexasInstruments),SCLS224B,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC257,SN74HC258.PDF"
+74x257,12,4Y,tri_state,TI(TexasInstruments),SCLS224B,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC257,SN74HC258.PDF"
+74x257,13,4B,input,TI(TexasInstruments),SCLS224B,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC257,SN74HC258.PDF"
+74x257,14,4A,input,TI(TexasInstruments),SCLS224B,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC257,SN74HC258.PDF"
+74x257,15,~{G},input,TI(TexasInstruments),SCLS224B,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC257,SN74HC258.PDF"
+74x257,16,VCC,power,TI(TexasInstruments),SCLS224B,1,2026-11-28,"datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC257,SN74HC258.PDF"
+74x273,1,CLR,input,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,2,1Q,output,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,3,1D,input,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,4,2D,input,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,5,2Q,output,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,6,3Q,output,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,7,3D,input,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,8,4D,input,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,9,4Q,output,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,10,GND,ground,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,11,CLK,input,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,12,5Q,output,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,13,5D,input,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,14,6D,input,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,15,6Q,output,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,16,7Q,output,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,17,7D,input,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,18,8D,input,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,19,8Q,output,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x273,20,VCC,power,XBLW,XBLW SN74HC273 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC273N.pdf
+74x279,1,~{1R},input,TI(TexasInstruments),SDLS093,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS279A.PDF
+74x279,2,~{1S1},input,TI(TexasInstruments),SDLS093,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS279A.PDF
+74x279,3,~{1S2},input,TI(TexasInstruments),SDLS093,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS279A.PDF
+74x279,4,1Q,output,TI(TexasInstruments),SDLS093,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS279A.PDF
+74x279,5,~{2R},input,TI(TexasInstruments),SDLS093,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS279A.PDF
+74x279,6,~{2S},input,TI(TexasInstruments),SDLS093,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS279A.PDF
+74x279,7,2Q,output,TI(TexasInstruments),SDLS093,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS279A.PDF
+74x279,8,GND,ground,TI(TexasInstruments),SDLS093,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS279A.PDF
+74x279,9,3Q,output,TI(TexasInstruments),SDLS093,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS279A.PDF
+74x279,10,~{3R},input,TI(TexasInstruments),SDLS093,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS279A.PDF
+74x279,11,~{3S1},input,TI(TexasInstruments),SDLS093,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS279A.PDF
+74x279,12,~{3S2},input,TI(TexasInstruments),SDLS093,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS279A.PDF
+74x279,13,4Q,output,TI(TexasInstruments),SDLS093,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS279A.PDF
+74x279,14,~{4R},input,TI(TexasInstruments),SDLS093,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS279A.PDF
+74x279,15,~{4S},input,TI(TexasInstruments),SDLS093,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS279A.PDF
+74x279,16,VCC,power,TI(TexasInstruments),SDLS093,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74LS/SN74LS279A.PDF
+74x283,1,S1,output,TI(TexasInstruments),SCHS176E,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC283.PDF
+74x283,2,B1,input,TI(TexasInstruments),SCHS176E,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC283.PDF
+74x283,3,A1,input,TI(TexasInstruments),SCHS176E,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC283.PDF
+74x283,4,S0,output,TI(TexasInstruments),SCHS176E,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC283.PDF
+74x283,5,A0,input,TI(TexasInstruments),SCHS176E,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC283.PDF
+74x283,6,B0,input,TI(TexasInstruments),SCHS176E,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC283.PDF
+74x283,7,CIN,input,TI(TexasInstruments),SCHS176E,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC283.PDF
+74x283,8,GND,ground,TI(TexasInstruments),SCHS176E,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC283.PDF
+74x283,9,COUT,output,TI(TexasInstruments),SCHS176E,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC283.PDF
+74x283,10,S3,output,TI(TexasInstruments),SCHS176E,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC283.PDF
+74x283,11,B3,input,TI(TexasInstruments),SCHS176E,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC283.PDF
+74x283,12,A3,input,TI(TexasInstruments),SCHS176E,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC283.PDF
+74x283,13,S2,output,TI(TexasInstruments),SCHS176E,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC283.PDF
+74x283,14,A2,input,TI(TexasInstruments),SCHS176E,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC283.PDF
+74x283,15,B2,input,TI(TexasInstruments),SCHS176E,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC283.PDF
+74x283,16,VCC,power,TI(TexasInstruments),SCHS176E,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC283.PDF
+74x299,1,S0,input,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,2,nG1,input,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,3,nG2,input,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,4,D6,bidirectional,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,5,D4,bidirectional,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,6,D2,bidirectional,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,7,D0,bidirectional,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,8,QA,output,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,9,nCLR,input,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,10,GND,ground,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,11,SR,input,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,12,CK,input,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,13,D1,bidirectional,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,14,D3,bidirectional,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,15,D5,bidirectional,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,16,D7,bidirectional,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,17,QH,output,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,18,SL,input,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,19,S1,input,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x299,20,VCC,power,TI,"SDLS156, 1988-03",1-4,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74ls299.pdf
+74x354,1,D7,input,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,2,D6,input,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,3,D5,input,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,4,D4,input,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,5,D3,input,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,6,D2,input,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,7,D1,input,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,8,D0,input,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,9,~{E},input,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,10,GND,ground,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,11,~{LE},input,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,12,S2,input,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,13,S1,input,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,14,S0,input,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,15,~{OE1},input,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,16,~{OE2},input,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,17,OE3,input,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,18,~{Y},tri_state,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,19,Y,tri_state,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x354,20,VCC,power,Texas Instruments,SCHS277D,1,2026-12-10,datasheets/_download/TI(TexasInstruments)/CD74HC/CD74HC354.PDF
+74x373,1,~{OE},input,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,2,1Q,tri_state,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,3,1D,input,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,4,2D,input,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,5,2Q,tri_state,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,6,3Q,tri_state,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,7,3D,input,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,8,4D,input,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,9,4Q,tri_state,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,10,GND,ground,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,11,LE,input,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,12,5Q,tri_state,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,13,5D,input,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,14,6D,input,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,15,6Q,tri_state,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,16,7Q,tri_state,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,17,7D,input,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,18,8D,input,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,19,8Q,tri_state,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x373,20,VCC,power,TI(TexasInstruments),SCLS140G,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC373.PDF
+74x374,1,OE,input,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,2,1Q,tri_state,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,3,1D,input,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,4,2D,input,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,5,2Q,tri_state,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,6,3Q,tri_state,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,7,3D,input,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,8,4D,input,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,9,4Q,tri_state,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,10,GND,ground,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,11,CLK,input,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,12,5Q,tri_state,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,13,5D,input,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,14,6D,input,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,15,6Q,tri_state,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,16,7Q,tri_state,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,17,7D,input,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,18,8D,input,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,19,8Q,tri_state,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x374,20,VCC,power,XBLW,XBLW SN74HC374 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC374N.pdf
+74x377,1,CLKEN,input,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,2,1Q,output,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,3,1D,input,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,4,2D,input,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,5,2Q,output,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,6,3Q,output,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,7,3D,input,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,8,4D,input,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,9,4Q,output,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,10,GND,ground,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,11,CLK,input,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,12,5Q,output,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,13,5D,input,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,14,6D,input,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,15,6Q,output,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,16,7Q,output,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,17,7D,input,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,18,8D,input,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,19,8Q,output,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x377,20,VCC,power,TI(TexasInstruments),SCLS307D,3,2026-09-25,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC377.PDF
+74x393,1,1CLK,input,Texas Instruments,SCLS143E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC393.PDF
+74x393,2,1CLR,input,Texas Instruments,SCLS143E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC393.PDF
+74x393,3,1QA,output,Texas Instruments,SCLS143E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC393.PDF
+74x393,4,1QB,output,Texas Instruments,SCLS143E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC393.PDF
+74x393,5,1QC,output,Texas Instruments,SCLS143E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC393.PDF
+74x393,6,1QD,output,Texas Instruments,SCLS143E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC393.PDF
+74x393,7,GND,ground,Texas Instruments,SCLS143E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC393.PDF
+74x393,8,2QD,output,Texas Instruments,SCLS143E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC393.PDF
+74x393,9,2QC,output,Texas Instruments,SCLS143E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC393.PDF
+74x393,10,2QB,output,Texas Instruments,SCLS143E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC393.PDF
+74x393,11,2QA,output,Texas Instruments,SCLS143E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC393.PDF
+74x393,12,2CLR,input,Texas Instruments,SCLS143E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC393.PDF
+74x393,13,2CLK,input,Texas Instruments,SCLS143E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC393.PDF
+74x393,14,VCC,power,Texas Instruments,SCLS143E,3,2026-12-15,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC393.PDF
+74x521,1,nG,input,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,2,P0,input,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,3,Q0,input,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,4,P1,input,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,5,Q1,input,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,6,P2,input,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,7,Q2,input,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,8,P3,input,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,9,Q3,input,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,10,GND,ground,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,11,P4,input,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,12,Q4,input,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,13,P5,input,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,14,Q5,input,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,15,P6,input,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,16,Q6,input,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,17,P7,input,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,18,Q7,input,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,19,nEQ,output,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x521,20,VCC,power,TI,"SDAS224B, 1995-11","1,2,4,6,7",2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als521.pdf
+74x540,1,~{OE1},input,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,2,A1,input,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,3,A2,input,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,4,A3,input,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,5,A4,input,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,6,A5,input,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,7,A6,input,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,8,A7,input,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,9,A8,input,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,10,GND,ground,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,11,Y8,tri_state,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,12,Y7,tri_state,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,13,Y6,tri_state,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,14,Y5,tri_state,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,15,Y4,tri_state,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,16,Y3,tri_state,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,17,Y2,tri_state,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,18,Y1,tri_state,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,19,~{OE2},input,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x540,20,VCC,power,TI(TexasInstruments),SCLS007F,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC540.PDF
+74x541,1,~{OE1},input,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,2,A1,input,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,3,A2,input,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,4,A3,input,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,5,A4,input,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,6,A5,input,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,7,A6,input,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,8,A7,input,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,9,A8,input,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,10,GND,ground,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,11,Y8,tri_state,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,12,Y7,tri_state,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,13,Y6,tri_state,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,14,Y5,tri_state,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,15,Y4,tri_state,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,16,Y3,tri_state,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,17,Y2,tri_state,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,18,Y1,tri_state,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,19,~{OE2},input,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x541,20,VCC,power,TI(TexasInstruments),SCLS305E,3,2026-11-28,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC541.PDF
+74x573,1,~{OE},input,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,2,1D,input,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,3,2D,input,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,4,3D,input,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,5,4D,input,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,6,5D,input,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,7,6D,input,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,8,7D,input,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,9,8D,input,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,10,GND,ground,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,11,LE,input,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,12,8Q,tri_state,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,13,7Q,tri_state,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,14,6Q,tri_state,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,15,5Q,tri_state,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,16,4Q,tri_state,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,17,3Q,tri_state,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,18,2Q,tri_state,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,19,1Q,tri_state,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x573,20,VCC,power,TI(TexasInstruments),SCLS147E,1,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC573N.PDF
+74x574,1,OE,input,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,2,1D,input,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,3,2D,input,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,4,3D,input,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,5,4D,input,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,6,5D,input,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,7,6D,input,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,8,7D,input,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,9,8D,input,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,10,GND,ground,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,11,CLK,input,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,12,8Q,tri_state,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,13,7Q,tri_state,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,14,6Q,tri_state,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,15,5Q,tri_state,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,16,4Q,tri_state,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,17,3Q,tri_state,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,18,2Q,tri_state,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,19,1Q,tri_state,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x574,20,VCC,power,XBLW,XBLW SN74HC574 (XBLW Version 2.0),4,2026-11-27,datasheets/_download/XBLW/SN74HC574N.pdf
+74x595,1,QB,tri_state,XBLW,XBLW SN74HC595 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC595N.pdf
+74x595,2,QC,tri_state,XBLW,XBLW SN74HC595 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC595N.pdf
+74x595,3,QD,tri_state,XBLW,XBLW SN74HC595 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC595N.pdf
+74x595,4,QE,tri_state,XBLW,XBLW SN74HC595 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC595N.pdf
+74x595,5,QF,tri_state,XBLW,XBLW SN74HC595 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC595N.pdf
+74x595,6,QG,tri_state,XBLW,XBLW SN74HC595 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC595N.pdf
+74x595,7,QH,tri_state,XBLW,XBLW SN74HC595 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC595N.pdf
+74x595,8,GND,ground,XBLW,XBLW SN74HC595 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC595N.pdf
+74x595,9,QH',output,XBLW,XBLW SN74HC595 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC595N.pdf
+74x595,10,~{SRCLR},input,XBLW,XBLW SN74HC595 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC595N.pdf
+74x595,11,SRCLK,input,XBLW,XBLW SN74HC595 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC595N.pdf
+74x595,12,RCLK,input,XBLW,XBLW SN74HC595 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC595N.pdf
+74x595,13,~{OE},input,XBLW,XBLW SN74HC595 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC595N.pdf
+74x595,14,SER,input,XBLW,XBLW SN74HC595 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC595N.pdf
+74x595,15,QA,tri_state,XBLW,XBLW SN74HC595 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC595N.pdf
+74x595,16,VCC,power,XBLW,XBLW SN74HC595 (XBLW Version 2.0),5,2026-11-27,datasheets/_download/XBLW/SN74HC595N.pdf
+74x670,1,D1,input,TI,"SCHS195C, 2003-10",1-5,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc670.pdf
+74x670,2,D2,input,TI,"SCHS195C, 2003-10",1-5,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc670.pdf
+74x670,3,D3,input,TI,"SCHS195C, 2003-10",1-5,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc670.pdf
+74x670,4,RA1,input,TI,"SCHS195C, 2003-10",1-5,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc670.pdf
+74x670,5,RA0,input,TI,"SCHS195C, 2003-10",1-5,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc670.pdf
+74x670,6,Q3,tri_state,TI,"SCHS195C, 2003-10",1-5,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc670.pdf
+74x670,7,Q2,tri_state,TI,"SCHS195C, 2003-10",1-5,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc670.pdf
+74x670,8,GND,ground,TI,"SCHS195C, 2003-10",1-5,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc670.pdf
+74x670,9,Q1,tri_state,TI,"SCHS195C, 2003-10",1-5,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc670.pdf
+74x670,10,Q0,tri_state,TI,"SCHS195C, 2003-10",1-5,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc670.pdf
+74x670,11,nRE,input,TI,"SCHS195C, 2003-10",1-5,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc670.pdf
+74x670,12,nWE,input,TI,"SCHS195C, 2003-10",1-5,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc670.pdf
+74x670,13,WA1,input,TI,"SCHS195C, 2003-10",1-5,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc670.pdf
+74x670,14,WA0,input,TI,"SCHS195C, 2003-10",1-5,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc670.pdf
+74x670,15,D0,input,TI,"SCHS195C, 2003-10",1-5,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc670.pdf
+74x670,16,VCC,power,TI,"SCHS195C, 2003-10",1-5,2026-12-31,https://www.ti.com/lit/ds/symlink/cd74hc670.pdf
+74x688,1,~{OE},input,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,2,P0,input,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,3,Q0,input,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,4,P1,input,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,5,Q1,input,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,6,P2,input,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,7,Q2,input,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,8,P3,input,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,9,Q3,input,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,10,GND,ground,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,11,P4,input,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,12,Q4,input,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,13,P5,input,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,14,Q5,input,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,15,P6,input,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,16,Q6,input,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,17,P7,input,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,18,Q7,input,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,19,~{P=Q},output,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x688,20,VCC,power,TI(TexasInstruments),SCLS010F,3,2026-12-11,datasheets/_download/TI(TexasInstruments)/SN74HC/SN74HC688.PDF
+74x760,1,nOE1,input,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,2,A0,input,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,3,Y7,open_collector,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,4,A1,input,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,5,Y6,open_collector,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,6,A2,input,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,7,Y5,open_collector,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,8,A3,input,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,9,Y4,open_collector,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,10,GND,ground,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,11,A4,input,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,12,Y3,open_collector,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,13,A5,input,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,14,Y2,open_collector,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,15,A6,input,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,16,Y1,open_collector,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,17,A7,input,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,18,Y0,open_collector,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,19,nOE2,input,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf
+74x760,20,VCC,power,TI,"SDAS141A, 1995-01",1-3,2026-12-31,https://www.ti.com/lit/ds/symlink/sn74als760.pdf

@@ -117,6 +117,35 @@ class TestUNI32(unittest.TestCase):
         self.assertIn("SuperRare",first_release.TIERS)
         self.assertTrue(selected and all(r["release"]=="HOLD" for r in selected))
         self.assertTrue(all(r["next_check"]=="NON_DIP" for r in selected if r["dip"]=="NO"))
+        self.assertEqual(len(selected),{"74":456,"4000":136,"K1":405,"MH":147}[read("firmware/edition.txt").strip()])
+        pins = first_release.pin_table()
+        if len(pins.splitlines())==1:
+            self.assertFalse((HERE/"first_pins.csv").exists())
+            return
+        self.assertEqual(pins,read("first_pins.csv"))
+        tables={}
+        for r in rows("first_pins.csv"):
+            self.assertTrue(all(r.values()))
+            bank=tables.setdefault(r["part"],{})
+            self.assertNotIn(int(r["pin"]),bank)
+            bank[int(r["pin"])]=r["role"]
+        deck=(FW/"frames.bin").read_bytes()
+        for m in rows("firmware/models.csv"):
+            table=tables.get(m["logic"])
+            if not table:
+                continue
+            self.assertEqual(len(table),int(m["pins"]))
+            def mask(*kinds):
+                return sum(1<<(p-1) for p,kind in table.items() if kind in kinds)
+            self.assertEqual(int(m["v"],16),mask("power"))
+            self.assertEqual(int(m["g"],16),mask("ground"))
+            drive_allowed=mask("input","bidirectional")
+            sense_allowed=mask("output","tri_state","open_collector","bidirectional")
+            for i in range(int(m["stored"])):
+                drive,sense,_=struct.unpack_from("<III",deck,12*(int(m["start"])+i))
+                self.assertFalse(drive&~drive_allowed or sense&~sense_allowed,(m["logic"],i))
+            if m["kind"]=="EQ":
+                self.assertEqual((drive_allowed,sense_allowed),(0x3fdff,0x40000))
 
     def test_new_combinational_models(self):
         deck=(FW/"frames.bin").read_bytes()
