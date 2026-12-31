@@ -202,14 +202,14 @@ def make_library(root):
     return lib
 
 
-def layout(part, h, parts, traces, legends, vias, path, fields, local):
+def layout(part, h, parts, traces, legends, vias, path, fields, local, *, library=LIB, keepouts=()):
     board = pcb.NewBoard(str(path))
     nets = {}
     def point(x, y):
         return tile.V(x, y)
 
     for ref, (kind, value, labels, (x, y, angle), _) in parts.items():
-        lib, name = LIB[kind][1].split(":")
+        lib, name = library[kind][1].split(":")
         fp = tile.load_fp(local if lib == "BenchSMT" else tile.KICAD_FP/(lib+".pretty"), name)
         fp.SetFPID(pcb.LIB_ID(lib, name))
         fp.SetReference(ref)
@@ -269,6 +269,20 @@ def layout(part, h, parts, traces, legends, vias, path, fields, local):
                 p = hole.GetPosition()+tile.V(dx, dy)
                 poly.Append(p.x, p.y)
             board.Add(area)
+    for x0, y0, x1, y1 in keepouts:
+        area = pcb.ZONE(board)
+        area.SetIsRuleArea(True)
+        area.SetLayer(pcb.F_Cu)
+        area.SetDoNotAllowZoneFills(True)
+        area.SetDoNotAllowFootprints(False)
+        area.SetDoNotAllowTracks(False)
+        area.SetDoNotAllowPads(False)
+        poly = area.Outline()
+        poly.NewOutline()
+        for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+            p = point(x, y)
+            poly.Append(p.x, p.y)
+        board.Add(area)
     r1.finish_board(board, nets, h, traces, legends, point, path, smt=True)
 
 

@@ -149,14 +149,14 @@ def fabrication(path, part, board):
     return sum(paste.values())
 
 
-def audit(root, part, zip_root):
+def audit(root, part, zip_root, *, model=gen, compare=circuit, revision=2):
     folder = root/part
     board = pcb.LoadBoard(str((folder/f"{part}.kicad_pcb").resolve()))
     previous = pcb.LoadBoard(str((ROOT/part/f"{part}.kicad_pcb").resolve()))
     old = {f.GetReference(): f for f in previous.GetFootprints() if not f.GetAttributes() & pcb.FP_BOARD_ONLY}
     new, smt, hand, holes_only = {}, {}, {}, set()
-    design = gen.design(part)[1]
-    fields = gen.fields_for(design)
+    design = model.design(part)[1]
+    fields = model.fields_for(design)
     for fp in board.GetFootprints():
         ref = fp.GetReference()
         if ref in new or ref in holes_only or fp.IsDNP() or fp.GetLayer() != pcb.F_Cu:
@@ -168,13 +168,13 @@ def audit(root, part, zip_root):
             continue
         new[ref] = fp
         lib_id = fp.GetFPID()
-        same(f"{lib_id.GetLibNickname()}:{lib_id.GetLibItemName()}", gen.LIB[design[ref][0]][1], ref)
+        same(f"{lib_id.GetLibNickname()}:{lib_id.GetLibItemName()}", model.LIB[design[ref][0]][1], ref)
         pads = list(fp.Pads())
         paste = [p for p in pads if p.IsOnLayer(pcb.F_Paste)]
         if ref in fields:
             same(bool(flags & pcb.FP_SMD), True, ref)
             same(bool(flags & pcb.FP_EXCLUDE_FROM_BOM), False, ref)
-            same(len(paste), 7 if ref.startswith("SW") else 3 if ref == "Q1" else 2, ref, "paste")
+            same(len(paste), 7 if ref.startswith("SW") else {"Q1": 3, "U2": 6}.get(ref, 2), ref, "paste")
             smt[ref] = fp
         else:
             same(len(paste), 0, ref)
@@ -186,11 +186,11 @@ def audit(root, part, zip_root):
                 hand[ref] = fp
     same(holes_only, {"H1", "H2", "H3", "H4", "TH1", "TH2"}, part)
     same(set(smt), set(fields), part)
-    circuit(old, new)
+    compare(old, new)
     check_power_and_leds(board, new)
     check_tables(folder, smt, hand, fields)
     for pin, net in pins(new["U1"]).items():
-        if net == "/VCC":
+        if net == ("/VIC" if revision == 3 else "/VCC"):
             cap = new["C3" if part == "SN74S124N" and pin == 15 else "C1"]
             d = cap.FindPadByNumber("1").GetPosition()-new["U1"].FindPadByNumber(str(pin)).GetPosition()
             if d.EuclideanNorm() > pcb.FromMM(4.71):
@@ -200,12 +200,12 @@ def audit(root, part, zip_root):
         if t.GetTextHeight() < pcb.FromMM(1) or t.GetTextThickness() < pcb.FromMM(.15):
             raise ValueError((part, "legend", t.GetText()))
     names = {t.GetText() for t in labels}
-    same({part, "BENCH SMT  R2"}.issubset(names), True, part)
+    same({part, f"BENCH SMT  R{revision}"}.issubset(names), True, part)
     if part == "SN74141N":
         same("5V ONLY   NO HV" in names, True, part)
     check_vias(board, part, smt.values())
     samples = check_reference_plane(board, part)
-    paste = fabrication((zip_root or folder)/(part+"-R2.zip"), part, board)
+    paste = fabrication((zip_root or folder)/(part+f"-R{revision}.zip"), part, board)
     print(part, len(smt), len(hand), paste, samples, "OK", flush=True)
 
 

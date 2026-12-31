@@ -190,10 +190,22 @@ def design(part):
     return h, parts, traces, legend
 
 
-def schematic(part, parts, path, *, library=PARTS, fields=None):
+def schematic(part, parts, path, *, library=PARTS, fields=None, revision=None, embeds=None, flags=()):
     smt = fields is not None
+    rev = revision or (2 if smt else 1)
     sheet = tile.uid(part, "sheet")
-    symbols, body = {}, []
+    symbols, body = dict(embeds or {}), []
+    for flag, (net, gx, gy) in enumerate(flags, 1):
+        key = "power:PWR_FLAG"
+        symbols[key] = sg.extract_sym_for_embed("power", "PWR_FLAG")
+        ref = f"#FLG{flag:03d}"
+        flag_text = tile.sym_text(key, gx, gy, ref, "PWR_FLAG", "", tile.uid(part, ref),
+                                  sheet, path.stem, ["1"], in_bom=False)
+        body.append("\n".join(line.replace("(effects (font", "(effects (hide yes) (font")
+                              if 'property "Reference"' in line or 'property "Value"' in line else line
+                              for line in flag_text.splitlines())+"\n")
+        body.append(sg._wire(gx, gy, gx, gy+3.81))
+        body.append(sg._net_label(net, gx, gy+3.81))
     for ref, (kind, value, nets, _, (gx, gy)) in parts.items():
         lib_id, fp = library[kind]
         lib, name = lib_id.split(":")
@@ -216,8 +228,12 @@ def schematic(part, parts, path, *, library=PARTS, fields=None):
                     dx, dy = 0, sign*21
                 if kind in ("r", "cap", "bulk", "fuse", "pmos"):
                     dx, dy = 6, sign*1.5
-                if smt and kind in ("pmos", "fuse", "bulk"):
+                if smt and kind in ("pmos", "fuse", "bulk", "reserve"):
                     dx, dy = 10, sign*1.7
+                if kind == "limiter":
+                    dx, dy = 0, sign*7.62
+                if kind == "sense":
+                    dx, dy = 8, sign*1.6
                 if smt and kind == "sw":
                     dx, dy = 0, sign*5.5
                 if kind == "tp":
@@ -232,7 +248,7 @@ def schematic(part, parts, path, *, library=PARTS, fields=None):
             if label.startswith("NC"):
                 body.append(f'(no_connect (at {px:.3f} {py:.3f}) (uuid "{tile.uid(part, label)}"))\n')
             else:
-                if smt and kind in ("r", "pmos", "fuse", "bulk", "cap") and py > y:
+                if smt and kind in ("r", "pmos", "fuse", "bulk", "cap", "sense", "reserve") and py > y:
                     # 下側のネット名を部品本体やピン番号から離す。
                     body.append(sg._wire(px, py, px, py+2.54))
                     py += 2.54
@@ -251,7 +267,7 @@ def schematic(part, parts, path, *, library=PARTS, fields=None):
         manual = "EXT headers: no links. Pin 1 via resistor, pin 2 GND. Release fixture outputs before enabling DUT."
         indicator = "Use interlocked fixture. TP is sense only. No hot plugging."
     for text, x, y, sz in [
-            (part+"   /   SINGLE DEVICE CHECK     "+("SMT R2" if smt else "R1"), 15, 16, 2.5),
+            (part+"   /   SINGLE DEVICE CHECK     "+(f"SMT R{rev}" if smt else "R1"), 15, 16, 2.5),
             ("POWER   |   J1.1 positive   /   JP1 link or series ammeter   /   measure VCC at socket", 15, 22, 1.5),
             ("U1   /   TOP VIEW", 192, 100, 1.8),
             (manual, 15, 250, 1.65),
@@ -260,7 +276,7 @@ def schematic(part, parts, path, *, library=PARTS, fields=None):
              "   |   Check socket and current limit before inserting a device. No live insertion.", 15, 268, 1.5)]:
         body.append(sg._sch_text(text, x, y, sz))
     path.write_text(f'(kicad_sch (version 20231120) (generator "preflight") (uuid "{sheet}") (paper "A3")\n'
-                    f'(title_block (title "{part} electrical preflight") (rev "{2 if smt else 1}") (company "7400 Series Collection"))\n'
+                    f'(title_block (title "{part} electrical preflight") (rev "{rev}") (company "7400 Series Collection"))\n'
                     '(lib_symbols\n' + "\n".join(symbols.values()) + ')\n' + "".join(body) +
                     '(sheet_instances (path "/" (page "1"))))\n', encoding="utf-8")
 
