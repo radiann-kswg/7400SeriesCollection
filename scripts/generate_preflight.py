@@ -190,11 +190,12 @@ def design(part):
     return h, parts, traces, legend
 
 
-def schematic(part, parts, path):
+def schematic(part, parts, path, *, library=PARTS, fields=None):
+    smt = fields is not None
     sheet = tile.uid(part, "sheet")
     symbols, body = {}, []
     for ref, (kind, value, nets, _, (gx, gy)) in parts.items():
-        lib_id, fp = PARTS[kind]
+        lib_id, fp = library[kind]
         lib, name = lib_id.split(":")
         if lib_id not in symbols:
             symbols[lib_id] = sg.extract_sym_for_embed(lib, name)
@@ -202,7 +203,9 @@ def schematic(part, parts, path):
         assert {int(p["num"]) for p in pins} == set(range(1, len(nets)+1))
         x, y = gx*1.27, gy*1.27
         comp = tile.sym_text(lib_id, x, y, ref, value, fp, tile.uid(part, ref),
-                             sheet, path.stem, [p["num"] for p in pins])
+                             sheet, path.stem, [p["num"] for p in pins],
+                             extra=fields.get(ref, ()) if smt else (),
+                             in_bom=not (smt and kind == "tp"))
         # ソケットと縦型受動部品の参照番号・値をネット名から離す。
         props = comp.splitlines()
         for i, line in enumerate(props):
@@ -211,7 +214,7 @@ def schematic(part, parts, path):
                 dx, dy = (0, sign*4.5)
                 if ref == "U1":
                     dx, dy = 0, sign*21
-                if kind in ("r", "cap", "bulk", "fuse"):
+                if kind in ("r", "cap", "bulk", "fuse", "pmos"):
                     dx, dy = 6, sign*1.5
                 if kind == "tp":
                     dx, dy = 3.81, -3.81 if sign < 0 else 1.27
@@ -240,15 +243,16 @@ def schematic(part, parts, path):
         manual = "EXT headers: no links. Pin 1 via resistor, pin 2 GND. Release fixture outputs before enabling DUT."
         indicator = "Use interlocked fixture. TP is sense only. No hot plugging."
     for text, x, y, sz in [
-            (part+"   /   SINGLE DEVICE CHECK     R1", 15, 16, 2.5),
+            (part+"   /   SINGLE DEVICE CHECK     "+("SMT R2" if smt else "R1"), 15, 16, 2.5),
             ("POWER   |   J1.1 positive   /   JP1 link or series ammeter   /   measure VCC at socket", 15, 22, 1.5),
             ("U1   /   TOP VIEW", 192, 100, 1.8),
             (manual, 15, 250, 1.65),
             ("TPk = U1.k   /   n prefix = active low   /   " + indicator, 15, 259, 1.65),
-            ("Hand assembly   |   Check socket and current limit before inserting a device. No live insertion.", 15, 268, 1.5)]:
+            (("Top SMT / U1 by hand" if smt else "Hand assembly") +
+             "   |   Check socket and current limit before inserting a device. No live insertion.", 15, 268, 1.5)]:
         body.append(sg._sch_text(text, x, y, sz))
     path.write_text(f'(kicad_sch (version 20231120) (generator "preflight") (uuid "{sheet}") (paper "A3")\n'
-                    f'(title_block (title "{part} electrical preflight") (rev "1") (company "7400 Series Collection"))\n'
+                    f'(title_block (title "{part} electrical preflight") (rev "{2 if smt else 1}") (company "7400 Series Collection"))\n'
                     '(lib_symbols\n' + "\n".join(symbols.values()) + ')\n' + "".join(body) +
                     '(sheet_instances (path "/" (page "1"))))\n', encoding="utf-8")
 
@@ -304,6 +308,11 @@ def layout(part, h, parts, traces, legend, path):
                 nets[label] = pcb.NETINFO_ITEM(board, net_name)
                 board.Add(nets[label])
             pad.SetNet(nets[label])
+    finish_board(board, nets, h, traces, legend, point, path)
+
+
+def finish_board(board, nets, h, traces, legend, point, path, *, smt=False):
+    mm = pcb.FromMM
     for label, pts, width in traces:
         for a, b in zip(pts, pts[1:]):
             track = pcb.PCB_TRACK(board)
@@ -354,6 +363,8 @@ def layout(part, h, parts, traces, legend, path):
         zone = pcb.ZONE(board)
         zone.SetLayer(layer)
         zone.SetNet(nets[name])
+        if smt:
+            zone.SetPadConnection(pcb.ZONE_CONNECTION_FULL)
         zone.SetLocalClearance(mm(0.3))
         zone.SetMinThickness(mm(0.35))
         zone.SetThermalReliefGap(mm(0.35))
