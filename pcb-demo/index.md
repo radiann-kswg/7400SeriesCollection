@@ -2,6 +2,8 @@
 
 入手済み 7400 シリーズ IC のデモ PCB プロジェクト一覧。
 
+展示基板 Specimen Tile は [SAMPLE_PCBA.md](SAMPLE_PCBA.md)、実機に挿す前の単体動作確認基板は [_preflight/README.md](_preflight/README.md) を参照。
+
 - 生成日: 2026-12-04
 - 対象 IC 数: 182
 - カテゴリ数: 17

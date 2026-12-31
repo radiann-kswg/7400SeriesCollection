@@ -464,6 +464,7 @@ def generate_top_index(
     lines = [
         "# PCB Demo Projects — Index\n\n",
         "入手済み 7400 シリーズ IC のデモ PCB プロジェクト一覧。\n\n",
+        "展示基板 Specimen Tile は [SAMPLE_PCBA.md](SAMPLE_PCBA.md)、実機に挿す前の単体動作確認基板は [_preflight/README.md](_preflight/README.md) を参照。\n\n",
         f"- 生成日: {TODAY}\n",
         f"- 対象 IC 数: {total}\n",
         f"- カテゴリ数: {len(by_cat)}\n\n",
