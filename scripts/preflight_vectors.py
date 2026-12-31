@@ -49,6 +49,34 @@ def cases(part):
     elif part == "SN74141N":
         for d in range(16):
             yield dict(A=d&1, B=d>>1&1, C=d>>2&1, D=d>>3), {f"Y{i}":"S" if d==i else "O" for i in range(10)}
+    elif part == "SN74LS93N":
+        # CKA と CKB は独立駆動。両リセットを解除してから各下降エッジを与える。
+        yield dict(CKA=1, CKB=1, R1=1, R2=1), dict(QA=0, QB=0, QC=0, QD=0)
+        for pulse in range(11):
+            a, b = min(pulse, 2)%2, max(0, pulse-2)%8
+            for high in (0,1) if pulse else (1,):
+                yield (dict(CKA=high if pulse<=2 else 1, CKB=high if pulse>2 else 1, R1=0, R2=0),
+                       dict(QA=a, QB=b&1, QC=b>>1&1, QD=b>>2))
+    elif part == "SN74LS169BN":
+        # 最初の LOAD 立上り後に採取。以後 CLK=L で設定し、次の立上り後に読む。
+        for up in (1,0):
+            for d in range(16):
+                q = d
+                for load, p, t in [(0,1,1), (1,0,1), (1,1,0), (1,0,0)]:
+                    if load and not (p or t):
+                        q = (q + (1 if up else -1)) & 15
+                    yield (dict(D=d, UP=up, CK=1, nLOAD=load, nENP=p, nENT=t),
+                           dict(Q=q, nRCO=int(t or q != 15*up)))
+    elif part == "CD74HC670E":
+        off = {f"Q{i}":"Z" for i in range(4)}
+        for pattern in range(16):
+            for w in range(4):
+                for we in (1, 0, 1):
+                    yield dict(D=pattern^w, WA=w, RA=0, nWE=we, nRE=1), off
+            for r in range(4):
+                for re in (1,0,1):
+                    yield (dict(D=15-pattern, WA=0, RA=r, nWE=1, nRE=re),
+                           off if re else dict(Q=pattern^r))
     elif part == "SN74ALS05AN":
         for a in range(64):
             yield dict(A=a), dict(Y=a ^ 63)

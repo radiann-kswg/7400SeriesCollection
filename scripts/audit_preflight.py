@@ -32,7 +32,9 @@ def audit(base, part, spec):
     def check(ref, *nets, value=None):
         f = components[ref]
         actual = {int(p.GetNumber()): p.GetNetname() for p in f.Pads()}
-        if actual != {i+1: "/" + net for i, net in enumerate(nets)}:
+        target = {i: f"unconnected-(U1-Pin_{i}-Pad{i})" if net.startswith("NC") else "/"+net
+                  for i, net in enumerate(nets, 1)}
+        if actual != target:
             raise ValueError((part, ref, actual, nets))
         if value and value != f.GetValue():
             raise ValueError((part, ref, value))
@@ -59,6 +61,10 @@ def audit(base, part, spec):
     for key, pin in pins.items():
         k = int(key)
         name, kind = pin["name"], pin["dir"]
+        if kind == "nc":
+            if f"{k:02} NC" not in labels:
+                raise ValueError((part, k))
+            continue
         if f"{k:02} {name}" not in labels:
             raise ValueError((part, k, name))
         check(f"TP{k}", socket[k-1])

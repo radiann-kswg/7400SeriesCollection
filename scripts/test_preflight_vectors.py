@@ -128,6 +128,28 @@ class PreflightTests(unittest.TestCase):
                 self.assertEqual(row["output_pins"].split()[row["expect"].index("S")],
                                  "16 15 8 9 13 14 11 10 1 2".split()[d])
 
+    def test_counter_and_register_pins(self):
+        r = list(vectors("SN74LS93N"))
+        self.assertEqual(r[0]["input_pins"], "1 2 3 14")
+        self.assertEqual(r[0]["output_pins"], "8 9 11 12")
+        self.assertEqual(r[2]["expect"], "0001")
+        self.assertEqual(r[6]["expect"], "0100")
+        self.assertEqual(r[-1]["expect"], "0000")
+        r = list(vectors("SN74LS169BN"))
+        self.assertEqual(r[0]["output_pins"], "11 12 13 14 15")
+        self.assertEqual(r[0]["expect"], "00001")
+        self.assertIn(("11110","00001"), list(zip([x["expect"] for x in r], [x["expect"] for x in r[1:]])))
+        ram = list(vectors("CD74HC670E"))
+        self.assertEqual(ram[0]["expect"], "ZZZZ")
+        self.assertEqual(ram[0]["output_pins"], "6 7 9 10")
+        self.assertEqual({v["expect"] for v in ram}, {f"{i:04b}" for i in range(16)} | {"ZZZZ"})
+        memory = {}
+        for row in ram:
+            lv = dict(zip(row["input_pins"].split(), row["drive"]))
+            if lv["12"] == "0":
+                memory[lv["13"]+lv["14"]] = lv["3"]+lv["2"]+lv["1"]+lv["15"]
+            self.assertEqual(row["expect"], "ZZZZ" if lv["11"]=="1" else memory[lv["4"]+lv["5"]])
+
     def test_capture(self):
         rows = list(vectors("SN74284N"))
         self.assertEqual(len(rows), 256)

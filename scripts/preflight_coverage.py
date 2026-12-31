@@ -88,7 +88,8 @@ TESTS = {
     "14 132": "両方向のしきい値と波形整形",
     "74 75 109 112 173 174 175 273 374 377 573 574": "初期化・取込み・保持、許可と出力解放の有無",
     "89 189 170 670 218": "全番地の交互パターン・隣接保持・極性",
-    "93 161 163 169 193 393 4017 4040 4060": "外部単発・分周・桁境界・リセット",
+    "169": "同期ロード・上下計数・保持・桁上がり",
+    "93 161 163 193 393 4017 4040 4060": "外部単発・分周・桁境界・リセット",
     "124 221": "専用の外付け定数で周波数・幅を測る",
     "138 139 154 155 156": "全番地と禁止、単独選択と解除",
     "141": "低圧専用。0〜9 と無効入力。高圧禁止",
@@ -199,10 +200,12 @@ def report(workspace):
     numbers = sorted({k for k in set(c8)|set(system)|set(c16)|set(x)|set(supplement)|set(drafts)
                       if k.startswith("74x")}, key=lambda k: int(k[3:]))
     bench = {}
-    for name, spec in data(BENCH / "pins.json").items():
+    designs = data(BENCH / "pins.json")
+    for name, spec in designs.items():
         part = re.search(r"74[A-Z]*(\d+)", name)
         key = "74x" + part[1]
-        if key not in numbers or not (BENCH/name/(name+".kicad_pcb")).is_file():
+        if key not in numbers or not all((BENCH/name/f).is_file()
+                                         for f in (name+".kicad_pcb", name+".kicad_sch", "bom.csv")):
             raise ValueError(name)
         if key in bench:
             raise ValueError(key)
@@ -218,11 +221,17 @@ def report(workspace):
             if path.is_file():
                 specs[code] = data(path)
         if name:
-            check = pin_types(data(BENCH / "pins.json")[name])
-            if not specs or any(check != pin_types(s) for s in specs.values()):
+            device = designs[name]
+            candidate = device.get("candidate_for")
+            if candidate and (candidate != part or part not in c16 or device["source"]["device"] != name):
+                raise ValueError(part + " 候補の指定")
+            check = pin_types(device)
+            if (not specs and not candidate) or any(check != pin_types(s) for s in specs.values()):
                 raise ValueError(part + " 端子方向")
         tile = tile_match(part, specs, catalog)
         board = f"[{name}]({name}/)" if name else "—"
+        if name and designs[name].get("candidate_for"):
+            board += "（試験候補）"
         counts[0 if name else 1 if tile != "—" else 2] += 1
 
         def printed(group):
@@ -250,7 +259,7 @@ def header(cpu, dec, base, metrics):
 
 - 調査対象 **{total} 番号**の内訳は専用基板あり {dedicated}、既存タイルのみ {existing}、いずれもなし {gap}。機種をまたぐ同じ番号は一度だけ数える。比較・非 DIP・未確定も含む。個体の合否や、使用可能な実型番数を示す集計ではない。
 - **8** は 7400sCCP8 のカード {board8} 番号に加えて未実装の役割・表示案を記載。**16** は 7400sCCP16 の継承・換装・比較 {plan16} 番号。**X** は X5Y2DP の out と基底 5 カードで {boardx} 番号、ほかに表示候補がある。括弧内はカード名。周辺案は採用の有無を表さない。
-- 専用基板はリンクの実型番だけが対象。タイル列はリンク先に保存基板・回路図・BOM があり、一覧と端子方向が対応したもの。8 と X の後の「名称」は CPU 側の端子名・方向が一致、「方向」は方向のみ一致。「未照合」は比較元がない。「差異」は使用保留。CPU 側の採用メーカーと同じか、負荷・速度が合うかは別に確認する。
+- 専用基板はリンクの実型番だけが対象。「試験候補」は CPU 採用品や既存カードとの適合未確認。タイル列はリンク先に保存基板・回路図・BOM があり、一覧と端子方向が対応したもの。8 と X の後の「名称」は CPU 側の端子名・方向が一致、「方向」は方向のみ一致。「未照合」は比較元がない。「差異」は使用保留。CPU 側の採用メーカーと同じか、負荷・速度が合うかは別に確認する。
 
 |汎用番号|8 カード・役割|16 候補|X カード・役割|8 周辺案・比較|専用基板|タイル照合|試験項目案|
 |---|---|---|---|---|---|---|---|

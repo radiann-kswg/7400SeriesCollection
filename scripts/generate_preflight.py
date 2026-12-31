@@ -103,6 +103,9 @@ def design(part):
         # 同じ列の測定パッドへ扇状に出す。信号は全て表面、裏面は GND。
         yp = top + row*2.54
         net = socket[k-1]
+        if kind == "nc":
+            legend.append((f"{k:02} NC", x(24), y, 1.05))
+            continue
         if kind == "passive":
             # CX はソケット脇で閉じる。測定ポストを延長配線しない。
             assert vco and k in (4, 5, 12, 13)
@@ -191,7 +194,11 @@ def schematic(part, parts, path):
         body.append("\n".join(props)+"\n")
         for pin in pins:
             px, py = sg.pin_abs(x, y, pin["x"], pin["y"])
-            body.append(sg._net_label(nets[int(pin["num"])-1], px, py, 180 if pin["x"] > 0 else 0))
+            label = nets[int(pin["num"])-1]
+            if label.startswith("NC"):
+                body.append(f'(no_connect (at {px:.3f} {py:.3f}) (uuid "{tile.uid(part, label)}"))\n')
+            else:
+                body.append(sg._net_label(label, px, py, 180 if pin["x"] > 0 else 0))
     indicator = ("Z is biased to VCC/2. Check Q with a high impedance probe."
                  if any(pin["dir"] == "tri_state" for pin in SPECS[part]["pins"].values())
                  else "LED indicates LOW. Verify voltage with a probe.")
@@ -259,7 +266,9 @@ def layout(part, h, parts, traces, legend, path):
         for pad in fp.Pads():
             label = labels[int(pad.GetNumber())-1]
             if label not in nets:
-                nets[label] = pcb.NETINFO_ITEM(board, "/"+label)
+                net_name = (f"unconnected-(U1-Pin_{pad.GetNumber()}-Pad{pad.GetNumber()})"
+                            if label.startswith("NC") else "/"+label)
+                nets[label] = pcb.NETINFO_ITEM(board, net_name)
                 board.Add(nets[label])
             pad.SetNet(nets[label])
     for label, pts, width in traces:
