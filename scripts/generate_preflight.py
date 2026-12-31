@@ -1,0 +1,296 @@
+"""手はんだ用の単体試験基板。KiCad 同梱 Python、既存版は上書きしない。"""
+import argparse
+import csv
+import json
+import re
+from pathlib import Path
+
+import pcbnew as pcb
+import generate_specimen_tile as tile
+import kicad_sch_gen as sg
+
+HOME = Path(__file__).resolve().parents[1] / "pcb-demo" / "_preflight"
+SPECS = json.loads((HOME / "pins.json").read_text(encoding="utf-8"))
+W = 140
+PARTS = {
+    "power": ("Connector_Generic:Conn_01x02", "TerminalBlock_CUI:TerminalBlock_CUI_TB007-508-02_1x02_P5.08mm_Horizontal"),
+    "fuse": ("Device:Fuse", "Fuse:Fuse_Littelfuse_372_D8.50mm"),
+    "diode": ("Device:D_Schottky", "Diode_THT:D_DO-201AD_P12.70mm_Horizontal"),
+    "link": ("Connector_Generic:Conn_01x02", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"),
+    "cap": ("Device:C", "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"),
+    "bulk": ("Device:C_Polarized", "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"),
+    "sw": ("Switch:SW_SPST", "Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm"),
+    "led": ("Device:LED", "Bench:LED_D5.0mm_Outline"),
+    "r": ("Device:R", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"),
+    "tp": ("Connector:TestPoint", "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"),
+    "16": ("Connector_Generic:Conn_02x08_Counter_Clockwise", "Package_DIP:DIP-16_W7.62mm_Socket"),
+    "24": ("Connector_Generic:Conn_02x12_Counter_Clockwise", "Package_DIP:DIP-24_W15.24mm_Socket"),
+}
+
+
+def design(part):
+    pins = SPECS[part]["pins"]
+    n = len(pins)
+    assert n in (16, 24) and set(pins) == set(map(str, range(1, n + 1)))
+    assert pins[str(n)]["name"] == "VCC" and pins[str(n//2)]["name"] == "GND"
+    assert len({pin["name"] for pin in pins.values()}) == n
+    h = 140 if n == 24 else 104
+    gap = 7.62 if n == 24 else 3.81
+    cy = h / 2 + 7
+    top = cy - (n/2 - 1) * 1.27
+    parts, traces, legend = {}, [], []
+
+    def add(ref, kind, value, nets, x, y, angle, sx, sy):
+        assert ref not in parts
+        parts[ref] = kind, value, nets.split(), (x, y, angle), (sx, sy)
+
+    def trace(net, *pts, width=0.35):
+        traces.append((net, pts, width))
+
+    # 入力 1 は正極。保護ダイオードは 2=A から 1=K に向く。
+    add("J1", "power", "DC IN", "VIN GND", 53, 8, 180, 20, 25)
+    add("F1", "fuse", "T500mA", "VIN VF", 64, 8, 0, 47, 25)
+    add("D1", "diode", "1N5822", "VM VF", 90, 8, 180, 77, 25)
+    add("JP1", "link", "I LINK", "VM VCC", 99, 8, 90, 108, 25)
+    add("C1", "cap", "100n", "VCC GND", 70+gap, top-6, 180, 142, 25)
+    add("C2", "bulk", "47u 10V", "VCC GND", 113, 8, 0, 176, 25)
+    add("J2", "link", "GND", "GND GND", 123, 8, 90, 208, 25)
+    trace("VIN", (53, 8), (64, 8), width=1.2)
+    trace("VF", (69.08, 8), (77.3, 8), width=1.2)
+    trace("VM", (90, 8), (99, 8), width=1.2)
+    trace("VCC", (70+gap, top-6), (70+gap, top), width=0.8)
+    add("U1", str(n), part, " ".join(pins[str(k)]["name"] for k in range(1, n+1)),
+        70-gap, top, 0, 165, 109)
+    legend.extend([(part, 24, 8, 1.65), ("BENCH  /  R1", 24, 12, 1.05),
+                   ("-    +", 50.46, 15, 1.2), ("F1  T0.5A", 66.54, 15, 1),
+                   ("D1   K >", 83.65, 15, 1), ("JP1  mA", 100, 14, 1),
+                   ("C2", 114, 14, 1), ("GND", 124, 14, 1),
+                   ("U1   PIN 1", 69-gap, top-10, 1.12),
+                   ("C1", 74+gap, top-6, 1), ("SW ON = L    OPEN = H", 30, h-5, 1.1),
+                   ("LED ON = L", 110, h-5, 1.1), ("4.75-5.25V AT U1", 70, h-5, 1.05)])
+    for k in range(1, n+1):
+        pin = pins[str(k)]
+        name, kind = pin["name"], pin["dir"]
+        side = -1 if k <= n/2 else 1
+        row = k-1 if side == -1 else n-k
+        y = 27.5 + row*9
+        sy = 46 + row*12
+        a = 0 if side == 1 else 180
+        link_a = 90 if side == 1 else -90
+
+        def x(distance):
+            return 70 + side * distance
+
+        def sx(col):
+            return 165 + side*(38+col*29)
+
+        # 同じ列の測定パッドへ扇状に出す。信号は全て表面、裏面は GND。
+        yp = top + row*2.54
+        add(f"TP{k}", "tp", name, name, x(31), y, 0, sx(0), sy)
+        trace(name, (x(gap), yp), (x(gap+1.6), yp), (x(28), y), (x(31), y))
+        legend.append((f"{k:02} {name}", x(24), y, 1.05))
+        if kind in ("input", "open_collector"):
+            add(f"R{k}", "r", "3k3 1%", name+" VCC", x(36), y-4.25, a, sx(1), sy)
+            trace(name, (x(36), y), (x(36), y-4.25))
+            legend.append((f"R{k}", x(50), y-4.25, 1))
+        if kind == "input":
+            add(f"J{k+10}", "link", "MAN", f"{name} SW{k}", x(36), y, link_a, sx(2), sy)
+            add(f"SW{k}", "sw", "LOW", f"SW{k} GND", x(50), y, a, sx(3), sy)
+            trace(name, (x(31), y), (x(36), y))
+            trace(f"SW{k}", (x(38.54), y), (x(50), y))
+            legend.extend([(f"J{k+10}", x(43), y, 1), (f"SW{k}", x(63), y, 1.1)])
+        elif kind in ("output", "open_collector"):
+            add(f"R{k+30}", "r", "4k7 1%", f"{name} K{k}", x(43), y, a, sx(2), sy)
+            add(f"D{k+10}", "led", "BLUE", f"K{k} VCC", x(59), y, a, sx(3), sy)
+            trace(name, (x(31), y), (x(36), y), (x(43), y))
+            trace(f"K{k}", (x(53.16), y), (x(59), y))
+            legend.extend([(f"R{k+30}", x(39), y, 1), (f"D{k+10}", x(65), y-2.4, 1)])
+        else:
+            assert kind in ("power", "ground")
+    return h, parts, traces, legend
+
+
+def schematic(part, parts, path):
+    sheet = tile.uid(part, "sheet")
+    symbols, body = {}, []
+    for ref, (kind, value, nets, _, (gx, gy)) in parts.items():
+        lib_id, fp = PARTS[kind]
+        lib, name = lib_id.split(":")
+        if lib_id not in symbols:
+            symbols[lib_id] = sg.extract_sym_for_embed(lib, name)
+        pins = sg.parse_pins_by_unit(symbols[lib_id], name)[1]
+        assert {int(p["num"]) for p in pins} == set(range(1, len(nets)+1))
+        x, y = gx*1.27, gy*1.27
+        comp = tile.sym_text(lib_id, x, y, ref, value, fp, tile.uid(part, ref),
+                             sheet, path.stem, [p["num"] for p in pins])
+        # ソケットと縦型受動部品の参照番号・値をネット名から離す。
+        props = comp.splitlines()
+        for i, line in enumerate(props):
+            if 'property "Reference"' in line or 'property "Value"' in line:
+                sign = -1 if '"Reference"' in line else 1
+                dx, dy = (0, sign*4.5)
+                if kind in ("16", "24"):
+                    dx, dy = 0, sign*21
+                if kind in ("r", "cap", "bulk", "fuse"):
+                    dx, dy = 6, sign*1.5
+                if kind == "tp":
+                    dx, dy = 3.81, -3.81 if sign < 0 else 1.27
+                if kind in ("link", "power"):
+                    dx, dy = 0, -3.81 if sign < 0 else 6
+                props[i] = line.split("(at ")[0]+f"(at {x+dx:.3f} {y+dy:.3f} 0) (effects (font (size 1.27 1.27))))"
+        body.append("\n".join(props)+"\n")
+        for pin in pins:
+            px, py = sg.pin_abs(x, y, pin["x"], pin["y"])
+            body.append(sg._net_label(nets[int(pin["num"])-1], px, py, 180 if pin["x"] > 0 else 0))
+    for text, x, y, sz in [
+            (part+"   /   SINGLE DEVICE CHECK     R1", 15, 16, 2.5),
+            ("POWER   |   J1.1 positive   /   JP1 link or series ammeter   /   measure VCC at socket", 15, 22, 1.5),
+            ("U1   /   TOP VIEW", 192, 100, 1.8),
+            ("MANUAL     Fit J(k+10). Close SWk for L, open for H.   |   EXTERNAL     Remove link first. Use pin 1 and GND.", 15, 250, 1.65),
+            ("TPk = U1.k   /   n prefix = active low   /   LED indicates LOW. Verify voltage with a probe.", 15, 259, 1.65),
+            ("Hand assembly   |   Check socket and current limit before inserting a device. No live insertion.", 15, 268, 1.5)]:
+        body.append(sg._sch_text(text, x, y, sz))
+    path.write_text(f'(kicad_sch (version 20231120) (generator "preflight") (uuid "{sheet}") (paper "A3")\n'
+                    f'(title_block (title "{part} electrical preflight") (rev "1") (company "7400 Series Collection"))\n'
+                    '(lib_symbols\n' + "\n".join(symbols.values()) + ')\n' + "".join(body) +
+                    '(sheet_instances (path "/" (page "1"))))\n', encoding="utf-8")
+
+
+def led_library(directory):
+    """標準品のパッドと極性付きの外周を維持。近すぎる内円のみ省く。"""
+    name = PARTS["led"][1].split(":")[1]
+    source = tile.KICAD_FP / "LED_THT.pretty" / "LED_D5.0mm.kicad_mod"
+    data = source.read_text(encoding="utf-8")
+    rings = [s for s in re.findall(r'(?ms)^\t\(fp_circle\n.*?^\t\)\n', data)
+             if '(layer "F.SilkS")' in s]
+    if len(rings) != 1:
+        raise ValueError("LED の標準ライブラリを再確認する")
+    lib = directory / "Bench.pretty"
+    lib.mkdir()
+    (lib / (name + ".kicad_mod")).write_text(
+        data.replace(rings[0], "").replace('(footprint "LED_D5.0mm"', f'(footprint "{name}"'),
+        encoding="utf-8")
+    (directory / "fp-lib-table").write_text(
+        '(fp_lib_table (version 7)\n  (lib (name "Bench")(type "KiCad")'
+        '(uri "'+"$"+'{KIPRJMOD}/Bench.pretty")(options "")(descr "Bench LED")))\n', encoding="utf-8")
+    return lib
+
+
+def layout(part, h, parts, traces, legend, path):
+    local = led_library(path.parent)
+    board = pcb.NewBoard(str(path))
+    nets = {}
+    mm = pcb.FromMM
+
+    def point(x, y):
+        return tile.V(40+x, 25+y)
+
+    for ref, (kind, value, labels, (x, y, angle), _) in parts.items():
+        lib, name = PARTS[kind][1].split(":")
+        fp = tile.load_fp(local if lib == "Bench" else tile.KICAD_FP / (lib+".pretty"), name)
+        fp.SetFPID(pcb.LIB_ID(lib, name))
+        fp.SetReference(ref)
+        fp.SetValue(value)
+        fp.Reference().SetVisible(False)
+        fp.SetPath(pcb.KIID_PATH("/"+tile.uid(part, ref)))
+        fp.SetSheetname("/")
+        fp.SetSheetfile(path.with_suffix(".kicad_sch").name)
+        fp.SetPosition(point(x, y))
+        fp.SetOrientationDegrees(angle)
+        board.Add(fp)
+        assert len(list(fp.Pads())) == len(labels)
+        for pad in fp.Pads():
+            label = labels[int(pad.GetNumber())-1]
+            if label not in nets:
+                nets[label] = pcb.NETINFO_ITEM(board, "/"+label)
+                board.Add(nets[label])
+            pad.SetNet(nets[label])
+    for label, pts, width in traces:
+        for a, b in zip(pts, pts[1:]):
+            track = pcb.PCB_TRACK(board)
+            track.SetStart(point(*a))
+            track.SetEnd(point(*b))
+            track.SetWidth(mm(width))
+            track.SetLayer(pcb.F_Cu)
+            track.SetNet(nets[label])
+            board.Add(track)
+    for label, x, y, size in legend:
+        t = pcb.PCB_TEXT(board)
+        t.SetText(label)
+        t.SetLayer(pcb.F_SilkS)
+        t.SetTextSize(tile.V(size, size))
+        t.SetTextThickness(mm(0.16))
+        t.SetPosition(point(x, y))
+        board.Add(t)
+    corners = [(0, 0), (W, 0), (W, h), (0, h)]
+    for i, (x, y) in enumerate(corners):
+        edge = pcb.PCB_SHAPE(board)
+        edge.SetShape(pcb.SHAPE_T_SEGMENT)
+        edge.SetLayer(pcb.Edge_Cuts)
+        edge.SetStart(point(x, y))
+        edge.SetEnd(point(*corners[(i+1) % 4]))
+        edge.SetWidth(mm(0.05))
+        board.Add(edge)
+        hole = tile.load_fp(tile.KICAD_FP / "MountingHole.pretty", "MountingHole_3.2mm_M3")
+        hole.SetReference(f"H{i+1}")
+        hole.Reference().SetVisible(False)
+        hole.SetAttributes(hole.GetAttributes() | pcb.FP_EXCLUDE_FROM_BOM | pcb.FP_EXCLUDE_FROM_POS_FILES | pcb.FP_BOARD_ONLY)
+        hole.SetPosition(point(5 if not x else W-5, 5 if not y else h-5))
+        board.Add(hole)
+        for layer in (pcb.F_Cu, pcb.B_Cu):
+            clear = pcb.ZONE(board)
+            clear.SetIsRuleArea(True)
+            clear.SetLayer(layer)
+            clear.SetDoNotAllowZoneFills(True)
+            clear.SetDoNotAllowPads(False)
+            clear.SetDoNotAllowFootprints(False)
+            clear.SetDoNotAllowTracks(False)
+            outline = clear.Outline()
+            outline.NewOutline()
+            for dx, dy in ((-4,-4), (4,-4), (4,4), (-4,4)):
+                v = hole.GetPosition() + tile.V(dx, dy)
+                outline.Append(v.x, v.y)
+            board.Add(clear)
+    for layer, name in [(pcb.B_Cu, "GND"), (pcb.F_Cu, "VCC")]:
+        zone = pcb.ZONE(board)
+        zone.SetLayer(layer)
+        zone.SetNet(nets[name])
+        zone.SetLocalClearance(mm(0.3))
+        zone.SetMinThickness(mm(0.35))
+        zone.SetThermalReliefGap(mm(0.35))
+        zone.SetThermalReliefSpokeWidth(mm(0.45))
+        outline = zone.Outline()
+        outline.NewOutline()
+        for x, y in corners:
+            v = point(0.6 if not x else W-0.6, 0.6 if not y else h-0.6)
+            outline.Append(v.x, v.y)
+        board.Add(zone)
+    pcb.ZONE_FILLER(board).Fill(board.Zones())
+    if not pcb.SaveBoard(str(path), board):
+        raise RuntimeError(path)
+
+
+def generate(part, root):
+    directory = root / part
+    directory.mkdir(parents=True, exist_ok=False)
+    stem = directory / part
+    h, parts, traces, legend = design(part)
+    schematic(part, parts, stem.with_suffix(".kicad_sch"))
+    tile.write_pro(stem.with_suffix(".kicad_pro"))
+    layout(part, h, parts, traces, legend, stem.with_suffix(".kicad_pcb"))
+    with (directory / "bom.csv").open("w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(["Reference", "Value", "Footprint", "Assembly"])
+        for ref, (kind, value, *_) in parts.items():
+            method = {"tp": "probe post", "16": "socket only", "24": "socket only"}.get(kind, "hand")
+            writer.writerow([ref, value, PARTS[kind][1], method])
+    print(part, len(parts), "schematic components", flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("parts", nargs="+", choices=list(SPECS))
+    options = parser.parse_args()
+    for name in options.parts:
+        generate(name, options.out)
