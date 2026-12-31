@@ -36,6 +36,8 @@ def design(part):
     assert n in (14, 16, 20, 24) and set(pins) == set(map(str, range(1, n + 1)))
     vco = part == "SN74S124N"
     decimal = part == "SN74141N"
+    mono = part == "SN74LS221N"
+    bus = part in ("SN74HC245N", "SN74LS299N")
     assert {pin["name"] for pin in pins.values() if pin["dir"] in ("power", "ground")} == (
         {"VCC", "GND", "OSCVCC", "OSCGND"} if vco else {"VCC", "GND"})
     socket = [pin["name"] if pin["dir"] not in ("power","ground")
@@ -81,8 +83,8 @@ def design(part):
                    ("D1   K >", 83.65, 15, 1), ("JP1  mA", 100, 14, 1),
                    ("C2", 114, 14, 1), ("GND", 124, 14, 1),
                    ("U1   PIN 1", 69-gap, top-10, 1.12),
-                   ("C1", 52 if center_feed else 74+gap, c1y, 1), ("SW ON = L    OPEN = H", 30, h-5, 1.1),
-                   ("5V ONLY   NO HV" if decimal else "Y1 Y2   SCOPE" if vco else
+                   ("C1", 52 if center_feed else 74+gap, c1y, 1), ("BUS J = EXT   NO LINK" if bus else "SW ON = L    OPEN = H", 30, h-5, 1.1),
+                   ("OE OFF BEFORE DRIVE" if bus else "Q   SCOPE" if mono else "5V ONLY   NO HV" if decimal else "Y1 Y2   SCOPE" if vco else
                     "Z = VCC/2" if tristate else "LED ON = L", 110, h-5, 1.1), ("4.75-5.25V AT U1", 70, h-5, 1.05)])
     for k in range(1, n+1):
         pin = pins[str(k)]
@@ -108,13 +110,21 @@ def design(part):
             continue
         if kind == "passive":
             # CX はソケット脇で閉じる。測定ポストを延長配線しない。
-            assert vco and k in (4, 5, 12, 13)
-            ycap = cy - 2.5
-            ypad = ycap if row == 3 else ycap+5
-            if row == 3:
-                add(f"C{4 if side < 0 else 5}", "cap", "10n" if side < 0 else "22n",
+            assert (vco and k in (4,5,12,13)) or (mono and k in (6,7,14,15))
+            first = (5 if side < 0 else 1) if mono else 3
+            center = top + (first+.5)*2.54
+            ycap = center - 2.5
+            ypad = ycap if row == first else ycap+5
+            if row == first:
+                cv = "1n" if mono else ("10n" if side < 0 else "22n")
+                add(f"C{4 if side < 0 else 5}", "cap", cv,
                     net+" "+socket[k-1-side], x(10), ycap, -90, sx(1), sy+6)
-                legend.append(("C4" if side < 0 else "C5", x(14.5), cy, 1))
+                legend.append(("C4" if side < 0 else "C5", x(14.5), center, 1))
+            if mono and name.startswith("RC"):
+                rv = "7k5 1%" if k == 15 else "20k 1%"
+                add(f"R{k}", "r", rv, net+" VCC", x(36), ypad, a, sx(2), sy)
+                trace(net, (x(15), ypad), (x(36), ypad))
+                legend.append((f"R{k}", x(50), ypad, 1))
             add(f"TP{k}", "tp", name, net, x(15), ypad, 0, sx(0), sy)
             trace(net, (x(gap), yp), (x(10), ypad), (x(15), ypad))
             legend.append((f"{k:02} {name}", x(23), ypad, 1.05))
@@ -122,10 +132,24 @@ def design(part):
         add(f"TP{k}", "tp", name, net, x(31), y, 0, sx(0), sy)
         if kind == "power" and (center_feed or name == "OSCVCC"):
             trace(net, (x(gap), yp), (x(gap+6), yp), width=0.8)
+        elif mono and k in (5,13):
+            trace(net, (x(gap), yp), (x(9), yp+side*.35), (x(17), yp+side*.35), (x(28), y), (x(31), y))
         else:
             trace(net, (x(gap), yp), (x(14 if name == "RNG2" else gap+1.6), yp), (x(28), y), (x(31), y))
         legend.append((f"{k:02} {name}", x(24), y, 1.05))
-        if vco and kind == "output":
+        if kind == "bidirectional":
+            # 受動プルアップと直列抵抗。駆動・方向制御は外部治具で連動させる。
+            up, series = ("3k3", "680") if part == "SN74HC245N" else ("10k", "330")
+            add(f"R{k}", "r", up+" 1%", name+" VCC", x(36), y-4.25, a, sx(1), sy)
+            add(f"R{k+30}", "r", series+" 1%", f"{name} EXT{k}", x(43), y, a, sx(2), sy)
+            add(f"J{k+10}", "link", "EXT", f"EXT{k} GND", x(59), y, link_a, sx(3), sy)
+            trace(name, (x(31), y), (x(36), y), (x(43), y))
+            trace(name, (x(36), y), (x(36), y-4.25))
+            trace(f"EXT{k}", (x(53.16), y), (x(59), y))
+            legend.extend([(f"R{k}", x(50), y-4.25, 1), (f"R{k+30}", x(39), y, 1),
+                           (f"J{k+10}", x(65.5), y, 1)])
+            continue
+        if (vco or mono) and kind == "output":
             continue
         if vco and name.startswith(("FC","RNG")):
             add(f"R{k}", "r", "1k5 1%", name+" VCC", x(36), y-4.25, a, sx(1), sy)
@@ -204,13 +228,19 @@ def schematic(part, parts, path):
                  else "LED indicates LOW. Verify voltage with a probe.")
     if part == "SN74S124N":
         indicator = "Scope Y1/Y2 only. Fixed FC/RNG bias. Do not drive or probe CX."
+    if part == "SN74LS221N":
+        indicator = "Scope Q and nQ. External clean triggers. Leave timing nodes alone."
     if part == "SN74141N":
         indicator = "5 V pull-ups only. No high voltage or tubes. Measure sink and release."
+    manual = "MANUAL     Fit J(k+10). Close SWk for L, open for H.   |   EXTERNAL     Remove link first. Use pin 1 and GND."
+    if part in ("SN74HC245N", "SN74LS299N"):
+        manual = "EXT headers: no links. Pin 1 via resistor, pin 2 GND. Release fixture outputs before enabling DUT."
+        indicator = "Use interlocked fixture. TP is sense only. No hot plugging."
     for text, x, y, sz in [
             (part+"   /   SINGLE DEVICE CHECK     R1", 15, 16, 2.5),
             ("POWER   |   J1.1 positive   /   JP1 link or series ammeter   /   measure VCC at socket", 15, 22, 1.5),
             ("U1   /   TOP VIEW", 192, 100, 1.8),
-            ("MANUAL     Fit J(k+10). Close SWk for L, open for H.   |   EXTERNAL     Remove link first. Use pin 1 and GND.", 15, 250, 1.65),
+            (manual, 15, 250, 1.65),
             ("TPk = U1.k   /   n prefix = active low   /   " + indicator, 15, 259, 1.65),
             ("Hand assembly   |   Check socket and current limit before inserting a device. No live insertion.", 15, 268, 1.5)]:
         body.append(sg._sch_text(text, x, y, sz))

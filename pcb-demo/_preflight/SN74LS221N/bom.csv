@@ -1,0 +1,47 @@
+Reference,Value,Footprint,Assembly
+J1,DC IN,TerminalBlock_CUI:TerminalBlock_CUI_TB007-508-02_1x02_P5.08mm_Horizontal,hand
+F1,T500mA,Fuse:Fuse_Littelfuse_372_D8.50mm,hand
+D1,1N5822,Diode_THT:D_DO-201AD_P12.70mm_Horizontal,hand
+JP1,I LINK,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,hand
+C1,100n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,hand
+C2,47u 10V,Capacitor_THT:CP_Radial_D6.3mm_P2.50mm,hand
+J2,GND,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,hand
+U1,SN74LS221N,Package_DIP:DIP-16_W7.62mm_Socket,socket only
+TP1,A1,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,probe post
+R1,3k3 1%,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,hand
+J11,MAN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,hand
+SW1,LOW,Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm,hand
+TP2,B1,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,probe post
+R2,3k3 1%,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,hand
+J12,MAN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,hand
+SW2,LOW,Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm,hand
+TP3,nCLR1,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,probe post
+R3,3k3 1%,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,hand
+J13,MAN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,hand
+SW3,LOW,Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm,hand
+TP4,nQ1,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,probe post
+TP5,Q2,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,probe post
+C4,1n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,hand
+TP6,C2X,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,probe post
+R7,20k 1%,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,hand
+TP7,RC2,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,probe post
+TP8,GND,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,probe post
+TP9,A2,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,probe post
+R9,3k3 1%,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,hand
+J19,MAN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,hand
+SW9,LOW,Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm,hand
+TP10,B2,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,probe post
+R10,3k3 1%,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,hand
+J20,MAN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,hand
+SW10,LOW,Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm,hand
+TP11,nCLR2,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,probe post
+R11,3k3 1%,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,hand
+J21,MAN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,hand
+SW11,LOW,Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm,hand
+TP12,nQ2,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,probe post
+TP13,Q1,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,probe post
+TP14,C1X,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,probe post
+C5,1n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,hand
+R15,7k5 1%,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,hand
+TP15,RC1,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,probe post
+TP16,VCC,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,probe post

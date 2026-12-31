@@ -1281,5 +1281,280 @@
       }
     },
     "candidate_for": "74x670"
+  },
+  "SN74LS221N": {
+    "source": {
+      "manufacturer": "TI",
+      "device": "SN74LS221N",
+      "package": "N-16 PDIP, 300 mil socket candidate",
+      "doc": "SDLS213B, 2004-11",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74ls221.pdf",
+      "pages": "1-4,7-9",
+      "checked": "2026-12-31",
+      "confidence": 95,
+      "method": "N 端子図を画像で確認し機能と静特性を照合。信頼度は端子と方向のみ。現物外形・動作は別確認。"
+    },
+    "icc_max_test_mA": 27,
+    "pins": {
+      "1": {
+        "name": "A1",
+        "dir": "input"
+      },
+      "2": {
+        "name": "B1",
+        "dir": "input"
+      },
+      "3": {
+        "name": "nCLR1",
+        "dir": "input"
+      },
+      "4": {
+        "name": "nQ1",
+        "dir": "output"
+      },
+      "5": {
+        "name": "Q2",
+        "dir": "output"
+      },
+      "6": {
+        "name": "C2X",
+        "dir": "passive"
+      },
+      "7": {
+        "name": "RC2",
+        "dir": "passive"
+      },
+      "8": {
+        "name": "GND",
+        "dir": "ground"
+      },
+      "9": {
+        "name": "A2",
+        "dir": "input"
+      },
+      "10": {
+        "name": "B2",
+        "dir": "input"
+      },
+      "11": {
+        "name": "nCLR2",
+        "dir": "input"
+      },
+      "12": {
+        "name": "nQ2",
+        "dir": "output"
+      },
+      "13": {
+        "name": "Q1",
+        "dir": "output"
+      },
+      "14": {
+        "name": "C1X",
+        "dir": "passive"
+      },
+      "15": {
+        "name": "RC1",
+        "dir": "passive"
+      },
+      "16": {
+        "name": "VCC",
+        "dir": "power"
+      }
+    },
+    "candidate_for": "74x221"
+  },
+  "SN74HC245N": {
+    "source": {
+      "manufacturer": "TI",
+      "device": "SN74HC245N",
+      "package": "N-20 PDIP, 300 mil socket candidate",
+      "doc": "SCLS131F, 2022-08",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc245.pdf",
+      "pages": "3-5,9",
+      "checked": "2026-12-31",
+      "confidence": 95,
+      "method": "N 端子図を画像で確認し機能と静特性を照合。信頼度は端子と方向のみ。現物外形・動作は別確認。"
+    },
+    "icc_max_test_mA": 0.08,
+    "pins": {
+      "1": {
+        "name": "DIR",
+        "dir": "input"
+      },
+      "2": {
+        "name": "A0",
+        "dir": "bidirectional"
+      },
+      "3": {
+        "name": "A1",
+        "dir": "bidirectional"
+      },
+      "4": {
+        "name": "A2",
+        "dir": "bidirectional"
+      },
+      "5": {
+        "name": "A3",
+        "dir": "bidirectional"
+      },
+      "6": {
+        "name": "A4",
+        "dir": "bidirectional"
+      },
+      "7": {
+        "name": "A5",
+        "dir": "bidirectional"
+      },
+      "8": {
+        "name": "A6",
+        "dir": "bidirectional"
+      },
+      "9": {
+        "name": "A7",
+        "dir": "bidirectional"
+      },
+      "10": {
+        "name": "GND",
+        "dir": "ground"
+      },
+      "11": {
+        "name": "B7",
+        "dir": "bidirectional"
+      },
+      "12": {
+        "name": "B6",
+        "dir": "bidirectional"
+      },
+      "13": {
+        "name": "B5",
+        "dir": "bidirectional"
+      },
+      "14": {
+        "name": "B4",
+        "dir": "bidirectional"
+      },
+      "15": {
+        "name": "B3",
+        "dir": "bidirectional"
+      },
+      "16": {
+        "name": "B2",
+        "dir": "bidirectional"
+      },
+      "17": {
+        "name": "B1",
+        "dir": "bidirectional"
+      },
+      "18": {
+        "name": "B0",
+        "dir": "bidirectional"
+      },
+      "19": {
+        "name": "nOE",
+        "dir": "input"
+      },
+      "20": {
+        "name": "VCC",
+        "dir": "power"
+      }
+    },
+    "candidate_for": "74x245"
+  },
+  "SN74LS299N": {
+    "source": {
+      "manufacturer": "TI",
+      "device": "SN74LS299N",
+      "package": "N-20 PDIP, 300 mil socket candidate",
+      "doc": "SDLS156, 1988-03",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74ls299.pdf",
+      "pages": "1-4",
+      "checked": "2026-12-31",
+      "confidence": 95,
+      "method": "N 端子図を画像で確認し機能と静特性を照合。信頼度は端子と方向のみ。現物外形・動作は別確認。"
+    },
+    "icc_max_test_mA": 53,
+    "pins": {
+      "1": {
+        "name": "S0",
+        "dir": "input"
+      },
+      "2": {
+        "name": "nG1",
+        "dir": "input"
+      },
+      "3": {
+        "name": "nG2",
+        "dir": "input"
+      },
+      "4": {
+        "name": "D6",
+        "dir": "bidirectional"
+      },
+      "5": {
+        "name": "D4",
+        "dir": "bidirectional"
+      },
+      "6": {
+        "name": "D2",
+        "dir": "bidirectional"
+      },
+      "7": {
+        "name": "D0",
+        "dir": "bidirectional"
+      },
+      "8": {
+        "name": "QA",
+        "dir": "output"
+      },
+      "9": {
+        "name": "nCLR",
+        "dir": "input"
+      },
+      "10": {
+        "name": "GND",
+        "dir": "ground"
+      },
+      "11": {
+        "name": "SR",
+        "dir": "input"
+      },
+      "12": {
+        "name": "CK",
+        "dir": "input"
+      },
+      "13": {
+        "name": "D1",
+        "dir": "bidirectional"
+      },
+      "14": {
+        "name": "D3",
+        "dir": "bidirectional"
+      },
+      "15": {
+        "name": "D5",
+        "dir": "bidirectional"
+      },
+      "16": {
+        "name": "D7",
+        "dir": "bidirectional"
+      },
+      "17": {
+        "name": "QH",
+        "dir": "output"
+      },
+      "18": {
+        "name": "SL",
+        "dir": "input"
+      },
+      "19": {
+        "name": "S1",
+        "dir": "input"
+      },
+      "20": {
+        "name": "VCC",
+        "dir": "power"
+      }
+    },
+    "candidate_for": "74x299"
   }
 }

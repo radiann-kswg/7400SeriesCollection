@@ -150,6 +150,27 @@ class PreflightTests(unittest.TestCase):
                 memory[lv["13"]+lv["14"]] = lv["3"]+lv["2"]+lv["1"]+lv["15"]
             self.assertEqual(row["expect"], "ZZZZ" if lv["11"]=="1" else memory[lv["4"]+lv["5"]])
 
+    def test_one_shot_edges(self):
+        r = list(vectors("SN74LS221N"))
+        self.assertEqual(r[0]["input_pins"], "1 2 3 9 10 11")
+        self.assertEqual(r[0]["output_pins"], "4 5 12 13")
+        self.assertEqual([v["expect"] for v in r if "P" in v["expect"]],
+                         ["N01P", "N01P", "1PN0", "1PN0", "NPNP"])
+
+    def test_bus_direction_and_release(self):
+        rows = list(vectors("SN74HC245N"))
+        for forward in (0,1):
+            transfers = [r for r in rows if r["drive"][0]==str(forward) and r["drive"][-1]=="0"]
+            self.assertEqual(len(transfers), 256)
+            for row in transfers:
+                a, b = row["drive"][1:9], row["drive"][9:17][::-1]
+                self.assertEqual(b if forward else a, "-"*8)
+                self.assertEqual(row["expect"][:8], row["expect"][8:][::-1])
+                self.assertEqual(row["expect"][:8], a if forward else b)
+        for r in vectors("SN74LS299N"):
+            driven = dict(zip(r["input_pins"].split(), r["drive"]))
+            if any(driven[i] != "-" for i in "4 5 6 7 13 14 15 16".split()):
+                self.assertTrue(all(driven[i]=="1" for i in ("1","2","3","19")))
     def test_capture(self):
         rows = list(vectors("SN74284N"))
         self.assertEqual(len(rows), 256)

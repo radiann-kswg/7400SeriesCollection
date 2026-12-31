@@ -55,6 +55,11 @@ def audit(base, part, spec):
         check("C3", "VCC", "GND", value="100n")
         check("C4", "CX1A", "CX1B", value="10n")
         check("C5", "CX2B", "CX2A", value="22n")
+    if part == "SN74LS221N":
+        check("C4", "C2X", "RC2", value="1n")
+        check("C5", "RC1", "C1X", value="1n")
+        check("R7", "RC2", "VCC", value="20k 1%")
+        check("R15", "RC1", "VCC", value="7k5 1%")
     check("U1", *socket, value=part)
     labels = {t.GetText() for t in board.GetDrawings()
               if isinstance(t, pcb.PCB_TEXT) and t.GetLayer() == pcb.F_SilkS}
@@ -68,6 +73,13 @@ def audit(base, part, spec):
         if f"{k:02} {name}" not in labels:
             raise ValueError((part, k, name))
         check(f"TP{k}", socket[k-1])
+        if kind == "bidirectional":
+            hc = part == "SN74HC245N"
+            check(f"R{k}", name, "VCC", value="3k3 1%" if hc else "10k 1%")
+            check(f"R{k+30}", name, f"EXT{k}", value="680 1%" if hc else "330 1%")
+            check(f"J{k+10}", f"EXT{k}", "GND", value="EXT")
+            if "BUS J = EXT   NO LINK" not in labels:
+                raise ValueError((part, k))
         if vco and k in (1,2,3,14):
             check(f"R{k}", name, "VCC", value="1k5 1%")
             check(f"R{k+30}", name, "GND", value="1k 1%")
@@ -79,7 +91,7 @@ def audit(base, part, spec):
         if kind == "input":
             check(f"J{k+10}", name, f"SW{k}")
             check(f"SW{k}", f"SW{k}", "GND")
-        if kind in ("open_collector", "output") and part not in ("SN74141N","SN74S124N"):
+        if kind in ("open_collector", "output") and part not in ("SN74141N","SN74S124N","SN74LS221N"):
             check(f"R{k+30}", name, f"K{k}", value="4k7 1%")
             check(f"D{k+10}", f"K{k}", "VCC", value="BLUE")
     if set(components) != seen:

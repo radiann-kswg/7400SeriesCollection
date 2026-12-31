@@ -77,6 +77,65 @@ def cases(part):
                 for re in (1,0,1):
                     yield (dict(D=15-pattern, WA=0, RA=r, nWE=1, nRE=re),
                            off if re else dict(Q=pattern^r))
+    elif part == "SN74LS221N":
+        # トリガ直後の相補パルスを P / N で観察。各行の前に両出力の復帰を待つ。
+        for one, two in ((1,0), (0,1), (1,1)):
+            setup = [(1,0,0,0), (1,0,1,0)]
+            falling = [] if one and two else [(1,1,1,0), (0,1,1,1)]
+            rising = [(0,0,1,0), (0,1,1,1), (0,0,1,0), (1,0,0,0)]
+            for a, b, clr, edge in setup + falling + rising:
+                signals, output = {}, {}
+                for i, active in enumerate((one, two), 1):
+                    signals.update({f"A{i}":a if active else 1, f"B{i}":b if active else 0, f"nCLR{i}":clr*active})
+                    output.update({f"Q{i}":"P" if edge and active else 0, f"nQ{i}":"N" if edge and active else 1})
+                yield signals, output
+    elif part == "SN74HC245N":
+        for direction in (1,0):
+            src, dst = ("A","B") if direction else ("B","A")
+            for value in range(256):
+                # 駆動側だけ設定。前後に必ず許可解除状態を記録する。
+                for oe in (1,0,1):
+                    signals = dict(DIR=direction, nOE=oe)
+                    signals[src] = value
+                    signals.update({dst+str(i):"-" for i in range(8)})
+                    yield signals, {src:value, dst:255 if oe else value}
+            yield (dict(DIR=direction,nOE=1,**{p+str(i):"-" for p in "AB" for i in range(8)}),
+                   dict(A=255,B=255))
+    elif part == "SN74LS299N":
+        def sample(q, mode=0, clock=0, enable=0, drive=None, sr=0, sl=0, clear=1):
+            controls = dict(S0=mode&1, S1=mode>>1, CK=clock, nG1=enable&1, nG2=enable>>1,
+                            nCLR=clear, SR=sr, SL=sl)
+            if drive is None:
+                controls.update({f"D{i}":"-" for i in range(8)})
+            else:
+                controls["D"] = drive
+            observed = (255 if drive is None else drive) if enable or mode==3 else q
+            return controls, dict(D=observed, QA=q&1, QH=q>>7)
+
+        yield sample(0, enable=3, clear=0)
+        yield sample(0, clear=0)
+        q = 0
+        for word in (0,255,85,170,129,126):
+            yield sample(q, enable=3)
+            yield sample(q, 3, enable=3)
+            yield sample(q, 3, enable=3, drive=word)
+            q = word
+            yield sample(q, 3, 1, 3, word)
+            yield sample(q, 3, enable=3, drive=word)
+            yield sample(q, 3, enable=3)
+            for gate in (3,2,1,0):
+                yield sample(q, enable=gate)
+            yield sample(q, clock=1)
+            yield sample(q)
+            for mode in (1,2):
+                for bit in (1,0,1,0,0,1,0,1):
+                    args = dict(sr=bit if mode==1 else 0, sl=bit if mode==2 else 0)
+                    yield sample(q, mode, **args)
+                    q = ((q<<1 | bit)&255) if mode==1 else (q>>1 | bit<<7)
+                    yield sample(q, mode, 1, **args)
+                    yield sample(q, mode, **args)
+        yield sample(0, clear=0)
+        yield sample(0, enable=3, clear=0)
     elif part == "SN74ALS05AN":
         for a in range(64):
             yield dict(A=a), dict(Y=a ^ 63)
@@ -125,8 +184,8 @@ def level(signals, name):
 
 def vectors(part):
     pins = SPECS[part]["pins"]
-    inputs = [k for k, p in pins.items() if p["dir"] == "input" and not p["name"].startswith(("FC","RNG"))]
-    outputs = [k for k, p in pins.items() if p["dir"] in ("output", "open_collector", "tri_state")]
+    inputs = [k for k, p in pins.items() if p["dir"] in ("input", "bidirectional") and not p["name"].startswith(("FC","RNG"))]
+    outputs = [k for k, p in pins.items() if p["dir"] in ("output", "open_collector", "tri_state", "bidirectional")]
     for i, (signals, expected) in enumerate(cases(part), 1):
         yield dict(device=part, case=str(i), input_pins=" ".join(inputs),
                    drive="".join(level(signals, pins[k]["name"]) for k in inputs),
