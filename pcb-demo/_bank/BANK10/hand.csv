@@ -1,0 +1,121 @@
+Designator,Description,Footprint
+J1001,DC IN,TerminalBlock_CUI_TB007-508-02_1x02_P5.08mm_Horizontal
+J1002,RUN,PinHeader_1x02_P2.54mm_Vertical
+J1003,V V G G,PinHeader_1x04_P2.54mm_Vertical
+J1004,LEFT,PinSocket_1x12_P2.54mm_Vertical
+J1005,300,PinSocket_1x12_P2.54mm_Vertical
+J1006,600,PinSocket_1x12_P2.54mm_Vertical
+J1007,H P,PinHeader_2x12_P2.54mm_Vertical
+J1008,P H,PinHeader_2x12_P2.54mm_Vertical
+J1009,GND x12,PinHeader_1x12_P2.54mm_Vertical
+J101,DC IN,TerminalBlock_CUI_TB007-508-02_1x02_P5.08mm_Horizontal
+J1010,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J1011,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J1012,LED 1-4,PinHeader_1x04_P2.54mm_Vertical
+J102,RUN,PinHeader_1x02_P2.54mm_Vertical
+J103,V V G G,PinHeader_1x04_P2.54mm_Vertical
+J104,LEFT,PinSocket_1x12_P2.54mm_Vertical
+J105,300,PinSocket_1x12_P2.54mm_Vertical
+J106,600,PinSocket_1x12_P2.54mm_Vertical
+J107,H P,PinHeader_2x12_P2.54mm_Vertical
+J108,P H,PinHeader_2x12_P2.54mm_Vertical
+J109,GND x12,PinHeader_1x12_P2.54mm_Vertical
+J110,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J111,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J112,LED 1-4,PinHeader_1x04_P2.54mm_Vertical
+J201,DC IN,TerminalBlock_CUI_TB007-508-02_1x02_P5.08mm_Horizontal
+J202,RUN,PinHeader_1x02_P2.54mm_Vertical
+J203,V V G G,PinHeader_1x04_P2.54mm_Vertical
+J204,LEFT,PinSocket_1x12_P2.54mm_Vertical
+J205,300,PinSocket_1x12_P2.54mm_Vertical
+J206,600,PinSocket_1x12_P2.54mm_Vertical
+J207,H P,PinHeader_2x12_P2.54mm_Vertical
+J208,P H,PinHeader_2x12_P2.54mm_Vertical
+J209,GND x12,PinHeader_1x12_P2.54mm_Vertical
+J210,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J211,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J212,LED 1-4,PinHeader_1x04_P2.54mm_Vertical
+J301,DC IN,TerminalBlock_CUI_TB007-508-02_1x02_P5.08mm_Horizontal
+J302,RUN,PinHeader_1x02_P2.54mm_Vertical
+J303,V V G G,PinHeader_1x04_P2.54mm_Vertical
+J304,LEFT,PinSocket_1x12_P2.54mm_Vertical
+J305,300,PinSocket_1x12_P2.54mm_Vertical
+J306,600,PinSocket_1x12_P2.54mm_Vertical
+J307,H P,PinHeader_2x12_P2.54mm_Vertical
+J308,P H,PinHeader_2x12_P2.54mm_Vertical
+J309,GND x12,PinHeader_1x12_P2.54mm_Vertical
+J310,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J311,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J312,LED 1-4,PinHeader_1x04_P2.54mm_Vertical
+J401,DC IN,TerminalBlock_CUI_TB007-508-02_1x02_P5.08mm_Horizontal
+J402,RUN,PinHeader_1x02_P2.54mm_Vertical
+J403,V V G G,PinHeader_1x04_P2.54mm_Vertical
+J404,LEFT,PinSocket_1x12_P2.54mm_Vertical
+J405,300,PinSocket_1x12_P2.54mm_Vertical
+J406,600,PinSocket_1x12_P2.54mm_Vertical
+J407,H P,PinHeader_2x12_P2.54mm_Vertical
+J408,P H,PinHeader_2x12_P2.54mm_Vertical
+J409,GND x12,PinHeader_1x12_P2.54mm_Vertical
+J410,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J411,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J412,LED 1-4,PinHeader_1x04_P2.54mm_Vertical
+J501,DC IN,TerminalBlock_CUI_TB007-508-02_1x02_P5.08mm_Horizontal
+J502,RUN,PinHeader_1x02_P2.54mm_Vertical
+J503,V V G G,PinHeader_1x04_P2.54mm_Vertical
+J504,LEFT,PinSocket_1x12_P2.54mm_Vertical
+J505,300,PinSocket_1x12_P2.54mm_Vertical
+J506,600,PinSocket_1x12_P2.54mm_Vertical
+J507,H P,PinHeader_2x12_P2.54mm_Vertical
+J508,P H,PinHeader_2x12_P2.54mm_Vertical
+J509,GND x12,PinHeader_1x12_P2.54mm_Vertical
+J510,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J511,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J512,LED 1-4,PinHeader_1x04_P2.54mm_Vertical
+J601,DC IN,TerminalBlock_CUI_TB007-508-02_1x02_P5.08mm_Horizontal
+J602,RUN,PinHeader_1x02_P2.54mm_Vertical
+J603,V V G G,PinHeader_1x04_P2.54mm_Vertical
+J604,LEFT,PinSocket_1x12_P2.54mm_Vertical
+J605,300,PinSocket_1x12_P2.54mm_Vertical
+J606,600,PinSocket_1x12_P2.54mm_Vertical
+J607,H P,PinHeader_2x12_P2.54mm_Vertical
+J608,P H,PinHeader_2x12_P2.54mm_Vertical
+J609,GND x12,PinHeader_1x12_P2.54mm_Vertical
+J610,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J611,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J612,LED 1-4,PinHeader_1x04_P2.54mm_Vertical
+J701,DC IN,TerminalBlock_CUI_TB007-508-02_1x02_P5.08mm_Horizontal
+J702,RUN,PinHeader_1x02_P2.54mm_Vertical
+J703,V V G G,PinHeader_1x04_P2.54mm_Vertical
+J704,LEFT,PinSocket_1x12_P2.54mm_Vertical
+J705,300,PinSocket_1x12_P2.54mm_Vertical
+J706,600,PinSocket_1x12_P2.54mm_Vertical
+J707,H P,PinHeader_2x12_P2.54mm_Vertical
+J708,P H,PinHeader_2x12_P2.54mm_Vertical
+J709,GND x12,PinHeader_1x12_P2.54mm_Vertical
+J710,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J711,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J712,LED 1-4,PinHeader_1x04_P2.54mm_Vertical
+J801,DC IN,TerminalBlock_CUI_TB007-508-02_1x02_P5.08mm_Horizontal
+J802,RUN,PinHeader_1x02_P2.54mm_Vertical
+J803,V V G G,PinHeader_1x04_P2.54mm_Vertical
+J804,LEFT,PinSocket_1x12_P2.54mm_Vertical
+J805,300,PinSocket_1x12_P2.54mm_Vertical
+J806,600,PinSocket_1x12_P2.54mm_Vertical
+J807,H P,PinHeader_2x12_P2.54mm_Vertical
+J808,P H,PinHeader_2x12_P2.54mm_Vertical
+J809,GND x12,PinHeader_1x12_P2.54mm_Vertical
+J810,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J811,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J812,LED 1-4,PinHeader_1x04_P2.54mm_Vertical
+J901,DC IN,TerminalBlock_CUI_TB007-508-02_1x02_P5.08mm_Horizontal
+J902,RUN,PinHeader_1x02_P2.54mm_Vertical
+J903,V V G G,PinHeader_1x04_P2.54mm_Vertical
+J904,LEFT,PinSocket_1x12_P2.54mm_Vertical
+J905,300,PinSocket_1x12_P2.54mm_Vertical
+J906,600,PinSocket_1x12_P2.54mm_Vertical
+J907,H P,PinHeader_2x12_P2.54mm_Vertical
+J908,P H,PinHeader_2x12_P2.54mm_Vertical
+J909,GND x12,PinHeader_1x12_P2.54mm_Vertical
+J910,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J911,IN GND,PinHeader_1x02_P2.54mm_Vertical
+J912,LED 1-4,PinHeader_1x04_P2.54mm_Vertical

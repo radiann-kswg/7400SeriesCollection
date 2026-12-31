@@ -1,4 +1,4 @@
-"""BENCH R2 の検査用製造データを新規ディレクトリのコピーから出力する。"""
+"""BENCH R2〜R4 の検査用製造データを新規ディレクトリのコピーから出力する。"""
 import argparse
 import shutil
 import subprocess
@@ -33,7 +33,7 @@ def export(cli, source, dest, name, revision):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--cli", default="kicad-cli")
-    ap.add_argument("--revision", type=int, choices=[2, 3], default=2)
+    ap.add_argument("--revision", type=int, choices=[2, 3, 4], default=2)
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("root", type=Path)
     ap.add_argument("out", type=Path)
@@ -48,7 +48,7 @@ if __name__ == "__main__":
         ap.error("Check target names")
     dest.mkdir(parents=True)
     shutil.copytree(source/"BenchSMT.pretty", dest/"copy/BenchSMT.pretty")
-    if args.revision == 3:
+    if args.revision >= 3:
         shutil.copy2(source/"BenchPower.kicad_sym", dest/"copy/BenchPower.kicad_sym")
     with ThreadPoolExecutor(args.jobs) as pool:
         list(pool.map(lambda n: export(args.cli, source, dest, n, args.revision), args.parts or sorted(names)))

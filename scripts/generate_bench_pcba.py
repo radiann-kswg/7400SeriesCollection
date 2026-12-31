@@ -202,7 +202,7 @@ def make_library(root):
     return lib
 
 
-def layout(part, h, parts, traces, legends, vias, path, fields, local, *, library=LIB, keepouts=()):
+def layout(part, h, parts, traces, legends, vias, path, fields, local, *, library=LIB, keepouts=(), bank=None):
     board = pcb.NewBoard(str(path))
     nets = {}
     def point(x, y):
@@ -240,14 +240,15 @@ def layout(part, h, parts, traces, legends, vias, path, fields, local, *, librar
             pad.SetNet(nets[label])
         if numbers != set(range(1, len(labels)+1)):
             raise ValueError((part, ref, numbers))
-    for x, y in vias:
+    for site, (x, y) in (vias if bank else (("GND", xy) for xy in vias)):
         v = pcb.PCB_VIA(board)
         v.SetPosition(point(x, y))
         v.SetWidth(pcb.FromMM(.7))
         v.SetDrill(pcb.FromMM(.3))
-        v.SetNet(nets["GND"])
+        v.SetNet(nets[site])
         board.Add(v)
-    for i, xy in enumerate(((13, 5), (127, h-5)), 1):
+    tooling = bank.tooling if bank else ((13, 5), (127, h-5))
+    for i, xy in enumerate(tooling, 1):
         name = "ToolingHole_1.152mm"
         hole = tile.load_fp(local, name)
         hole.SetFPID(pcb.LIB_ID("BenchSMT", name))
@@ -283,7 +284,10 @@ def layout(part, h, parts, traces, legends, vias, path, fields, local, *, librar
             p = point(x, y)
             poly.Append(p.x, p.y)
         board.Add(area)
-    r1.finish_board(board, nets, h, traces, legends, point, path, smt=True)
+    if bank:
+        bank.finish(board, nets, traces, legends, path)
+    else:
+        r1.finish_board(board, nets, h, traces, legends, point, path, smt=True)
 
 
 def write_csv(path, rows):
