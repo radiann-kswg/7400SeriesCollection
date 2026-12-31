@@ -1,0 +1,39 @@
+BANK6C R5 single-site equivalents, separate cases, no cross-connection
+* 0.500 includes PTC, MOSFET AND the power switch. 0.620 is sensitivity only.
+Vj vin 0 4.95
+Rin vin vcc .500
+Iaux vcc 0 50m
+Rsense vcc vic .101
+Rlinks vic a .050
+Idut a 0 220m
+Rhot vin vhot .620
+Ihot vhot 0 50m
+Rhotpath vhot ahot .155
+Fhot ahot 0 Vcopy 1
+Vcopy copy 0 0
+Bcopy 0 copy I=(V(vic)-V(a))/.050
+Br4 old 0 V=V(a)-3*(V(vic)-V(a))
+* B: 150mA disabled only, 6mA upstream, four identical 1k5/1k networks
+Rbin vin bvcc .500
+Ibaux bvcc 0 6m
+Rbpath bvcc b .151
+Ib b 0 150m
+Rupper b ctrl 375
+Rlower ctrl 0 250
+Ictrl ctrl 0 200u
+* divider and input envelopes, no oscillator model
+Vmin lo 0 4.75
+Vmax hi 0 5.25
+Rhi1 lo low 1515
+Rlo1 low 0 990
+Ilow low 0 50u
+Rhi2 hi high 1485
+Rlo2 high 0 1010
+Ihigh 0 high 50u
+Rctrl lo enh 3401.68
+Ienh enh 0 50u
+Renl enl 0 68.68
+Ienl 0 enl 2m
+.dc Idut 0 320m 1m
+.save v(a) v(ahot) v(old) v(b) v(ctrl) v(low) v(high) v(enh) v(enl)
+.end
