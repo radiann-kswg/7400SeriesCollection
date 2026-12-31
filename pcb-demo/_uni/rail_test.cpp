@@ -27,6 +27,8 @@ struct Spy {
     bool pass(){return calls++!=cut;}
     bool high=false, late=false, badV=false;
     int pulses=0, changed=-1;
+    int samples=0, stuckDuringSample=0, stuckOnPulse=0, surgeOnPulse=0;
+    int pulseCall=-1;
     void beatLow() {}
     bool beatIsLow(){return pass() && !high;}
     bool beforeDeadline(){return pass() && on && !late;}
@@ -36,13 +38,17 @@ struct Spy {
         return true;
     }
     rails::Sample measure() {
+        if(++samples==stuckDuringSample)high=true;
         return {5100,on ? (badV?5300U:5000U) : 10U,80,true,pass(),true};
     }
     bool singlePulse() {
         assert(!inhibit && !high);
         for(int k=0;k<2;k++) assert(ioDir[k]==65535 && !ioLatch[k]);
         if(!pass())return false;
+        pulseCall=calls-1;
         ++pulses;
+        if(pulses==stuckOnPulse) high=true;
+        if(pulses==surgeOnPulse) badV=true;
         on=true;
         return true;
     }
@@ -92,6 +98,31 @@ int main(){
     Plan pair={1u<<31,1u<<11};
     Spy stuck;stuck.high=true;
     assert(!rails::route(stuck,pair,true) && stuck.inhibit && !stuck.pulses);
+    // Inject D5 stuck high during each ADC read: before releasing CLR,
+    // before and after the first pulse, before and after renewal.
+    for(int n : {1,2,3,4,5}) {
+        Spy during;
+        during.stuckDuringSample=n;
+        if(n>=4){
+            assert(rails::route(during,pair,true));
+            assert(!rails::renew(during,pair,true) && during.pulses==(n==4?1:2));
+        } else assert(!rails::route(during,pair,true) && during.pulses==(n==3?1:0));
+        assert(during.inhibit && !during.on);
+    }
+    // A completed write need not mean the pad returned low or VIC stayed valid.
+    for(int n : {1,2}) for(bool surge : {false,true}) {
+        Spy after;
+        if(surge) after.surgeOnPulse=n;
+        else after.stuckOnPulse=n;
+        if(n==1) assert(!rails::route(after,pair,true));
+        else {
+            assert(rails::route(after,pair,true));
+            assert(!rails::renew(after,pair,true));
+        }
+        assert(after.inhibit && !after.on && after.pulses==n);
+        after.high=after.badV=false;
+        assert(!rails::renew(after,pair,true) && after.pulses==n);
+    }
     Spy ok;
     assert(rails::route(ok,pair,true));
     int first=ok.calls;
@@ -99,7 +130,8 @@ int main(){
     for(int fault=first;fault<ok.calls;fault++){
         Spy b;b.cut=fault;
         assert(rails::route(b,pair,true));
-        assert(!rails::renew(b,pair,true) && b.inhibit && !b.on && b.pulses==1);
+        assert(!rails::renew(b,pair,true) && b.inhibit && !b.on);
+        assert(b.pulses==(fault<=ok.pulseCall?1:2));
     }
     for(int fault=0;fault<8;fault++){
         Spy b;

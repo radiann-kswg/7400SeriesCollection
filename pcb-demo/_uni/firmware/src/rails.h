@@ -38,6 +38,18 @@ struct Sample {
     }
 };
 
+// Bracket blocking voltage reads with D5 checks. The deadline check must
+// use a local clock and must not block between the pad read and the pulse.
+// The timing check covers the whole pulse transaction, including readback.
+// This cannot latch a transient that disappears between samples.
+template<class Bus> bool pulseVerified(Bus &bus,Plan p,bool active) {
+    if(!bus.beatIsLow() || !bus.measure().accept(active) || !bus.beatIsLow()) return false;
+    if(active && !bus.beforeDeadline()) return false;
+    return bus.singlePulse() && bus.beatIsLow() && bus.measure().accept(true) &&
+           bus.signalsQuiet(0x20) && bus.signalsQuiet(0x21) && bus.interlocks(p) &&
+           bus.beatIsLow() && bus.beforeDeadline();
+}
+
 // Pure transaction model. Only dry-run clients exist in this release.
 // writeVerify writes register pair (low, high), then reads back BOTH bytes.
 // reset(true) asserts hardware RESET. An ACK alone cannot authorize a route.
@@ -54,8 +66,8 @@ template<class Bus> bool route(Bus &bus,Plan p,bool released) {
     auto quiet=[&](){return bus.signalsQuiet(0x20) && bus.signalsQuiet(0x21);};
     if(!quiet() || !bus.discharged()) return false;
     auto fail=[&](){bus.reset(true);bus.beatLow();return false;};
-    // CLR rising with B high is itself a trigger. Read back the pad first.
-    if(!bus.beatIsLow() || !bus.measure().accept(false)) return fail();
+    // CLR rising with B high is itself a trigger. Read the pad last, after the ADC.
+    if(!bus.beatIsLow() || !bus.measure().accept(false) || !bus.beatIsLow()) return fail();
     bus.reset(false);
     if(!bus.ready()) return fail();
     for(int k=0;k<4;k++) {
@@ -69,9 +81,7 @@ template<class Bus> bool route(Bus &bus,Plan p,bool released) {
         if(!bus.settled(stage)) return fail();
     }
     if(!bus.interlocks(p) || !quiet() || !bus.discharged()) return fail();
-    if(!bus.verifyAll(p) || !bus.beatIsLow() || !bus.measure().accept(false)) return fail();
-    if(!bus.singlePulse() || !bus.measure().accept(true) || !quiet() || !bus.interlocks(p))
-        return fail();
+    if(!bus.verifyAll(p) || !pulseVerified(bus,p,false)) return fail();
     return true;
 }
 
@@ -80,8 +90,7 @@ template<class Bus> bool route(Bus &bus,Plan p,bool released) {
 template<class Bus> bool renew(Bus &bus,Plan p,bool released) {
     if(released && p.single() && bus.interlocks(p) &&
        bus.signalsQuiet(0x20) && bus.signalsQuiet(0x21) && bus.verifyAll(p) &&
-       bus.beatIsLow() && bus.measure().accept(true) && bus.beforeDeadline() &&
-       bus.singlePulse()) return true;
+       pulseVerified(bus,p,true)) return true;
     bus.reset(true);
     bus.beatLow();
     return false;
