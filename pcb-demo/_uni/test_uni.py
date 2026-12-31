@@ -163,6 +163,58 @@ class TestUNI32(unittest.TestCase):
             if m["kind"]=="EQ":
                 self.assertEqual((drive_allowed,sense_allowed),(0x3fdff,0x40000))
 
+    def test_reviewed_bus_transitions(self):
+        # Validate consecutive reference rows only. No hardware writes or timing claims.
+        if read("firmware/edition.txt").strip() != "74":
+            self.skipTest("requires the 74-series pin sources")
+        deck=(FW/"frames.bin").read_bytes()
+        models={m["logic"]:m for m in rows("firmware/models.csv")}
+        def frames(part, count):
+            m=models[part]
+            self.assertEqual(int(m["stored"]),count)
+            return [struct.unpack_from("<III",deck,12*(int(m["start"])+i)) for i in range(count)]
+        def pins(*numbers):
+            return sum(1<<(n-1) for n in numbers)
+
+        for part, count, oc in [("74x05",64,pins(2,4,6,8,10,12)),
+                                ("74x760",1024,pins(3,5,7,9,12,14,16,18))]:
+            for drive,sense,_ in frames(part,count):
+                self.assertEqual((drive&oc,sense),(0,oc))
+        for drive,sense,_ in frames("74x221",22):
+            self.assertFalse((drive|sense)&pins(6,7,14,15))
+        for drive,sense,high in frames("74x670",384):
+            self.assertEqual(drive&pins(11,12),pins(11,12))
+            self.assertEqual(sense,0 if high&pins(11) else pins(6,7,9,10))
+            self.assertTrue(high&pins(11,12))  # never read and write together
+
+        a,b,oe,direction=pins(*range(2,10)),pins(*range(11,19)),pins(19),pins(1)
+        transfers=frames("74x245",1538)
+        self.assertEqual(sum(not h&oe for _,_,h in transfers),512)
+        self.assertEqual(sum(bool((u[2]^v[2])&direction) for u,v in zip(transfers,transfers[1:])),1)
+        for i,(drive,_,high) in enumerate(transfers):
+            src=a if high&direction else b
+            self.assertEqual(drive&(oe|direction),oe|direction)
+            self.assertIn(drive&(a|b),(0,src))
+            if i and (high^transfers[i-1][2])&direction:
+                self.assertTrue(high&oe and transfers[i-1][2]&oe)
+                self.assertFalse(transfers[i-1][0]&(a|b))
+            if not high&oe:
+                self.assertTrue(0<i<len(transfers)-1 and drive&src==src)
+                for mask,_,value in (transfers[i-1],transfers[i+1]):
+                    self.assertTrue(value&oe and mask==drive)
+                    self.assertFalse((value^high)&(src|direction))
+
+        data,gates,mode=pins(4,5,6,7,13,14,15,16),pins(2,3),pins(1,19)
+        shifts=frames("74x299",364)
+        self.assertEqual(sum(bool(mask&data) for mask,_,_ in shifts),18)
+        for i,(drive,_,high) in enumerate(shifts):
+            self.assertEqual(drive&(gates|mode),gates|mode)
+            if drive&data:
+                self.assertEqual(drive&data,data)
+                self.assertTrue(0<i<len(shifts)-1)
+                for _,_,control in shifts[i-1:i+2]:
+                    self.assertEqual(control&(gates|mode),gates|mode)
+
     def test_new_combinational_models(self):
         deck=(FW/"frames.bin").read_bytes()
         profiles={m["name"]:m for m in rows("firmware/models.csv")}
