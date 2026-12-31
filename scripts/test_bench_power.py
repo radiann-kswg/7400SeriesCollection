@@ -75,6 +75,11 @@ class ElectricalTests(unittest.TestCase):
         for ref in ("TP15", "TP16", "C1", "C3"):
             self.assertEqual(parts[ref][2][0], "VIC")
         self.assertEqual(parts["R91"][1], "82k 1%")
+        # A3 frame, 1.27 mm grid. Leave room for reference and value.
+        for ref, part in parts.items():
+            x, y = part[4]
+            self.assertLessEqual(x * 1.27 + 15, 407, ref)
+            self.assertLessEqual(y * 1.27 + 10, 284, ref)
 
     def test_dut_and_switch(self):
         for name in PARTS:

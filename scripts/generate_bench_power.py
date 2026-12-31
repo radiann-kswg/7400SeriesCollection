@@ -139,7 +139,7 @@ def design(part):
     for ref in ["U1", "C1", *(f"TP{i}" for i in feeds)] + (["C3"] if vco else []):
         kind, value, nets, pos, sheet = parts[ref]
         parts[ref] = (kind, value, ["VIC" if net == "VCC" else net for net in nets],
-                      pos, (329, 25) if ref == "C3" else sheet)
+                      pos, (237, 46) if ref == "C3" else sheet)
     x, y = 140-ux, top-10.5
     left = x-2.925
     put("R93", "sense", "0R1 1%", "VCC VIC", (x-1.4625, y), (165, 62))
