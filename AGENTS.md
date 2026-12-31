@@ -398,6 +398,16 @@ PCBA のチェック結果を受領したら [反映・再レビュー手順](pc
 7. 追加後は [生成と検証](pcb-demo/_carrier/README.md#9-生成) に従い、単体ごとの ERC・DRC・未配線・等価性、BOM と一覧を確認する。製造データ、実機検証と区別する。発注・支払い・サービスへのログインは所有者が行う。
 8. [通電試験](pcb-demo/_carrier/POWER_ON.md) の対象型番では実機の動作と表示を個別に記録する。生成元の変更、対応する基板・BOM・検査・説明は目的ごとにまとめ、依頼がある場合に検証済みの差分だけをコミットする。
 
+### 単体動作確認基板（`pcb-demo/_preflight/`）
+
+実機に挿す前の IC を 1 個ずつ確かめる、手はんだ前提の独立基板（BENCH R1）。上の Specimen Tiles の共通トポロジ・リファレンス規則・pinspec は適用しない。入口は [`pcb-demo/_preflight/README.md`](pcb-demo/_preflight/README.md)、対象と保留条件は [`PLAN.md`](pcb-demo/_preflight/PLAN.md)、自作 CPU 3 機種との対応は [`CPU_DIP.md`](pcb-demo/_preflight/CPU_DIP.md) と [`CPU_SCOPE.md`](pcb-demo/_preflight/CPU_SCOPE.md)。
+
+1. 端子・電流・外形は `pcb-demo/_preflight/pins.json` に一次資料の照合つきで記録してから結線を起こす。照合していない型番の基板を作らない。
+2. 基板と BOM は `scripts/generate_preflight.py`、対応表 `CPU_DIP.md` は `scripts/preflight_coverage.py --write` で作る。生成物を手で直さない。変更後の検査は [`pcb-demo/_preflight/README.md`「再生成と検査」](pcb-demo/_preflight/README.md#再生成と検査) に従う（`audit_preflight.py`・`test_preflight_vectors.py`・`preflight_coverage.py --check`）。
+3. 試作設計であり、発注・通電は保留。電源と保護は、エージェントの照合が一致しても所有者の確認を受ける。発注・支払いは所有者が行う。
+4. 対応表に型番があることを、通電可・採用・所持の根拠にしない。基板の合否で IC の真贋を断定しない。
+5. 型番の数は `pcb-demo/_preflight/README.md` と `CPU_SCOPE.md` を正とする。ルートの `README.md`「できること」の表の数と日付は、基板を足したときに合わせて直す。
+
 ### KiCAD MCP Server
 
 接続済みの環境では、単体の回路図・PCB 編集、ERC/DRC、部品検索、製造データ出力に使える。MCP の登録は新しいセッションに反映される。一括検証や未接続の環境では `kicad-cli` と既存スクリプトを使う。
