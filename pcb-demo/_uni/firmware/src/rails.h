@@ -31,6 +31,14 @@ template<class Bus> bool route(Bus &bus,Plan p,bool released) {
     bus.arm(false);
     bus.reset(true);
     if(!released || !p.single() || !bus.interlocks(p) || !bus.discharged()) return false;
+    // The rail RESET line cannot reset U3/U4. Verify inputs first, then
+    // clear output latches so a later output selection can only sink.
+    // A missing ACK, stale direction bit or nonzero latch rejects the plan.
+    for(int a=0x20;a<=0x21;a++) {
+        if(!bus.signalWriteVerify(a,6,0xffff) || !bus.signalWriteVerify(a,2,0)) return false;
+    }
+    auto quiet=[&](){return bus.signalsQuiet(0x20) && bus.signalsQuiet(0x21);};
+    if(!quiet() || !bus.discharged()) return false;
     auto fail=[&](){bus.arm(false);bus.reset(true);return false;};
     bus.reset(false);
     if(!bus.ready()) return fail();
@@ -39,14 +47,14 @@ template<class Bus> bool route(Bus &bus,Plan p,bool released) {
     }
     Plan ground={0,p.g};
     for(Plan stage : {ground,p}) {
-        if(!bus.interlocks(p) || !bus.discharged()) return fail();
+        if(!bus.interlocks(p) || !quiet() || !bus.discharged()) return fail();
         for(int k=0;k<4;k++)
             if(!bus.writeVerify(0x74+k,2,stage.word(k))) return fail();
         if(!bus.settled(stage)) return fail();
     }
-    if(!bus.interlocks(p) || !bus.discharged()) return fail();
+    if(!bus.interlocks(p) || !quiet() || !bus.discharged()) return fail();
     bus.arm(true);
-    if(!bus.voltageOK() || !bus.interlocks(p)) return fail();
+    if(!bus.voltageOK() || !quiet() || !bus.interlocks(p)) return fail();
     return true;
 }
 

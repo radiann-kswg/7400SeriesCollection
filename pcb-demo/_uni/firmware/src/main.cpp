@@ -128,7 +128,7 @@ void paint(const char *result=nullptr, uint32_t measured=0) {
     lcd.drawRGBBitmap(0,0,view.getBuffer(),240,135);
 }
 
-// No enable path in R3, including builds made with legacy review flags.
+// No enable path in R4, including builds made with legacy review flags.
 void setup() {
     pinMode(armPin,OUTPUT); digitalWrite(armPin,LOW);
     pinMode(13,OUTPUT); digitalWrite(13,LOW); // U8..11 RESET asserted
