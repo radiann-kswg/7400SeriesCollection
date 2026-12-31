@@ -34,7 +34,14 @@ def design(part):
     pins = SPECS[part]["pins"]
     n = len(pins)
     assert n in (14, 16, 20, 24) and set(pins) == set(map(str, range(1, n + 1)))
-    assert pins[str(n)]["name"] == "VCC" and pins[str(n//2)]["name"] == "GND"
+    vco = part == "SN74S124N"
+    decimal = part == "SN74141N"
+    assert {pin["name"] for pin in pins.values() if pin["dir"] in ("power", "ground")} == (
+        {"VCC", "GND", "OSCVCC", "OSCGND"} if vco else {"VCC", "GND"})
+    socket = [pin["name"] if pin["dir"] not in ("power","ground")
+              else ("VCC" if pin["dir"] == "power" else "GND")
+              for pin in (pins[str(k)] for k in range(1, n+1))]
+    center_feed = socket[-1] != "VCC"
     assert len({pin["name"] for pin in pins.values()}) == n
     h = max(104, 32 + 9 * (n // 2))
     tristate = any(pin["dir"] == "tri_state" for pin in pins.values())
@@ -55,22 +62,28 @@ def design(part):
     add("F1", "fuse", "T500mA", "VIN VF", 64, 8, 0, 47, 25)
     add("D1", "diode", "1N5822", "VM VF", 90, 8, 180, 77, 25)
     add("JP1", "link", "I LINK", "VM VCC", 99, 8, 90, 108, 25)
-    add("C1", "cap", "100n", "VCC GND", 70+gap, top-6, 180, 142, 25)
+    c1x, c1y = (70-gap-6, top+socket.index("VCC")*2.54) if center_feed else (70+gap, top-6)
+    add("C1", "cap", "100n", "VCC GND", c1x, c1y, 180, 142, 25)
+    if vco:
+        add("C3", "cap", "100n", "VCC GND", 70+gap+6, top+2.54, 0, 239, 25)
+        legend.append(("C3", 88, top+2.54, 1))
     add("C2", "bulk", "47u 10V", "VCC GND", 113, 8, 0, 176, 25)
     add("J2", "link", "GND", "GND GND", 123, 8, 90, 208, 25)
     trace("VIN", (53, 8), (64, 8), width=1.2)
     trace("VF", (69.08, 8), (77.3, 8), width=1.2)
     trace("VM", (90, 8), (99, 8), width=1.2)
-    trace("VCC", (70+gap, top-6), (70+gap, top), width=0.8)
-    add("U1", str(n), part, " ".join(pins[str(k)]["name"] for k in range(1, n+1)),
+    if not center_feed:
+        trace("VCC", (c1x, c1y), (70+gap, top), width=0.8)
+    add("U1", str(n), part, " ".join(socket),
         70-gap, top, 0, 165, 109)
     legend.extend([(part, 24, 8, 1.65), ("BENCH  /  R1", 24, 12, 1.05),
                    ("-    +", 50.46, 15, 1.2), ("F1  T0.5A", 66.54, 15, 1),
                    ("D1   K >", 83.65, 15, 1), ("JP1  mA", 100, 14, 1),
                    ("C2", 114, 14, 1), ("GND", 124, 14, 1),
                    ("U1   PIN 1", 69-gap, top-10, 1.12),
-                   ("C1", 74+gap, top-6, 1), ("SW ON = L    OPEN = H", 30, h-5, 1.1),
-                   ("Z = VCC/2" if tristate else "LED ON = L", 110, h-5, 1.1), ("4.75-5.25V AT U1", 70, h-5, 1.05)])
+                   ("C1", 52 if center_feed else 74+gap, c1y, 1), ("SW ON = L    OPEN = H", 30, h-5, 1.1),
+                   ("5V ONLY   NO HV" if decimal else "Y1 Y2   SCOPE" if vco else
+                    "Z = VCC/2" if tristate else "LED ON = L", 110, h-5, 1.1), ("4.75-5.25V AT U1", 70, h-5, 1.05)])
     for k in range(1, n+1):
         pin = pins[str(k)]
         name, kind = pin["name"], pin["dir"]
@@ -89,13 +102,42 @@ def design(part):
 
         # 同じ列の測定パッドへ扇状に出す。信号は全て表面、裏面は GND。
         yp = top + row*2.54
-        add(f"TP{k}", "tp", name, name, x(31), y, 0, sx(0), sy)
-        trace(name, (x(gap), yp), (x(gap+1.6), yp), (x(28), y), (x(31), y))
+        net = socket[k-1]
+        if kind == "passive":
+            # CX はソケット脇で閉じる。測定ポストを延長配線しない。
+            assert vco and k in (4, 5, 12, 13)
+            ycap = cy - 2.5
+            ypad = ycap if row == 3 else ycap+5
+            if row == 3:
+                add(f"C{4 if side < 0 else 5}", "cap", "10n" if side < 0 else "22n",
+                    net+" "+socket[k-1-side], x(10), ycap, -90, sx(1), sy+6)
+                legend.append(("C4" if side < 0 else "C5", x(14.5), cy, 1))
+            add(f"TP{k}", "tp", name, net, x(15), ypad, 0, sx(0), sy)
+            trace(net, (x(gap), yp), (x(10), ypad), (x(15), ypad))
+            legend.append((f"{k:02} {name}", x(23), ypad, 1.05))
+            continue
+        add(f"TP{k}", "tp", name, net, x(31), y, 0, sx(0), sy)
+        if kind == "power" and (center_feed or name == "OSCVCC"):
+            trace(net, (x(gap), yp), (x(gap+6), yp), width=0.8)
+        else:
+            trace(net, (x(gap), yp), (x(14 if name == "RNG2" else gap+1.6), yp), (x(28), y), (x(31), y))
         legend.append((f"{k:02} {name}", x(24), y, 1.05))
+        if vco and kind == "output":
+            continue
+        if vco and name.startswith(("FC","RNG")):
+            add(f"R{k}", "r", "1k5 1%", name+" VCC", x(36), y-4.25, a, sx(1), sy)
+            add(f"R{k+30}", "r", "1k 1%", name+" GND", x(43), y, a, sx(2), sy)
+            trace(name, (x(31), y), (x(36), y), (x(43), y))
+            trace(name, (x(36), y), (x(36), y-4.25))
+            legend.extend([(f"R{k}", x(50), y-4.25, 1), (f"R{k+30}", x(39), y, 1)])
+            continue
         if kind in ("input", "open_collector", "tri_state"):
             add(f"R{k}", "r", "3k3 1%", name+" VCC", x(36), y-4.25, a, sx(1), sy)
             trace(name, (x(36), y), (x(36), y-4.25))
             legend.append((f"R{k}", x(50), y-4.25, 1))
+        if decimal and kind == "open_collector":
+            trace(name, (x(31), y), (x(36), y))
+            continue
         if kind == "input":
             add(f"J{k+10}", "link", "MAN", f"{name} SW{k}", x(36), y, link_a, sx(2), sy)
             add(f"SW{k}", "sw", "LOW", f"SW{k} GND", x(50), y, a, sx(3), sy)
@@ -153,6 +195,10 @@ def schematic(part, parts, path):
     indicator = ("Z is biased to VCC/2. Check Q with a high impedance probe."
                  if any(pin["dir"] == "tri_state" for pin in SPECS[part]["pins"].values())
                  else "LED indicates LOW. Verify voltage with a probe.")
+    if part == "SN74S124N":
+        indicator = "Scope Y1/Y2 only. Fixed FC/RNG bias. Do not drive or probe CX."
+    if part == "SN74141N":
+        indicator = "5 V pull-ups only. No high voltage or tubes. Measure sink and release."
     for text, x, y, sz in [
             (part+"   /   SINGLE DEVICE CHECK     R1", 15, 16, 2.5),
             ("POWER   |   J1.1 positive   /   JP1 link or series ammeter   /   measure VCC at socket", 15, 22, 1.5),
@@ -188,7 +234,7 @@ def led_library(directory):
 
 
 def layout(part, h, parts, traces, legend, path):
-    local = led_library(path.parent)
+    local = led_library(path.parent) if any(row[0]=="led" for row in parts.values()) else None
     board = pcb.NewBoard(str(path))
     nets = {}
     mm = pcb.FromMM

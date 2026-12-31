@@ -43,6 +43,12 @@ def cases(part):
     elif part == "SN74S182N":
         for x, y, c in combinations(range(16), range(16), range(2)):
             yield dict(X=x, Y=y, CN=c), cla(x, y, c)
+    elif part == "SN74S124N":
+        for a, b in [(1,1), (0,1), (1,1), (1,0), (0,0), (1,1)]:
+            yield dict(nEN1=a, nEN2=b), dict(Y1="1" if a else "F", Y2="1" if b else "F")
+    elif part == "SN74141N":
+        for d in range(16):
+            yield dict(A=d&1, B=d>>1&1, C=d>>2&1, D=d>>3), {f"Y{i}":"S" if d==i else "O" for i in range(10)}
     elif part == "SN74ALS05AN":
         for a in range(64):
             yield dict(A=a), dict(Y=a ^ 63)
@@ -91,7 +97,7 @@ def level(signals, name):
 
 def vectors(part):
     pins = SPECS[part]["pins"]
-    inputs = [k for k, p in pins.items() if p["dir"] == "input"]
+    inputs = [k for k, p in pins.items() if p["dir"] == "input" and not p["name"].startswith(("FC","RNG"))]
     outputs = [k for k, p in pins.items() if p["dir"] in ("output", "open_collector", "tri_state")]
     for i, (signals, expected) in enumerate(cases(part), 1):
         yield dict(device=part, case=str(i), input_pins=" ".join(inputs),

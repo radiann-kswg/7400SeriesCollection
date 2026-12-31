@@ -112,6 +112,22 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(drivers[512]["expect"], "00001111")
         self.assertEqual(sum(r["expect"]=="0" for r in vectors("SN74ALS521N")), 256)
 
+    def test_oscillator_and_decimal(self):
+        osc = list(vectors("SN74S124N"))
+        self.assertEqual([(r["drive"], r["expect"]) for r in osc],
+                         [("11","11"), ("01","F1"), ("11","11"), ("10","1F"), ("00","FF"), ("11","11")])
+        self.assertEqual(osc[0]["input_pins"], "6 11")
+        self.assertEqual(osc[0]["output_pins"], "7 10")
+        dec = list(vectors("SN74141N"))
+        self.assertEqual(len(dec), 16)
+        for d, row in enumerate(dec):
+            self.assertEqual(row["drive"], "".join(str(d >> i & 1) for i in (0,3,1,2)))
+            self.assertEqual(row["expect"].count("S"), int(d < 10))
+            self.assertEqual(row["expect"].count("O"), 10-int(d < 10))
+            if d < 10:
+                self.assertEqual(row["output_pins"].split()[row["expect"].index("S")],
+                                 "16 15 8 9 13 14 11 10 1 2".split()[d])
+
     def test_capture(self):
         rows = list(vectors("SN74284N"))
         self.assertEqual(len(rows), 256)

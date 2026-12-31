@@ -46,7 +46,14 @@ def audit(base, part, spec):
     check("C1", "VCC", "GND", value="100n")
     check("C2", "VCC", "GND", value="47u 10V")
     pins = spec["pins"]
-    check("U1", *(pins[str(k)]["name"] for k in range(1, len(pins)+1)), value=part)
+    vco = part == "SN74S124N"
+    socket = [pins[str(k)]["name"] for k in range(1, len(pins)+1)]
+    if vco:
+        socket[7], socket[14] = "GND", "VCC"
+        check("C3", "VCC", "GND", value="100n")
+        check("C4", "CX1A", "CX1B", value="10n")
+        check("C5", "CX2B", "CX2A", value="22n")
+    check("U1", *socket, value=part)
     labels = {t.GetText() for t in board.GetDrawings()
               if isinstance(t, pcb.PCB_TEXT) and t.GetLayer() == pcb.F_SilkS}
     for key, pin in pins.items():
@@ -54,7 +61,11 @@ def audit(base, part, spec):
         name, kind = pin["name"], pin["dir"]
         if f"{k:02} {name}" not in labels:
             raise ValueError((part, k, name))
-        check(f"TP{k}", name)
+        check(f"TP{k}", socket[k-1])
+        if vco and k in (1,2,3,14):
+            check(f"R{k}", name, "VCC", value="1k5 1%")
+            check(f"R{k+30}", name, "GND", value="1k 1%")
+            continue
         if kind in ("input", "open_collector", "tri_state"):
             check(f"R{k}", name, "VCC", value="3k3 1%")
         if kind == "tri_state":
@@ -62,17 +73,21 @@ def audit(base, part, spec):
         if kind == "input":
             check(f"J{k+10}", name, f"SW{k}")
             check(f"SW{k}", f"SW{k}", "GND")
-        if kind in ("open_collector", "output"):
+        if kind in ("open_collector", "output") and part not in ("SN74141N","SN74S124N"):
             check(f"R{k+30}", name, f"K{k}", value="4k7 1%")
             check(f"D{k+10}", f"K{k}", "VCC", value="BLUE")
     if set(components) != seen:
         raise ValueError(set(components)-seen)
-    supply = components["U1"].FindPadByNumber(str(len(pins))).GetPosition()
-    cap = components["C1"].FindPadByNumber("1").GetPosition()
-    dist = (supply-cap).EuclideanNorm()/1e6
-    if dist > 6.01:
-        raise ValueError(f"C1: {dist}")
-    print(part, len(seen), "components, C1", dist, "mm, OK")
+    if part == "SN74141N" and "5V ONLY   NO HV" not in labels:
+        raise ValueError("missing warning")
+    feeds = [i+1 for i, net in enumerate(socket) if net == "VCC"]
+    for k in feeds:
+        supply = components["U1"].FindPadByNumber(str(k)).GetPosition()
+        cap = components["C3" if vco and k == 15 else "C1"].FindPadByNumber("1").GetPosition()
+        dist = (supply-cap).EuclideanNorm()/1e6
+        if dist > 6.01:
+            raise ValueError((part, k, dist))
+    print(part, len(seen), "components, VCC pins", feeds, "OK")
 
 
 if __name__ == "__main__":
