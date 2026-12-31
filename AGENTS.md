@@ -400,10 +400,10 @@ PCBA のチェック結果を受領したら [反映・再レビュー手順](pc
 
 ### 単体動作確認基板（`pcb-demo/_preflight/`）
 
-実機に挿す前の IC を 1 個ずつ確かめる独立基板（BENCH）。今ある R1 は全点スルーホールの手はんだ版。2026-12-31 のユーザー方針で、周辺の部品を実装して発注する PCBA で試作する（要件 D43）。PCBA 版は設計中で、できるまで R1 を PCBA 用のデータとして扱わない。上の Specimen Tiles の共通トポロジ・リファレンス規則・pinspec は適用しない。PCBA 版の組立分担・抵抗・発注ゲートはタイルの決まり（要件 D1・D6・D11・D14）に揃え、検証する DIP IC は実装しない。入口は [`pcb-demo/_preflight/README.md`](pcb-demo/_preflight/README.md)、対象と保留条件は [`PLAN.md`](pcb-demo/_preflight/PLAN.md)、自作 CPU 3 機種との対応は [`CPU_DIP.md`](pcb-demo/_preflight/CPU_DIP.md) と [`CPU_SCOPE.md`](pcb-demo/_preflight/CPU_SCOPE.md)。
+実機に挿す前の IC を 1 個ずつ確かめる独立基板（BENCH）。今ある R1 は全点スルーホールの手はんだ版。2026-12-31 のユーザー方針で、周辺の部品を実装して発注する PCBA で試作する（要件 D43）。PCBA 版の案（R2）は `pcb-demo/_preflight_pcba/` にあり、入口は [`pcb-demo/_preflight_pcba/README.md`](pcb-demo/_preflight_pcba/README.md)。R2 の電源入口は比較用の案で、採否は未決。R1 の手実装 BOM と R2 のデータを混ぜない。上の Specimen Tiles の共通トポロジ・リファレンス規則・pinspec は適用しない。PCBA 版の組立分担・抵抗・発注ゲートはタイルの決まり（要件 D1・D6・D11・D14）に揃え、検証する DIP IC は実装しない。入口は [`pcb-demo/_preflight/README.md`](pcb-demo/_preflight/README.md)、対象と保留条件は [`PLAN.md`](pcb-demo/_preflight/PLAN.md)、自作 CPU 3 機種との対応は [`CPU_DIP.md`](pcb-demo/_preflight/CPU_DIP.md) と [`CPU_SCOPE.md`](pcb-demo/_preflight/CPU_SCOPE.md)。
 
 1. 端子・電流・外形は `pcb-demo/_preflight/pins.json` に一次資料の照合つきで記録してから結線を起こす。照合していない型番の基板を作らない。
-2. 基板と BOM は `scripts/generate_preflight.py`、対応表 `CPU_DIP.md` は `scripts/preflight_coverage.py --write` で作る。生成物を手で直さない。変更後の検査は [`pcb-demo/_preflight/README.md`「再生成と検査」](pcb-demo/_preflight/README.md#再生成と検査) に従う（`audit_preflight.py`・`test_preflight_vectors.py`・`preflight_coverage.py --check`）。
+2. 基板と BOM は `scripts/generate_preflight.py`、対応表 `CPU_DIP.md` は `scripts/preflight_coverage.py --write` で作る。生成物を手で直さない。変更後の検査は [`pcb-demo/_preflight/README.md`「再生成と検査」](pcb-demo/_preflight/README.md#再生成と検査) に従う（`audit_preflight.py`・`test_preflight_vectors.py`・`preflight_coverage.py --check`）。R2 は `scripts/generate_bench_pcba.py`・`export_bench_pcba.py`・`audit_bench_pcba.py`・`test_bench_pcba.py` を使い、手順は [`pcb-demo/_preflight_pcba/README.md`「再生成と検査」](pcb-demo/_preflight_pcba/README.md#再生成と検査) に従う。
 3. 試作設計であり、発注・通電は保留。電源と保護は、エージェントの照合が一致しても所有者の確認を受ける。PCBA 化で電源入口の部品（ヒューズ・ダイオード・コンデンサ）を替えるときも同じ。発注・支払いは所有者が行う。
 4. 対応表に型番があることを、通電可・採用・所持の根拠にしない。基板の合否で IC の真贋を断定しない。
 5. 型番の数は `pcb-demo/_preflight/README.md` と `CPU_SCOPE.md` を正とする。ルートの `README.md`「できること」の表の数と日付は、基板を足したときに合わせて直す。
