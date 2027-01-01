@@ -23,5 +23,36 @@ Rtry pins smaller 20k
 Rbleed2 smaller 0 680
 Ctry smaller 0 10.3u ic=0
 .save v(h32) v(h8) v(h25) v(hot) v(part) v(cool) v(shorted) v(smaller)
+* Separate fault: both supply contacts isolated at t=0, no H-P.
+* VIC discharges on the board. A forbidden external 3.3 V source
+* through 1k to P1 starts at 2 ms. P2 returns via R102 and S2.
+* A hypothetical DUT with two clamps; no PCA9535C or DUT macromodel.
+Cmon vmon 0 10.3u ic=5.1
+Rmon vmon 0 1k
+Vforce ext 0 pwl(0 0 2m 0 2.01m 3.3)
+Vlate ctl 0 pwl(0 1 80m 1 80.01m 0)
+Von keep 0 1
+.model path sw(ron=15 roff=1e12 vt=.5 vh=.01)
+.model input_d D(is=1n n=1.5)
+.subckt local supply gate out params: tail=0.001
+Rext supply p1 1k
+Dhi p1 plus input_d
+Rload plus minus 10k
+Clocal plus minus 100n ic=0
+Dlo minus p2 input_d
+R102 p2 s2 330
+Rtail s2 low {tail}
+Ssink low 0 gate 0 path
+Ediff out 0 plus minus 1
+.ends local
+* Hypotheses only: sink open from start, released at 80ms, held low,
+* held through extra 10k, or extra open switch in the source path.
+Xearly ext 0 early local
+Xlate ext ctl late local
+Xheld ext keep held local
+Xweak ext keep weak local tail=10k
+Sbreak ext isolated 0 0 path
+Xcut isolated keep cut local
+.save v(vmon) v(early) v(late) v(held) v(weak) v(cut)
 .tran 20u 150m 0 20u uic
 .end

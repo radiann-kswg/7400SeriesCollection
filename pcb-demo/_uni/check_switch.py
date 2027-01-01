@@ -80,6 +80,22 @@ def summarize(raw):
             assert abs(rail[-1]-5.25*r/(20000+r))<.0001
             assert min(span(f"v({node})",50,150))>.100
             print(node, "V at 150 ms",rail[-1])
+        # V/G switches off, H-P open. Compare differential DUT voltage,
+        # not the positive terminal relative to the board ground.
+        for node in ("early", "late", "held", "weak", "cut"):
+            assert max(map(abs, span(f"v({node})", 0, 1.99))) < .001
+            print(node, "local V at 70/140 ms", *(span(f"v({node})", t-.1, t)[-1]
+                                                  for t in (70, 140)))
+        assert 5.09 < cols["v(vmon)"][0] < 5.11
+        assert .005 < min(span("v(vmon)", 69.9, 70)) < .006
+        assert max(map(abs, span("v(vmon)", 65, 150))) < .020
+        for node in ("early", "cut"):
+            assert max(map(abs, cols[f"v({node})"])) < .001
+        assert min(span("v(late)", 65, 79)) > 2
+        assert max(map(abs, span("v(late)", 100, 150))) < .001
+        assert all(2.06 < v < 2.08 for v in span("v(held)", 65, 150))
+        assert min(span("v(weak)", 65, 150)) > 1
+        assert max(span("v(weak)", 65, 150)) < 1.5
         return
     if "v(adc)" in cols:
         # Forced 100 us plateaus. Even continuous ideal reads miss both violations.
