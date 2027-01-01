@@ -117,6 +117,8 @@ sh scripts/setup-dev.sh
 ├── series4000/                           # 【サブモジュール】CMOS 4000 シリーズの収集データベース（4000SeriesCollection）
 ├── seriesTeslaMH/                        # 【サブモジュール】TESLA MH の型番・番号別索引と構造資料
 ├── seriesVariousDIP/                     # 【サブモジュール】74 系・4000 系以外の DIP IC の公開資料（VariousDIPSeriesCollection）
+├── seriesMCPAndAnalog/                   # 【サブモジュール】アナログ信号用 DIP IC の台帳（MCPAndAnalogDIPSeriesCollection）
+├── seriesMemory/                         # 【サブモジュール】記憶器 DIP IC の台帳（MemoryDIPSeriesCollection）
 ├── structures/                           # 【サブモジュール】回路構造資料と仮想 IC（7400SeriesStructure）
 ├── third_party/fonts/                    # 【サブモジュール】図に使う書体
 ├── work-in-progress/                     # 調査と照合の記録
@@ -207,6 +209,12 @@ python series4000/scripts/check_overview.py --crossref overview/7400_series_ic_o
 ```
 
 SRAM・タイマー・アナログなど、74 系にも 4000 系にも入らない DIP IC は [VariousDIPSeriesCollection](https://github.com/radiann-kswg/VariousDIPSeriesCollection) のサブモジュールから参照できる。[型番一覧](https://github.com/radiann-kswg/VariousDIPSeriesCollection/blob/main/usage/index.md)
+
+A/D・D/A 変換器などのアナログ信号用 IC と、SRAM・EEPROM・EPROM などの記憶器は、専用の台帳 [MCPAndAnalogDIPSeriesCollection](https://github.com/radiann-kswg/MCPAndAnalogDIPSeriesCollection)（[型番一覧](https://github.com/radiann-kswg/MCPAndAnalogDIPSeriesCollection/blob/main/usage/index.md)）と [MemoryDIPSeriesCollection](https://github.com/radiann-kswg/MemoryDIPSeriesCollection)（[型番一覧](https://github.com/radiann-kswg/MemoryDIPSeriesCollection/blob/main/usage/index.md)）にもまとめている。取得するには次を実行する。74 系番号のメモリ（`74x189` など）は本リポジトリが正本。
+
+```sh
+git submodule update --init --recursive seriesMCPAndAnalog seriesMemory
+```
 
 チェコスロバキアの [TeslaMHSeriesCollection](https://github.com/radiann-kswg/TeslaMHSeriesCollection) は、[型番一覧](seriesTeslaMH/usage/index.md)と[番号別索引](seriesTeslaMH/usage/checklist.md)から比較できる。例として MH74S03S は `74x03`、MHF4030B は `4030`。独自番号の MH102 は[乗算器の資料](seriesTeslaMH/docs/mh102.md)を参照。対応番号は電気的な互換を保証しない。
 

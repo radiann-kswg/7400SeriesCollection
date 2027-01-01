@@ -284,6 +284,12 @@ overview 由来の説明（機能/カテゴリ/レア度）、一般的な配線
 - 実品の所持・査定は、隣の独立した VariousDIPSeriesCollection の指示と台帳を使う。
 - 向きは片方向。本リポジトリのスクリプトは `seriesVariousDIP/` の中を走査しない。検査とテストは VariousDIP 側のスクリプトで行う。
 
+## アナログ信号用・記憶器の DIP IC（`seriesMCPAndAnalog/`・`seriesMemory/` サブモジュール）
+
+- [MCPAndAnalogDIPSeriesCollection](https://github.com/radiann-kswg/MCPAndAnalogDIPSeriesCollection) と [MemoryDIPSeriesCollection](https://github.com/radiann-kswg/MemoryDIPSeriesCollection) の固定版を参照する（2027-01-01 所有者の決定）。VariousDIPSeriesCollection も同じ 2 件を同じ名前で持つ。**参照先のコミットは両方でそろえ、片方だけを進めない。**
+- 編集・コミットは独立した作業コピー（ワークスペースの `VariousDIPSeries-SubCategory/`）で行い、上流への反映後に参照を更新する。サブモジュールの中では編集・コミットしない。
+- 向きは片方向。本リポジトリのスクリプトはこの 2 つの中を走査しない。74 系番号のメモリは本リポジトリに残す。
+
 ---
 
 ## ⚠️ 一次資料照合ルール（推測禁止・最重要）
