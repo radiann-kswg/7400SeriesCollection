@@ -234,7 +234,7 @@ git submodule update --init --recursive seriesK1 seriesVariousDIP
 
 部品を置き換える際は、選んだ実型番の資料でピン配置、動作条件および電気特性を確認する。
 
-**レア度分類**:
+**レア度分類**　[5系列共通の査定手順](docs/rarity-appraisal.md)で、汎用番号のレア度、実型番・メーカー別のサブレア度、製造状況の見直しを扱います。
 
 - **広域で入手可能**　安定供給の `Commons` に続き、制約に応じて Normal／Normal+、Rare／Abolition(R+)、SuperRare／Maniac(SR+)、ManiacRare(SSR)／VeryNerd(UR) を使う。生産停止中または再入荷未定は各組の後者。
 - **購入者の制限**　厳しい条件を満たす一部の人だけが入手可能なら LegendaryNerd(LU)、世界的に誰も入手できない廃盤は Archived(XU)。[査定手順](docs/rarity-appraisal.md)に従い、根拠不足は保留する。

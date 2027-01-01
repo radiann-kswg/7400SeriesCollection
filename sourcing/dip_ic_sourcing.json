@@ -6250,6 +6250,41 @@
     },
     {
       "Series": "7400",
+      "PartNumber": "74x256",
+      "Routes": [
+        {
+          "Vendor": "ebay-unconfirmed",
+          "Kind": "single",
+          "Seasons": [
+            "2026冬(年末～年始)"
+          ],
+          "Basis": "order",
+          "Items": [
+            {
+              "MPN": "MB74LS256 (SN74LS256N)",
+              "Season": "2026冬(年末～年始)",
+              "PriceBand": null,
+              "Match": "family"
+            }
+          ]
+        }
+      ],
+      "Owned": [
+        {
+          "MPN": "DM74LS256N",
+          "Family": "TTL",
+          "Makers": [
+            "NSC"
+          ],
+          "ItemState": "photo",
+          "FakeCaution": null,
+          "isConfirmated": null,
+          "SingleRoutes": []
+        }
+      ]
+    },
+    {
+      "Series": "7400",
       "PartNumber": "74x257",
       "Routes": [
         {
