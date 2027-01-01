@@ -46,7 +46,8 @@ template<class Bus> bool pulseVerified(Bus &bus,Plan p,bool active) {
     if(!bus.beatIsLow() || !bus.measure().accept(active) || !bus.beatIsLow()) return false;
     if(active && !bus.beforeDeadline()) return false;
     return bus.singlePulse() && bus.beatIsLow() && bus.measure().accept(true) &&
-           bus.signalsQuiet(0x20) && bus.signalsQuiet(0x21) && bus.interlocks(p) &&
+           bus.signalsQuiet(0x20) && bus.signalsQuiet(0x21) &&
+           bus.verifyAll(p) && bus.interlocks(p) &&
            bus.beatIsLow() && bus.beforeDeadline();
 }
 

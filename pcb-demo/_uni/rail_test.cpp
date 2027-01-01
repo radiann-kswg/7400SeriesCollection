@@ -28,7 +28,7 @@ struct Spy {
     bool high=false, late=false, badV=false;
     int pulses=0, changed=-1;
     int samples=0, stuckDuringSample=0, stuckOnPulse=0, surgeOnPulse=0;
-    int pulseCall=-1;
+    int pulseCall=-1, flipOnPulse=0, railBit=0;
     void beatLow() {}
     bool beatIsLow(){return pass() && !high;}
     bool beforeDeadline(){return pass() && on && !late;}
@@ -49,6 +49,11 @@ struct Spy {
         ++pulses;
         if(pulses==stuckOnPulse) high=true;
         if(pulses==surgeOnPulse) badV=true;
+        if(pulses==flipOnPulse) {
+            // Bits 0..63 are outputs, 64..127 are directions.
+            auto &bank=railBit<64 ? word : config;
+            bank[(railBit/16)%4]^=uint16_t(1u<<(railBit%16));
+        }
         on=true;
         return true;
     }
@@ -123,6 +128,21 @@ int main(){
         after.high=after.badV=false;
         assert(!rails::renew(after,pair,true) && after.pulses==n);
     }
+    // A persistent rail register upset can occur after the pre-pulse readback.
+    int missed[2]={};
+    for(int n : {1,2}) for(int bit=0;bit<128;bit++) {
+        Spy b;
+        b.flipOnPulse=n;
+        b.railBit=bit;
+        if(n==2) assert(rails::route(b,pair,true));
+        bool accepted=n==1 ? rails::route(b,pair,true) : rails::renew(b,pair,true);
+        assert(b.pulses==n);
+        if(accepted || !b.inhibit || b.on) ++missed[n-1];
+        else assert(!rails::renew(b,pair,true) && b.pulses==n);
+    }
+    printf("Post-pulse rail upsets missed: initial %d/128, renewal %d/128\n",
+           missed[0],missed[1]);
+    if(missed[0] || missed[1]) return 1;
     Spy ok;
     assert(rails::route(ok,pair,true));
     int first=ok.calls;
