@@ -13,7 +13,8 @@
     "Maniac(SR+)",
     "ManiacRare(SSR)",
     "VeryNerd(UR)",
-    "LegendaryNerd(LU)"
+    "LegendaryNerd(LU)",
+    "Archived(XU)"
   ],
   "x-enumNames": [
     "Commons",
@@ -25,6 +26,7 @@
     "Maniac",
     "ManiacRare",
     "VeryNerd",
-    "LegendaryNerd"
+    "LegendaryNerd",
+    "Archived"
   ]
 }

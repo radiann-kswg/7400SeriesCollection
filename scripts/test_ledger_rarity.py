@@ -34,6 +34,15 @@ class LedgerTest(unittest.TestCase):
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    def test_conditional_master_and_archived_maker(self):
+        self.put(self.master, [{"PartNumber": "74x00", "Rarity": "LegendaryNerd(LU)"}])
+        self.put(self.proof, [dict(self.assessment, SubRarity="Archived(XU)", Reason="廃盤・世界的に入手不能（テスト）")])
+        sync(self.root, apply=True)
+        row, = json.loads(self.history.read_bytes())
+        self.assertEqual(row["Rarity"], "LegendaryNerd(LU)")
+        self.assertEqual(row["GottenItemsCheck"]["DEMO-N"]["SubRarity"], {"A": "Archived(XU)", "B": None})
+        self.assertFalse(sync(self.root))
+
     def test_tesla_uses_exact_number(self):
         self.history = self.history.rename(self.private / "tesla_mh_series_ic_collection_acquisition_history.json")
         self.master = self.master.rename(self.master.parent / "tesla_mh_series_ic_overview.json")
@@ -147,13 +156,14 @@ class LedgerTest(unittest.TestCase):
         from ledger_rarity import ENUM
         from enum import Enum
         names, values = ENUM["x-enumNames"], ENUM["enum"]
-        self.assertEqual(len(set(names)), 10)
+        self.assertEqual(len(set(names)), 11)
         self.assertTrue(all(name.isidentifier() for name in names))
         rarity = Enum("Rarity", dict(zip(names, values, strict=True)))
-        self.assertEqual(len(rarity), 10)
+        self.assertEqual(len(rarity), 11)
         self.assertEqual(rarity.NormalPlus.value, "Normal+")
         self.assertEqual(rarity.Abolition.value, "Abolition(R+)")
         self.assertEqual(rarity.LegendaryNerd.value, "LegendaryNerd(LU)")
+        self.assertEqual(rarity.Archived.value, "Archived(XU)")
 
     def test_explicit_order_code_evidence_is_independent_of_master_coverage(self):
         self.put(self.master, [])

@@ -160,7 +160,7 @@ def output_specs(getstarting_dir: str) -> List[Tuple[str, OutputSpec]]:
                 path=os.path.join(
                     getstarting_dir, "7400_series_ic_purchase_wishlist_legendary_nerd.json"
                 ),
-                allowed_rarities=("LegendaryNerd(LU)",),
+                allowed_rarities=("LegendaryNerd(LU)", "Archived(XU)"),
             ),
         ),
     ]
