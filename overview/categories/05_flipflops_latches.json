@@ -116,7 +116,7 @@
     ],
     "Description": "4-bit bistable latch",
     "Description_JP": "4ビットバイスタブルラッチ",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x76",
@@ -246,7 +246,7 @@
     ],
     "Description": "Dual JK flip-flop, positive-edge-triggered, set and reset",
     "Description_JP": "2回路JKフリップフロップ（正論理エッジトリガ、セット・リセット付き）",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x111",
@@ -277,7 +277,7 @@
     ],
     "Description": "Dual JK flip-flop, negative-edge-triggered, preset and clear",
     "Description_JP": "2回路JKフリップフロップ（負論理エッジトリガ、プリセット・クリア付き）",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x113",
@@ -615,7 +615,7 @@
     ],
     "Description": "Quad D-type latch",
     "Description_JP": "4ビットD型ラッチ",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x376",
@@ -821,7 +821,7 @@
     "isDIP": true,
     "Description": "8-bit serial-in shift register with an output register, open-collector parallel outputs and output enable (e.g., SN74LS596N)",
     "Description_JP": "8ビット直列入力シフトレジスタ（出力レジスタ、オープンコレクタ並列出力、出力許可付き、例 SN74LS596N）",
-    "Rarity": "Rare"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x598",

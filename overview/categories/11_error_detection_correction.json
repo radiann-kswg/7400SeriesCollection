@@ -32,7 +32,7 @@
     ],
     "Description": "9-bit parity generator/checker",
     "Description_JP": "9ビットパリティジェネレータ/チェッカ",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x401",

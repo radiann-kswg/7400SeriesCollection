@@ -87,7 +87,7 @@
     ],
     "Description": "Hex buffer, open-collector (TTL) or open-drain (HC) outputs",
     "Description_JP": "6回路非反転バッファ（TTLはオープンコレクタ、HCはオープンドレイン）",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x14",
@@ -204,7 +204,7 @@
     ],
     "Description": "Quad 2-input NAND buffer/driver with open-collector outputs",
     "Description_JP": "4回路2入力NANDバッファ/ドライバ（オープンコレクタ出力）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x39",
@@ -269,7 +269,7 @@
     ],
     "Description": "Quad 2-input NOR gate, 50Ω driver outputs",
     "Description_JP": "4回路2入力NORゲート（50Ωドライバ）",
-    "Rarity": "Maniac(SR+)"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x210",
@@ -441,7 +441,7 @@
     ],
     "Description": "Hex buffer/line driver, inverting, 3-state outputs",
     "Description_JP": "6回路バッファ/ラインドライバ（反転、3状態出力）",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x367",
@@ -675,7 +675,7 @@
     ],
     "Description": "quad 2-input NAND gate (driver series)",
     "Description_JP": "2入力NAND×4（ドライバ・シリーズ）",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x1002",

@@ -9,7 +9,7 @@
     ],
     "Description": "BCD to decimal decoder",
     "Description_JP": "BCD-10進デコーダ",
-    "Rarity": "Rare"
+    "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x44",
@@ -65,7 +65,7 @@
     "isDIP": true,
     "Description": "3-to-8 line decoder/demultiplexer with address latches",
     "Description_JP": "3入力8出力デコーダ/デマルチプレクサ（アドレスラッチ付き）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x138",
@@ -227,7 +227,7 @@
     ],
     "Description": "dual 2-to-4 line decoder/demultiplexer, inverting outputs",
     "Description_JP": "2回路2入力4出力デコーダ/デマルチプレクサ（反転出力）",
-    "Rarity": "Abolition(R+)"
+    "Rarity": "Rare"
   },
   {
     "PartNumber": "74x156",
@@ -261,7 +261,7 @@
     "isDIP": true,
     "Description": "3-to-8 line decoder/demultiplexer",
     "Description_JP": "3入力8出力デコーダ/デマルチプレクサ",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x239",

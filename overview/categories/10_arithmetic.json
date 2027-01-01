@@ -63,7 +63,7 @@
     ],
     "Description": "4-bit arithmetic logic unit (ALU)",
     "Description_JP": "4ビット算術論理演算装置（ALU）",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "Maniac(SR+)"
   },
   {
     "PartNumber": "74x183",

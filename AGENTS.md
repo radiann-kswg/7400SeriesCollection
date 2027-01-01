@@ -163,7 +163,7 @@ DIP IC を実際に入手できた店・時期・価格帯の一覧。`getstarti
 - `..._purchase_plan_rare.json`: Rare
 - `..._purchase_plan_maniac.json`: SuperRare, Abolition(R+), Maniac(SR+)
 - `..._purchase_wishlist_very_nerd.json`: ManiacRare(SSR), VeryNerd(UR)
-- `..._purchase_wishlist_legendary_nerd.json`: LegendaryNerd(LU) 専用
+- `..._purchase_wishlist_legendary_nerd.json`: LegendaryNerd(LU), Archived(XU)
 
 ---
 
@@ -171,11 +171,11 @@ DIP IC を実際に入手できた店・時期・価格帯の一覧。`getstarti
 
 ### レア度分類システム
 
-**一般流通品**: `Commons`（容易）/ `Normal` / `Normal+`（やや困難）/ `Rare` / `SuperRare`（極めてレア）
+**広域で入手可能**　安定供給の `Commons` に続き、制約に応じて Normal／Normal+、Rare／Abolition(R+)、SuperRare／Maniac(SR+)、ManiacRare(SSR)／VeryNerd(UR) を使う。生産停止中または再入荷未定は各組の後者。
 
-**一般流通していない品**: `Abolition(R+)`（廃止品系）/ `Maniac(SR+)`（マニア向け）/ `ManiacRare(SSR)`（マニア向けレア）/ `VeryNerd(UR)`（超マニア向け・極めて入手困難）/ `LegendaryNerd(LU)`（最上位。74x508 と同等以上に個人での小口入手が困難）
+**購入者の制限**　厳しい条件を満たす一部の人だけが入手可能なら LegendaryNerd(LU)、世界的に誰も入手できない廃盤は Archived(XU)。[査定手順](docs/rarity-appraisal.md)に従い、根拠不足は保留する。
 
-LU は、メーカー資料で品種を確認し、同番号の別系列・外形を含めて小売や余剰在庫を調べても個人向けの小口販売や具体的な調達数量を確認できない場合に限る。型番の索引や見積フォームだけでは購入可能とみなさない。判定日と理由を残す。
+国際的な購入条件を調べる。生産停止中または再入荷未定で N+・R+・SR+・UR に分ける。LU は現廃を問わない。経路不明だけで XU としない。
 
 ### メーカー型番接頭辞
 
@@ -465,5 +465,5 @@ PCBA のチェック結果を受領したら [反映・再レビュー手順](pc
 
 ## 台帳・根拠の保存先
 
-- レア度の初回査定、到着品のサブレア度、保留の再調査、現廃の見直し、入手履歴 v2 の更新は[5系列共通の査定手順](docs/rarity-appraisal.md)に従う。汎用番号と実型番の判定を分け、[列挙定義](schemas/rarity.enum.json)で検査する。
+- レア度の初回査定、到着品のサブレア度、保留の再調査、現廃の見直し、入手履歴 v2 の更新は[7系列共通の査定手順](docs/rarity-appraisal.md)に従う。汎用番号と実型番の判定を分け、[列挙定義](schemas/rarity.enum.json)で検査する。
 - 保存ルールの正本は [コレクション台帳と照合根拠の保存ルール](docs/ledger-storage.md)。非公開の作業記録・真贋記録・公開用雛形の置き方も同じ正本を参照する。系列固有の項目と照合手順はこのファイルに従う。

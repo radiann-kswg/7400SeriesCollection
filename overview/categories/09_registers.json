@@ -98,7 +98,7 @@
     ],
     "Description": "4-bit D-type register with 3-state outputs",
     "Description_JP": "4ビットD型レジスタ（3状態出力）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x178",
@@ -138,7 +138,7 @@
     ],
     "Description": "4-bit parallel-access shift register",
     "Description_JP": "4ビット並列アクセスシフトレジスタ",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x198",
@@ -196,7 +196,7 @@
     ],
     "Description": "quad bus transceiver, non-inverting outputs",
     "Description_JP": "4回路バストランシーバ（非反転出力）",
-    "Rarity": "Rare"
+    "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x245",
@@ -518,7 +518,7 @@
     "isDIP": true,
     "Description": "8-bit binary counter with output register",
     "Description_JP": "8ビットバイナリカウンタ（出力レジスタ付き）",
-    "Rarity": "Normal"
+    "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x591",
@@ -542,7 +542,7 @@
     ],
     "Description": "8-bit binary counter with input registers, three-state",
     "Description_JP": "8ビットバイナリカウンタ（入力レジスタ付き、3状態）",
-    "Rarity": "Rare"
+    "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x597",
