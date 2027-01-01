@@ -105,7 +105,7 @@ sh scripts/setup-dev.sh
 │   ├── 7400_series_ic_purchase_plan_rare.json
 │   ├── 7400_series_ic_purchase_plan_maniac.json
 │   ├── 7400_series_ic_purchase_wishlist_very_nerd.json        # SSR・UR
-│   └── 7400_series_ic_purchase_wishlist_legendary_nerd.json   # LU
+│   └── 7400_series_ic_purchase_wishlist_legendary_nerd.json   # LU・XU
 ├── pcb-demo/                             # デモ基板 Specimen Tile（要件・共通キャリア・型番別 KiCAD）、単体動作確認基板（_preflight/、_preflight_pcba/）
 ├── scripts/                              # 自動化スクリプト
 │   ├── autofill_gottenitems.py          # データシート情報自動同期
@@ -117,6 +117,8 @@ sh scripts/setup-dev.sh
 ├── series4000/                           # 【サブモジュール】CMOS 4000 シリーズの収集データベース（4000SeriesCollection）
 ├── seriesTeslaMH/                        # 【サブモジュール】TESLA MH の型番・番号別索引と構造資料
 ├── seriesVariousDIP/                     # 【サブモジュール】74 系・4000 系以外の DIP IC の公開資料（VariousDIPSeriesCollection）
+├── seriesMCPAndAnalog/                   # 【サブモジュール】アナログ信号用 DIP IC の台帳（MCPAndAnalogDIPSeriesCollection）
+├── seriesMemory/                         # 【サブモジュール】記憶器 DIP IC の台帳（MemoryDIPSeriesCollection）
 ├── structures/                           # 【サブモジュール】回路構造資料と仮想 IC（7400SeriesStructure）
 ├── third_party/fonts/                    # 【サブモジュール】図に使う書体
 ├── work-in-progress/                     # 調査と照合の記録
@@ -208,6 +210,12 @@ python series4000/scripts/check_overview.py --crossref overview/7400_series_ic_o
 
 SRAM・タイマー・アナログなど、74 系にも 4000 系にも入らない DIP IC は [VariousDIPSeriesCollection](https://github.com/radiann-kswg/VariousDIPSeriesCollection) のサブモジュールから参照できる。[型番一覧](https://github.com/radiann-kswg/VariousDIPSeriesCollection/blob/main/usage/index.md)
 
+A/D・D/A 変換器などのアナログ信号用 IC と、SRAM・EEPROM・EPROM などの記憶器は、専用の台帳 [MCPAndAnalogDIPSeriesCollection](https://github.com/radiann-kswg/MCPAndAnalogDIPSeriesCollection)（[型番一覧](https://github.com/radiann-kswg/MCPAndAnalogDIPSeriesCollection/blob/main/usage/index.md)）と [MemoryDIPSeriesCollection](https://github.com/radiann-kswg/MemoryDIPSeriesCollection)（[型番一覧](https://github.com/radiann-kswg/MemoryDIPSeriesCollection/blob/main/usage/index.md)）にもまとめている。VariousDIP 経由で両方を取得するには次を実行する。74 系番号のメモリ（`74x189` など）は本リポジトリが正本。
+
+```sh
+git submodule update --init --recursive seriesVariousDIP
+```
+
 チェコスロバキアの [TeslaMHSeriesCollection](https://github.com/radiann-kswg/TeslaMHSeriesCollection) は、[型番一覧](seriesTeslaMH/usage/index.md)と[番号別索引](seriesTeslaMH/usage/checklist.md)から比較できる。例として MH74S03S は `74x03`、MHF4030B は `4030`。独自番号の MH102 は[乗算器の資料](seriesTeslaMH/docs/mh102.md)を参照。対応番号は電気的な互換を保証しない。
 
 [ALS の構造資料](https://github.com/radiann-kswg/TeslaMHSeriesStructure)を含めて取得し、Tesla 側から3系列の公開マスターにある番号と照合する。
@@ -228,10 +236,10 @@ git submodule update --init --recursive seriesK1 seriesVariousDIP
 
 **レア度分類**:
 
-- **一般流通品**: `Commons`, `Normal`, `Normal+`, `Rare`, `SuperRare`
-- **廃止品/特殊品**: `Abolition(R+)`, `Maniac(SR+)`, `ManiacRare(SSR)`, `VeryNerd(UR)`, `LegendaryNerd(LU)`
+- **広域で入手可能**　安定供給の `Commons` に続き、制約に応じて Normal／Normal+、Rare／Abolition(R+)、SuperRare／Maniac(SR+)、ManiacRare(SSR)／VeryNerd(UR) を使う。生産停止中または再入荷未定は各組の後者。
+- **購入者の制限**　厳しい条件を満たす一部の人だけが入手可能なら LegendaryNerd(LU)、世界的に誰も入手できない廃盤は Archived(XU)。[査定手順](docs/rarity-appraisal.md)に従い、根拠不足は保留する。
 
-最上位の `LegendaryNerd(LU)` は、個人での小口入手が `74x508` 並みかそれ以上に難しい品です。[判定記録](work-in-progress/2026-12-13_legendary_nerd.md)に実型番、出典、比較した販売情報をまとめています。
+世界的に購入者が一部に限られる品は LU、誰も入手できない廃盤は XU とします。[判定基準](docs/rarity-appraisal.md)・[全件の対照表](work-in-progress/2027-01-01_world-rarity.md)を参照してください。
 
 `FakeCaution` は `true` が注意が必要、`null` が未判定、`false` が注意不要です。公開マスターではキーの省略も未判定とします。レア度と独立して扱います。番号に付いた注意は、すべての系列や個体が贋作という判定を意味しません。入手分の判定を別の出品や番号全体に引き継ぎません。
 

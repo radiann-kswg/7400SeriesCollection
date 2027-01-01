@@ -75,7 +75,7 @@
     ],
     "Description": "Dual monostable multivibrator",
     "Description_JP": "2回路単安定マルチバイブレータ",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x297",
@@ -268,7 +268,7 @@
     "isDIP": true,
     "Description": "8-bit equality comparator, enable and active-low match",
     "Description_JP": "8ビット一致比較器（許可入力付き、一致でL）",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x689",

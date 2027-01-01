@@ -55,7 +55,7 @@
     ],
     "Description": "Divide-by-12 counter (separate divide-by-2 and divide-by-6 sections)",
     "Description_JP": "12分周カウンタ（2分周・6分周セクションで構成）",
-    "Rarity": "Rare"
+    "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x93",
@@ -72,7 +72,7 @@
     ],
     "Description": "4-bit binary counter (separate divide-by-2 and divide-by-8 sections); different pinout for 74L93",
     "Description_JP": "4ビットバイナリカウンタ（2剰余と8剰余でセクションを区切る）；74L93はピン配置が異なる",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x269",
@@ -93,7 +93,7 @@
     "isDIP": true,
     "Description": "4-bit binary ripple counter with divide-by-2 and divide-by-8 sections (e.g., SN74LS293N)",
     "Description_JP": "4ビット2進リップルカウンタ（2分周段と8分周段、例 SN74LS293N）",
-    "Rarity": "Rare"
+    "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x321",

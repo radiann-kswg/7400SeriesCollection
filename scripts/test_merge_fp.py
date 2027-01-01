@@ -17,7 +17,7 @@ class RarityMergeTest(unittest.TestCase):
         grouped = [grade for _, spec in output_specs("getstarting") for grade in spec.allowed_rarities]
         schema = json.loads((ROOT / "schemas/rarity.enum.json").read_text(encoding="utf-8"))
         self.assertCountEqual(schema["enum"], grouped)
-        self.assertEqual(len(set(schema["enum"])), 10)
+        self.assertEqual(len(set(schema["enum"])), 11)
         names = schema["x-enumNames"]
         self.assertEqual(len(names), len(set(names)))
         self.assertEqual(len(names), len(schema["enum"]))
@@ -66,7 +66,7 @@ class RarityMergeTest(unittest.TestCase):
         for _ in range(2):
             subprocess.run([sys.executable, self.script], cwd=self.root, check=True)
             for path, allowed in [(old, {"ManiacRare(SSR)", "VeryNerd(UR)"}),
-                                  (new, {"LegendaryNerd(LU)"})]:
+                                  (new, {"LegendaryNerd(LU)", "Archived(XU)"})]:
                 rows = json.loads(path.read_text(encoding="utf-8"))
                 expected = sorted((pn for pn, r in ratings.items() if r in allowed),
                                   key=lambda pn: int(pn[3:]))

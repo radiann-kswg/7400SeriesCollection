@@ -320,14 +320,14 @@
     ],
     "Description": "Programmable frequency divider/digital timer",
     "Description_JP": "プログラマブル周波数分周器/デジタルタイマ",
-    "Rarity": "Maniac(SR+)"
+    "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x294",
     "isDIP": true,
     "Description": "Programmable frequency divider/digital timer",
     "Description_JP": "プログラマブル周波数分周器/デジタルタイマ",
-    "Rarity": "SuperRare"
+    "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x300",
@@ -789,7 +789,7 @@
     "isDIP": true,
     "Description": "dual 16x4 register files",
     "Description_JP": "16×4 レジスタファイル×2",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x871",

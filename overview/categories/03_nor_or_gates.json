@@ -142,7 +142,7 @@
     ],
     "Description": "Dual 5-input NOR gate",
     "Description_JP": "2回路5入力NORゲート",
-    "Rarity": "Maniac(SR+)"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x4002",

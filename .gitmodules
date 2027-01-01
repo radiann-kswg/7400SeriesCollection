@@ -21,3 +21,9 @@
 [submodule "seriesTeslaMH"]
 	path = seriesTeslaMH
 	url = https://github.com/radiann-kswg/TeslaMHSeriesCollection.git
+[submodule "seriesMCPAndAnalog"]
+	path = seriesMCPAndAnalog
+	url = https://github.com/radiann-kswg/MCPAndAnalogDIPSeriesCollection.git
+[submodule "seriesMemory"]
+	path = seriesMemory
+	url = https://github.com/radiann-kswg/MemoryDIPSeriesCollection.git

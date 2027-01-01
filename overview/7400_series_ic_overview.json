@@ -69,7 +69,7 @@
     "CompatiblePartNumbers": ["133ЛП9", "К155ЛП9", "К155ЛП9А", "К155ЛП9В", "КМ155ЛП9", "Н133ЛП9"],
     "Description": "Hex buffer, open-collector (TTL) or open-drain (HC) outputs",
     "Description_JP": "6回路非反転バッファ（TTLはオープンコレクタ、HCはオープンドレイン）",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x08",
@@ -284,7 +284,7 @@
     "CompatiblePartNumbers": ["530ЛА13", "533ЛА13", "1533ЛА13", "К155ЛА13", "К531ЛА13", "К555ЛА13", "К555ЛА13В", "КМ555ЛА13", "КР531ЛА13", "Н533ЛА13"],
     "Description": "Quad 2-input NAND buffer/driver with open-collector outputs",
     "Description_JP": "4回路2入力NANDバッファ/ドライバ（オープンコレクタ出力）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x39",
@@ -310,7 +310,7 @@
     "CompatiblePartNumbers": ["533ИД6", "К555ИД6", "КМ555ИД6"],
     "Description": "BCD to decimal decoder",
     "Description_JP": "BCD-10進デコーダ",
-    "Rarity": "Rare"
+    "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x44",
@@ -570,7 +570,7 @@
     "CompatiblePartNumbers": ["133ТМ7", "533ТМ7", "1564ТМ7", "И133ТМ7", "К155ТМ7", "К555ТМ7", "КР1533ТМ7", "КР1564ТМ7", "КФ1533ТМ7", "М533ТМ7"],
     "Description": "4-bit bistable latch",
     "Description_JP": "4ビットバイスタブルラッチ",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x76",
@@ -718,7 +718,7 @@
     "CompatiblePartNumbers": ["133ИЕ4", "133ИЕ401", "К155ИЕ4", "КМ155ИЕ4"],
     "Description": "Divide-by-12 counter (separate divide-by-2 and divide-by-6 sections)",
     "Description_JP": "12分周カウンタ（2分周・6分周セクションで構成）",
-    "Rarity": "Rare"
+    "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x93",
@@ -727,7 +727,7 @@
     "CompatiblePartNumbers": ["133ИЕ5", "133ИЕ501", "533ИЕ5", "1533ИЕ5", "К155ИЕ5", "К555ИЕ5", "КР1533ИЕ5", "КФ1533ИЕ5"],
     "Description": "4-bit binary counter (separate divide-by-2 and divide-by-8 sections); different pinout for 74L93",
     "Description_JP": "4ビットバイナリカウンタ（2剰余と8剰余でセクションを区切る）；74L93はピン配置が異なる",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x94",
@@ -859,7 +859,7 @@
     "CompatiblePartNumbers": ["133ТВ15", "530ТВ15", "1531ТВ15", "1533ТВ15", "1554ТВ15", "К155ТВ15", "КР531ТВ15", "КР1531ТВ15", "КР1533ТВ15", "КР1554ТВ15", "КР1594ТВ15", "КФ1533ТВ15", "КФ1554ТВ15"],
     "Description": "Dual JK flip-flop, positive-edge-triggered, set and reset",
     "Description_JP": "2回路JKフリップフロップ（正論理エッジトリガ、セット・リセット付き）",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x110",
@@ -884,7 +884,7 @@
     "CompatiblePartNumbers": ["530ТВ9", "533ТВ9", "1533ТВ9", "К531ТВ9", "К555ТВ9", "КР531ТВ9", "КР1531ТВ9", "КР1533ТВ9", "КР1554ТВ9", "КР1594ТВ9", "КФ1533ТВ9", "КФ1554ТВ9", "КФ1594ТВ9", "М530ТВ9", "Н530ТВ9"],
     "Description": "Dual JK flip-flop, negative-edge-triggered, preset and clear",
     "Description_JP": "2回路JKフリップフロップ（負論理エッジトリガ、プリセット・クリア付き）",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x113",
@@ -985,7 +985,7 @@
     "CompatiblePartNumbers": ["133ЛЕ6", "К155ЛЕ6"],
     "Description": "Quad 2-input NOR gate, 50Ω driver outputs",
     "Description_JP": "4回路2入力NORゲート（50Ωドライバ）",
-    "Rarity": "Maniac(SR+)"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x130",
@@ -1052,7 +1052,7 @@
     "isDIP": true,
     "Description": "3-to-8 line decoder/demultiplexer with address latches",
     "Description_JP": "3入力8出力デコーダ/デマルチプレクサ（アドレスラッチ付き）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x138",
@@ -1166,7 +1166,7 @@
     "CompatiblePartNumbers": ["133ИД4", "533ИД4", "1533ИД4", "1554ИД4", "1594ИД4", "К155ИД4", "К555ИД4", "КМ155ИД4", "КР1533ИД4", "КР1564ИД4", "КФ1533ИД4", "М533ИД4", "Н533ИД4"],
     "Description": "dual 2-to-4 line decoder/demultiplexer, inverting outputs",
     "Description_JP": "2回路2入力4出力デコーダ/デマルチプレクサ（反転出力）",
-    "Rarity": "Abolition(R+)"
+    "Rarity": "Rare"
   },
   {
     "PartNumber": "74x156",
@@ -1325,7 +1325,7 @@
     "CompatiblePartNumbers": ["133ИР15", "533ИР15", "К155ИР15", "К555ИР15", "КМ555ИР15", "КР1533ИР15", "КФ1533ИР15", "Н533ИР15"],
     "Description": "4-bit D-type register with 3-state outputs",
     "Description_JP": "4ビットD型レジスタ（3状態出力）",
-    "Rarity": "Normal+"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x174",
@@ -1393,7 +1393,7 @@
     "CompatiblePartNumbers": ["133ИП3", "530ИП3", "533ИП3", "1531ИП3", "1533ИП3", "К155ИП3", "К531ИП3", "К555ИП3", "КР531ИП3", "КР1531ИП3", "КР1533ИП3", "КФ1533ИП3", "Н530ИП3", "Н533ИП3"],
     "Description": "4-bit arithmetic logic unit (ALU)",
     "Description_JP": "4ビット算術論理演算装置（ALU）",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "Maniac(SR+)"
   },
   {
     "PartNumber": "74x182",
@@ -1472,7 +1472,7 @@
     "CompatiblePartNumbers": ["533ИЕ12", "К555ИЕ12", "КР1533ИЕ12", "КФ1533ИЕ12"],
     "Description": "Synchronous up/down decade counter",
     "Description_JP": "同期式アップ/ダウン10進カウンタ",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x191",
@@ -1490,7 +1490,7 @@
     "CompatiblePartNumbers": ["133ИЕ6", "533ИЕ6", "1531ИЕ6", "1533ИЕ6", "1564ИЕ6", "К155ИЕ6", "К555ИЕ6", "КР1531ИЕ6", "КР1533ИЕ6", "КР1554ИЕ6", "КР1564ИЕ6", "КР1594ИЕ6", "КФ1533ИЕ6", "КФ1594ИЕ6"],
     "Description": "Synchronous up/down decade counter",
     "Description_JP": "同期式アップ/ダウン10進カウンタ",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x193",
@@ -1517,7 +1517,7 @@
     "CompatiblePartNumbers": ["530ИР12", "К531ИР12", "КР531ИР12"],
     "Description": "4-bit parallel-access shift register",
     "Description_JP": "4ビット並列アクセスシフトレジスタ",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x196",
@@ -1696,7 +1696,7 @@
     "CompatiblePartNumbers": ["533АГ4", "К555АГ4", "КМ555АГ4", "КР555АГ4", "Н533АГ4"],
     "Description": "Dual monostable multivibrator",
     "Description_JP": "2回路単安定マルチバイブレータ",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x222",
@@ -1827,7 +1827,7 @@
     "isDIP": true,
     "Description": "3-to-8 line decoder/demultiplexer",
     "Description_JP": "3入力8出力デコーダ/デマルチプレクサ",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x239",
@@ -1871,7 +1871,7 @@
     "CompatiblePartNumbers": ["533ИП7", "1533ИП7", "1564ИП7", "К555ИП7", "КМ555ИП7", "КР1533ИП7", "КР1564ИП7", "КФ1533ИП7", "М533ИП7", "Н533ИП7"],
     "Description": "quad bus transceiver, non-inverting outputs",
     "Description_JP": "4回路バストランシーバ（非反転出力）",
-    "Rarity": "Rare"
+    "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x244",
@@ -1992,7 +1992,7 @@
     "CompatiblePartNumbers": ["К531ЛЕ7", "КР531ЛЕ7", "Р531ЛЕ7"],
     "Description": "Dual 5-input NOR gate",
     "Description_JP": "2回路5入力NORゲート",
-    "Rarity": "Maniac(SR+)"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x261",
@@ -2085,7 +2085,7 @@
     "CompatiblePartNumbers": ["530ИП5", "533ИП5", "1531ИП5", "1533ИП5", "1564ИП5", "1594ИП5", "К531ИП5", "К555ИП5", "КР531ИП5", "КР1531ИП5", "КР1533ИП5", "КР1554ИП5", "КФ1533ИП5"],
     "Description": "9-bit parity generator/checker",
     "Description_JP": "9ビットパリティジェネレータ/チェッカ",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x281",
@@ -2161,7 +2161,7 @@
     "CompatiblePartNumbers": ["К555ПЦ1"],
     "Description": "Programmable frequency divider/digital timer",
     "Description_JP": "プログラマブル周波数分周器/デジタルタイマ",
-    "Rarity": "Maniac(SR+)"
+    "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x293",
@@ -2169,7 +2169,7 @@
     "isDIP": true,
     "Description": "4-bit binary ripple counter with divide-by-2 and divide-by-8 sections (e.g., SN74LS293N)",
     "Description_JP": "4ビット2進リップルカウンタ（2分周段と8分周段、例 SN74LS293N）",
-    "Rarity": "Rare"
+    "Rarity": "SuperRare"
   },
   {
     "PartNumber": "74x294",
@@ -2177,7 +2177,7 @@
     "isDIP": true,
     "Description": "Programmable frequency divider/digital timer",
     "Description_JP": "プログラマブル周波数分周器/デジタルタイマ",
-    "Rarity": "SuperRare"
+    "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x295",
@@ -2630,7 +2630,7 @@
     "CompatiblePartNumbers": ["К155ЛН6"],
     "Description": "Hex buffer/line driver, inverting, 3-state outputs",
     "Description_JP": "6回路バッファ/ラインドライバ（反転、3状態出力）",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x367",
@@ -2691,7 +2691,7 @@
     "CompatiblePartNumbers": ["533ТМ10", "К555ТМ10"],
     "Description": "Quad D-type latch",
     "Description_JP": "4ビットD型ラッチ",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x376",
@@ -3897,7 +3897,7 @@
     "isDIP": true,
     "Description": "8-bit binary counter with output register",
     "Description_JP": "8ビットバイナリカウンタ（出力レジスタ付き）",
-    "Rarity": "Normal"
+    "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x591",
@@ -3922,7 +3922,7 @@
     "CompatiblePartNumbers": ["К555ИЕ21"],
     "Description": "8-bit binary counter with input registers, three-state",
     "Description_JP": "8ビットバイナリカウンタ（入力レジスタ付き、3状態）",
-    "Rarity": "Rare"
+    "Rarity": "ManiacRare(SSR)"
   },
   {
     "PartNumber": "74x594",
@@ -3946,7 +3946,7 @@
     "isDIP": true,
     "Description": "8-bit serial-in shift register with an output register, open-collector parallel outputs and output enable (e.g., SN74LS596N)",
     "Description_JP": "8ビット直列入力シフトレジスタ（出力レジスタ、オープンコレクタ並列出力、出力許可付き、例 SN74LS596N）",
-    "Rarity": "Rare"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x597",
@@ -4629,7 +4629,7 @@
     "isDIP": true,
     "Description": "8-bit equality comparator, enable and active-low match",
     "Description_JP": "8ビット一致比較器（許可入力付き、一致でL）",
-    "Rarity": "Rare"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x689",
@@ -5391,7 +5391,7 @@
     "isDIP": true,
     "Description": "dual 16x4 register files",
     "Description_JP": "16×4 レジスタファイル×2",
-    "Rarity": "VeryNerd(UR)"
+    "Rarity": "LegendaryNerd(LU)"
   },
   {
     "PartNumber": "74x871",
@@ -5826,7 +5826,7 @@
     "CompatiblePartNumbers": ["КР1533ЛА21", "КФ1533ЛА21"],
     "Description": "quad 2-input NAND gate (driver series)",
     "Description_JP": "2入力NAND×4（ドライバ・シリーズ）",
-    "Rarity": "ManiacRare(SSR)"
+    "Rarity": "Normal"
   },
   {
     "PartNumber": "74x1002",
