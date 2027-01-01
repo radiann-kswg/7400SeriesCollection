@@ -1,0 +1,17 @@
+UNI32 R5 I2C sensitivity only, no slave models
+V33 v33 0 3.3
+* 100 pF per line, low driver released at t=0
+R1 v33 both 4.7k
+R2 v33 both 10k
+C1 both 0 100p ic=0
+R3 v33 solo 4.7k
+C2 solo 0 100p ic=0
+R4 v33 down 4.7k
+R5 down 0 10k
+C3 down 0 100p ic=0
+.save v(both) v(solo) v(down)
+.tran 1n 6u 0 1n uic
+.meas tran trboth trig v(both) val=0.99 rise=1 targ v(both) val=2.31 rise=1
+.meas tran trsolo trig v(solo) val=0.99 rise=1 targ v(solo) val=2.31 rise=1
+.meas tran stuck find v(down) at=6u
+.end
